@@ -1,0 +1,5364 @@
+{
+  "about": "Made by api_maker_website_rust/build-work/videos/generate.ts (npm run generate-videos there) : do not edit. build/mkdocs_hooks.py draws <!-- am-video: <slug> --> with it, build/MarkdownText.ts writes a link.",
+  "site": "https://apimaker.dev",
+  "videos": {
+    "trailer": {
+      "youtubeId": "2JifHPAGRmo",
+      "title": "API Maker v4: Months of Backend Work, Done in Minutes",
+      "label": "Trailer",
+      "number": 1,
+      "seconds": 87,
+      "uploaded": "2026-12-09T16:17:26.690Z",
+      "hook": "Months of backend work. What if it took minutes? In under a minute: connect six databases and every table answers APIs, design tables in the panel, read across engines in one call, write your logic in eight languages, and get security, realtime, caching and websites built in, on a Rust core.",
+      "chapters": [],
+      "page": "https://apimaker.dev/videos/trailer"
+    },
+    "what-is-api-maker": {
+      "youtubeId": "sUw7Ex485hM",
+      "title": "What Is API Maker? The Backend Engine for the AI Era",
+      "label": "Introduction",
+      "number": 2,
+      "seconds": 111,
+      "uploaded": "2026-11-11T08:51:46.144Z",
+      "hook": "Building a backend still takes months: hand-written APIs, security gaps, slow and expensive servers. API Maker connects MongoDB, MySQL, PostgreSQL, SQL Server, Oracle or MariaDB and gives every table about thirty secure REST APIs at once, so your team, or your AI assistant, writes only the business logic.",
+      "chapters": [],
+      "page": "https://apimaker.dev/videos/what-is-api-maker"
+    },
+    "full-demo": {
+      "youtubeId": "aMwUbqIfjNA",
+      "title": "API Maker Demo: From Install to APIs Across Six Databases",
+      "label": "Full demo",
+      "number": 4,
+      "seconds": 892,
+      "uploaded": "2026-12-09T09:02:00.030Z",
+      "hook": "The tour of the first API Maker demo, recorded again on API Maker v4. Install it with Launchpad, open the dashboard, connect a database and get the APIs of every table, read across six databases in one call, filter and save across engines, write a custom API and see where it spends its time, then the IDE and debugger, schedulers and WebSockets, websites rendered on the server, Index Maker, analytics, a Git pull on every server and engine upgrades.",
+      "chapters": [
+        [
+          0,
+          "Intro"
+        ],
+        [
+          10,
+          "Launchpad: a new project"
+        ],
+        [
+          28,
+          "Launchpad: the setup"
+        ],
+        [
+          52,
+          "Launchpad: install and start"
+        ],
+        [
+          67,
+          "The dashboard"
+        ],
+        [
+          84,
+          "A new instance"
+        ],
+        [
+          114,
+          "Its tables, and their APIs"
+        ],
+        [
+          132,
+          "Bulk Schema Creation"
+        ],
+        [
+          143,
+          "Every table, its APIs"
+        ],
+        [
+          164,
+          "API Testing"
+        ],
+        [
+          183,
+          "Query parameters"
+        ],
+        [
+          200,
+          "One envelope"
+        ],
+        [
+          216,
+          "Deep populate"
+        ],
+        [
+          232,
+          "One call, six databases, one screen"
+        ],
+        [
+          267,
+          "Filters across databases"
+        ],
+        [
+          288,
+          "Orders of gold customers"
+        ],
+        [
+          304,
+          "Two tables away"
+        ],
+        [
+          317,
+          "Master save"
+        ],
+        [
+          336,
+          "A customer, her order, its lines"
+        ],
+        [
+          365,
+          "Read back"
+        ],
+        [
+          380,
+          "A custom API"
+        ],
+        [
+          412,
+          "Test it"
+        ],
+        [
+          422,
+          "What every custom API gets"
+        ],
+        [
+          440,
+          "The timeline of a run"
+        ],
+        [
+          480,
+          "All at once"
+        ],
+        [
+          503,
+          "The IDE"
+        ],
+        [
+          536,
+          "The debugger"
+        ],
+        [
+          572,
+          "A scheduler"
+        ],
+        [
+          597,
+          "Its code"
+        ],
+        [
+          609,
+          "It runs, and its output"
+        ],
+        [
+          627,
+          "WebSockets"
+        ],
+        [
+          652,
+          "Websites rendered on the server"
+        ],
+        [
+          676,
+          "Index Maker"
+        ],
+        [
+          706,
+          "Automatic indexes"
+        ],
+        [
+          734,
+          "Analytics"
+        ],
+        [
+          766,
+          "Speed beside the code"
+        ],
+        [
+          787,
+          "One pull, every server"
+        ],
+        [
+          831,
+          "Upgrade Engine"
+        ],
+        [
+          860,
+          "By API"
+        ]
+      ],
+      "page": "https://apimaker.dev/videos/full-demo"
+    },
+    "how-api-maker-works": {
+      "youtubeId": "Ni6BP-w4CsA",
+      "title": "How API Maker Works: The Life of a Request, from Your App to Your Data",
+      "label": "Architecture",
+      "number": 3,
+      "seconds": 443,
+      "uploaded": "2026-12-10T23:55:08.278Z",
+      "hook": "How API Maker works, in six minutes: the life of one request through Caddy, the token and groups, your hooks, the API and one envelope. Then the four families of APIs, the two tokens and their gates, where your code runs in eight languages, the servers, what a save does and why everything is in git.",
+      "chapters": [
+        [
+          0,
+          "Intro"
+        ],
+        [
+          14,
+          "A backend, the usual way"
+        ],
+        [
+          46,
+          "The life of a request"
+        ],
+        [
+          101,
+          "One base URL"
+        ],
+        [
+          184,
+          "Two tokens, two gates"
+        ],
+        [
+          228,
+          "Where your code runs"
+        ],
+        [
+          285,
+          "The servers"
+        ],
+        [
+          322,
+          "What a save does"
+        ],
+        [
+          355,
+          "Everything in git"
+        ],
+        [
+          379,
+          "One path for every request"
+        ],
+        [
+          398,
+          "Recap"
+        ]
+      ],
+      "page": "https://apimaker.dev/videos/how-api-maker-works"
+    },
+    "launchpad-local-mode": {
+      "youtubeId": "AMDUcOfjpBE",
+      "title": "Run API Maker on Your Computer with Launchpad, in One Click",
+      "label": "Launchpad",
+      "number": 5,
+      "seconds": 564,
+      "uploaded": "2026-12-09T07:53:23.108Z",
+      "hook": "API Maker Launchpad is a desktop app that runs API Maker on your computer. Pick a folder: it installs API Maker v4, its MongoDB and Redis, and your databases. One click starts everything, a watchdog stands by, and closing the app stops it all, with nothing left running.",
+      "chapters": [
+        [
+          0,
+          "Intro"
+        ],
+        [
+          17,
+          "A backend on a laptop, the usual way"
+        ],
+        [
+          64,
+          "The welcome screen"
+        ],
+        [
+          91,
+          "A new project"
+        ],
+        [
+          109,
+          "Native or Full Docker"
+        ],
+        [
+          166,
+          "The version"
+        ],
+        [
+          222,
+          "Ports and resources"
+        ],
+        [
+          270,
+          "The start, step by step"
+        ],
+        [
+          338,
+          "The dashboard and the logs"
+        ],
+        [
+          430,
+          "One folder for everything"
+        ],
+        [
+          457,
+          "The same project in Full Docker"
+        ],
+        [
+          478,
+          "Closing safely"
+        ],
+        [
+          523,
+          "Recap"
+        ]
+      ],
+      "page": "https://apimaker.dev/videos/launchpad-local-mode"
+    },
+    "install-on-ubuntu": {
+      "youtubeId": "C8NO8yrG8fw",
+      "title": "Install API Maker v4 on Ubuntu with One Command",
+      "label": "Install",
+      "number": 6,
+      "seconds": 282,
+      "uploaded": "2026-12-11T10:49:16.756Z",
+      "hook": "One command on a fresh Ubuntu server installs API Maker version four, without a single question: Docker for the sandboxes of your code, Redis, the Oracle client, API Maker run by systemd, and its own web server in front, with HTTPS. Its settings are variables of the environment; upgrades come from the admin panel; more servers come from API Maker Launchpad.",
+      "chapters": [
+        [
+          0,
+          "Intro"
+        ],
+        [
+          18,
+          "A backend server, the usual way"
+        ],
+        [
+          52,
+          "The install"
+        ],
+        [
+          154,
+          "The new server"
+        ],
+        [
+          170,
+          "Running"
+        ],
+        [
+          208,
+          "Upgrades"
+        ],
+        [
+          223,
+          "More servers"
+        ],
+        [
+          240,
+          "Recap"
+        ]
+      ],
+      "page": "https://apimaker.dev/videos/install-on-ubuntu"
+    },
+    "first-api-quick-start": {
+      "youtubeId": "Z6Dpy5-CXHI",
+      "title": "Your First API in 10 Minutes: The API Maker Quick Start",
+      "label": "Quick start",
+      "number": 7,
+      "seconds": 410,
+      "uploaded": "2026-12-11T11:11:09.854Z",
+      "hook": "The API Maker quick start, in ten minutes: a new account gets its first database from the Database Installer, PostgreSQL with a small shop inside. Save a category and a product through their schema, read them back with a relation, see a refusal with every error in one answer, then call the same APIs from an app with a token.",
+      "chapters": [
+        [
+          0,
+          "Intro"
+        ],
+        [
+          16,
+          "A first API, the usual way"
+        ],
+        [
+          57,
+          "Before you start"
+        ],
+        [
+          78,
+          "Sign in"
+        ],
+        [
+          99,
+          "What a new account holds"
+        ],
+        [
+          116,
+          "Step one: a database"
+        ],
+        [
+          173,
+          "Step two: the first write"
+        ],
+        [
+          215,
+          "A product"
+        ],
+        [
+          251,
+          "Read it back"
+        ],
+        [
+          273,
+          "A refusal"
+        ],
+        [
+          293,
+          "Step three: a token for your app"
+        ],
+        [
+          328,
+          "The rest of the sample"
+        ],
+        [
+          358,
+          "Where next"
+        ],
+        [
+          371,
+          "Recap"
+        ]
+      ],
+      "page": "https://apimaker.dev/videos/first-api-quick-start"
+    },
+    "call-apis-from-your-app": {
+      "youtubeId": "n2rGKBaN6o0",
+      "title": "Call Your API Maker APIs from a Web or Mobile App: Tokens, CORS, Errors and Types",
+      "label": "Web and mobile",
+      "number": 8,
+      "seconds": 489,
+      "uploaded": "2026-12-10T23:33:02.212Z",
+      "hook": "A real web shop in plain JavaScript calls API Maker from the browser: the token of the app from a public custom API (the password stays in the secret), pages of products with select, sort, limit, skip and the total, a customer who signs in for a token of their own, an expired token refreshed without the customer noticing, errors shown under their fields, allowed origins, types from the schemas, and the same calls from Swift and Kotlin.",
+      "chapters": [
+        [
+          0,
+          "Intro"
+        ],
+        [
+          18,
+          "An app and its backend, the usual way"
+        ],
+        [
+          68,
+          "The shop"
+        ],
+        [
+          95,
+          "The app is an API user"
+        ],
+        [
+          132,
+          "The token of the app"
+        ],
+        [
+          162,
+          "Pages of products"
+        ],
+        [
+          202,
+          "A customer signs in"
+        ],
+        [
+          225,
+          "A token that expires"
+        ],
+        [
+          246,
+          "Errors under their fields"
+        ],
+        [
+          278,
+          "Origins"
+        ],
+        [
+          333,
+          "Types, files and live data"
+        ],
+        [
+          375,
+          "From a phone"
+        ],
+        [
+          414,
+          "Good habits"
+        ],
+        [
+          441,
+          "Recap"
+        ]
+      ],
+      "page": "https://apimaker.dev/videos/call-apis-from-your-app"
+    },
+    "admin-panel-tour": {
+      "youtubeId": "-plJg7kBh2M",
+      "title": "API Maker Admin Panel Tour: Find Any Page in Two Keystrokes",
+      "label": "Panel tour",
+      "number": 9,
+      "seconds": 256,
+      "uploaded": "2026-12-09T08:17:20.784Z",
+      "hook": "API Maker puts your whole backend in one admin panel. In under four minutes, learn where everything lives: the welcome dashboard, search, the menus of the top bar, the Command K palette, the user menu and the tools, light and dark themes, and the three kinds of users.",
+      "chapters": [
+        [
+          0,
+          "Intro"
+        ],
+        [
+          12,
+          "One panel instead of many tools"
+        ],
+        [
+          40,
+          "Sign in"
+        ],
+        [
+          62,
+          "Welcome dashboard"
+        ],
+        [
+          86,
+          "Search"
+        ],
+        [
+          104,
+          "Menus"
+        ],
+        [
+          120,
+          "Command palette"
+        ],
+        [
+          139,
+          "User menu"
+        ],
+        [
+          163,
+          "Tools"
+        ],
+        [
+          189,
+          "Theme"
+        ],
+        [
+          201,
+          "Roles"
+        ],
+        [
+          225,
+          "Recap"
+        ]
+      ],
+      "page": "https://apimaker.dev/videos/admin-panel-tour"
+    },
+    "connect-databases": {
+      "youtubeId": "vPufnBFYV1c",
+      "title": "Connect 6 Databases and Get REST APIs for Every Table",
+      "label": "Databases",
+      "number": 10,
+      "seconds": 405,
+      "uploaded": "2026-12-09T17:20:33.953Z",
+      "hook": "Connect MongoDB, MySQL, MariaDB, PostgreSQL, SQL Server and Oracle to one API Maker backend. Connection strings stay in a secret on the server, every instance is tested before it is saved, and every table answers REST APIs without a line of code.",
+      "chapters": [
+        [
+          0,
+          "Intro"
+        ],
+        [
+          16,
+          "Six databases, the usual way"
+        ],
+        [
+          60,
+          "The default secret"
+        ],
+        [
+          105,
+          "An instance added and tested"
+        ],
+        [
+          143,
+          "Databases and tables"
+        ],
+        [
+          154,
+          "Schemas for every table"
+        ],
+        [
+          168,
+          "The APIs that appear"
+        ],
+        [
+          213,
+          "Made here too"
+        ],
+        [
+          297,
+          "The life of an instance"
+        ],
+        [
+          325,
+          "Good to know"
+        ],
+        [
+          351,
+          "Built on standards"
+        ],
+        [
+          367,
+          "Recap"
+        ]
+      ],
+      "page": "https://apimaker.dev/videos/connect-databases"
+    },
+    "table-designer": {
+      "youtubeId": "6i1PE4XTEXs",
+      "title": "Create Databases and Tables in the Panel: One Designer, Six Engines",
+      "label": "Table designer",
+      "number": 11,
+      "seconds": 753,
+      "uploaded": "2026-12-10T21:34:50.728Z",
+      "hook": "Make databases and tables on MongoDB, MySQL, MariaDB, PostgreSQL, SQL Server and Oracle right in the API Maker panel. Design column by column, read the statements written for your engine before they run, run scripts of your own, edit tables as ALTER statements, and keep the schemas of API Maker in step, both ways.",
+      "chapters": [
+        [
+          0,
+          "Intro"
+        ],
+        [
+          20,
+          "Tables, the usual way"
+        ],
+        [
+          67,
+          "A new database"
+        ],
+        [
+          134,
+          "A table, column by column"
+        ],
+        [
+          227,
+          "One design, six engines"
+        ],
+        [
+          279,
+          "Made, with its schema"
+        ],
+        [
+          313,
+          "How it works"
+        ],
+        [
+          334,
+          "Scripts of your own"
+        ],
+        [
+          384,
+          "A table edited"
+        ],
+        [
+          454,
+          "Table and schema in sync"
+        ],
+        [
+          518,
+          "Collections of MongoDB"
+        ],
+        [
+          560,
+          "Removing, safely"
+        ],
+        [
+          594,
+          "Renaming, schemas along"
+        ],
+        [
+          647,
+          "Good to know"
+        ],
+        [
+          687,
+          "Built on standards"
+        ],
+        [
+          711,
+          "Recap"
+        ]
+      ],
+      "page": "https://apimaker.dev/videos/table-designer"
+    },
+    "data-types": {
+      "youtubeId": "B7qk6NzHJFI",
+      "title": "Vectors, JSON, Bytes, Shapes and Intervals Through One REST API, on Six Databases",
+      "label": "Data types",
+      "number": 12,
+      "seconds": 340,
+      "uploaded": "2026-12-10T23:54:55.891Z",
+      "hook": "Every column type of MongoDB, MySQL, MariaDB, PostgreSQL, SQL Server and Oracle goes through the same APIs as plain JSON: AI embeddings as lists of numbers, JSON as JSON, bytes as one Buffer object, shapes as GeoJSON, intervals as objects. Shown on MariaDB 12.1 vectors, MongoDB BSON vectors and PostgreSQL.",
+      "chapters": [
+        [
+          0,
+          "Intro"
+        ],
+        [
+          15,
+          "Every driver, its own way"
+        ],
+        [
+          57,
+          "A table with the new types"
+        ],
+        [
+          86,
+          "Its schema"
+        ],
+        [
+          115,
+          "A row, saved and read back"
+        ],
+        [
+          175,
+          "Every database"
+        ],
+        [
+          204,
+          "Vectors on MongoDB"
+        ],
+        [
+          232,
+          "Shapes and intervals on PostgreSQL"
+        ],
+        [
+          258,
+          "From your code"
+        ],
+        [
+          272,
+          "Good to know"
+        ],
+        [
+          300,
+          "Recap"
+        ]
+      ],
+      "page": "https://apimaker.dev/videos/data-types"
+    },
+    "table-schemas": {
+      "youtubeId": "MBjWB4ecpJA",
+      "title": "Table Schemas in TypeScript, Checked on Every Write",
+      "label": "Schemas",
+      "number": 13,
+      "seconds": 413,
+      "uploaded": "2026-12-09T18:24:06.162Z",
+      "hook": "In API Maker, the schema of a table is TypeScript written from the real table, kept in Git, and checked by the server on every write, whoever writes. Follow the rules of the support tickets of Calm Home: validations and conversions, nested objects and arrays, vectors and JSON, invented keys refused, and a schema compared with its table.",
+      "chapters": [
+        [
+          0,
+          "Intro"
+        ],
+        [
+          17,
+          "Rules, the usual way"
+        ],
+        [
+          59,
+          "A generated schema"
+        ],
+        [
+          114,
+          "Keys the server refuses"
+        ],
+        [
+          130,
+          "Validations and conversions"
+        ],
+        [
+          162,
+          "The schema against the table"
+        ],
+        [
+          201,
+          "A save refused, a save cleaned"
+        ],
+        [
+          257,
+          "Good to know"
+        ],
+        [
+          288,
+          "Vectors, JSON and bytes"
+        ],
+        [
+          318,
+          "What a schema is written from"
+        ],
+        [
+          332,
+          "The history of a schema"
+        ],
+        [
+          360,
+          "Built on standards"
+        ],
+        [
+          376,
+          "Recap"
+        ]
+      ],
+      "page": "https://apimaker.dev/videos/table-schemas"
+    },
+    "encryption-ids-and-locking": {
+      "youtubeId": "N809DG-NmUs",
+      "title": "Encrypted and Hashed Fields, Auto Increment and Optimistic Locking",
+      "label": "Data safety",
+      "number": 14,
+      "seconds": 403,
+      "uploaded": "2026-12-09T09:02:41.358Z",
+      "hook": "Encryption, hashing, auto increment numbers, generated ids and updates that never erase each other: in API Maker each one is a key in the schema of a table, on MongoDB as on SQL. See what the database really holds, how your code reads it back with the secret, and how a stale update is refused.",
+      "chapters": [
+        [
+          0,
+          "Intro"
+        ],
+        [
+          20,
+          "Data safety, the usual way"
+        ],
+        [
+          58,
+          "Four fields"
+        ],
+        [
+          100,
+          "Encrypted and hashed"
+        ],
+        [
+          174,
+          "Reading them back"
+        ],
+        [
+          210,
+          "The counters"
+        ],
+        [
+          240,
+          "Lost updates"
+        ],
+        [
+          311,
+          "Good to know"
+        ],
+        [
+          350,
+          "Built on standards"
+        ],
+        [
+          366,
+          "Recap"
+        ]
+      ],
+      "page": "https://apimaker.dev/videos/encryption-ids-and-locking"
+    },
+    "relations-and-er-diagram": {
+      "youtubeId": "JQ_AJXVdQxc",
+      "title": "Relations Across Databases and the ER Diagram",
+      "label": "ER diagram",
+      "number": 15,
+      "seconds": 288,
+      "uploaded": "2026-12-09T09:27:47.546Z",
+      "hook": "A few keys in a schema link two tables, whatever their engines: the shipments of the warehouse meet the orders of the shop. Typos are caught when the schema is saved, and deep populate, find and join, master save and the ER diagram all follow the relation.",
+      "chapters": [
+        [
+          0,
+          "Intro"
+        ],
+        [
+          20,
+          "Relations, the usual way"
+        ],
+        [
+          61,
+          "A relation, typed"
+        ],
+        [
+          116,
+          "What a relation is"
+        ],
+        [
+          138,
+          "The relation at work"
+        ],
+        [
+          167,
+          "The ER diagram"
+        ],
+        [
+          216,
+          "Good to know"
+        ],
+        [
+          234,
+          "Built on standards"
+        ],
+        [
+          254,
+          "Recap"
+        ]
+      ],
+      "page": "https://apimaker.dev/videos/relations-and-er-diagram"
+    },
+    "generated-apis-tour": {
+      "youtubeId": "v2Rrk_armss",
+      "title": "Instant REST APIs for Every Table: A Tour of the Generated APIs",
+      "label": "Generated APIs",
+      "number": 17,
+      "seconds": 317,
+      "uploaded": "2026-12-09T10:11:01.812Z",
+      "hook": "Every table answers REST APIs without a line of code: seventeen operations on MongoDB and fourteen on SQL, in two families, SCHEMA and GEN, with one envelope for success and error. Take the tour from the panel, from a terminal with curl, and in the Swagger docs of an application.",
+      "chapters": [
+        [
+          0,
+          "Intro"
+        ],
+        [
+          19,
+          "APIs, the usual way"
+        ],
+        [
+          61,
+          "The APIs of a table"
+        ],
+        [
+          98,
+          "SCHEMA and GEN"
+        ],
+        [
+          121,
+          "One envelope"
+        ],
+        [
+          153,
+          "The same call, schemaless"
+        ],
+        [
+          170,
+          "An error"
+        ],
+        [
+          197,
+          "From any client"
+        ],
+        [
+          214,
+          "Swagger docs"
+        ],
+        [
+          244,
+          "Good to know"
+        ],
+        [
+          268,
+          "Built on standards"
+        ],
+        [
+          282,
+          "Recap"
+        ]
+      ],
+      "page": "https://apimaker.dev/videos/generated-apis-tour"
+    },
+    "read-apis": {
+      "youtubeId": "vURogqey77k",
+      "title": "One Query Language for Six Databases: find, select, sort, aggregate",
+      "label": "Read APIs",
+      "number": 18,
+      "seconds": 392,
+      "uploaded": "2026-12-09T11:15:23.895Z",
+      "hook": "Read data the same way on MongoDB, MySQL, PostgreSQL, SQL Server, Oracle and MariaDB: find, select, sort and limit, with the operators of MongoDB, on every engine. See one query asked in three dialects, every operator on SQL, count, distinct, an aggregate, and a million rows streamed.",
+      "chapters": [
+        [
+          0,
+          "Intro"
+        ],
+        [
+          19,
+          "Reading data, the usual way"
+        ],
+        [
+          58,
+          "One query, three engines"
+        ],
+        [
+          158,
+          "Every operator"
+        ],
+        [
+          256,
+          "Count and distinct"
+        ],
+        [
+          286,
+          "Aggregate"
+        ],
+        [
+          307,
+          "Streamed"
+        ],
+        [
+          326,
+          "Good to know"
+        ],
+        [
+          347,
+          "Built on standards"
+        ],
+        [
+          363,
+          "Recap"
+        ]
+      ],
+      "page": "https://apimaker.dev/videos/read-apis"
+    },
+    "write-apis": {
+      "youtubeId": "6JrOJd_N8C0",
+      "title": "Save, Update and Remove on Any Database with the Same API Calls",
+      "label": "Write APIs",
+      "number": 19,
+      "seconds": 270,
+      "uploaded": "2026-12-09T11:57:54.673Z",
+      "hook": "Save one row or many, update and remove by a filter, push into an array or pull from it: the same calls on every engine. See a batch with one bad row refused before anything is written, the coupons of a festival updated in one call, and a wishlist changed in place on MongoDB.",
+      "chapters": [
+        [
+          0,
+          "Intro"
+        ],
+        [
+          16,
+          "Writing data, the usual way"
+        ],
+        [
+          54,
+          "Several rows at once"
+        ],
+        [
+          99,
+          "Many rows at once"
+        ],
+        [
+          144,
+          "Arrays of MongoDB"
+        ],
+        [
+          204,
+          "Good to know"
+        ],
+        [
+          227,
+          "Built on standards"
+        ],
+        [
+          239,
+          "Recap"
+        ]
+      ],
+      "page": "https://apimaker.dev/videos/write-apis"
+    },
+    "master-save": {
+      "youtubeId": "MX0lsXLRup0",
+      "title": "Master Save: Write a Tree of Rows Across Databases in One Call",
+      "label": "Master save",
+      "number": 20,
+      "seconds": 224,
+      "uploaded": "2026-12-09T12:20:15.071Z",
+      "hook": "One call writes a tree of rows: a customer in PostgreSQL, her order and its lines in MySQL. Each row gets the id it needs, and when one row is wrong, nothing is written in any database. Then the whole tree is read back with deep.",
+      "chapters": [
+        [
+          0,
+          "Intro"
+        ],
+        [
+          11,
+          "A tree of rows, the usual way"
+        ],
+        [
+          50,
+          "A tree across two databases"
+        ],
+        [
+          84,
+          "All or nothing"
+        ],
+        [
+          116,
+          "Read back"
+        ],
+        [
+          133,
+          "How it is written"
+        ],
+        [
+          155,
+          "Good to know"
+        ],
+        [
+          179,
+          "Built on standards"
+        ],
+        [
+          191,
+          "Recap"
+        ]
+      ],
+      "page": "https://apimaker.dev/videos/master-save"
+    },
+    "deep-populate": {
+      "youtubeId": "Igw2PmAOuPw",
+      "title": "Deep Populate: Join Data Across Six Databases in One API Call",
+      "label": "Deep populate",
+      "number": 21,
+      "seconds": 559,
+      "uploaded": "2026-12-09T13:02:44.406Z",
+      "hook": "Deep populate swaps the ids in your rows for the rows they point to: one call, any depth, in one database or across six engines. An order comes back with its customer and city from PostgreSQL, its coupon from MariaDB, its employee from Oracle, its lines from MySQL with their products from MongoDB, and its shipments from SQL Server.",
+      "chapters": [
+        [
+          0,
+          "Intro"
+        ],
+        [
+          14,
+          "Joins by hand"
+        ],
+        [
+          65,
+          "One database"
+        ],
+        [
+          154,
+          "One call, six engines"
+        ],
+        [
+          228,
+          "Shape every level"
+        ],
+        [
+          354,
+          "How it runs"
+        ],
+        [
+          430,
+          "From code"
+        ],
+        [
+          498,
+          "Habits to keep"
+        ],
+        [
+          520,
+          "Recap"
+        ]
+      ],
+      "page": "https://apimaker.dev/videos/deep-populate"
+    },
+    "virtual-fields": {
+      "youtubeId": "qjYoCIZRwuY",
+      "title": "Virtual Fields: One-to-Many Relations Across Databases",
+      "label": "Virtual fields",
+      "number": 22,
+      "seconds": 318,
+      "uploaded": "2026-12-09T13:46:07.539Z",
+      "hook": "Deep fills an id with the row it points to. A virtual field goes the other way: the rows of another table that point back here, like the orders of a customer, in one call, even from another database. Declare it in the schema, read a customer with their orders, reviews and tickets from three databases, and shape every level.",
+      "chapters": [
+        [
+          0,
+          "Intro"
+        ],
+        [
+          16,
+          "The other side of a relation"
+        ],
+        [
+          57,
+          "The declaration"
+        ],
+        [
+          93,
+          "A customer and their orders"
+        ],
+        [
+          113,
+          "Three databases, one answer"
+        ],
+        [
+          134,
+          "Products and their stock"
+        ],
+        [
+          154,
+          "Shape and nest"
+        ],
+        [
+          182,
+          "The rules"
+        ],
+        [
+          241,
+          "Writes and code"
+        ],
+        [
+          264,
+          "Built on standards"
+        ],
+        [
+          279,
+          "Recap"
+        ]
+      ],
+      "page": "https://apimaker.dev/videos/virtual-fields"
+    },
+    "find-and-join": {
+      "youtubeId": "ud03wi-zQKM",
+      "title": "Filter by a Related Table, Even in Another Database: Find and Join",
+      "label": "Find and join",
+      "number": 23,
+      "seconds": 306,
+      "uploaded": "2026-12-09T14:28:56.350Z",
+      "hook": "Filter rows by a related table, even when it lives in another database: a dot in find follows the relation, like customer_id.loyalty_tier. See it in one database, across two engines and three, why the innermost table is queried first, and the same in counts and updates.",
+      "chapters": [
+        [
+          0,
+          "Intro"
+        ],
+        [
+          16,
+          "Filtering by a related table"
+        ],
+        [
+          54,
+          "One database"
+        ],
+        [
+          75,
+          "Two engines"
+        ],
+        [
+          97,
+          "Two hops"
+        ],
+        [
+          111,
+          "Three engines"
+        ],
+        [
+          131,
+          "How it runs"
+        ],
+        [
+          177,
+          "Counts and updates"
+        ],
+        [
+          211,
+          "Where it works"
+        ],
+        [
+          234,
+          "Rules"
+        ],
+        [
+          259,
+          "Built on standards"
+        ],
+        [
+          271,
+          "Recap"
+        ]
+      ],
+      "page": "https://apimaker.dev/videos/find-and-join"
+    },
+    "request-headers": {
+      "youtubeId": "orxu1m25glg",
+      "title": "Shape Every API Answer with Request Headers: camelCase, XML, YAML, Flat",
+      "label": "Request headers",
+      "number": 24,
+      "seconds": 287,
+      "uploaded": "2026-12-09T15:11:59.885Z",
+      "hook": "The client chooses the shape of the answer, with no code on the server: the case of its keys, JSON, XML or YAML, nested or flat, with its timing in meta, encrypted, or compressed. One request header each, on every API of API Maker.",
+      "chapters": [
+        [
+          0,
+          "Intro"
+        ],
+        [
+          17,
+          "Shaping answers, the usual way"
+        ],
+        [
+          54,
+          "The shape of the answer"
+        ],
+        [
+          134,
+          "Meta and encryption"
+        ],
+        [
+          174,
+          "Compressed answers"
+        ],
+        [
+          206,
+          "Every header"
+        ],
+        [
+          220,
+          "Good to know"
+        ],
+        [
+          243,
+          "Built on standards"
+        ],
+        [
+          257,
+          "Recap"
+        ]
+      ],
+      "page": "https://apimaker.dev/videos/request-headers"
+    },
+    "first-custom-api": {
+      "youtubeId": "a1S8IZAnWqw",
+      "title": "Your First Custom API: From a Function to a Live Endpoint",
+      "label": "Custom APIs",
+      "number": 25,
+      "seconds": 350,
+      "uploaded": "2026-12-09T15:55:02.725Z",
+      "hook": "A TypeScript function becomes a live API: no project to scaffold, no routes, no build, no deploy. Write Top Customers of Calm Home in one dialog, with every instance, database, table and column completed by the editor, save it, call it, and switch versions in a click.",
+      "chapters": [
+        [
+          0,
+          "Intro"
+        ],
+        [
+          16,
+          "The first endpoint, the usual way"
+        ],
+        [
+          56,
+          "The Custom API page"
+        ],
+        [
+          72,
+          "Settings as code"
+        ],
+        [
+          94,
+          "Languages and runtimes"
+        ],
+        [
+          113,
+          "Code with completion"
+        ],
+        [
+          159,
+          "Save and call"
+        ],
+        [
+          205,
+          "Versions"
+        ],
+        [
+          246,
+          "How fast, how much"
+        ],
+        [
+          282,
+          "Good to know"
+        ],
+        [
+          298,
+          "Built on standards"
+        ],
+        [
+          317,
+          "Recap"
+        ]
+      ],
+      "page": "https://apimaker.dev/videos/first-custom-api"
+    },
+    "custom-api-standards": {
+      "youtubeId": "RsDKVvmlaq0",
+      "title": "Custom APIs on One Standard: Validation, Standard Errors, Fast Fixes",
+      "label": "Custom APIs",
+      "number": 26,
+      "seconds": 576,
+      "uploaded": "2026-12-09T19:27:42.627Z",
+      "hook": "Your own code, kept on one standard whoever writes it: one envelope for every API, request schemas that validate and clean input without code, standard errors in every language, typed tables from Generated Interfaces, and a real bug found from its stack and line, fixed and live again in seconds.",
+      "chapters": [
+        [
+          0,
+          "Intro"
+        ],
+        [
+          12,
+          "Every service its own rules"
+        ],
+        [
+          60,
+          "The standard answer"
+        ],
+        [
+          153,
+          "Validation without code"
+        ],
+        [
+          237,
+          "The errors you throw"
+        ],
+        [
+          311,
+          "Typed tables"
+        ],
+        [
+          401,
+          "A real bug"
+        ],
+        [
+          487,
+          "Why AI-written code stays on the standard"
+        ],
+        [
+          514,
+          "Best practices"
+        ],
+        [
+          541,
+          "Recap"
+        ]
+      ],
+      "page": "https://apimaker.dev/videos/custom-api-standards"
+    },
+    "custom-api-gems": {
+      "youtubeId": "7Ka9ffKq9CI",
+      "title": "Custom API Gems: Uploads, Downloads, npm Packages, a Browser, Caching",
+      "label": "Custom APIs",
+      "number": 27,
+      "seconds": 476,
+      "uploaded": "2026-12-09T20:30:43.979Z",
+      "hook": "The things most teams build by hand around their code, ready in a custom API: file uploads checked before the code runs, downloads by file name, any content type, external calls side by side, npm packages in a click, Chromium in a sandbox group of its own for PDF invoices, and caching in one line.",
+      "chapters": [
+        [
+          0,
+          "Intro"
+        ],
+        [
+          19,
+          "The work around the code"
+        ],
+        [
+          63,
+          "Uploads with rules"
+        ],
+        [
+          110,
+          "Files to download"
+        ],
+        [
+          157,
+          "Any content type"
+        ],
+        [
+          188,
+          "Calls side by side"
+        ],
+        [
+          251,
+          "npm packages"
+        ],
+        [
+          305,
+          "A browser in its own sandbox"
+        ],
+        [
+          364,
+          "Caching in one line"
+        ],
+        [
+          394,
+          "Good to know"
+        ],
+        [
+          416,
+          "Built on standards"
+        ],
+        [
+          434,
+          "Recap"
+        ]
+      ],
+      "page": "https://apimaker.dev/videos/custom-api-gems"
+    },
+    "eight-languages": {
+      "youtubeId": "MuldZm4shVs",
+      "title": "One API in 8 Languages: TypeScript, Python, PHP, C#, Go, Rust, Java, Kotlin",
+      "label": "Languages",
+      "number": 4,
+      "seconds": 319,
+      "uploaded": "2026-12-09T20:53:28.084Z",
+      "hook": "One custom API, written eight times: TypeScript, Python, PHP, C#, Go, Rust, Java and Kotlin. Each team writes the language it knows, with the same typed g object, and every API answers the same way. See the language picker, eight calls with one answer, code compiled when saved, and a compile error in the console.",
+      "chapters": [
+        [
+          0,
+          "Intro"
+        ],
+        [
+          20,
+          "Several languages, the usual way"
+        ],
+        [
+          58,
+          "The language picker"
+        ],
+        [
+          90,
+          "One API, eight languages"
+        ],
+        [
+          184,
+          "Compiled when saved"
+        ],
+        [
+          251,
+          "Good to know"
+        ],
+        [
+          269,
+          "Built on standards"
+        ],
+        [
+          285,
+          "Recap"
+        ]
+      ],
+      "page": "https://apimaker.dev/videos/eight-languages"
+    },
+    "api-hooks": {
+      "youtubeId": "qAMcH1ZhiHI",
+      "title": "API Hooks: Run Your Code Before and After Every API",
+      "label": "Hooks",
+      "number": 28,
+      "seconds": 433,
+      "uploaded": "2026-12-09T21:56:22.097Z",
+      "hook": "A rule written once, for a whole database, one table or one API: pre hooks run before the API, post hooks after it. Watch the hooks of Calm Home cap reads at fifty rows, keep their order, mask phone numbers in answers, get tested alone with Test Hooks, and see a loop between hooks stopped by API Maker.",
+      "chapters": [
+        [
+          0,
+          "Intro"
+        ],
+        [
+          16,
+          "Rules, the usual way"
+        ],
+        [
+          59,
+          "Where hooks run"
+        ],
+        [
+          82,
+          "A hook for a whole database"
+        ],
+        [
+          137,
+          "The order of the hooks"
+        ],
+        [
+          196,
+          "A hook which changes the answer"
+        ],
+        [
+          242,
+          "One API, and Test Hooks"
+        ],
+        [
+          294,
+          "A loop, stopped"
+        ],
+        [
+          352,
+          "Good to know"
+        ],
+        [
+          379,
+          "Built on standards"
+        ],
+        [
+          397,
+          "Recap"
+        ]
+      ],
+      "page": "https://apimaker.dev/videos/api-hooks"
+    },
+    "system-apis": {
+      "youtubeId": "5BuAALPHiLA",
+      "title": "System APIs: Encryption, Hashing, Tokens and Redis, Ready to Call",
+      "label": "System APIs",
+      "number": 29,
+      "seconds": 309,
+      "uploaded": "2026-12-09T22:18:58.111Z",
+      "hook": "Encryption, hashing, tokens, Redis keys, data checks, table meta, indexes and events: APIs every API Maker account already has, closed by default and opened one by one. Use them from the panel, from a terminal and from your code.",
+      "chapters": [
+        [
+          0,
+          "Intro"
+        ],
+        [
+          17,
+          "Building blocks, the usual way"
+        ],
+        [
+          56,
+          "The System API page"
+        ],
+        [
+          81,
+          "Encrypt and decrypt"
+        ],
+        [
+          104,
+          "Checks of a table"
+        ],
+        [
+          163,
+          "A system API opened"
+        ],
+        [
+          201,
+          "The same from code"
+        ],
+        [
+          225,
+          "Good to know"
+        ],
+        [
+          252,
+          "Built on standards"
+        ],
+        [
+          273,
+          "Recap"
+        ]
+      ],
+      "page": "https://apimaker.dev/videos/system-apis"
+    },
+    "utility-classes-and-initializers": {
+      "youtubeId": "R2TMeyUsA60",
+      "title": "Utility Classes and Process Initializers: Shared Code, Loaded Once",
+      "label": "Utility classes",
+      "number": 30,
+      "seconds": 360,
+      "uploaded": "2026-12-09T23:01:46.288Z",
+      "hook": "Code that many APIs share, and code that runs once when a process starts. Write a utility class of Calm Home, use it in two APIs, change it once and see both follow, then load data in a process initializer before the first request.",
+      "chapters": [
+        [
+          0,
+          "Intro"
+        ],
+        [
+          19,
+          "Shared code, the usual way"
+        ],
+        [
+          61,
+          "A utility class"
+        ],
+        [
+          134,
+          "A change made once"
+        ],
+        [
+          194,
+          "A process initializer"
+        ],
+        [
+          247,
+          "Once per runner"
+        ],
+        [
+          276,
+          "Good to know"
+        ],
+        [
+          305,
+          "Built on standards"
+        ],
+        [
+          325,
+          "Recap"
+        ]
+      ],
+      "page": "https://apimaker.dev/videos/utility-classes-and-initializers"
+    },
+    "events": {
+      "youtubeId": "t9hZkQTdSbM",
+      "title": "Event-Driven APIs: React to Saves, Code and HTTP Calls",
+      "label": "Events",
+      "number": 32,
+      "seconds": 307,
+      "uploaded": "2026-12-09T23:44:11.955Z",
+      "hook": "Code that reacts to what happens: after a save, from your code, or over HTTP, without a queue or a worker to run. Follow the events of Calm Home: an order saved, a row written behind the answer, a chain of events emitted from code, and a careless loop stopped by API Maker.",
+      "chapters": [
+        [
+          0,
+          "Intro"
+        ],
+        [
+          19,
+          "Reactions, the usual way"
+        ],
+        [
+          56,
+          "An event and its trigger"
+        ],
+        [
+          104,
+          "A real save"
+        ],
+        [
+          146,
+          "A chain from code"
+        ],
+        [
+          192,
+          "A loop stopped"
+        ],
+        [
+          233,
+          "Good to know"
+        ],
+        [
+          259,
+          "Built on standards"
+        ],
+        [
+          275,
+          "Recap"
+        ]
+      ],
+      "page": "https://apimaker.dev/videos/events"
+    },
+    "websockets": {
+      "youtubeId": "MeWnpjfNPME",
+      "title": "WebSockets Without a Realtime Server: Push Live Data from Your APIs",
+      "label": "WebSockets",
+      "number": 33,
+      "seconds": 271,
+      "uploaded": "2026-12-10T00:26:46.019Z",
+      "hook": "Live data for your apps from the same server as your APIs: a save, a status, pushed the moment it happens. Follow Kabir, a customer of Calm Home: one WebSocket, his orders live, a status pushed from code with emitEventWS, a rule for each subscription, and how far it scales.",
+      "chapters": [
+        [
+          0,
+          "Intro"
+        ],
+        [
+          21,
+          "Live data, the usual way"
+        ],
+        [
+          59,
+          "What clients may subscribe to"
+        ],
+        [
+          93,
+          "A save pushed live"
+        ],
+        [
+          134,
+          "A status pushed from code"
+        ],
+        [
+          163,
+          "How far it scales"
+        ],
+        [
+          195,
+          "Good to know"
+        ],
+        [
+          223,
+          "Built on standards"
+        ],
+        [
+          240,
+          "Recap"
+        ]
+      ],
+      "page": "https://apimaker.dev/videos/websockets"
+    },
+    "schedulers": {
+      "youtubeId": "rIrDZwAWeZc",
+      "title": "Schedulers: Cron Jobs Without a Cron Server",
+      "label": "Schedulers",
+      "number": 34,
+      "seconds": 432,
+      "uploaded": "2026-12-10T01:09:36.305Z",
+      "hook": "Code that runs on a clock: every minute, every night, or on weekdays at nine. No cron server, no double runs, and every run on record. Build a low stock alert for the buyers of Calm Home with intervals and cron expressions, run it now, pause it, give it a timeout, and see it run once per cluster with failover.",
+      "chapters": [
+        [
+          0,
+          "Intro"
+        ],
+        [
+          16,
+          "Jobs, the usual way"
+        ],
+        [
+          59,
+          "A scheduler and its intervals"
+        ],
+        [
+          92,
+          "Cron expressions"
+        ],
+        [
+          134,
+          "The run panel"
+        ],
+        [
+          176,
+          "Run now"
+        ],
+        [
+          223,
+          "Run time"
+        ],
+        [
+          250,
+          "Pause and stop"
+        ],
+        [
+          278,
+          "Timeouts"
+        ],
+        [
+          304,
+          "Once per cluster"
+        ],
+        [
+          351,
+          "Good to know"
+        ],
+        [
+          374,
+          "Built on standards"
+        ],
+        [
+          393,
+          "Recap"
+        ]
+      ],
+      "page": "https://apimaker.dev/videos/schedulers"
+    },
+    "schedulers-every-server-and-locks": {
+      "youtubeId": "MWbCE9P1nno",
+      "title": "Schedulers on Every Server and Distributed Locks with Redis",
+      "label": "Schedulers",
+      "number": 35,
+      "seconds": 403,
+      "uploaded": "2026-12-11T02:16:39.114Z",
+      "hook": "Run a scheduler on every server, or in every runner of every server, and share the work between the runs with g.req.scheduler. Then keep each piece of work to one run with g.sys.system.getLock and releaseLock: an invoice sent once across two servers, three payments at a time, holds that end by themselves, in all eight languages.",
+      "chapters": [
+        [
+          0,
+          "Intro"
+        ],
+        [
+          14,
+          "Work shared by hand"
+        ],
+        [
+          68,
+          "Where a scheduler runs"
+        ],
+        [
+          93,
+          "Every server, every runner"
+        ],
+        [
+          138,
+          "The work shared between runs"
+        ],
+        [
+          191,
+          "getLock and releaseLock"
+        ],
+        [
+          264,
+          "Three at a time"
+        ],
+        [
+          293,
+          "How the locks stay fast"
+        ],
+        [
+          338,
+          "Good to know"
+        ],
+        [
+          362,
+          "Recap"
+        ]
+      ],
+      "page": "https://apimaker.dev/videos/schedulers-every-server-and-locks"
+    },
+    "authorization-basics": {
+      "youtubeId": "N5Df6mqrmmk",
+      "title": "API Authorization Without Auth Code: Access Types, API Users, Groups",
+      "label": "Authorization",
+      "number": 36,
+      "seconds": 413,
+      "uploaded": "2026-12-10T02:13:08.908Z",
+      "hook": "Who may call which API, read which column and write what: set once, checked on every call, with no line of auth code. The support desk of Calm Home gets its own key: public, token or no access per API, an API user with its password in the secret, groups that name tables, APIs and columns, and a token that only reads.",
+      "chapters": [
+        [
+          0,
+          "Intro"
+        ],
+        [
+          16,
+          "Authorization, the usual way"
+        ],
+        [
+          60,
+          "Access types"
+        ],
+        [
+          130,
+          "The two checks of a call"
+        ],
+        [
+          152,
+          "A group"
+        ],
+        [
+          195,
+          "Columns"
+        ],
+        [
+          212,
+          "An API user and its token"
+        ],
+        [
+          259,
+          "Refused, then allowed"
+        ],
+        [
+          311,
+          "A token that only reads"
+        ],
+        [
+          331,
+          "Good to know"
+        ],
+        [
+          357,
+          "Built on standards"
+        ],
+        [
+          374,
+          "Recap"
+        ]
+      ],
+      "page": "https://apimaker.dev/videos/authorization-basics"
+    },
+    "sign-in-and-sso": {
+      "youtubeId": "RY2YiTJ8XI4",
+      "title": "Sign-In for Your Users: DB Token Generator, Custom Tokens and SSO",
+      "label": "Auth providers",
+      "number": 37,
+      "seconds": 505,
+      "uploaded": "2026-12-11T01:05:15.365Z",
+      "hook": "Your app has people: customers, staff, partners. Auth providers let them sign in and tell every API who is calling, without one line of login code: a DB token generator over your own table with hashed passwords, signed and refreshed tokens, a custom token generator, single sign-on with Google, Azure AD and AWS, and g.req.auth in your code.",
+      "chapters": [
+        [
+          0,
+          "Intro"
+        ],
+        [
+          12,
+          "Login code, again"
+        ],
+        [
+          65,
+          "The page"
+        ],
+        [
+          88,
+          "Two tokens"
+        ],
+        [
+          116,
+          "DB token generator"
+        ],
+        [
+          181,
+          "Sign in"
+        ],
+        [
+          230,
+          "APIs for persons"
+        ],
+        [
+          308,
+          "Custom token generator"
+        ],
+        [
+          365,
+          "Single sign-on"
+        ],
+        [
+          407,
+          "g.req.auth"
+        ],
+        [
+          424,
+          "Root settings"
+        ],
+        [
+          445,
+          "Best practices"
+        ],
+        [
+          468,
+          "Recap"
+        ]
+      ],
+      "page": "https://apimaker.dev/videos/sign-in-and-sso"
+    },
+    "roles-and-row-ownership": {
+      "youtubeId": "40hJDlaFgNQ",
+      "title": "Role-Based Access and Row Ownership: Users See Only Their Own Data",
+      "label": "Roles",
+      "number": 38,
+      "seconds": 371,
+      "uploaded": "2026-12-10T04:21:21.490Z",
+      "hook": "Groups decide which APIs a caller may use; which rows are theirs is the other half. Give the customers of Calm Home access to their own orders and nothing else: roles as groups, a pre-hook that scopes rows with $and, rules that fail closed, g.req.auth, and a hook for one application only.",
+      "chapters": [
+        [
+          0,
+          "Intro"
+        ],
+        [
+          12,
+          "Authorization bugs, the usual way"
+        ],
+        [
+          56,
+          "Roles as groups"
+        ],
+        [
+          83,
+          "A customer who reads every order"
+        ],
+        [
+          130,
+          "The row scope"
+        ],
+        [
+          198,
+          "What g.req.auth holds"
+        ],
+        [
+          221,
+          "A hook for one application"
+        ],
+        [
+          276,
+          "The best practices"
+        ],
+        [
+          314,
+          "Built on standards"
+        ],
+        [
+          333,
+          "Recap"
+        ]
+      ],
+      "page": "https://apimaker.dev/videos/roles-and-row-ownership"
+    },
+    "security-report": {
+      "youtubeId": "LqNjdgyhFug",
+      "title": "APIs Security Report: Find Data Leaks and Fix Them in One Click",
+      "label": "Security report",
+      "number": 39,
+      "seconds": 1110,
+      "uploaded": "2026-12-10T07:26:49.257Z",
+      "hook": "Can one customer read the data of another? API Maker scans your whole account, shows the proof of every leak, and fixes it one click at a time. On Calm Home after a busy sprint: what a data leak is, the two gates of every request, the score and the six questions of the scan, how to read a finding, and every fix explained step by step, for groups, system APIs, person tokens and row scoping hooks.",
+      "chapters": [
+        [
+          0,
+          "Intro"
+        ],
+        [
+          15,
+          "Why data leaks happen"
+        ],
+        [
+          67,
+          "A data leak"
+        ],
+        [
+          122,
+          "Two gates"
+        ],
+        [
+          200,
+          "The weak account"
+        ],
+        [
+          251,
+          "Scan and score"
+        ],
+        [
+          322,
+          "Six questions"
+        ],
+        [
+          372,
+          "How the scan works"
+        ],
+        [
+          419,
+          "Read a finding"
+        ],
+        [
+          485,
+          "Fix it"
+        ],
+        [
+          501,
+          "Fix: narrow a group"
+        ],
+        [
+          553,
+          "Fix: system APIs"
+        ],
+        [
+          606,
+          "Fix: skip with a reason"
+        ],
+        [
+          648,
+          "Fix: person token"
+        ],
+        [
+          710,
+          "Fix: row scoping hook"
+        ],
+        [
+          820,
+          "Fix: a hook switched off"
+        ],
+        [
+          893,
+          "Fixes that are yours"
+        ],
+        [
+          917,
+          "The score"
+        ],
+        [
+          940,
+          "Export and print"
+        ],
+        [
+          977,
+          "Automatic scans"
+        ],
+        [
+          1011,
+          "Git and AI"
+        ],
+        [
+          1046,
+          "Best practices"
+        ],
+        [
+          1073,
+          "Recap"
+        ]
+      ],
+      "page": "https://apimaker.dev/videos/security-report"
+    },
+    "security-code-scan": {
+      "youtubeId": "_A6oQHvk2S0",
+      "title": "Scan Your API Code for Leaks in 8 Languages, Fix It in One Click",
+      "label": "Code scan",
+      "number": 40,
+      "seconds": 553,
+      "uploaded": "2026-12-10T22:45:49.000Z",
+      "hook": "The APIs Security Report of API Maker reads the code of your account in TypeScript, Python, PHP, C#, Go, Rust, Java and Kotlin, finds what it leaks on its own at its line, and fixes it in one click, in the language it is written in. On Calm Home: TLS checks off, SQL put together from the request, a key in the code, and row scoping hooks graded, rewritten and written in Python and Go.",
+      "chapters": [
+        [
+          0,
+          "Intro"
+        ],
+        [
+          14,
+          "Settings are half of the story"
+        ],
+        [
+          70,
+          "The code of Calm Home"
+        ],
+        [
+          97,
+          "The scan of the code"
+        ],
+        [
+          200,
+          "A fix, seen first"
+        ],
+        [
+          292,
+          "SQL and secrets"
+        ],
+        [
+          342,
+          "Hooks, in every language"
+        ],
+        [
+          353,
+          "Hooks in every language"
+        ],
+        [
+          459,
+          "A public API"
+        ],
+        [
+          474,
+          "AI assistants"
+        ],
+        [
+          492,
+          "Best practices"
+        ],
+        [
+          516,
+          "Recap"
+        ]
+      ],
+      "page": "https://apimaker.dev/videos/security-code-scan"
+    },
+    "security-features": {
+      "youtubeId": "TFTxzakf8q4",
+      "title": "Secure by Default: Encrypted APIs, Allowed Origins, Two-Step Sign-In",
+      "label": "Security",
+      "number": 41,
+      "seconds": 300,
+      "uploaded": "2026-12-10T05:23:51.613Z",
+      "hook": "Security that ships with the server: encrypted requests and answers, Encrypt Strings for your env file, allowed origins, two-step sign in, and the known vulnerabilities of every package, with a report. The security features of API Maker, on Calm Home.",
+      "chapters": [
+        [
+          0,
+          "Intro"
+        ],
+        [
+          18,
+          "Security, the usual way"
+        ],
+        [
+          55,
+          "Encrypted requests and answers"
+        ],
+        [
+          113,
+          "Encrypt Strings"
+        ],
+        [
+          138,
+          "Allowed origins"
+        ],
+        [
+          170,
+          "Two-step sign in"
+        ],
+        [
+          198,
+          "Vulnerabilities"
+        ],
+        [
+          226,
+          "Good to know"
+        ],
+        [
+          253,
+          "Built on standards"
+        ],
+        [
+          267,
+          "Recap"
+        ]
+      ],
+      "page": "https://apimaker.dev/videos/security-features"
+    },
+    "rate-limiting": {
+      "youtubeId": "QXiDT2hRloE",
+      "title": "API Rate Limiting with Plans in Your Own Database, Across Servers",
+      "label": "Plans as rows",
+      "number": 17,
+      "seconds": 690,
+      "uploaded": "2026-12-11T09:46:20.680Z",
+      "hook": "Rate limit your APIs per API user, end user, tenant, header or IP with plans kept as rows of your own MySQL, PostgreSQL, MongoDB, SQL Server, Oracle or MariaDB tables. Sliding window, fixed window or token bucket, 429 with Retry-After, one count for every server, limits from code in eight languages, and Cloudflare done right.",
+      "chapters": [
+        [
+          0,
+          "Intro"
+        ],
+        [
+          11,
+          "Why limits"
+        ],
+        [
+          40,
+          "Limits, the usual way"
+        ],
+        [
+          86,
+          "Where the plans live"
+        ],
+        [
+          158,
+          "The plans"
+        ],
+        [
+          266,
+          "Who is on which plan"
+        ],
+        [
+          349,
+          "The calls and their answers"
+        ],
+        [
+          431,
+          "One count for every server"
+        ],
+        [
+          476,
+          "Limits in your own code"
+        ],
+        [
+          523,
+          "Watching the limits"
+        ],
+        [
+          580,
+          "Behind Cloudflare"
+        ],
+        [
+          629,
+          "Good habits"
+        ],
+        [
+          647,
+          "Recap"
+        ]
+      ],
+      "page": "https://apimaker.dev/videos/rate-limiting"
+    },
+    "automatic-caching": {
+      "youtubeId": "jqHdEEzpuVQ",
+      "title": "Automatic API Caching with Redis: One Setting, Under a Millisecond",
+      "label": "Caching",
+      "number": 42,
+      "seconds": 333,
+      "uploaded": "2026-12-10T07:50:03.368Z",
+      "hook": "Some reads make the database do the same work again and again. One setting keeps their answers in Redis, a write drops them on its own, and a read of a table of a million rows answers in under a millisecond. See the cache key, resets from code and headers, and caching for custom APIs.",
+      "chapters": [
+        [
+          0,
+          "Intro"
+        ],
+        [
+          15,
+          "A cache, the usual way"
+        ],
+        [
+          62,
+          "Caching turned on"
+        ],
+        [
+          89,
+          "The same read twice"
+        ],
+        [
+          131,
+          "The answer in Redis"
+        ],
+        [
+          174,
+          "A write drops it"
+        ],
+        [
+          210,
+          "Resets from code and headers"
+        ],
+        [
+          239,
+          "Custom APIs"
+        ],
+        [
+          256,
+          "What to know"
+        ],
+        [
+          281,
+          "Built on standards"
+        ],
+        [
+          296,
+          "Recap"
+        ]
+      ],
+      "page": "https://apimaker.dev/videos/automatic-caching"
+    },
+    "index-maker": {
+      "youtubeId": "PR-GbWpcIos",
+      "title": "Index Maker: Find Slow Queries and Create the Right Index, 6 Databases",
+      "label": "Index Maker",
+      "number": 15,
+      "seconds": 571,
+      "uploaded": "2026-12-10T09:12:40.382Z",
+      "hook": "Index Maker watches the database queries of your APIs, tells you which ones read a whole table, and gives them the right index, on six database engines. Follow one slow API on a table of a million order events: one run of its custom API in API Testing, a scanning period, query shapes, one verdict on six engines, suggestions ranked by cost, the index form, and the same call fast again.",
+      "chapters": [
+        [
+          0,
+          "Intro"
+        ],
+        [
+          11,
+          "Slow queries are found too late"
+        ],
+        [
+          58,
+          "A slow API"
+        ],
+        [
+          106,
+          "One run in API Testing"
+        ],
+        [
+          162,
+          "Scanning period"
+        ],
+        [
+          226,
+          "What it records"
+        ],
+        [
+          261,
+          "Index check"
+        ],
+        [
+          342,
+          "Suggestions"
+        ],
+        [
+          363,
+          "The index form"
+        ],
+        [
+          421,
+          "Fast again"
+        ],
+        [
+          484,
+          "Index names"
+        ],
+        [
+          509,
+          "Best practices"
+        ],
+        [
+          535,
+          "Recap"
+        ]
+      ],
+      "page": "https://apimaker.dev/videos/index-maker"
+    },
+    "automatic-indexes": {
+      "youtubeId": "S2XJqxWQReI",
+      "title": "Automatic Indexes: Index Maker Indexes Your Database on Its Own",
+      "label": "Automatic indexes",
+      "number": 16,
+      "seconds": 545,
+      "uploaded": "2026-12-10T10:16:12.249Z",
+      "hook": "Indexes that find themselves: recorded, decided, written down with a reason, and created in every environment. Turn on the automatic mode of Index Maker, watch its first decision with a reason for every query, then carry its decisions to every environment with the am_index_maker migration script and the index system APIs.",
+      "chapters": [
+        [
+          0,
+          "Intro"
+        ],
+        [
+          14,
+          "Indexes, the usual way"
+        ],
+        [
+          60,
+          "The automatic mode"
+        ],
+        [
+          122,
+          "Its first decision"
+        ],
+        [
+          230,
+          "How it decides"
+        ],
+        [
+          270,
+          "The script am_index_maker"
+        ],
+        [
+          350,
+          "Index names"
+        ],
+        [
+          385,
+          "System APIs for indexes"
+        ],
+        [
+          465,
+          "Good to know"
+        ],
+        [
+          487,
+          "Built on standards"
+        ],
+        [
+          507,
+          "Recap"
+        ]
+      ],
+      "page": "https://apimaker.dev/videos/automatic-indexes"
+    },
+    "database-migrations": {
+      "youtubeId": "e818TDrYL00",
+      "title": "Database Migrations in TypeScript or Python, Once per Environment",
+      "label": "Migrations",
+      "number": 16,
+      "seconds": 433,
+      "uploaded": "2026-12-10T11:19:39.127Z",
+      "hook": "Changes to your databases that run once in every environment, in order, in the language of your team. Write a migration in TypeScript and one in Python, test it first, run the pending scripts from the dialog or from every deploy, and see what each server remembers.",
+      "chapters": [
+        [
+          0,
+          "Intro"
+        ],
+        [
+          13,
+          "Migrations, the usual way"
+        ],
+        [
+          57,
+          "The Database Migration page"
+        ],
+        [
+          71,
+          "A script in TypeScript"
+        ],
+        [
+          112,
+          "A script in Python"
+        ],
+        [
+          141,
+          "Test, then run"
+        ],
+        [
+          211,
+          "Recorded from the panel"
+        ],
+        [
+          320,
+          "Deploys"
+        ],
+        [
+          342,
+          "Good to know"
+        ],
+        [
+          372,
+          "Built on standards"
+        ],
+        [
+          390,
+          "Recap"
+        ]
+      ],
+      "page": "https://apimaker.dev/videos/database-migrations"
+    },
+    "multi-tenant": {
+      "youtubeId": "QhkzJ8-km1k",
+      "title": "Multi-Tenant APIs: One Set of APIs, a Database per Tenant",
+      "label": "Multi-tenant",
+      "number": 11,
+      "seconds": 396,
+      "uploaded": "2026-12-10T12:23:42.796Z",
+      "hook": "One set of APIs for every customer, each with a database of its own. Keep tenants in a table named by the secret, build a multi-tenant instance with one structure for many databases, pick the tenant by path or header, refuse suspended tenants, keep every tenant apart, and move a tenant safely.",
+      "chapters": [
+        [
+          0,
+          "Intro"
+        ],
+        [
+          17,
+          "Multi-tenant, the usual way"
+        ],
+        [
+          71,
+          "Where the tenants are"
+        ],
+        [
+          107,
+          "A multi-tenant instance"
+        ],
+        [
+          176,
+          "The same URL for two tenants"
+        ],
+        [
+          208,
+          "Path, header, or suspended"
+        ],
+        [
+          243,
+          "Each tenant stays apart"
+        ],
+        [
+          279,
+          "A tenant which moves"
+        ],
+        [
+          315,
+          "Good to know"
+        ],
+        [
+          336,
+          "Built on standards"
+        ],
+        [
+          356,
+          "Recap"
+        ]
+      ],
+      "page": "https://apimaker.dev/videos/multi-tenant"
+    },
+    "translated-error-messages": {
+      "youtubeId": "zGMbWuJvY3g",
+      "title": "Translate API Error Messages into Every Language with One Header",
+      "label": "i18n",
+      "number": 10,
+      "seconds": 271,
+      "uploaded": "2026-12-10T13:06:51.880Z",
+      "hook": "Every error of your APIs in the language of the person who called them, without one line of translation in your code. Build a French dictionary, see what a dictionary holds, translate the errors of your own custom APIs, and pick the language with one request header.",
+      "chapters": [
+        [
+          0,
+          "Intro"
+        ],
+        [
+          12,
+          "Translated errors, the usual way"
+        ],
+        [
+          52,
+          "A French dictionary"
+        ],
+        [
+          88,
+          "What a dictionary holds"
+        ],
+        [
+          119,
+          "One save, three languages"
+        ],
+        [
+          165,
+          "Your own errors"
+        ],
+        [
+          196,
+          "Good to know"
+        ],
+        [
+          221,
+          "Built on standards"
+        ],
+        [
+          238,
+          "Recap"
+        ]
+      ],
+      "page": "https://apimaker.dev/videos/translated-error-messages"
+    },
+    "database-name-masking": {
+      "youtubeId": "vZTBnSpeN_M",
+      "title": "Database Name Masking: One Name in Code, Any Database per Developer",
+      "label": "Masking",
+      "number": 12,
+      "seconds": 233,
+      "uploaded": "2026-12-10T13:29:45.366Z",
+      "hook": "Your code names the production database, while your laptop, your staging server and your teammates have other copies. Database name masking keeps one name in the code and lets each account map it to another database: the same address, every API following the mask, and nothing committed to Git.",
+      "chapters": [
+        [
+          0,
+          "Intro"
+        ],
+        [
+          15,
+          "Database names, the usual way"
+        ],
+        [
+          56,
+          "One name in the code"
+        ],
+        [
+          79,
+          "The same address"
+        ],
+        [
+          92,
+          "A mask in User Info"
+        ],
+        [
+          116,
+          "The same address (2)"
+        ],
+        [
+          145,
+          "What follows the mask"
+        ],
+        [
+          169,
+          "Removing it"
+        ],
+        [
+          181,
+          "One name for people and AI"
+        ],
+        [
+          199,
+          "Recap"
+        ]
+      ],
+      "page": "https://apimaker.dev/videos/database-name-masking"
+    },
+    "import-export": {
+      "youtubeId": "sUP4zl4H6gg",
+      "title": "Import and Export Databases: mongodump, pg_dump, mysqldump and More",
+      "label": "Six engines",
+      "number": 13,
+      "seconds": 602,
+      "uploaded": "2026-12-11T02:42:28.805Z",
+      "hook": "Export a table, a database or a whole instance of MongoDB, PostgreSQL, MySQL, MariaDB, SQL Server or Oracle from the API Maker admin panel, made by the database's own program, and import a file back compared with the database of now, table by table.",
+      "chapters": [
+        [
+          0,
+          "Intro"
+        ],
+        [
+          14,
+          "Dumps by hand"
+        ],
+        [
+          71,
+          "An export, step by step"
+        ],
+        [
+          175,
+          "A collection as JSON"
+        ],
+        [
+          198,
+          "PostgreSQL"
+        ],
+        [
+          228,
+          "MySQL"
+        ],
+        [
+          267,
+          "MariaDB"
+        ],
+        [
+          290,
+          "SQL Server"
+        ],
+        [
+          324,
+          "Oracle"
+        ],
+        [
+          364,
+          "Six engines"
+        ],
+        [
+          376,
+          "An import, table by table"
+        ],
+        [
+          456,
+          "A copy into a new database"
+        ],
+        [
+          484,
+          "Jobs and programs"
+        ],
+        [
+          539,
+          "Safe by default"
+        ],
+        [
+          560,
+          "Recap"
+        ]
+      ],
+      "page": "https://apimaker.dev/videos/import-export"
+    },
+    "automatic-backup": {
+      "youtubeId": "oIGSj4XEY8A",
+      "title": "Automatic Database Backups to S3, Encrypted, Restored Table by Table",
+      "label": "Every night",
+      "number": 14,
+      "seconds": 411,
+      "uploaded": "2026-12-11T02:16:39.449Z",
+      "hook": "Back up MongoDB, PostgreSQL, MySQL, MariaDB, SQL Server and Oracle on schedules into Amazon S3, Cloudflare R2, Backblaze B2 or any store which speaks S3 from the API Maker admin panel: encrypted, kept by your rules, and restored table by table.",
+      "chapters": [
+        [
+          0,
+          "Intro"
+        ],
+        [
+          11,
+          "Backups by script"
+        ],
+        [
+          53,
+          "A storage of S3"
+        ],
+        [
+          118,
+          "A plan"
+        ],
+        [
+          199,
+          "A backup and its log"
+        ],
+        [
+          222,
+          "Every engine"
+        ],
+        [
+          270,
+          "The bucket"
+        ],
+        [
+          297,
+          "A restore, table by table"
+        ],
+        [
+          350,
+          "Good habits"
+        ],
+        [
+          368,
+          "Recap"
+        ]
+      ],
+      "page": "https://apimaker.dev/videos/automatic-backup"
+    },
+    "api-testing": {
+      "youtubeId": "Qjc8KGRTUcY",
+      "title": "API Testing in the Panel: Call, Debug, Export and Share Any API",
+      "label": "API Testing",
+      "number": 48,
+      "seconds": 382,
+      "uploaded": "2026-12-10T14:12:37.416Z",
+      "hook": "One page to call any API of your account, change its code and run it, read its logs, and take the request away as code. A tour of the API Testing page: twelve categories, query params and the model of an answer, rows generated from the schema, the answer as a table you can edit and export, keyboard shortcuts, logs, cURL and request states.",
+      "chapters": [
+        [
+          0,
+          "Intro"
+        ],
+        [
+          13,
+          "Testing APIs, the usual way"
+        ],
+        [
+          57,
+          "Categories and APIs"
+        ],
+        [
+          91,
+          "Query params, and a model"
+        ],
+        [
+          116,
+          "Rows and tables"
+        ],
+        [
+          196,
+          "A custom API with the keyboard"
+        ],
+        [
+          248,
+          "The request as code"
+        ],
+        [
+          279,
+          "Every request, kept"
+        ],
+        [
+          300,
+          "Good to know"
+        ],
+        [
+          319,
+          "Built on standards"
+        ],
+        [
+          337,
+          "Recap"
+        ]
+      ],
+      "page": "https://apimaker.dev/videos/api-testing"
+    },
+    "test-cases": {
+      "youtubeId": "JoO-mXUGPlA",
+      "title": "Test Cases with Mocks and Code Coverage for Your Custom APIs",
+      "label": "Test cases",
+      "number": 49,
+      "seconds": 384,
+      "uploaded": "2026-12-10T14:55:39.546Z",
+      "hook": "A custom API that works today can break tomorrow with one character. Give Cart Quote four tests with mocks instead of a database, watch one run find a real bug before a customer does, fix it, run them all, see every line the tests ran, and run the same tests with npm run test in your CI.",
+      "chapters": [
+        [
+          0,
+          "Intro"
+        ],
+        [
+          16,
+          "Tests, the usual way"
+        ],
+        [
+          67,
+          "The Test Cases page"
+        ],
+        [
+          81,
+          "A test case and its mocks"
+        ],
+        [
+          145,
+          "Four tests"
+        ],
+        [
+          180,
+          "A run that finds a bug"
+        ],
+        [
+          217,
+          "The fix and Run all"
+        ],
+        [
+          247,
+          "The coverage"
+        ],
+        [
+          271,
+          "npm run test"
+        ],
+        [
+          299,
+          "Every language"
+        ],
+        [
+          321,
+          "Built on standards"
+        ],
+        [
+          344,
+          "Recap"
+        ]
+      ],
+      "page": "https://apimaker.dev/videos/test-cases"
+    },
+    "test-cases-in-depth": {
+      "youtubeId": "MWDymlP0PKs",
+      "title": "Mocks That Fail, Count and Compute: Test Cases in 8 Languages and in CI",
+      "label": "Test cases in depth",
+      "number": 50,
+      "seconds": 446,
+      "uploaded": "2026-12-10T22:45:49.721Z",
+      "hook": "The bugs that reach production hide in the paths nobody tests: a database that is busy once, a retry never run. Give Stock Check a mock that fails its call with a 503 for one call, watch the retry run and every line of it covered, answer calls with functions of the test in eight languages, and run the tests of your commit with npm run test, from your repository and in CI.",
+      "chapters": [
+        [
+          0,
+          "Intro"
+        ],
+        [
+          14,
+          "The paths nobody tests"
+        ],
+        [
+          76,
+          "Stock Check and its retry"
+        ],
+        [
+          120,
+          "A mock that fails the call"
+        ],
+        [
+          170,
+          "The run, and the lines of the retry"
+        ],
+        [
+          204,
+          "Which mock answers"
+        ],
+        [
+          222,
+          "Functions as answers"
+        ],
+        [
+          241,
+          "Conditions inside objects"
+        ],
+        [
+          263,
+          "Every language"
+        ],
+        [
+          287,
+          "A test of one language, an API of another"
+        ],
+        [
+          313,
+          "The whole answer"
+        ],
+        [
+          328,
+          "npm run test from the repository"
+        ],
+        [
+          371,
+          "In CI"
+        ],
+        [
+          407,
+          "Recap"
+        ]
+      ],
+      "page": "https://apimaker.dev/videos/test-cases-in-depth"
+    },
+    "code-coverage": {
+      "youtubeId": "j9aVYiHNA4U",
+      "title": "Code Coverage of Backend Tests in Eight Languages",
+      "label": "Coverage",
+      "number": 51,
+      "seconds": 402,
+      "uploaded": "2026-12-10T22:47:32.195Z",
+      "hook": "Which lines of your backend did the tests really run? Turn on one switch and every run of the test cases counts its lines, in TypeScript, Python, PHP, C#, Go, Rust, Java and Kotlin. See the report of a run, the red lines no test reached, the two tests that cover them, a utility class of Python in the same report, and the same coverage in VS Code, WebStorm and CI.",
+      "chapters": [
+        [
+          0,
+          "Intro"
+        ],
+        [
+          18,
+          "Coverage, the usual way"
+        ],
+        [
+          73,
+          "The switch and a run"
+        ],
+        [
+          104,
+          "The report"
+        ],
+        [
+          122,
+          "The lines of a file"
+        ],
+        [
+          174,
+          "Two tests for the red lines"
+        ],
+        [
+          196,
+          "Python and its utility classes"
+        ],
+        [
+          224,
+          "Eight languages"
+        ],
+        [
+          255,
+          "Clear coverage"
+        ],
+        [
+          267,
+          "npm run test"
+        ],
+        [
+          288,
+          "In CI"
+        ],
+        [
+          312,
+          "Good to know"
+        ],
+        [
+          336,
+          "Best practices"
+        ],
+        [
+          357,
+          "Recap"
+        ]
+      ],
+      "page": "https://apimaker.dev/videos/code-coverage"
+    },
+    "debugging": {
+      "youtubeId": "osXT3Z6le4s",
+      "title": "Debug an API from the Failing Call to the Line That Broke",
+      "label": "Debugging",
+      "number": 8,
+      "seconds": 541,
+      "uploaded": "2026-12-10T18:27:34.274Z",
+      "hook": "Something broke at checkout. Follow one real bug from the failing call to the line that broke, with every debugging tool of API Maker: Log Explorer, stack traces that name the line, Test Hooks, Console Logs View, the queries of one call, Debug Settings, and a breakpoint in your own code.",
+      "chapters": [
+        [
+          0,
+          "Intro"
+        ],
+        [
+          11,
+          "Logs in five places"
+        ],
+        [
+          57,
+          "The bug reports"
+        ],
+        [
+          96,
+          "Find the call"
+        ],
+        [
+          149,
+          "Read the stack"
+        ],
+        [
+          196,
+          "Test Hooks"
+        ],
+        [
+          232,
+          "Logs"
+        ],
+        [
+          297,
+          "Queries"
+        ],
+        [
+          362,
+          "Breakpoints"
+        ],
+        [
+          469,
+          "Native Process Logs"
+        ],
+        [
+          486,
+          "The standard"
+        ],
+        [
+          506,
+          "Recap"
+        ]
+      ],
+      "page": "https://apimaker.dev/videos/debugging"
+    },
+    "debugging-every-language": {
+      "youtubeId": "VPnHTZYAQy0",
+      "title": "Debug Your Backend in Every Language: Breakpoints in the Browser",
+      "label": "Debugging",
+      "number": 9,
+      "seconds": 354,
+      "uploaded": "2026-12-11T01:51:45.887Z",
+      "hook": "Set a breakpoint with a click and stop your API code on its line, in TypeScript, Python, PHP, C#, Go, Rust, Java and Kotlin: variables, console, step over, watch and call stack in the Debug tab of API Testing, in sandboxes and on the native process, with no debug port open on the network.",
+      "chapters": [
+        [
+          0,
+          "Intro"
+        ],
+        [
+          16,
+          "Debugging a backend, the usual way"
+        ],
+        [
+          60,
+          "One switch"
+        ],
+        [
+          79,
+          "TypeScript, in depth"
+        ],
+        [
+          146,
+          "Every other language"
+        ],
+        [
+          228,
+          "The native process"
+        ],
+        [
+          245,
+          "How it works"
+        ],
+        [
+          271,
+          "Safe by design"
+        ],
+        [
+          295,
+          "Good to know"
+        ],
+        [
+          313,
+          "Recap"
+        ]
+      ],
+      "page": "https://apimaker.dev/videos/debugging-every-language"
+    },
+    "ide": {
+      "youtubeId": "BUwfYs1C9XU",
+      "title": "An IDE in the Browser for Your Backend Code: Go to Definition, Search, Git Blame",
+      "label": "Developer tools",
+      "number": 7,
+      "seconds": 432,
+      "uploaded": "2026-12-11T02:18:27.208Z",
+      "hook": "Every code editor of the API Maker admin panel opens an IDE: every file of your repository in tabs, go to definition in TypeScript, Python and every other language, search in all the files, saves into the items, the debugger, and git blame with the history of each file.",
+      "chapters": [
+        [
+          0,
+          "Intro"
+        ],
+        [
+          13,
+          "Code, one page at a time"
+        ],
+        [
+          62,
+          "The IDE around a page"
+        ],
+        [
+          120,
+          "Go to definition"
+        ],
+        [
+          149,
+          "Go to file, and search"
+        ],
+        [
+          194,
+          "A save and a run"
+        ],
+        [
+          237,
+          "The debugger"
+        ],
+        [
+          275,
+          "Who wrote each line"
+        ],
+        [
+          322,
+          "The IDE page"
+        ],
+        [
+          341,
+          "Keys and saves"
+        ],
+        [
+          390,
+          "Recap"
+        ]
+      ],
+      "page": "https://apimaker.dev/videos/ide"
+    },
+    "vs-code-local-client": {
+      "youtubeId": "ELMOsd5tyIY",
+      "title": "Code Your Backend in VS Code: Two-Way Sync with the Local Client",
+      "label": "Local client",
+      "number": 52,
+      "seconds": 295,
+      "uploaded": "2026-12-10T17:00:10.571Z",
+      "hook": "The panel is not the only place to write code. The local client keeps a folder on your computer and API Maker in step, both ways, in VS Code, WebStorm or any editor, with the types of your tables in it. A sync token, a clone, npm run start, and every save lands on the other side.",
+      "chapters": [
+        [
+          0,
+          "Intro"
+        ],
+        [
+          15,
+          "Your own editor, the usual way"
+        ],
+        [
+          57,
+          "A sync token"
+        ],
+        [
+          85,
+          "The folder"
+        ],
+        [
+          123,
+          "The code in VS Code"
+        ],
+        [
+          137,
+          "A change from the editor"
+        ],
+        [
+          163,
+          "A change from the panel"
+        ],
+        [
+          177,
+          "A team, one sync token"
+        ],
+        [
+          200,
+          "Encrypted, end to end"
+        ],
+        [
+          223,
+          "Offline, and merged"
+        ],
+        [
+          240,
+          "Built on standards"
+        ],
+        [
+          257,
+          "Recap"
+        ]
+      ],
+      "page": "https://apimaker.dev/videos/vs-code-local-client"
+    },
+    "ai-assistants": {
+      "youtubeId": "IiHLLy2BdyQ",
+      "title": "Build Your Backend with AI Assistants That Follow One Standard",
+      "label": "AI assistants",
+      "number": 53,
+      "seconds": 255,
+      "uploaded": "2026-12-10T19:36:09.420Z",
+      "hook": "An AI assistant writes good code when it knows the platform, sees the project and gets checked. See the docs written for assistants and llms.txt, prompts that work, your backend as files with the types of every table, the security report in the repository, and the checks that hold for every line, whoever wrote it.",
+      "chapters": [
+        [
+          0,
+          "Intro"
+        ],
+        [
+          17,
+          "AI on a backend, the usual way"
+        ],
+        [
+          61,
+          "The docs for assistants"
+        ],
+        [
+          85,
+          "llms.txt"
+        ],
+        [
+          110,
+          "Prompts that work"
+        ],
+        [
+          126,
+          "The security report as a file"
+        ],
+        [
+          148,
+          "The types of your tables"
+        ],
+        [
+          163,
+          "A mistake caught before it runs"
+        ],
+        [
+          204,
+          "Built on standards"
+        ],
+        [
+          220,
+          "Recap"
+        ]
+      ],
+      "page": "https://apimaker.dev/videos/ai-assistants"
+    },
+    "ai-mcp-server": {
+      "youtubeId": "4p1VzVcbNpQ",
+      "title": "Connect Claude, ChatGPT and Cursor to Your Backend With MCP",
+      "label": "AI MCP Server",
+      "number": 2,
+      "seconds": 479,
+      "uploaded": "2026-12-11T04:56:17.816Z",
+      "hook": "Give one address to Claude, ChatGPT, Cursor, Lovable or Bolt, and the AI app works in your backend: it reads your MySQL and PostgreSQL tables, builds a custom API and tests it. You sign in and choose what it may do, risky steps wait for your yes, and every change can be undone. With API Maker, on Calm Home.",
+      "chapters": [
+        [
+          0,
+          "Intro"
+        ],
+        [
+          13,
+          "AI apps that cannot see your backend"
+        ],
+        [
+          59,
+          "What MCP is"
+        ],
+        [
+          111,
+          "Turn it on"
+        ],
+        [
+          179,
+          "Connect an app"
+        ],
+        [
+          239,
+          "Work in the account"
+        ],
+        [
+          283,
+          "Stay in control"
+        ],
+        [
+          391,
+          "More apps"
+        ],
+        [
+          417,
+          "Safe by design"
+        ],
+        [
+          439,
+          "Recap"
+        ]
+      ],
+      "page": "https://apimaker.dev/videos/ai-mcp-server"
+    },
+    "ai-assistant": {
+      "youtubeId": "CxioWmanH-0",
+      "title": "AI Assistant: Build and Test APIs by Chat, With Undo and Approvals",
+      "label": "AI Assistant",
+      "number": 1,
+      "seconds": 716,
+      "uploaded": "2026-12-11T04:33:05.943Z",
+      "hook": "An AI chat inside your backend: it reads your MySQL and PostgreSQL tables, writes a custom API, tries it in the sandbox, and asks before every risky step. Every change can be undone, and it never touches your secrets. With API Maker, on Calm Home.",
+      "chapters": [
+        [
+          0,
+          "Intro"
+        ],
+        [
+          14,
+          "An AI outside your backend"
+        ],
+        [
+          69,
+          "Set it up"
+        ],
+        [
+          146,
+          "An API in one chat"
+        ],
+        [
+          308,
+          "Modes, risky steps, undo"
+        ],
+        [
+          384,
+          "Your data stays safe"
+        ],
+        [
+          481,
+          "From any page and any editor"
+        ],
+        [
+          595,
+          "Work faster"
+        ],
+        [
+          644,
+          "Costs in hand"
+        ],
+        [
+          674,
+          "Recap"
+        ]
+      ],
+      "page": "https://apimaker.dev/videos/ai-assistant"
+    },
+    "git-integration": {
+      "youtubeId": "L-Y6EGYbDPc",
+      "title": "Git Integration: Branches, Commits, Pull and Deploy Hooks for Your Backend",
+      "label": "Git",
+      "number": 54,
+      "seconds": 383,
+      "uploaded": "2026-12-10T19:36:09.633Z",
+      "hook": "Everything you build in API Maker is text. Put the whole project in a Git repository of yours: connect it, commit, branch, compare changes, pull with a live log, read the history of every item, and let your CI pull through a deployment hook.",
+      "chapters": [
+        [
+          0,
+          "Intro"
+        ],
+        [
+          15,
+          "A backend in a panel, the usual way"
+        ],
+        [
+          61,
+          "Connect a repository"
+        ],
+        [
+          96,
+          "The first commit"
+        ],
+        [
+          130,
+          "A branch and a change"
+        ],
+        [
+          169,
+          "A teammate, pulled"
+        ],
+        [
+          205,
+          "The history of one item"
+        ],
+        [
+          241,
+          "A deployment hook"
+        ],
+        [
+          295,
+          "Good to know"
+        ],
+        [
+          326,
+          "Built on standards"
+        ],
+        [
+          347,
+          "Recap"
+        ]
+      ],
+      "page": "https://apimaker.dev/videos/git-integration"
+    },
+    "developer-accounts": {
+      "youtubeId": "i_XHTUIHBfE",
+      "title": "Developer Accounts: A Workspace for Every Developer on One Server",
+      "label": "Dev accounts",
+      "number": 55,
+      "seconds": 217,
+      "uploaded": "2026-12-11T00:39:56.955Z",
+      "hook": "A team builds one backend together. With developer accounts, every developer gets a workspace of their own on the same API Maker server, with their own API path, secrets and masks and their schedulers paused, and their work reaches the team through Git.",
+      "chapters": [
+        [
+          0,
+          "Intro"
+        ],
+        [
+          11,
+          "A team, the usual way"
+        ],
+        [
+          53,
+          "Who may do what"
+        ],
+        [
+          75,
+          "A developer, added"
+        ],
+        [
+          102,
+          "A workspace each"
+        ],
+        [
+          124,
+          "The panel of a developer"
+        ],
+        [
+          156,
+          "How work flows back"
+        ],
+        [
+          179,
+          "Recap"
+        ]
+      ],
+      "page": "https://apimaker.dev/videos/developer-accounts"
+    },
+    "root-and-admin-accounts": {
+      "youtubeId": "cR9s5xFNCL0",
+      "title": "Root User, Admin Accounts and Installation Settings Explained",
+      "label": "Root & admins",
+      "number": 57,
+      "seconds": 394,
+      "uploaded": "2026-12-11T09:17:17.039Z",
+      "hook": "One API Maker installation can serve many projects. The root user opens an admin account for each one and sets what every server of the installation runs with, from one page: Deployment Settings checked by every server first, where each value comes from, sealed exports and Security Settings.",
+      "chapters": [
+        [
+          0,
+          "Intro"
+        ],
+        [
+          12,
+          "Running servers, the usual way"
+        ],
+        [
+          59,
+          "Three roles"
+        ],
+        [
+          75,
+          "The home of root"
+        ],
+        [
+          97,
+          "A new admin account"
+        ],
+        [
+          204,
+          "Deployment Settings"
+        ],
+        [
+          237,
+          "Every server asked first"
+        ],
+        [
+          257,
+          "More cards"
+        ],
+        [
+          279,
+          "Where each value comes from"
+        ],
+        [
+          295,
+          "A sealed export"
+        ],
+        [
+          316,
+          "Security Settings"
+        ],
+        [
+          339,
+          "First steps"
+        ],
+        [
+          359,
+          "Recap"
+        ]
+      ],
+      "page": "https://apimaker.dev/videos/root-and-admin-accounts"
+    },
+    "management-api": {
+      "youtubeId": "y8EZSekD8lk",
+      "title": "Create API Maker Accounts from Your Own Code: The Management API for SaaS",
+      "label": "Management API",
+      "number": 58,
+      "seconds": 351,
+      "uploaded": "2026-12-11T09:17:05.778Z",
+      "hook": "One call from your sign-up system makes an admin account of API Maker: its Git repository pulled, its secret saved and a deployment hook, with nobody in the panel. Turn the API on, make an account, change its owner and its secret, remove it, read every refusal, and keep the token safe.",
+      "chapters": [
+        [
+          0,
+          "Intro"
+        ],
+        [
+          16,
+          "Onboarding, by hand"
+        ],
+        [
+          56,
+          "Turn it on"
+        ],
+        [
+          84,
+          "One call"
+        ],
+        [
+          125,
+          "What it made"
+        ],
+        [
+          181,
+          "A new owner, a new secret"
+        ],
+        [
+          220,
+          "An account removed"
+        ],
+        [
+          240,
+          "When it refuses"
+        ],
+        [
+          259,
+          "Keep it safe"
+        ],
+        [
+          289,
+          "The whole pattern"
+        ],
+        [
+          308,
+          "Recap"
+        ]
+      ],
+      "page": "https://apimaker.dev/videos/management-api"
+    },
+    "analytics-and-monitoring": {
+      "youtubeId": "h6WaxjIkbp0",
+      "title": "API Analytics and Monitoring Built In: RED Metrics, p95, Apdex, Live",
+      "label": "Analytics",
+      "number": 19,
+      "seconds": 768,
+      "uploaded": "2026-12-11T09:18:41.663Z",
+      "hook": "API Maker measures every call of every API, with nothing to install and no code to write. Read the RED numbers, percentiles and Apdex, follow an error down to the request that caused it, and watch your servers live: memory, disk, Docker, storage and process logs.",
+      "chapters": [
+        [
+          0,
+          "Intro"
+        ],
+        [
+          16,
+          "Monitoring without the glue"
+        ],
+        [
+          74,
+          "How it counts"
+        ],
+        [
+          147,
+          "Real traffic"
+        ],
+        [
+          186,
+          "Overview"
+        ],
+        [
+          302,
+          "Error drill-down"
+        ],
+        [
+          383,
+          "Percentiles and Apdex"
+        ],
+        [
+          414,
+          "Every kind of API"
+        ],
+        [
+          435,
+          "In every grid"
+        ],
+        [
+          524,
+          "Live"
+        ],
+        [
+          555,
+          "Memory & Disk"
+        ],
+        [
+          585,
+          "Docker"
+        ],
+        [
+          610,
+          "Storage"
+        ],
+        [
+          627,
+          "Root user"
+        ],
+        [
+          647,
+          "Servers"
+        ],
+        [
+          676,
+          "Process logs"
+        ],
+        [
+          702,
+          "Standard"
+        ],
+        [
+          725,
+          "Recap"
+        ]
+      ],
+      "page": "https://apimaker.dev/videos/analytics-and-monitoring"
+    },
+    "logging": {
+      "youtubeId": "QawL5-Ucjyk",
+      "title": "API Logging and the Log Explorer: Search Any Call, Follow Them Live",
+      "label": "Logging",
+      "number": 59,
+      "seconds": 350,
+      "uploaded": "2026-12-11T01:28:42.586Z",
+      "hook": "Every call of your APIs written down: who called, what was sent, what came back, and what the code printed. Choose what is logged with a log profile, search and filter, open the detail of a call, follow calls live, and clean up old logs.",
+      "chapters": [
+        [
+          0,
+          "Intro"
+        ],
+        [
+          11,
+          "Logs, the usual way"
+        ],
+        [
+          53,
+          "A log profile"
+        ],
+        [
+          92,
+          "What a log entry holds"
+        ],
+        [
+          121,
+          "Search and filters"
+        ],
+        [
+          168,
+          "The detail of a call"
+        ],
+        [
+          217,
+          "Live tail"
+        ],
+        [
+          247,
+          "The clean-up of old logs"
+        ],
+        [
+          273,
+          "Good to know"
+        ],
+        [
+          294,
+          "Built on standards"
+        ],
+        [
+          312,
+          "Recap"
+        ]
+      ],
+      "page": "https://apimaker.dev/videos/logging"
+    },
+    "health-check-ai-reporting": {
+      "youtubeId": "xgp5StgDc-I",
+      "title": "AI Health Reports for Your APIs by Email: OpenAI, Claude, Gemini",
+      "label": "By mail",
+      "number": 3,
+      "seconds": 655,
+      "uploaded": "2026-12-11T04:10:04.328Z",
+      "hook": "Check the numbers of every API on a schedule and get an AI analysis by email with API Maker: OpenAI, Anthropic Claude, Google Gemini, xAI Grok, Mistral AI or DeepSeek, with your own sealed keys. See a report built on Calm Home, its checks, its mail, and the tokens and cost of every run.",
+      "chapters": [
+        [
+          0,
+          "Intro"
+        ],
+        [
+          12,
+          "Numbers nobody reads"
+        ],
+        [
+          69,
+          "AI Integration"
+        ],
+        [
+          207,
+          "A report"
+        ],
+        [
+          394,
+          "A run and its mail"
+        ],
+        [
+          519,
+          "Tokens and calls"
+        ],
+        [
+          562,
+          "The AI Report of Analytics"
+        ],
+        [
+          593,
+          "Good habits"
+        ],
+        [
+          613,
+          "Recap"
+        ]
+      ],
+      "page": "https://apimaker.dev/videos/health-check-ai-reporting"
+    },
+    "vulnerability-tools": {
+      "youtubeId": "eQ7FfPkNpHI",
+      "title": "Fix Vulnerable npm and PyPI Packages in One Click, Check Any Version First",
+      "label": "One click",
+      "number": 20,
+      "seconds": 403,
+      "uploaded": "2026-12-11T03:05:39.499Z",
+      "hook": "See which language each vulnerable package comes from, move it to a safe version in one click, and check any version of npm, PyPI, Composer, NuGet, Go, Cargo and Maven packages before you use it. Then get an AI Vulnerability Report by mail, only when something changes. With API Maker, on Calm Home.",
+      "chapters": [
+        [
+          0,
+          "Intro"
+        ],
+        [
+          13,
+          "Packages change every day"
+        ],
+        [
+          63,
+          "The language of every package"
+        ],
+        [
+          95,
+          "Fix it from the page"
+        ],
+        [
+          189,
+          "Check packages"
+        ],
+        [
+          266,
+          "A Vulnerability Report"
+        ],
+        [
+          368,
+          "Recap"
+        ]
+      ],
+      "page": "https://apimaker.dev/videos/vulnerability-tools"
+    },
+    "sandboxes-and-runtimes": {
+      "youtubeId": "OnuhrASHL_w",
+      "title": "Sandboxes, Runtimes and Packages: Where Your Code Runs",
+      "label": "Sandboxes",
+      "number": 60,
+      "seconds": 393,
+      "uploaded": "2026-12-10T19:38:15.650Z",
+      "hook": "Your code runs in eight languages, each in an image built with the packages it needs, apart from the server and from other accounts. Tour Sandbox Settings: Node.js or Bun, packages from PyPI, npm and NuGet, a Dockerfile of your own with guard rails, and where code runs: lean, sandbox or native.",
+      "chapters": [
+        [
+          0,
+          "Intro"
+        ],
+        [
+          16,
+          "Runtimes, the usual way"
+        ],
+        [
+          57,
+          "Sandbox Settings"
+        ],
+        [
+          102,
+          "A package of PyPI"
+        ],
+        [
+          181,
+          "A Dockerfile of your own"
+        ],
+        [
+          213,
+          "Where code runs"
+        ],
+        [
+          247,
+          "The sandboxes of a server"
+        ],
+        [
+          317,
+          "Good to know"
+        ],
+        [
+          334,
+          "Built on standards"
+        ],
+        [
+          353,
+          "Recap"
+        ]
+      ],
+      "page": "https://apimaker.dev/videos/sandboxes-and-runtimes"
+    },
+    "separate-sandboxes": {
+      "youtubeId": "mnhC_9HotAQ",
+      "title": "Separate Sandboxes for Heavy APIs: Bun, Sandbox Count and Restarts",
+      "label": "Heavy APIs",
+      "number": 31,
+      "seconds": 513,
+      "uploaded": "2026-12-11T01:28:47.420Z",
+      "hook": "Give a heavy API sandboxes of its own: its runtime (Bun or Node.js), its packages, its sandbox count and a restart timer, shared by every API of the group. See what a save refuses, how calls take turns or meet the oldest sandbox with x-am-run-in-sandbox, restarts which drop no call, and npm packages for code on the native process.",
+      "chapters": [
+        [
+          0,
+          "Intro"
+        ],
+        [
+          15,
+          "Heavy APIs, the usual way"
+        ],
+        [
+          72,
+          "A group of its own"
+        ],
+        [
+          181,
+          "A second API in the group"
+        ],
+        [
+          225,
+          "What a save refuses"
+        ],
+        [
+          254,
+          "Sandbox count and x-am-run-in-sandbox"
+        ],
+        [
+          304,
+          "Restarts which drop no call"
+        ],
+        [
+          340,
+          "Packages on the native process"
+        ],
+        [
+          425,
+          "Good to know"
+        ],
+        [
+          467,
+          "Recap"
+        ]
+      ],
+      "page": "https://apimaker.dev/videos/separate-sandboxes"
+    },
+    "native-languages-panel": {
+      "youtubeId": "RXBg7a7ieT0",
+      "title": "Install Node.js, Python, Go or Java on Every Server, per Admin",
+      "label": "Per admin",
+      "number": 5,
+      "seconds": 372,
+      "uploaded": "2026-12-11T01:53:23.992Z",
+      "hook": "Code on the native process needs its language on your servers. Install Node.js, Bun, Python, PHP, .NET, Go, Rust, Java or Kotlin from Sandbox Settings: every server downloads the official build, checks its checksum and runs it once. Each admin runs its own version, and nothing else on the server changes.",
+      "chapters": [
+        [
+          0,
+          "Intro"
+        ],
+        [
+          14,
+          "Languages on servers, the usual way"
+        ],
+        [
+          60,
+          "Where native code finds its language"
+        ],
+        [
+          87,
+          "A version of Node.js"
+        ],
+        [
+          156,
+          "Native code on that version"
+        ],
+        [
+          199,
+          "Each admin, its own versions"
+        ],
+        [
+          223,
+          "A second language"
+        ],
+        [
+          275,
+          "A version removed"
+        ],
+        [
+          294,
+          "Good to know"
+        ],
+        [
+          332,
+          "Recap"
+        ]
+      ],
+      "page": "https://apimaker.dev/videos/native-languages-panel"
+    },
+    "upgrade-every-server": {
+      "youtubeId": "J1UPhutTH08",
+      "title": "Upgrade API Maker on Every Server from One Page, Safely",
+      "label": "Deploy",
+      "number": 61,
+      "seconds": 321,
+      "uploaded": "2026-12-10T20:01:57.615Z",
+      "hook": "A new version of API Maker on every server of the installation, from one page of the panel. See how the page Upgrade/Downgrade Engine installs it from npm or from a bundle, checks its hashes and the program, goes back on its own with a watchdog when the new version does not start, and where Launchpad and the license of each server fit in.",
+      "chapters": [
+        [
+          0,
+          "Intro"
+        ],
+        [
+          16,
+          "An upgrade, the usual way"
+        ],
+        [
+          61,
+          "The page"
+        ],
+        [
+          85,
+          "Two ways to deploy"
+        ],
+        [
+          120,
+          "What each server does"
+        ],
+        [
+          143,
+          "The way back"
+        ],
+        [
+          169,
+          "A whole cluster"
+        ],
+        [
+          196,
+          "What stays in place"
+        ],
+        [
+          219,
+          "Servers that refuse"
+        ],
+        [
+          245,
+          "API Maker itself"
+        ],
+        [
+          285,
+          "Recap"
+        ]
+      ],
+      "page": "https://apimaker.dev/videos/upgrade-every-server"
+    },
+    "engine-webhooks": {
+      "youtubeId": "_k2NKBumd4k",
+      "title": "Upgrade or Downgrade API Maker From Your Pipeline With One Call",
+      "label": "One call",
+      "number": 62,
+      "seconds": 351,
+      "uploaded": "2026-12-11T02:42:23.473Z",
+      "hook": "An engine webhook installs a version of API Maker on every server with one call from your CI: answered at once, followed with a second call, and rolled back by itself when the new version can not start. It stays on your server, out of git.",
+      "chapters": [
+        [
+          0,
+          "The one step left by hand"
+        ],
+        [
+          52,
+          "Making a webhook"
+        ],
+        [
+          122,
+          "Who may call it"
+        ],
+        [
+          145,
+          "How to call it"
+        ],
+        [
+          170,
+          "Out of git"
+        ],
+        [
+          193,
+          "A dry run"
+        ],
+        [
+          211,
+          "The real call"
+        ],
+        [
+          267,
+          "Refused calls"
+        ],
+        [
+          291,
+          "Good habits"
+        ],
+        [
+          311,
+          "Recap"
+        ]
+      ],
+      "page": "https://apimaker.dev/videos/engine-webhooks"
+    },
+    "built-in-web-server": {
+      "youtubeId": "4n_pd0Oo0hM",
+      "title": "HTTPS Without Caddy or Nginx: The Built-in Web Server of API Maker",
+      "label": "Built in",
+      "number": 18,
+      "seconds": 915,
+      "uploaded": "2026-12-11T04:33:08.568Z",
+      "hook": "API Maker serves HTTPS itself, with no reverse proxy in front: each connection is decided once and goes straight to the API code, kernel TLS does the encryption on Linux, and certificates from Let's Encrypt renew by themselves and are shared by every server. Set it up on the Web Server page of the admin panel, the installer or API Maker Launchpad.",
+      "chapters": [
+        [
+          0,
+          "Intro"
+        ],
+        [
+          14,
+          "Calm Home today"
+        ],
+        [
+          37,
+          "A proxy in front"
+        ],
+        [
+          84,
+          "Why it is faster"
+        ],
+        [
+          215,
+          "Turning it on"
+        ],
+        [
+          387,
+          "Certificates"
+        ],
+        [
+          513,
+          "Sites"
+        ],
+        [
+          614,
+          "The file of the settings"
+        ],
+        [
+          674,
+          "Several servers"
+        ],
+        [
+          773,
+          "Who keeps the settings"
+        ],
+        [
+          826,
+          "Security and limits"
+        ],
+        [
+          873,
+          "Recap"
+        ]
+      ],
+      "page": "https://apimaker.dev/videos/built-in-web-server"
+    },
+    "ssr-first-steps": {
+      "youtubeId": "iROFQD5WSr0",
+      "title": "Server-Side Rendered Websites with API Maker: First Steps in TSX",
+      "label": "SSR websites",
+      "number": 64,
+      "seconds": 370,
+      "uploaded": "2026-12-10T20:24:29.904Z",
+      "hook": "API Maker serves websites too: pages written in TSX, rendered by the server right next to your data, edited and previewed in the panel. Make the first pages of the Calm Home shop from a template: files are routes, compiled at the save, and previewed live on every screen size.",
+      "chapters": [
+        [
+          0,
+          "Intro"
+        ],
+        [
+          16,
+          "A website, the usual way"
+        ],
+        [
+          73,
+          "A website from a template"
+        ],
+        [
+          119,
+          "The workspace"
+        ],
+        [
+          144,
+          "Files are routes"
+        ],
+        [
+          167,
+          "Edit and preview"
+        ],
+        [
+          205,
+          "A page from a model"
+        ],
+        [
+          249,
+          "Settings"
+        ],
+        [
+          269,
+          "A real browser tab"
+        ],
+        [
+          284,
+          "How it renders"
+        ],
+        [
+          315,
+          "One layout"
+        ],
+        [
+          336,
+          "Recap"
+        ]
+      ],
+      "page": "https://apimaker.dev/videos/ssr-first-steps"
+    },
+    "ssr-data-forms-and-sign-in": {
+      "youtubeId": "j8fQM9592y0",
+      "title": "SSR Websites: Loaders, Forms with CSRF and Customer Sign-In",
+      "label": "SSR websites",
+      "number": 65,
+      "seconds": 461,
+      "uploaded": "2026-12-10T20:46:46.311Z",
+      "hook": "A website comes alive with data. The Calm Home shop reads four databases in loaders on the server, reads only the tables it lists with rules for their columns and rows, takes a form checked on the server with CSRF built in, and lets customers sign in, each one seeing only their own orders.",
+      "chapters": [
+        [
+          0,
+          "Intro"
+        ],
+        [
+          15,
+          "Data on a website, the usual way"
+        ],
+        [
+          70,
+          "Loaders and ctx.db"
+        ],
+        [
+          98,
+          "Only the tables you list"
+        ],
+        [
+          145,
+          "One page, three engines"
+        ],
+        [
+          170,
+          "Rules for columns"
+        ],
+        [
+          215,
+          "Four ways to reach data"
+        ],
+        [
+          243,
+          "A form"
+        ],
+        [
+          306,
+          "CSRF"
+        ],
+        [
+          327,
+          "Customers sign in"
+        ],
+        [
+          350,
+          "Rows of each customer"
+        ],
+        [
+          389,
+          "The session"
+        ],
+        [
+          420,
+          "Recap"
+        ]
+      ],
+      "page": "https://apimaker.dev/videos/ssr-data-forms-and-sign-in"
+    },
+    "ssr-cache-and-seo": {
+      "youtubeId": "KzVZVAMGE04",
+      "title": "SSR Websites: Page Cache, SEO, Sitemaps, Images and a Custom Domain",
+      "label": "SSR websites",
+      "number": 66,
+      "seconds": 430,
+      "uploaded": "2026-12-10T21:09:27.968Z",
+      "hook": "A website has to be fast, found by search engines, and safe with the code and pictures it sends. Give the Calm Home shop a page cache, the head and JSON-LD of every page, robots.txt and a sitemap with every product, a UI library pinned by its hashes, smaller images, and a domain of its own.",
+      "chapters": [
+        [
+          0,
+          "Intro"
+        ],
+        [
+          16,
+          "Going live, the usual way"
+        ],
+        [
+          67,
+          "The page cache"
+        ],
+        [
+          143,
+          "SEO"
+        ],
+        [
+          185,
+          "robots and sitemap"
+        ],
+        [
+          217,
+          "UI libraries"
+        ],
+        [
+          277,
+          "Images"
+        ],
+        [
+          310,
+          "Security by default"
+        ],
+        [
+          336,
+          "Going live"
+        ],
+        [
+          392,
+          "Recap"
+        ]
+      ],
+      "page": "https://apimaker.dev/videos/ssr-cache-and-seo"
+    },
+    "ssr-storefront": {
+      "youtubeId": "W4JaIApehJE",
+      "title": "A Real Online Store on Four Databases, Rendered by API Maker",
+      "label": "SSR storefront",
+      "number": 67,
+      "seconds": 330,
+      "uploaded": "2026-12-10T21:09:31.003Z",
+      "hook": "The Calm Home storefront: a real shop on four databases, rendered by API Maker. Walk through it as a customer, from the home page and categories to a product read from four engines, the cart, sign in and an order with its shipment, then read the code of each page and see it on a phone.",
+      "chapters": [
+        [
+          0,
+          "Intro"
+        ],
+        [
+          13,
+          "A storefront, the usual way"
+        ],
+        [
+          60,
+          "The storefront"
+        ],
+        [
+          86,
+          "One product, four engines"
+        ],
+        [
+          107,
+          "The cart"
+        ],
+        [
+          124,
+          "A customer"
+        ],
+        [
+          164,
+          "Four engines"
+        ],
+        [
+          184,
+          "The code"
+        ],
+        [
+          241,
+          "On a phone"
+        ],
+        [
+          262,
+          "What it took"
+        ],
+        [
+          277,
+          "Built on standards"
+        ],
+        [
+          293,
+          "Recap"
+        ]
+      ],
+      "page": "https://apimaker.dev/videos/ssr-storefront"
+    },
+    "developer-tools": {
+      "youtubeId": "Dka4OE8QJ4o",
+      "title": "Developer Tools: Swagger, Redis Dashboard, Typed Rows and Shortcuts",
+      "label": "Developer tools",
+      "number": 56,
+      "seconds": 287,
+      "uploaded": "2026-12-10T21:10:26.529Z",
+      "hook": "The small tools that save hours: Swagger documents of your APIs, the cache in plain sight in the Redis Dashboard, typed rows from Generated Interfaces, the keys of the panel, and the docs in your language with a cheat sheet.",
+      "chapters": [
+        [
+          0,
+          "Intro"
+        ],
+        [
+          13,
+          "The usual way"
+        ],
+        [
+          39,
+          "Swagger documents"
+        ],
+        [
+          69,
+          "The Redis Dashboard"
+        ],
+        [
+          102,
+          "Generated Interfaces"
+        ],
+        [
+          126,
+          "The keys of the panel"
+        ],
+        [
+          181,
+          "The docs, in your language"
+        ],
+        [
+          242,
+          "Built on standards"
+        ],
+        [
+          255,
+          "Recap"
+        ]
+      ],
+      "page": "https://apimaker.dev/videos/developer-tools"
+    },
+    "why-rust": {
+      "youtubeId": "-49UfvoT_BI",
+      "title": "Why Rust: API Maker Load-Tested Live on a $5 Server",
+      "label": "Why Rust",
+      "number": 43,
+      "seconds": 325,
+      "uploaded": "2026-12-09T07:05:28.288Z",
+      "hook": "API Maker is written in Rust. Put it on the smallest server Linode sells, five dollars a month, and load it live: 1,900 requests a second from MongoDB, 9,100 from the cache, memory flat at about 51 MB, and a restart in about a tenth of a second.",
+      "chapters": [
+        [
+          0,
+          "Intro"
+        ],
+        [
+          12,
+          "The usual way"
+        ],
+        [
+          59,
+          "The server"
+        ],
+        [
+          79,
+          "A minute of load"
+        ],
+        [
+          104,
+          "Memory and CPU"
+        ],
+        [
+          132,
+          "The cache"
+        ],
+        [
+          146,
+          "A restart"
+        ],
+        [
+          159,
+          "Underneath"
+        ],
+        [
+          194,
+          "The published numbers"
+        ],
+        [
+          234,
+          "Good to know"
+        ],
+        [
+          260,
+          "Built on standards"
+        ],
+        [
+          282,
+          "Recap"
+        ]
+      ],
+      "page": "https://apimaker.dev/videos/why-rust"
+    },
+    "api-maker-vs-supabase": {
+      "youtubeId": "0jZMh3jHPpU",
+      "title": "API Maker vs Supabase: Same Server, Same Data, Real Benchmark",
+      "label": "Benchmark",
+      "number": 44,
+      "seconds": 569,
+      "uploaded": "2026-12-09T07:05:29.056Z",
+      "hook": "API Maker 4.6.0 and self-hosted Supabase v0.8.6 on identical Akamai Linode servers (2 vCPU, 4 GB), PostgreSQL, HTTPS on both: 4,960 vs 631 requests per second for a whole table, 542 MB vs 1,785 MB of memory at rest, install in 30 s vs 4 min 40 s. Every step of the test, on screen. Tested on 8 December 2026. The full report is on apimaker.dev.",
+      "chapters": [
+        [
+          0,
+          "Intro"
+        ],
+        [
+          15,
+          "Why it matters"
+        ],
+        [
+          33,
+          "Meet the two"
+        ],
+        [
+          63,
+          "The setup"
+        ],
+        [
+          138,
+          "The install"
+        ],
+        [
+          166,
+          "The data"
+        ],
+        [
+          241,
+          "Measuring"
+        ],
+        [
+          266,
+          "Results"
+        ],
+        [
+          317,
+          "Why the gap"
+        ],
+        [
+          349,
+          "Memory and CPU"
+        ],
+        [
+          380,
+          "Restart"
+        ],
+        [
+          399,
+          "Supabase, lean"
+        ],
+        [
+          424,
+          "Caching"
+        ],
+        [
+          454,
+          "Features"
+        ],
+        [
+          496,
+          "The process"
+        ],
+        [
+          526,
+          "Recap"
+        ]
+      ],
+      "page": "https://apimaker.dev/videos/api-maker-vs-supabase"
+    },
+    "api-maker-vs-hasura": {
+      "youtubeId": "JXeaL2ZZeEU",
+      "title": "API Maker vs Hasura: REST vs GraphQL on the Same Server",
+      "label": "Benchmark",
+      "number": 45,
+      "seconds": 630,
+      "uploaded": "2026-12-11T03:05:43.354Z",
+      "hook": "API Maker 4.6.0 against Hasura v2.51.9 and the Hasura v3 engine, on the very same Akamai Linode server (2 vCPU, 4 GB), PostgreSQL and MongoDB: 5,083 vs 677 and 1,058 requests per second for a whole table, 51 MB vs 208 MB of memory at rest, install in 34 s vs 102 s. Every step of the test, on screen. Tested on 8 December 2026. The full report is on apimaker.dev.",
+      "chapters": [
+        [
+          0,
+          "Intro"
+        ],
+        [
+          18,
+          "Why it matters"
+        ],
+        [
+          35,
+          "Meet the two"
+        ],
+        [
+          66,
+          "The setup"
+        ],
+        [
+          142,
+          "The install"
+        ],
+        [
+          173,
+          "The data"
+        ],
+        [
+          247,
+          "Measuring"
+        ],
+        [
+          273,
+          "PostgreSQL"
+        ],
+        [
+          328,
+          "MongoDB"
+        ],
+        [
+          374,
+          "Your own logic"
+        ],
+        [
+          412,
+          "CPU"
+        ],
+        [
+          439,
+          "Fairness checks"
+        ],
+        [
+          461,
+          "Memory"
+        ],
+        [
+          485,
+          "Caching"
+        ],
+        [
+          514,
+          "Features"
+        ],
+        [
+          557,
+          "The process"
+        ],
+        [
+          588,
+          "Recap"
+        ]
+      ],
+      "page": "https://apimaker.dev/videos/api-maker-vs-hasura"
+    },
+    "api-maker-vs-directus": {
+      "youtubeId": "4xcGIFc05jM",
+      "title": "API Maker vs Directus: Same Server Benchmark on PostgreSQL, MySQL",
+      "label": "Benchmark",
+      "number": 46,
+      "seconds": 627,
+      "uploaded": "2026-12-11T03:28:19.716Z",
+      "hook": "API Maker 4.6.0 and Directus 12.7.0 on identical Akamai Linode servers (2 vCPU, 4 GB): 5,116 vs 555 requests per second for a whole table on PostgreSQL, 6,114 vs 595 on MySQL, 51 MB vs 193 MB of memory at rest. Directus got its fastest settings first. Every step of the test, on screen. Tested on 8 December 2026. The full report is on apimaker.dev. API Maker is free and open source.",
+      "chapters": [
+        [
+          0,
+          "Intro"
+        ],
+        [
+          16,
+          "Why it matters"
+        ],
+        [
+          34,
+          "Meet the two"
+        ],
+        [
+          66,
+          "The setup"
+        ],
+        [
+          148,
+          "The install"
+        ],
+        [
+          176,
+          "Directus at its best"
+        ],
+        [
+          212,
+          "The data"
+        ],
+        [
+          288,
+          "Measuring"
+        ],
+        [
+          309,
+          "Results"
+        ],
+        [
+          361,
+          "MongoDB"
+        ],
+        [
+          394,
+          "Many clients"
+        ],
+        [
+          408,
+          "CPU"
+        ],
+        [
+          436,
+          "Memory and restart"
+        ],
+        [
+          462,
+          "Caching"
+        ],
+        [
+          494,
+          "Features"
+        ],
+        [
+          548,
+          "The process"
+        ],
+        [
+          584,
+          "Recap"
+        ]
+      ],
+      "page": "https://apimaker.dev/videos/api-maker-vs-directus"
+    },
+    "scale-out": {
+      "youtubeId": "Y7a77DVLyF4",
+      "title": "Scale Out a Backend: Many API Maker Servers Behind One Load Balancer",
+      "label": "Scale out",
+      "number": 47,
+      "seconds": 416,
+      "uploaded": "2026-12-11T00:40:52.531Z",
+      "hook": "Two API Maker servers on the same MongoDB and Redis, behind Caddy: any server answers any call, a save is live on every server at once, WebSocket clients are told whichever server holds them, each scheduler runs once, and a server which stops hands over its clients and schedulers. Shown live, with two servers.",
+      "chapters": [
+        [
+          0,
+          "Intro"
+        ],
+        [
+          14,
+          "More servers, the usual way"
+        ],
+        [
+          61,
+          "A second server"
+        ],
+        [
+          110,
+          "One address in front"
+        ],
+        [
+          164,
+          "A save on every server"
+        ],
+        [
+          196,
+          "WebSocket clients on both servers"
+        ],
+        [
+          222,
+          "Schedulers, once per cluster"
+        ],
+        [
+          251,
+          "A server stops"
+        ],
+        [
+          289,
+          "One cache"
+        ],
+        [
+          311,
+          "Upgrades"
+        ],
+        [
+          335,
+          "Good to know"
+        ],
+        [
+          372,
+          "Recap"
+        ]
+      ],
+      "page": "https://apimaker.dev/videos/scale-out"
+    },
+    "launchpad-databases": {
+      "youtubeId": "WPwpDNTRKso",
+      "title": "Databases on Your Computer: 8 Engines, Any Version, One Click",
+      "label": "Launchpad",
+      "number": 68,
+      "seconds": 474,
+      "uploaded": "2026-12-09T07:29:54.636Z",
+      "hook": "Databases on your computer with API Maker Launchpad: eight engines in a few clicks, any version Docker Hub has, their instance in API Maker in one click, another version without losing the data, and one file to export and import everything a server holds.",
+      "chapters": [
+        [
+          0,
+          "Intro"
+        ],
+        [
+          19,
+          "Databases on a laptop, the usual way"
+        ],
+        [
+          68,
+          "The databases of a project"
+        ],
+        [
+          120,
+          "A database added"
+        ],
+        [
+          178,
+          "Its instance in API Maker"
+        ],
+        [
+          208,
+          "Everything about a database"
+        ],
+        [
+          232,
+          "Another version"
+        ],
+        [
+          322,
+          "Export and import"
+        ],
+        [
+          401,
+          "Good to know"
+        ],
+        [
+          434,
+          "Recap"
+        ]
+      ],
+      "page": "https://apimaker.dev/videos/launchpad-databases"
+    },
+    "launchpad-projects": {
+      "youtubeId": "ptZnLk4WMM0",
+      "title": "Many Projects on One Computer: Tabs, Settings and Your Editor in Sync",
+      "label": "Launchpad",
+      "number": 69,
+      "seconds": 404,
+      "uploaded": "2026-12-10T21:58:03.804Z",
+      "hook": "Several API Maker projects on one computer, each in its tab and on its own ports. Every setting of a project on one page, a project deleted with everything it made, and your editor kept in sync with API Maker, both ways, with the local client.",
+      "chapters": [
+        [
+          0,
+          "Intro"
+        ],
+        [
+          16,
+          "Many projects, the usual way"
+        ],
+        [
+          63,
+          "The projects of this computer"
+        ],
+        [
+          125,
+          "A tab for each"
+        ],
+        [
+          168,
+          "Project Settings"
+        ],
+        [
+          217,
+          "Deleting a project"
+        ],
+        [
+          239,
+          "The Local Client"
+        ],
+        [
+          333,
+          "How it syncs"
+        ],
+        [
+          367,
+          "Recap"
+        ]
+      ],
+      "page": "https://apimaker.dev/videos/launchpad-projects"
+    },
+    "launchpad-cloud-mode": {
+      "youtubeId": "dx4oxLGy29Q",
+      "title": "Launchpad: Deploy API Maker to Your Own Servers over SSH",
+      "label": "Cloud mode",
+      "number": 70,
+      "seconds": 409,
+      "uploaded": "2026-12-10T21:58:06.380Z",
+      "hook": "The Cloud mode of API Maker Launchpad installs API Maker on servers you rent anywhere, from one server to a load balanced cluster, and keeps them running. Everything happens over SSH from your computer: no agent, a layout to start from, every change reviewed server by server, and a live deployment in stages.",
+      "chapters": [
+        [
+          0,
+          "Intro"
+        ],
+        [
+          16,
+          "Servers, the usual way"
+        ],
+        [
+          62,
+          "Cloud mode"
+        ],
+        [
+          109,
+          "A server added"
+        ],
+        [
+          147,
+          "A project and its layout"
+        ],
+        [
+          218,
+          "API Maker v4 on the servers"
+        ],
+        [
+          242,
+          "The review"
+        ],
+        [
+          269,
+          "The deployment"
+        ],
+        [
+          303,
+          "What lands on a server"
+        ],
+        [
+          366,
+          "Recap"
+        ]
+      ],
+      "page": "https://apimaker.dev/videos/launchpad-cloud-mode"
+    },
+    "launchpad-clusters": {
+      "youtubeId": "H-ORMmJgzYA",
+      "title": "Design Clusters on a Canvas: Replica Sets, Galera, Gateways and HTTPS",
+      "label": "Clusters",
+      "number": 71,
+      "seconds": 487,
+      "uploaded": "2026-12-10T22:20:58.955Z",
+      "hook": "Design a cluster on a canvas: API Maker on several servers behind a gateway, databases clustered over the servers you pick, a MongoDB replica set, MariaDB as a Galera cluster, Caddy, Ferron or Pingap as reverse proxies with their own domains and Let's Encrypt certificates, and every rule checked before anything is deployed.",
+      "chapters": [
+        [
+          0,
+          "Intro"
+        ],
+        [
+          17,
+          "Clusters, the usual way"
+        ],
+        [
+          74,
+          "The canvas"
+        ],
+        [
+          115,
+          "More API Maker servers"
+        ],
+        [
+          144,
+          "The gateway"
+        ],
+        [
+          198,
+          "What the canvas refuses"
+        ],
+        [
+          229,
+          "Databases clustered"
+        ],
+        [
+          283,
+          "API Maker's MongoDB and Redis"
+        ],
+        [
+          302,
+          "MariaDB as a Galera cluster"
+        ],
+        [
+          343,
+          "Reverse proxies and domains"
+        ],
+        [
+          405,
+          "The keyboard"
+        ],
+        [
+          423,
+          "How a cluster is deployed"
+        ],
+        [
+          449,
+          "Recap"
+        ]
+      ],
+      "page": "https://apimaker.dev/videos/launchpad-clusters"
+    },
+    "launchpad-day-two": {
+      "youtubeId": "5DFs09LOk_M",
+      "title": "Launchpad Day Two: Upgrades, Health, Logs and Moving Data Between Servers",
+      "label": "Day two",
+      "number": 72,
+      "seconds": 489,
+      "uploaded": "2026-12-10T22:21:55.173Z",
+      "hook": "Day two with Launchpad: upgrades that say what they will do, the health of every server, a terminal, files and logs without SSH by hand, data moved between servers while it runs with every byte checked, data from your laptop to production in one file, and your Cloud settings sealed in one file.",
+      "chapters": [
+        [
+          0,
+          "Intro"
+        ],
+        [
+          18,
+          "Day two, the usual way"
+        ],
+        [
+          74,
+          "Versions"
+        ],
+        [
+          147,
+          "Health"
+        ],
+        [
+          173,
+          "A server"
+        ],
+        [
+          234,
+          "Moving with the data"
+        ],
+        [
+          305,
+          "From your laptop to production"
+        ],
+        [
+          347,
+          "PM2 or systemd"
+        ],
+        [
+          378,
+          "Uninstall or forget a server"
+        ],
+        [
+          415,
+          "Your settings in one file"
+        ],
+        [
+          445,
+          "Recap"
+        ]
+      ],
+      "page": "https://apimaker.dev/videos/launchpad-day-two"
+    },
+    "native-languages": {
+      "youtubeId": "WHJ1EYawT1g",
+      "title": "Node.js, Python, Go and Java for Native APIs, Installed for You",
+      "label": "Native APIs",
+      "number": 6,
+      "seconds": 497,
+      "uploaded": "2026-12-09T07:53:16.574Z",
+      "hook": "Code you mark Run on native process runs on the machine of API Maker, with the language API Maker finds on its PATH. API Maker Launchpad finds what your Mac and your servers have, and installs Node.js, Bun, Python, PHP, Go, Rust, .NET, Java or Kotlin from their publishers, every download checked against its checksum.",
+      "chapters": [
+        [
+          0,
+          "Intro"
+        ],
+        [
+          19,
+          "Runtimes, the usual way"
+        ],
+        [
+          69,
+          "The native process"
+        ],
+        [
+          102,
+          "A new project"
+        ],
+        [
+          257,
+          "The Languages page"
+        ],
+        [
+          297,
+          "Full Docker"
+        ],
+        [
+          321,
+          "An environment"
+        ],
+        [
+          374,
+          "What a deployment does"
+        ],
+        [
+          410,
+          "A language for one server"
+        ],
+        [
+          456,
+          "Recap"
+        ]
+      ],
+      "page": "https://apimaker.dev/videos/native-languages"
+    },
+    "upgrade-from-v3": {
+      "youtubeId": "4slpQoofQhw",
+      "title": "Upgrade from API Maker 3 to 4: What Changes in Your Code, Branch and Database",
+      "label": "Upgrade from v3",
+      "number": 63,
+      "seconds": 368,
+      "uploaded": "2026-12-10T23:56:11.416Z",
+      "hook": "What moving from API Maker 3 to 4 means for a team: what version 4 is, what was removed and what takes its place, a Git branch written by API Maker 3 pulled as it is and written the version 4 way by its first commit, and a database of version 3 opened by version 4. The same data, and the same tokens.",
+      "chapters": [
+        [
+          0,
+          "Intro"
+        ],
+        [
+          14,
+          "A new major version, the usual way"
+        ],
+        [
+          46,
+          "What version four is"
+        ],
+        [
+          75,
+          "What was removed"
+        ],
+        [
+          112,
+          "Your branch, pulled"
+        ],
+        [
+          160,
+          "Its packages"
+        ],
+        [
+          183,
+          "The first commit"
+        ],
+        [
+          258,
+          "Your database"
+        ],
+        [
+          286,
+          "What to check"
+        ],
+        [
+          308,
+          "Your servers"
+        ],
+        [
+          324,
+          "Recap"
+        ]
+      ],
+      "page": "https://apimaker.dev/videos/upgrade-from-v3"
+    },
+    "move-a-v3-server-with-launchpad": {
+      "youtubeId": "RJUBoqKljJY",
+      "title": "Move an API Maker 3 Server to v4 in Place, with API Maker Launchpad",
+      "label": "Upgrade from v3",
+      "number": 73,
+      "seconds": 457,
+      "uploaded": "2026-12-10T23:10:45.104Z",
+      "hook": "A server of API Maker 3 moved to version 4 where it is, with API Maker Launchpad: a check that changes nothing, servers it can not move refused with the reason, a review of every change to the env file and the Caddyfile, the migration run on the server itself, and everything put back, data included, when anything fails.",
+      "chapters": [
+        [
+          0,
+          "Intro"
+        ],
+        [
+          21,
+          "An upgrade by hand"
+        ],
+        [
+          70,
+          "Version three, version four"
+        ],
+        [
+          116,
+          "The check"
+        ],
+        [
+          164,
+          "A server it refuses"
+        ],
+        [
+          197,
+          "Where it goes"
+        ],
+        [
+          214,
+          "The review"
+        ],
+        [
+          253,
+          "The run"
+        ],
+        [
+          300,
+          "When it fails"
+        ],
+        [
+          348,
+          "After the move"
+        ],
+        [
+          414,
+          "Recap"
+        ]
+      ],
+      "page": "https://apimaker.dev/videos/move-a-v3-server-with-launchpad"
+    }
+  }
+}

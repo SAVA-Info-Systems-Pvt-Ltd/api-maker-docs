@@ -1,0 +1,61 @@
+<div class="am-diagram">
+<svg viewBox="0 0 760 214" role="img" aria-label="API Maker Launchpad on your computer : the desktop app picks a folder, downloads API Maker from npm (one native program, no Node.js), starts Redis, your databases, and MongoDB if you choose it, in Docker, runs API Maker with its admin panel, and keeps a folder in sync with your editor through the local client.">
+<title>API Maker Launchpad : one folder, Docker for the databases, API Maker and its admin panel on your computer</title>
+<defs>
+    <marker id="lr-arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0.5 L8 4 L0 7.5 Z" class="am-d__arrow am-d__arrow--req"/></marker>
+    <marker id="lr-arr-w" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0.5 L8 4 L0 7.5 Z" class="am-d__arrow"/></marker>
+    <marker id="lr-arr-your" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0.5 L8 4 L0 7.5 Z" class="am-d__arrow am-d__arrow--your"/></marker>
+</defs>
+
+<!-- the app -->
+<rect x="14" y="60" width="134" height="92" rx="12" class="am-d__node am-d__node--am am-d__fill--req"/>
+<text x="81" y="84" text-anchor="middle" class="am-d__t">API Maker Launchpad</text>
+<text x="81" y="100" text-anchor="middle" class="am-d__s">desktop app</text>
+<text x="81" y="116" text-anchor="middle" class="am-d__x">macOS · Windows · Linux</text>
+<text x="81" y="130" text-anchor="middle" class="am-d__x">pick a folder, a version,</text>
+<text x="81" y="142" text-anchor="middle" class="am-d__x">click Start</text>
+
+<!-- workspace folder frame -->
+<rect x="176" y="14" width="570" height="186" rx="14" class="am-d__node"/>
+<text x="192" y="34" class="am-d__tag am-d__c--blue">my-api-maker/  ·  the workspace folder</text>
+<text x="730" y="34" text-anchor="end" class="am-d__x">everything lives here, nothing inside the containers</text>
+
+<!-- api maker -->
+<rect x="192" y="50" width="164" height="68" rx="10" class="am-d__node am-d__node--raised am-d__fill--req"/>
+<text x="274" y="70" text-anchor="middle" class="am-d__t">API Maker</text>
+<text x="274" y="85" text-anchor="middle" class="am-d__x">one native program, from npm</text>
+<text x="274" y="97" text-anchor="middle" class="am-d__x">:38246 · its APIs and WebSockets</text>
+<text x="274" y="111" text-anchor="middle" class="am-d__x">admin panel :4626 opens in your browser</text>
+
+<!-- docker -->
+<rect x="376" y="50" width="356" height="68" rx="10" class="am-d__node am-d__node--raised"/>
+<text x="390" y="68" class="am-d__tag">Docker (Desktop, OrbStack, Colima, Engine…)</text>
+<rect x="390" y="76" width="96" height="32" rx="7" class="am-d__node am-d__fill--ok"/>
+<text x="438" y="90" text-anchor="middle" class="am-d__t">MongoDB</text>
+<text x="438" y="102" text-anchor="middle" class="am-d__x">optional · :38248</text>
+<rect x="496" y="76" width="80" height="32" rx="7" class="am-d__node"/>
+<text x="536" y="90" text-anchor="middle" class="am-d__t">Redis</text>
+<text x="536" y="102" text-anchor="middle" class="am-d__x">:7479</text>
+<rect x="586" y="76" width="136" height="32" rx="7" class="am-d__node am-d__node--ok"/>
+<text x="654" y="90" text-anchor="middle" class="am-d__t">Your databases</text>
+<text x="654" y="102" text-anchor="middle" class="am-d__x">PostgreSQL, MySQL, MongoDB…</text>
+
+<!-- local client -->
+<rect x="192" y="134" width="256" height="54" rx="10" class="am-d__node am-d__node--your am-d__fill--your"/>
+<text x="204" y="154" class="am-d__t">Local Client</text>
+<text x="204" y="169" class="am-d__x">your custom APIs, schemas, hooks… as files,</text>
+<text x="204" y="181" class="am-d__x">two way sync with the admin panel, git optional</text>
+
+<rect x="468" y="134" width="264" height="54" rx="10" class="am-d__node"/>
+<text x="480" y="154" class="am-d__t">Your editor</text>
+<text x="480" y="169" class="am-d__x">VS Code, WebStorm, Zed… edit the files, run</text>
+<text x="480" y="181" class="am-d__x">npm run test, let an AI agent work in the folder</text>
+
+<!-- wires -->
+<path d="M148 106 H190" class="am-d__wire am-d__wire--req am-d__flow" marker-end="url(#lr-arr)"/>
+<path d="M356 84 H374" class="am-d__wire am-d__flow am-d__flow--slow" marker-end="url(#lr-arr-w)"/>
+<path d="M274 118 V132" class="am-d__wire am-d__wire--your am-d__flow am-d__flow--slow" marker-end="url(#lr-arr-your)"/>
+<path d="M448 161 H466" class="am-d__wire am-d__wire--your am-d__flow" marker-end="url(#lr-arr-your)"/>
+<path d="M466 167 H450" class="am-d__wire am-d__wire--your am-d__flow" marker-end="url(#lr-arr-your)"/>
+</svg>
+</div>

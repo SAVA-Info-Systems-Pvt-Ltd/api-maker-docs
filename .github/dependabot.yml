@@ -1,0 +1,25 @@
+version: 2
+updates:
+  # The build step after mkdocs (package-lock.json).
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+    open-pull-requests-limit: 3
+
+  # MkDocs, Material for MkDocs and the Markdown extensions (requirements.txt). A new version of the theme can change
+  # how every page looks : build the site and look at the pages before a merge.
+  - package-ecosystem: "pip"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+    open-pull-requests-limit: 3
+    groups:
+      mkdocs:
+        patterns:
+          - "*"
+
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "monthly"

@@ -1,0 +1,34 @@
+<div class="am-diagram">
+<svg viewBox="0 0 760 206" role="img" aria-label="A find on customer_id.loyalty_tier of the orders first reads the customers whose tier is GOLD, keeps their ids, then reads the orders whose customer_id is in those ids : two queries, which can be on two databases.">
+<title>find and join : the related table first, then the main table filtered by its ids</title>
+<defs>
+    <marker id="fj-arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0.5 L8 4 L0 7.5 Z" class="am-d__arrow am-d__arrow--req"/></marker>
+    <marker id="fj-arr-ok" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0.5 L8 4 L0 7.5 Z" class="am-d__arrow am-d__arrow--ok"/></marker>
+</defs>
+
+<text x="14" y="22" class="am-d__code">POST …/orders/query   { "find": { "customer_id.loyalty_tier": "GOLD" } }</text>
+
+<rect x="14" y="36" width="220" height="96" rx="10" class="am-d__node am-d__node--am"/>
+<text x="26" y="56" class="am-d__tag am-d__c--blue">query 1 · customers</text>
+<text x="26" y="76" class="am-d__code">loyalty_tier = 'GOLD'</text>
+<text x="26" y="92" class="am-d__code">ids : 7, 12</text>
+<text x="26" y="124" class="am-d__x">MySQL</text>
+
+<rect x="270" y="36" width="220" height="96" rx="10" class="am-d__node am-d__node--am"/>
+<text x="282" y="56" class="am-d__tag am-d__c--blue">query 2 · orders</text>
+<text x="282" y="76" class="am-d__code">customer_id $in [7, 12]</text>
+<text x="282" y="92" class="am-d__code">5001, 5004, 5009</text>
+<text x="282" y="124" class="am-d__x">MongoDB</text>
+
+<rect x="526" y="36" width="220" height="96" rx="10" class="am-d__node am-d__node--ok am-d__fill--ok"/>
+<text x="538" y="56" class="am-d__tag am-d__c--green">the answer</text>
+<text x="538" y="76" class="am-d__code">the orders of</text>
+<text x="538" y="92" class="am-d__code">gold customers</text>
+
+<path d="M234 84 H268" class="am-d__wire am-d__wire--req am-d__flow" marker-end="url(#fj-arr)"/>
+<path d="M490 84 H524" class="am-d__wire am-d__wire--ok am-d__flow" marker-end="url(#fj-arr-ok)"/>
+
+<text x="380" y="162" text-anchor="middle" class="am-d__s">The related table first, then the main table filtered by its ids.</text>
+<text x="380" y="182" text-anchor="middle" class="am-d__x">The relation comes from the schema, and the related rows are read with the permissions of the caller.</text>
+</svg>
+</div>

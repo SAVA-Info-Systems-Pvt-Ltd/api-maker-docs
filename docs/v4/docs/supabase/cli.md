@@ -1,0 +1,74 @@
+---
+title: Supabase CLI Commands on API Maker
+description: "Put npx api-maker in front of a Supabase CLI command: status, gen types, migration, functions, secrets. And import, restore, storage pull and doctor."
+keywords: supabase cli alternative, npx api-maker, supabase status, supabase gen types, supabase migration, supabase functions, supabase secrets, doctor, api maker cli
+---
+
+# The command line
+
+To run a command of the Supabase CLI on API Maker, **put `npx api-maker` in front of it** : `supabase status -o env` becomes `npx api-maker supabase status -o env`. The names and the outputs are Supabase's. The commands are part of the engine itself, so every language gets the same ones.
+
+!!! abstract "In short"
+    - `npx api-maker dev`, `status`, `attach`, `stop`, `logs`, `doctor` : the engine of the project.
+    - `npx api-maker supabase …` : the commands made for Supabase projects, with Supabase's names and outputs.
+    - `--dir=<folder>` names the api_maker folder ; by default `./api_maker`.
+
+## API Maker's own verbs
+
+| Command | What it does |
+|---|---|
+| `npx api-maker project init` | Writes `api_maker/` : `config.toml`, `.gitignore`, `AGENTS.md`. `--force` writes them again. |
+| `npx api-maker dev` | Runs the engine of the project in the foreground. |
+| `npx api-maker project start` | Runs it in the background (log : `.run/engine.log`) and waits until it answers. |
+| `npx api-maker attach` | The running engine of the folder, else one started. `--json` prints `engine.json`. |
+| `npx api-maker stop` | Stops it. |
+| `npx api-maker status` | URLs, keys, the process and the socket, with API Maker's names. `-o env` or `-o json`. |
+| `npx api-maker logs` | The end of the engine's log. `--lines=200`. |
+| `npx api-maker doctor` | The folder, the database (`wal_level`), Redis, the ports, Deno for the functions, how mails and SMS go out. |
+| `npx api-maker hook new send-email` | Writes the Edge Function which sends the mails of Auth with your own provider, and turns its hook on. `--provider=resend`, `sendgrid`, `postmark`, `smtp` or `http`. See [Mail and SMS](mail.md#production). |
+| `npx api-maker hook new send-sms` | The same for SMS. `--provider=twilio`, `messagebird`, `vonage`, `textlocal` or `http`. |
+| `npx api-maker hook list` | The [hooks of Auth](auth.md#hooks) which are on, and why one can not be called. |
+
+`AM_ENGINE_PATH=<api_maker_be>` runs another engine program than the one of the package.
+
+## Supabase verbs
+
+| Supabase CLI | API Maker |
+|---|---|
+| | `npx api-maker supabase import` : the whole move : a restore point, Supabase's containers stopped, `api_maker/` written from `supabase/`, API Maker's own copy of the database, the files of Storage, `api_maker/` on a branch, the engine started. `--plan` says what it would do. `--convert-only` only writes `api_maker/` ; `--dry-run` prints its report and writes nothing. `npx api-maker supabase migrate` is the same command. See [Move a project, and go back](migrate.md). |
+| | `npx api-maker supabase restore` : back to a restore point : the code at its commit, `api_maker/` moved away, Supabase's database put back from its archive (`--database`). `--list`, `--delete=<id>`. |
+| `supabase init` | `npx api-maker supabase init` : `init`, then `api_maker/` written from `supabase/` (`import --convert-only`). |
+| `supabase start`, `stop` | `npx api-maker supabase start`, `stop` : the engine, in the background. |
+| `supabase status` (`-o env`, `-o json`) | `npx api-maker supabase status`, with the same names : `API_URL`, `REST_URL`, `FUNCTIONS_URL`, `DB_URL`, `MAILPIT_URL`, `ANON_KEY`, `SERVICE_ROLE_KEY`, `PUBLISHABLE_KEY`, `SECRET_KEY`, `JWT_SECRET`, `GRAPHQL_URL`, `STORAGE_S3_URL`, `S3_PROTOCOL_ACCESS_KEY_ID`, `S3_PROTOCOL_ACCESS_KEY_SECRET`, `S3_PROTOCOL_REGION`. |
+| `supabase gen types typescript` | `npx api-maker supabase gen types typescript --schema public,reporting` : the same file, byte for byte. |
+| `supabase migration new <name>` | `npx api-maker supabase migration new <name>` : `supabase/migrations/<time>_<name>.sql`. |
+| `supabase migration list` | `npx api-maker supabase migration list` : the files, and the versions the database ran. |
+| `supabase migration up` | `npx api-maker supabase migration up` : the new migrations, each in a transaction, written in Supabase's history. |
+| `supabase functions new <name>` | `npx api-maker supabase functions new <name>`. |
+| `supabase functions serve` | `npx api-maker supabase functions serve` : the engine serves every function. |
+| | `npx api-maker supabase functions list` : each function, its file and `verify_jwt`. |
+| `supabase secrets set NAME=VALUE …` (`--env-file`) | `npx api-maker supabase secrets set` : the secrets of the Edge Functions, in `api_maker/edge_functions/.env` (its owner's only, never committed). Read within seconds. Names which start with `SUPABASE_` are skipped, as Supabase skips them. |
+| `supabase secrets list`, `unset` | `npx api-maker supabase secrets list` (`-o json`) : each name with a SHA-256 digest of its value ; `unset NAME …`. |
+| | `npx api-maker supabase storage pull --from <url>` : the files of Storage, from the Supabase project, kept under the versions of their rows (the database came with the rows only). `--key`, `--bucket`, `--dry-run`, `--force`, `--parallel`. See [Storage](storage.md#bring-the-files-of-your-supabase-project). |
+| | `npx api-maker supabase doctor` : what `doctor` checks, and Supabase's schemas in the database. |
+
+`npx api-maker supabase --help` lists them. A verb API Maker does not have answers so, and says where to look.
+
+## What doctor finds
+
+| Finding | Fix |
+|---|---|
+| `config.toml` is missing | `npx api-maker project init` |
+| The database does not answer | `[db] url` of `config.toml`, or `SUPABASE_DB_URL` |
+| `wal_level` is not `logical` | `ALTER SYSTEM SET wal_level = logical`, then restart PostgreSQL : Realtime reads the changes of the database |
+| A port is taken by another program | Stop it (`supabase stop`), or change the port in `config.toml` |
+| Deno can not be used | `AM_DENO_PATH` names no Deno : set it to the program of a Deno 2, or unset it. The engine then [brings its own](functions.md#deno-program) |
+| The mails, or the SMS, go nowhere | The project is on the Internet, and has no provider : `npx api-maker hook new send-email` ([Mail and SMS](mail.md#production)) |
+| A hook of Auth can not be called | Its secret is not on this machine : `npx api-maker hook new send-email` makes it. Or its address is wrong |
+| The function `send-email` (or `send-sms`) has no value for a name | A key of your provider is not on this machine : `npx api-maker supabase secrets set NAME=VALUE` ([Mail and SMS](mail.md#production)) |
+| The files of Storage can not be kept | `[storage]` and `[storage.s3]` of `config.toml` : the bucket, its address and its keys ([Storage](storage.md#your-own-s3-bucket)) |
+| Redis does not answer | Start it : `docker run -d -p 127.0.0.1:6379:6379 redis:7-alpine` |
+| The secrets of Vault can not be read | They were written with another key. Bring `api_maker/data/vault_root.key` of that database back, or set each secret again with `vault.update_secret()` |
+| Supabase's schemas are missing | Use the image `supabase/postgres`, or a database a Supabase project made |
+
+Exit codes : `0` done, `1` a check found problems, `2` the command could not be done.

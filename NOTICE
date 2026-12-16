@@ -1,0 +1,47 @@
+API Maker® documentation
+Copyright 2026 SAVA Info Systems Private Limited
+
+The text and the source code of this repository are licensed under the Apache License, Version 2.0 (see LICENSE).
+
+
+What the license does not cover
+-------------------------------
+
+The Apache License 2.0 covers the Markdown pages and the code of this repository: the Markdown, HTML, CSS,
+TypeScript, JavaScript, JSON, YAML and Python files that make the documentation and build it. It does not cover the
+files listed below. They are not part of the work licensed to you. All rights in them stay with their owners, and
+neither LICENSE, nor this file, nor the publication of this repository grants a license to them. Do not copy,
+publish, sell or reuse them in another website, product or document without the written permission of their owner.
+
+  1. The API Maker® name, the API Maker® logo and every other mark, logo, icon, favicon and brand image of SAVA Info
+     Systems Private Limited: docs/assets/logo-on-dark.svg, docs/assets/logo-on-light.svg, docs/assets/favicon.png,
+     docs/assets/images/og*.png, and the same marks inside other images.
+
+     API Maker® is a trademark of SAVA Info Systems Private Limited. The license does not grant permission to use the
+     trade names, trademarks, service marks or product names of the licensor (section 6 of the license).
+
+  2. Logos and marks of other companies and products, wherever they appear in an image of this repository. Each one
+     belongs to its owner and is shown only to say that API Maker works with that product or service. SAVA Info
+     Systems Private Limited has no claim on them.
+
+  3. Screenshots, video thumbnails and illustrations of API Maker: docs/assets/images/screens/,
+     docs/assets/images/videos_thumbnails/, docs/assets/images/internal_pages/,
+     docs/assets/images/role-based-permissions/, docs/assets/videos/, and the other images of this repository which
+     are not named above.
+
+Unless a file says otherwise, every image file of this repository (.webp, .png, .jpg, .svg, .ico, .gif) belongs to
+one of these groups and is not licensed under the Apache License 2.0.
+
+
+This product includes software developed by third parties, each under its own license
+-------------------------------------------------------------------------------------
+
+  - Roboto, the font, under the SIL Open Font License, Version 1.1:
+      docs/assets/fonts/roboto-latin-*.woff2 ; the license text is docs/assets/fonts/LICENSE-Roboto-OFL.txt
+      Copyright 2011 The Roboto Project Authors (https://github.com/googlefonts/roboto-classic)
+  - Material for MkDocs (https://github.com/squidfunk/mkdocs-material), under the MIT License. The templates of
+    theme_overrides/ (partials/content.html, partials/nav-item.html, 404.html) are based on its templates. The
+    license text is theme_overrides/LICENSE-mkdocs-material.txt.
+      Copyright (c) 2016-2025 Martin Donath
+  - The Python packages named in requirements.txt and the npm packages named in package-lock.json, each under its
+    own license. They are installed, not copied into this repository.

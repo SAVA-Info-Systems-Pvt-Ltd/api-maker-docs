@@ -1,0 +1,792 @@
+# Formatter : https://codebeautify.org/yaml-beautifier#
+#
+# Page URLs never change : every page keeps its file path (use_directory_urls: false, so
+# docs/v4/docs/schema/schema.md is https://docs.apimaker.dev/v4/docs/schema/schema.html).
+# The nav below only decides the order of the pages, the tabs and the previous / next links.
+site_name: "API Maker Documentation"
+site_description: "API Maker is a free, open source backend and a drop-in replacement for Supabase : APIs for every table of your databases, your logic in TypeScript, on your own server."
+site_author: API Maker
+copyright: "Copyright © SAVA Info Systems Private Limited · API Maker®"
+
+extra_css: [assets/css/base-classes.css, assets/css/theme-overrides.css, assets/css/am-components.css]
+
+# Never published : snippets (v4/common, abbr.md) and anything which is not documentation. MkDocs copies every
+# other file of docs/ to the site, so files which must stay private live outside docs/.
+# The draft of the release notes of the next release (next-release.md) waits until the release has its number.
+exclude_docs: |
+    /v4/common
+    /v4/abbr.md
+    /maps/
+    /prompts/
+    /v4/docs/blog/release-notes/next-release.md
+
+# The older release pages are reached from the release notes summary, not from the nav : MkDocs need not list them.
+not_in_nav: |
+    /v4/docs/blog/release-notes/
+
+# Pages link each other by their absolute URL (/v4/docs/.../page.html), which MkDocs leaves as it is and noted once
+# per link (2000+ lines on every build). Every one of them was checked to reach a page of the site (2026-10-26).
+validation:
+    links:
+        absolute_links: ignore
+
+# analytics.js : the events of Google Analytics (docs/assets/ts/analytics.ts, npm run tsc-analytics)
+extra_javascript: [assets/ts/utils.js, assets/ts/analytics.js]
+
+# Writes the Markdown twin of every page on `mkdocs serve` (`npm run build` does it for `mkdocs build`).
+hooks: [build/mkdocs_hooks.py]
+
+use_directory_urls: false
+
+site_url: https://docs.apimaker.dev/
+
+nav:
+    # The first seven pages after the home page are the learning path (extra.am_learn below) : keep both in the same order.
+    - Getting started:
+          - index.md
+          - 1 · How API Maker works: v4/docs/getting-started/how-it-works.md
+          - 2 · Install API Maker: v4/docs/getting-started/local-run.md
+          - 3 · The admin panel: v4/docs/getting-started/admin-panel.md
+          - 4 · Your first API: v4/docs/getting-started/first-api.md
+          - 5 · Your own code: v4/docs/getting-started/first-custom-api.md
+          - 6 · Secure your APIs: v4/docs/getting-started/secure-your-api.md
+          - 7 · Put it on a server: v4/docs/getting-started/install-on-server.md
+          - Words to know: v4/docs/getting-started/glossary.md
+          - Upgrade from v3: v4/docs/getting-started/upgrade-from-v3.md
+          - Install with Docker: v4/docs/getting-started/install-with-docker.md
+          - Cheat sheet: v4/docs/cheat-sheet.md
+          - Docs for AI assistants: v4/docs/ai/llms.md
+          - Items as files, for AI agents: v4/docs/ai/items-as-files.md
+          - Skills for AI agents: v4/docs/ai/skills.md
+          # The docs of API Maker v1 to v3 : project api_maker_docs, served at /v1/ of this host.
+          - Docs of v1 to v3: /v1/index.html
+    # A Supabase app on API Maker : the move, the APIs, the project. Its pages keep their addresses (v4/docs/supabase/).
+    - Supabase:
+          - v4/docs/supabase/index.md
+          - Move your app:
+                - A project of your computer: v4/docs/supabase/migrate.md
+                - A project of supabase.com: v4/docs/supabase/hosted.md
+                - On your own server: v4/docs/supabase/production.md
+                - Lovable, Bolt, v0 and Cursor apps: v4/docs/supabase/lovable.md
+                - Compatibility: v4/docs/supabase/compatibility.md
+                - Questions: v4/docs/supabase/questions.md
+          - The APIs:
+                - supabase-js cheat sheet: v4/docs/supabase/supabase-js-cheat-sheet.md
+                - Error codes: v4/docs/supabase/error-codes.md
+                - Database REST: v4/docs/supabase/rest.md
+                - Auth: v4/docs/supabase/auth.md
+                - Row Level Security: v4/docs/supabase/policies.md
+                - Storage: v4/docs/supabase/storage.md
+                - Realtime: v4/docs/supabase/realtime.md
+                - Edge Functions: v4/docs/supabase/functions.md
+                - GraphQL: v4/docs/supabase/graphql.md
+                - Queues: v4/docs/supabase/queues.md
+                - Mail and SMS: v4/docs/supabase/mail.md
+          - Your project:
+                - The api_maker folder: v4/docs/supabase/project-mode.md
+                - The command line: v4/docs/supabase/cli.md
+                - The import report: v4/docs/supabase/import-report.md
+                - The client package: v4/docs/supabase/client.md
+                - From other languages: v4/docs/supabase/languages.md
+                - The Supabase section of the panel: v4/docs/supabase/panel.md
+
+    - Build:
+          - v4/docs/apis-all/overview.md
+          - Request and response:
+                - Response format: v4/docs/apis-all/response-format.md
+                - Request headers: v4/docs/apis-all/header/requestHeader.md
+                - Error messages: v4/docs/apis-all/error-codes.md
+          - Query params:
+                - All query params: v4/docs/apis-all/query-params/query-params.md
+                - find: v4/docs/apis-all/query-params/find.md
+                - select: v4/docs/apis-all/query-params/select.md
+                - deep: v4/docs/apis-all/query-params/deep.md
+          - Database APIs:
+                - Get all: v4/docs/apis-all/schema-apis/auto-generated-schema-based-get-all-api.md
+                - Get all by stream: v4/docs/apis-all/schema-apis/auto-generated-schema-based-get-all-by-stream-api.md
+                - Get by id: v4/docs/apis-all/schema-apis/auto-generated-schema-based-get-by-id-api.md
+                - Save single or multiple: v4/docs/apis-all/schema-apis/auto-generated-schema-based-save-single-or-multiple-api.md
+                - Master save: v4/docs/apis-all/schema-apis/auto-generated-schema-based-master-save-api.md
+                - Array operations: v4/docs/apis-all/schema-apis/auto-generated-schema-based-array-operations-api.md
+                - Update by id: v4/docs/apis-all/schema-apis/auto-generated-schema-based-update-by-id-api.md
+                - Update many: v4/docs/apis-all/schema-apis/auto-generated-schema-based-update-many-api.md
+                - Replace by id: v4/docs/apis-all/schema-apis/auto-generated-schema-based-replace-by-id-api.md
+                - Remove by id: v4/docs/apis-all/schema-apis/auto-generated-schema-based-remove-by-id-api.md
+                - Query for get data: v4/docs/apis-all/schema-apis/auto-generated-schema-based-query-for-get-data-api.md
+                - Query for get data by stream: v4/docs/apis-all/schema-apis/auto-generated-schema-based-query-for-get-data-by-stream-api.md
+                - Remove by query: v4/docs/apis-all/schema-apis/auto-generated-schema-based-remove-by-query-api.md
+                - Aggregate: v4/docs/apis-all/schema-apis/auto-generated-schema-based-aggregate-api.md
+                - Count: v4/docs/apis-all/schema-apis/auto-generated-schema-based-count-api.md
+                - Distinct: v4/docs/apis-all/schema-apis/auto-generated-schema-based-distinct-api.md
+                - Distinct with query: v4/docs/apis-all/schema-apis/auto-generated-schema-based-distinct-with-query-api.md
+          - Custom APIs:
+                - Custom API: v4/docs/apis-all/custom-apis/user-created-custom-api.md
+                - Custom API settings: v4/docs/settings/customApiSettings.md
+          - Hooks:
+                - Pre hook: v4/docs/apis-all/hooks/preHook-api.md
+                - Post hook: v4/docs/apis-all/hooks/postHook-api.md
+          - System APIs:
+                - Encrypt data: v4/docs/apis-all/system-apis/system-generated-encrypt-data-api.md
+                - Decrypt data: v4/docs/apis-all/system-apis/system-generated-decrypt-data-api.md
+                - Hash data: v4/docs/apis-all/system-apis/system-generated-hash-data-api.md
+                - Get token: v4/docs/apis-all/system-apis/system-generated-token-api.md
+                - Call external API: v4/docs/apis-all/system-apis/system-generated-call-external-api.md
+                - Execute plain query: v4/docs/apis-all/system-apis/system-generated-execute-plain-query-api.md
+                - Get secret: v4/docs/apis-all/system-apis/system-generated-get-secret-by-name-api.md
+                - Get redis key: v4/docs/apis-all/system-apis/system-generated-get-redis-key-api.md
+                - Set redis key: v4/docs/apis-all/system-apis/system-generated-set-redis-key-api.md
+                - Remove redis key: v4/docs/apis-all/system-apis/system-generated-remove-redis-key-api.md
+                - Reset database cache: v4/docs/apis-all/system-apis/system-generated-reset-redis-cache-db-api.md
+                - Reset custom API cache: v4/docs/apis-all/system-apis/system-generated-reset-redis-cache-custom-api.md
+                - Reset system API cache: v4/docs/apis-all/system-apis/system-generated-reset-redis-cache-system-api.md
+                - Get table meta: v4/docs/apis-all/system-apis/system-generated-get-table-meta-api.md
+                - Create indexes: v4/docs/apis-all/system-apis/system-generated-create-indexes-api.md
+                - Drop indexes: v4/docs/apis-all/system-apis/system-generated-drop-indexes-api.md
+                - Get indexes: v4/docs/apis-all/system-apis/system-generated-get-indexes-api.md
+                - Emit event: v4/docs/apis-all/system-apis/system-generated-emit-event-api.md
+                - Emit WebSocket event: v4/docs/apis-all/system-apis/system-generated-emit-event-ws-api.md
+                - Is valid data for table: v4/docs/apis-all/system-apis/system-generated-is-valid-data-for-table-api.md
+                - Is valid data for custom API: v4/docs/apis-all/system-apis/system-generated-is-valid-data-for-custom-api.md
+                - Is valid connection string: v4/docs/apis-all/system-apis/system-generated-is-valid-connection-string-api.md
+          - Events and WebSockets:
+                - Events: v4/docs/apis-all/events/user-created-events-api.md
+                - WebSocket events: v4/docs/pages/web-socket-event-page.md
+          - Schedulers:
+                - Schedulers: v4/docs/apis-all/schedulers/user-created-schedulers-api.md
+          - Your code:
+                - Global object g: v4/docs/pre-defined-terms/global-object-g.md
+                - Utility classes: v4/docs/utility-class/utility-class.md
+                - Process initializers: v4/docs/features/process-initializers.md
+                - Locks: v4/docs/features/locks.md
+                - Test cases: v4/docs/test-cases/test-cases.md
+                - Developer tools: v4/docs/features/developer-tools.md
+                - Browsers (Playwright, Puppeteer): v4/docs/guides/browser-automation.md
+          - Languages and runtimes:
+                - v4/docs/languages/index.md
+                - TypeScript and JavaScript: v4/docs/languages/typescript.md
+          - Schema and data:
+                - Table schema: v4/docs/schema/schema.md
+                - Table designer: v4/docs/schema/table-designer.md
+                - Data types: v4/docs/schema/data-types.md
+                - Auto increment: v4/docs/features/auto-increment.md
+                - Optimistic concurrency control: v4/docs/features/optimistic-concurrency-control.md
+                - Database migration: v4/docs/features/database-migration.md
+          - SSR websites:
+                - v4/docs/ssr/index.md
+                - The panel: v4/docs/ssr/editor.md
+                - Pages and routing: v4/docs/ssr/pages-and-routing.md
+                - Data: v4/docs/ssr/data.md
+                - Forms: v4/docs/ssr/forms.md
+                - Authentication: v4/docs/ssr/authentication.md
+                - Caching: v4/docs/ssr/caching.md
+                - UI libraries: v4/docs/ssr/ui-libraries.md
+                - Images: v4/docs/ssr/images.md
+                - SEO: v4/docs/ssr/seo.md
+                - Settings of a website: v4/docs/ssr/site-config.md
+                - Security: v4/docs/ssr/security.md
+                - Deployment: v4/docs/ssr/deployment.md
+                - Git: v4/docs/ssr/git.md
+                - Templates: v4/docs/ssr/templates.md
+                - Examples: v4/docs/ssr/examples.md
+                - Reference: v4/docs/ssr/api-reference.md
+                - Guide for AI assistants: v4/docs/ssr/ai-guide.md
+
+    - Security:
+          - v4/docs/security/overview.md
+          - Before you go live: v4/docs/security/go-live.md
+          - APIs Security Report & Actions: v4/docs/apis-security/api-security-report.md
+          - Security report reference: v4/docs/apis-security/api-security-report-reference.md
+          - Handle role based permissions: v4/docs/authorization/handle-role-based-permissions.md
+          - API group permission: v4/docs/apis-security/api-group-permission.md
+          - API user permission: v4/docs/apis-security/api-user-permission.md
+          - Sign-in:
+                - Sign-in providers: v4/docs/authorization/sign-in-providers.md
+                - Auth of database user: v4/docs/authorization/AMDB.md
+                - Auth of API user: v4/docs/authorization/AMApiUser.md
+          - Secrets: v4/docs/secrets/secrets.md
+          - Security features: v4/docs/features/security-features.md
+
+    - Operate:
+          - v4/docs/guides/index.md
+          - Configuration and settings:
+                - API Maker configuration: v4/docs/am-resources/api-maker-configurations.md
+                - Database settings: v4/docs/settings/databaseSettings.md
+                - Collection settings: v4/docs/settings/collectionSettings.md
+                - API settings: v4/docs/settings/apiSettings.md
+                - System API settings: v4/docs/settings/systemApiSettings.md
+                - Sandbox settings: v4/docs/settings/sandboxSettings.md
+          - Automatic caching: v4/docs/features/automatic-caching.md
+          - Logs and dashboards: v4/docs/logs/logs-and-dashboards.md
+          - Git and deployment:
+                - Git integration: v4/docs/Git/git.md
+                - Deploy API Maker: v4/docs/features/deploy-api-maker.md
+          - Database Installer: v4/docs/features/database-installer.md
+          - Where API Maker keeps its data: v4/docs/features/where-api-maker-keeps-its-data.md
+          - Team work: v4/docs/features/team-work.md
+          - Operate API Maker using its API: v4/docs/am-resources/operate-api-maker-using-api.md
+          - Connection strings:
+                - MongoDB: v4/docs/Database-connection-string/mongodb-connection-strings.md
+                - MySQL: v4/docs/Database-connection-string/mysql-connection-strings.md
+                - MariaDB: v4/docs/Database-connection-string/mariadb-connection-strings.md
+                - PostgreSQL: v4/docs/Database-connection-string/postgres-connection-strings.md
+
+    # What API Maker Enterprise adds : each page says so at its top ("Part of API Maker Enterprise"), and keeps its address.
+    - Enterprise:
+          - v4/docs/enterprise/index.md
+          - Cloud marketplaces: v4/docs/getting-started/cloud-marketplaces.md
+          - License: v4/docs/getting-started/free-trial-and-license.md
+          - AI:
+                - AI Assistant: v4/docs/features/ai-assistant.md
+                - AI MCP Server: v4/docs/features/ai-mcp-server.md
+                - AI Integration: v4/docs/features/ai-integration.md
+                - Health Check AI Reporting: v4/docs/features/ai-reporting.md
+          - Code:
+                - IDE: v4/docs/features/ide.md
+                - Debugging: v4/docs/features/debugging.md
+                - Python: v4/docs/languages/python.md
+                - PHP: v4/docs/languages/php.md
+                - C#: v4/docs/languages/csharp.md
+                - Go: v4/docs/languages/go.md
+                - Rust: v4/docs/languages/rust.md
+                - Java: v4/docs/languages/java.md
+                - Kotlin: v4/docs/languages/kotlin.md
+          - Data:
+                - Multi-tenant: v4/docs/features/multi-tenant.md
+                - Multi tenant instance updated: v4/docs/apis-all/system-apis/system-generated-multi-tenant-instance-updated-api.md
+                - Import & export: v4/docs/features/import-export.md
+                - Clone a database: v4/docs/features/clone-database.md
+                - Automatic Backup: v4/docs/features/automatic-backups.md
+                - SQL Server connection strings: v4/docs/Database-connection-string/sqlserver-connection-strings.md
+                - Oracle connection strings: v4/docs/Database-connection-string/oracledb-connection-strings.md
+          - Operations:
+                - Rate limiting: v4/docs/features/rate-limiting.md
+                - Index Maker: v4/extensions/index_maker/introduction.md
+                - Automatic indexes: v4/extensions/index_maker/automatic_indexes.md
+                - CI/CD Deployment: v4/docs/features/cicd-deployment.md
+                - Outgoing Email (SMTP): v4/docs/features/outgoing-email.md
+                - Internationalization: v4/docs/i18/i18.md
+                - Built-in web server: v4/docs/features/built-in-web-server.md
+                - Reverse Proxy: v4/docs/features/reverse-proxy.md
+                - Reverse Proxy as JSON: v4/docs/features/reverse-proxy-json.md
+
+    - Code examples:
+          - v4/examples/index.md
+          - Database APIs (g.sys.db):
+                - Get all: v4/examples/sys/db/getAll.md
+                - Get all by stream: v4/examples/sys/db/getAllByStream.md
+                - Get by id: v4/examples/sys/db/getById.md
+                - Save single or multiple: v4/examples/sys/db/saveSingleOrMultiple.md
+                - Master save: v4/examples/sys/db/masterSave.md
+                - Array operations: v4/examples/sys/db/arrayOperations.md
+                - Update by id: v4/examples/sys/db/updateById.md
+                - Update many: v4/examples/sys/db/updateMany.md
+                - Replace by id: v4/examples/sys/db/replaceById.md
+                - Remove by id: v4/examples/sys/db/removeById.md
+                - Query for get data: v4/examples/sys/db/query.md
+                - Query for get data by stream: v4/examples/sys/db/queryByStream.md
+                - Remove by query: v4/examples/sys/db/removeByQuery.md
+                - Aggregate: v4/examples/sys/db/aggregate.md
+                - Count: v4/examples/sys/db/count.md
+                - Distinct: v4/examples/sys/db/distinct.md
+                - Distinct with query: v4/examples/sys/db/distinctQuery.md
+          - System APIs (g.sys.system, g.sys.cache):
+                - System APIs from code: v4/examples/sys/system/system.md
+                - Execute query: v4/examples/sys/system/executeQuery.md
+                - Call external API: v4/examples/sys/system/callExternalApi.md
+          - Custom APIs:
+                - Custom API: v4/examples/custom-apis/custom-api.md
+          - Request (g.req):
+                - The request: v4/examples/req/req.md
+                - Who calls (g.req.auth): v4/examples/req/auth/auth.md
+                - Custom auth provider: v4/examples/req/auth/authCustom.md
+          - The answer (g.res): v4/examples/res/res.md
+          - Shared space (g.shared):
+                - Global shared: v4/examples/shared/globalShared.md
+
+    - Benchmarks:
+          - API Benchmarks:
+                - Overview: v4/docs/benchmarks/index.md
+                - All results: v4/docs/benchmarks/summary.md
+                - How API Maker is benchmarked: v4/docs/benchmarks/methodology.md
+                - Linode shared CPU:
+                      - 1 vCPU · 1 GB RAM: v4/docs/benchmarks/linode-shared-1-vcpu-1gb.md
+                      - 2 vCPU · 4 GB RAM: v4/docs/benchmarks/linode-shared-2-vcpu-4gb.md
+                      - 4 vCPU · 8 GB RAM: v4/docs/benchmarks/linode-shared-4-vcpu-8gb.md
+                      - 8 vCPU · 32 GB RAM: v4/docs/benchmarks/linode-shared-8-vcpu-32gb.md
+                - Linode dedicated CPU:
+                      - 2 vCPU · 4 GB RAM: v4/docs/benchmarks/linode-dedicated-2-vcpu-4gb.md
+                      - 4 vCPU · 8 GB RAM: v4/docs/benchmarks/linode-dedicated-4-vcpu-8gb.md
+                      - 8 vCPU · 16 GB RAM: v4/docs/benchmarks/linode-dedicated-8-vcpu-16gb.md
+          - WebSocket Benchmarks:
+                - Overview: v4/docs/benchmarks/websockets/index.md
+                - All results: v4/docs/benchmarks/websockets/summary.md
+                - Scale to N users: v4/docs/benchmarks/websockets/scaling.md
+                - How WebSockets are benchmarked: v4/docs/benchmarks/websockets/methodology.md
+                - Linode shared CPU:
+                      - 1 vCPU · 1 GB RAM: v4/docs/benchmarks/websockets/linode-shared-1-vcpu-1gb.md
+                      - 2 vCPU · 4 GB RAM: v4/docs/benchmarks/websockets/linode-shared-2-vcpu-4gb.md
+                      - 4 vCPU · 8 GB RAM: v4/docs/benchmarks/websockets/linode-shared-4-vcpu-8gb.md
+                      - 8 vCPU · 32 GB RAM: v4/docs/benchmarks/websockets/linode-shared-8-vcpu-32gb.md
+                - Linode dedicated CPU:
+                      - 2 vCPU · 4 GB RAM: v4/docs/benchmarks/websockets/linode-dedicated-2-vcpu-4gb.md
+                      - 4 vCPU · 8 GB RAM: v4/docs/benchmarks/websockets/linode-dedicated-4-vcpu-8gb.md
+                      - 8 vCPU · 16 GB RAM: v4/docs/benchmarks/websockets/linode-dedicated-8-vcpu-16gb.md
+
+    - Release notes:
+          - v4/docs/blog/release-notes/release_notes_summary.md
+          - v4.7.0: v4/docs/blog/release-notes/v4.7.0.md
+          - v4.6.0: v4/docs/blog/release-notes/v4.6.0.md
+          - v4.5.0: v4/docs/blog/release-notes/v4.5.0.md
+          - v4.4.2: v4/docs/blog/release-notes/v4.4.2.md
+          - v4.4.1: v4/docs/blog/release-notes/v4.4.1.md
+          - v4.4.0: v4/docs/blog/release-notes/v4.4.0.md
+          - v4.3.0: v4/docs/blog/release-notes/v4.3.0.md
+          - v4.2.0: v4/docs/blog/release-notes/v4.2.0.md
+          - v4.1.0: v4/docs/blog/release-notes/v4.1.0.md
+          - v4.0.0: v4/docs/blog/release-notes/v4.0.0.md
+
+theme:
+    name: material
+    custom_dir: theme_overrides
+    # Inert: theme_overrides/partials/logo.html is overridden and emits both
+    # assets/logo-on-dark.svg and assets/logo-on-light.svg, picking between
+    # them per colour scheme in CSS. Kept pointing at a real file so the
+    # setting never dangles if that override is ever removed.
+    logo: assets/logo-on-dark.svg
+
+    # Default values, taken from mkdocs_theme.yml
+    language: en
+    features:
+        #     - navigation.instant
+        - navigation.sections
+        - navigation.tabs
+        - navigation.tracking
+        - navigation.indexes
+        - navigation.top
+        - navigation.footer
+        - navigation.prune
+        - toc.follow
+        - search.suggest
+        - search.highlight
+        - content.tabs.link
+        - content.tooltips
+        # Page speed : Material sets up a code block (its copy button) when it comes into view, not all of them at load.
+        # A page of examples has 200 blocks and more, 8 languages each. content.code.annotate is off : no page has
+        # annotations, and it made Material look through every block for them.
+        - content.lazy
+        - content.code.copy
+    #     - navigation.expand
+    # Brand palette — "custom" hands the primary/accent colours to
+    # assets/css/theme-overrides.css, which sets them to the API Maker / SAVA
+    # brand blue (#0C53A4 / #61AFEF) and green (#00893F). Previously red/indigo.
+    #
+    # Both schemes are fully themed. slate is listed first so it stays the
+    # default on a first visit; the header toggle switches between the two and
+    # Material persists the choice in localStorage. Each toggle icon depicts
+    # the scheme you land on when you click it.
+    palette:
+        - scheme: slate
+          primary: custom
+          accent: custom
+          toggle:
+              icon: material/weather-sunny
+              name: Switch to light mode
+        - scheme: default
+          primary: custom
+          accent: custom
+          toggle:
+              icon: material/weather-night
+              name: Switch to dark mode
+    # No Google Fonts : Roboto comes from this site (docs/assets/fonts, the fonts block of theme_overrides/main.html),
+    # code is in the monospace font of the system. Google Fonts made 8 files the first paint waited for (page speed).
+    font: false
+    #    code: JetBrains Mono #It seems causing issue.
+    favicon: assets/favicon.png
+    icon:
+        logo: logo
+
+plugins:
+    - search:
+          separator: '[\s\-,:!=\[\]()"`/]+|\.(?!\d)|&[lg]t;|(?!\b)(?=[A-Z][a-z])'
+    - markdownextradata
+
+markdown_extensions:
+    - abbr
+    - admonition
+    - attr_list
+    - def_list
+    - footnotes
+    - md_in_html
+    - tables
+    - toc:
+          permalink: "¶"
+          permalink_title: Link to this section
+          toc_depth: 4
+    - pymdownx.betterem
+    - pymdownx.details
+    - pymdownx.emoji:
+          emoji_index: !!python/name:material.extensions.emoji.twemoji
+          emoji_generator: !!python/name:material.extensions.emoji.to_svg
+    # The line numbers of code are plain text, not links (anchor_linenums: false) : no page links a line, and the two
+    # links per line made the pages of examples twice as large to load and lay out (page speed).
+    - pymdownx.highlight:
+          anchor_linenums: false
+    - pymdownx.inlinehilite
+    - pymdownx.keys
+    - pymdownx.mark
+    - pymdownx.snippets:
+          base_path: [!relative $config_dir]
+    - pymdownx.superfences:
+          custom_fences:
+              - name: mermaid
+                class: mermaid
+                format: !!python/name:pymdownx.superfences.fence_code_format
+    - pymdownx.tabbed:
+          alternate_style: true
+    - pymdownx.tasklist:
+          custom_checkbox: true
+
+extra:
+    # The Google tag is written by theme_overrides/main.html with this property ; assets/ts/analytics.ts sends the events
+    analytics:
+        provider: google
+        property: G-2ENJES00FX
+        # "Was this page helpful?" under each page : the answer goes to GA as the event docs_feedback (feedback_rating)
+        feedback:
+            title: Was this page helpful?
+            ratings:
+                - icon: material/thumb-up-outline
+                  name: This page was helpful
+                  data: 1
+                  note: Thanks for your feedback.
+                - icon: material/thumb-down-outline
+                  name: This page could be improved
+                  data: 0
+                  note: >-
+                      Thanks for your feedback. Tell us what you missed on
+                      <a href="https://apimaker.dev/contact" target="_blank" rel="noopener">apimaker.dev/contact</a>.
+    settings:
+        version: v4
+    # Nav groups which stay closed until one of their pages is open (theme_overrides/partials/nav-item.html).
+    am_collapsed_groups: []
+    # Nav tabs whose groups are all open, at every depth, and never fold ; the index page of a group is a row of
+    # its own (theme_overrides/partials/nav-item.html).
+    am_open_tabs: [Benchmarks]
+    # The learning path : a bar above the title of each of these pages and a "Next step" card under it
+    # (theme_overrides/partials/content.html). Same order as the first pages of the nav. am_learn_done : where the
+    # last page sends the reader.
+    am_learn:
+        - page: v4/docs/getting-started/how-it-works.md
+          url: v4/docs/getting-started/how-it-works.html
+          title: How API Maker works
+          text: The big picture, in simple words.
+        - page: v4/docs/getting-started/local-run.md
+          url: v4/docs/getting-started/local-run.html
+          title: Install API Maker
+          text: Launchpad installs and starts it on your computer, in a few clicks.
+        - page: v4/docs/getting-started/admin-panel.md
+          url: v4/docs/getting-started/admin-panel.html
+          title: The admin panel
+          text: Sign in, and find your way around.
+        - page: v4/docs/getting-started/first-api.md
+          url: v4/docs/getting-started/first-api.html
+          title: Your first API
+          text: Connect a database, save a row, read it back.
+        - page: v4/docs/getting-started/first-custom-api.md
+          url: v4/docs/getting-started/first-custom-api.html
+          title: Your own code
+          text: Write a custom API, then call it.
+        - page: v4/docs/getting-started/secure-your-api.md
+          url: v4/docs/getting-started/secure-your-api.html
+          title: Secure your APIs
+          text: Decide which app may call which API.
+        - page: v4/docs/getting-started/install-on-server.md
+          url: v4/docs/getting-started/install-on-server.html
+          title: Put it on a server
+          text: Launchpad installs API Maker on your own server.
+    am_learn_done:
+        url: v4/docs/apis-all/overview.html
+        title: "Learn more : every API of API Maker"
+        text: The APIs of your tables, custom APIs, hooks, events and schedulers, on one page.
+    # Values used in the pages through markdownextradata : {{ am.version }} etc.
+    am:
+        version: v4.7.0
+        website: https://apimaker.dev
+        docs: https://docs.apimaker.dev
+        download: https://apimaker.dev/download
+        contact: contact@apimaker.dev
+        # The clients of API Maker (the pages of the move from Supabase name them) : one name for every language, as
+        # clients/names.json of the backend gives them. The docs show the names of the open source API Maker.
+        # client_version is the release, without its v (scripts/release/projects.py writes both). The Go module ends with
+        # the major version of the release (/v4), as Go modules want it.
+        client_name: api-maker-client
+        client_js: "@sava-info-systems/api-maker-client"
+        client_python: api-maker-client
+        client_go: github.com/sava-info-systems/api-maker-client/v4
+        client_rust: api-maker-client
+        client_dotnet: api-maker-client
+        client_maven_group: dev.apimaker
+        client_maven_artifact: api-maker-client
+        client_php: sava-info-systems/api-maker-client
+        client_engine: "@sava-info-systems/api-maker"
+        client_version: 4.7.0
+    # Pages which were removed or moved : build/mkdocs_hooks.py writes a small page at the old URL which
+    # sends the visitor on to the new one (the #anchor of the old link comes along when the new URL has none),
+    # so links from other sites, the npm README and search engines keep working. Old URL: new URL.
+    # Folders which moved as a whole : every page of the new folder also answers at the old one, with a small page
+    # which sends the visitor on (build/mkdocs_hooks.py). Old folder: new folder.
+    am_moved_folders:
+        v1: v4
+    am_redirects:
+        # The benchmarks of the Node.js edition (2023) : replaced by v4/docs/benchmarks (2026-10).
+        v1/docs/performance/api-maker/Linode/summary.html: v4/docs/benchmarks/summary.html
+        v1/docs/performance/api-maker/Linode/5-Server/GetAll.html: v4/docs/benchmarks/linode-shared-1-vcpu-1gb.html#get-all
+        v1/docs/performance/api-maker/Linode/5-Server/GetAllWithcache.html: v4/docs/benchmarks/linode-shared-1-vcpu-1gb.html#get-all-with-caching
+        v1/docs/performance/api-maker/Linode/5-Server/Getallbystream.html: v4/docs/benchmarks/linode-shared-1-vcpu-1gb.html#get-all-by-stream
+        v1/docs/performance/api-maker/Linode/5-Server/CustomWith10.html: v4/docs/benchmarks/linode-shared-1-vcpu-1gb.html#custom-api-calling-get-all
+        v1/docs/performance/api-maker/Linode/5-Server/GetbyID.html: v4/docs/benchmarks/linode-shared-1-vcpu-1gb.html#get-by-id
+        v1/docs/performance/api-maker/Linode/5-Server/GetByIdWithcache.html: v4/docs/benchmarks/linode-shared-1-vcpu-1gb.html#get-by-id-with-caching
+        v1/docs/performance/api-maker/Linode/20-Server/GetAll.html: v4/docs/benchmarks/linode-shared-2-vcpu-4gb.html#get-all
+        v1/docs/performance/api-maker/Linode/20-Server/GetAllWithcache.html: v4/docs/benchmarks/linode-shared-2-vcpu-4gb.html#get-all-with-caching
+        v1/docs/performance/api-maker/Linode/20-Server/Getallbystream.html: v4/docs/benchmarks/linode-shared-2-vcpu-4gb.html#get-all-by-stream
+        v1/docs/performance/api-maker/Linode/20-Server/CustomWith10.html: v4/docs/benchmarks/linode-shared-2-vcpu-4gb.html#custom-api-calling-get-all
+        v1/docs/performance/api-maker/Linode/20-Server/GetbyID.html: v4/docs/benchmarks/linode-shared-2-vcpu-4gb.html#get-by-id
+        v1/docs/performance/api-maker/Linode/20-Server/GetByIdWithcache.html: v4/docs/benchmarks/linode-shared-2-vcpu-4gb.html#get-by-id-with-caching
+        v1/docs/performance/api-maker/Linode/40-Server/GetAll.html: v4/docs/benchmarks/linode-shared-4-vcpu-8gb.html#get-all
+        v1/docs/performance/api-maker/Linode/40-Server/GetAllWithcache.html: v4/docs/benchmarks/linode-shared-4-vcpu-8gb.html#get-all-with-caching
+        v1/docs/performance/api-maker/Linode/40-Server/Getallbystream.html: v4/docs/benchmarks/linode-shared-4-vcpu-8gb.html#get-all-by-stream
+        v1/docs/performance/api-maker/Linode/40-Server/CustomWith10.html: v4/docs/benchmarks/linode-shared-4-vcpu-8gb.html#custom-api-calling-get-all
+        v1/docs/performance/api-maker/Linode/40-Server/GetbyID.html: v4/docs/benchmarks/linode-shared-4-vcpu-8gb.html#get-by-id
+        v1/docs/performance/api-maker/Linode/40-Server/GetByIdWithcache.html: v4/docs/benchmarks/linode-shared-4-vcpu-8gb.html#get-by-id-with-caching
+        v1/docs/performance/api-maker/Linode/960-Server/GetAll.html: v4/docs/benchmarks/linode-shared-8-vcpu-32gb.html#get-all
+        v1/docs/performance/api-maker/Linode/960-Server/GetAllWithcache.html: v4/docs/benchmarks/linode-shared-8-vcpu-32gb.html#get-all-with-caching
+        v1/docs/performance/api-maker/Linode/960-Server/Getallbystream.html: v4/docs/benchmarks/linode-shared-8-vcpu-32gb.html#get-all-by-stream
+        v1/docs/performance/api-maker/Linode/960-Server/CustomWith10.html: v4/docs/benchmarks/linode-shared-8-vcpu-32gb.html#custom-api-calling-get-all
+        v1/docs/performance/api-maker/Linode/960-Server/GetbyID.html: v4/docs/benchmarks/linode-shared-8-vcpu-32gb.html#get-by-id
+        v1/docs/performance/api-maker/Linode/960-Server/GetByIdWithcache.html: v4/docs/benchmarks/linode-shared-8-vcpu-32gb.html#get-by-id-with-caching
+        v1/docs/performance/api-maker/Linode/Dedicated-CPU/30-Server/GetAll.html: v4/docs/benchmarks/linode-dedicated-2-vcpu-4gb.html#get-all
+        v1/docs/performance/api-maker/Linode/Dedicated-CPU/30-Server/GetAllWithcache.html: v4/docs/benchmarks/linode-dedicated-2-vcpu-4gb.html#get-all-with-caching
+        v1/docs/performance/api-maker/Linode/Dedicated-CPU/30-Server/Getallbystream.html: v4/docs/benchmarks/linode-dedicated-2-vcpu-4gb.html#get-all-by-stream
+        v1/docs/performance/api-maker/Linode/Dedicated-CPU/30-Server/CustomWith10.html: v4/docs/benchmarks/linode-dedicated-2-vcpu-4gb.html#custom-api-calling-get-all
+        v1/docs/performance/api-maker/Linode/Dedicated-CPU/30-Server/GetbyID.html: v4/docs/benchmarks/linode-dedicated-2-vcpu-4gb.html#get-by-id
+        v1/docs/performance/api-maker/Linode/Dedicated-CPU/30-Server/GetByIdWithcache.html: v4/docs/benchmarks/linode-dedicated-2-vcpu-4gb.html#get-by-id-with-caching
+        v1/docs/performance/api-maker/Linode/Dedicated-CPU/60-Server/GetAll.html: v4/docs/benchmarks/linode-dedicated-4-vcpu-8gb.html#get-all
+        v1/docs/performance/api-maker/Linode/Dedicated-CPU/60-Server/GetAllWithcache.html: v4/docs/benchmarks/linode-dedicated-4-vcpu-8gb.html#get-all-with-caching
+        v1/docs/performance/api-maker/Linode/Dedicated-CPU/60-Server/Getallbystream.html: v4/docs/benchmarks/linode-dedicated-4-vcpu-8gb.html#get-all-by-stream
+        v1/docs/performance/api-maker/Linode/Dedicated-CPU/60-Server/CustomWith10.html: v4/docs/benchmarks/linode-dedicated-4-vcpu-8gb.html#custom-api-calling-get-all
+        v1/docs/performance/api-maker/Linode/Dedicated-CPU/60-Server/GetbyID.html: v4/docs/benchmarks/linode-dedicated-4-vcpu-8gb.html#get-by-id
+        v1/docs/performance/api-maker/Linode/Dedicated-CPU/60-Server/GetByIdWithcache.html: v4/docs/benchmarks/linode-dedicated-4-vcpu-8gb.html#get-by-id-with-caching
+        v1/docs/performance/api-maker/server.html: v4/docs/benchmarks/index.html
+        v1/docs/performance/digital-ocean/server.html: v4/docs/benchmarks/index.html
+        v1/docs/blog/install-api-maker.html: v4/docs/getting-started/install-on-server.html
+        v1/docs/blog/How-to-do-local-setup-of-API-Maker-in-readme.html: v4/docs/getting-started/local-run.html
+        v1/docs/blog/install-nodejs-18-on-ubuntu-using-nvm.html: v4/docs/getting-started/install-on-server.html#release
+        v1/docs/blog/install-docker-on-ubuntu-for-api-maker-v1.html: v4/docs/getting-started/install-on-server.html#docker
+        v1/docs/blog/install-redis-7-using-docker-compose.html: v4/docs/getting-started/install-on-server.html#redis
+        v1/docs/blog/install-d2.html: v4/docs/logs/logs-and-dashboards.html#er-diagram
+        v1/docs/blog/General-Blogs/API-Maker-intro.html: v4/docs/getting-started/how-it-works.html
+        v1/docs/blog/General-Blogs/GET-API-in-API-Maker.html: v4/docs/apis-all/schema-apis/auto-generated-schema-based-get-all-api.html
+        v1/docs/blog/General-Blogs/Save-Single-or-Multiple-API-Records.html: v4/docs/apis-all/schema-apis/auto-generated-schema-based-save-single-or-multiple-api.html
+        v1/docs/blog/General-Blogs/Master-Save-Update-Save-Single-or-Multiple-API-Records.html: v4/docs/apis-all/schema-apis/auto-generated-schema-based-master-save-api.html
+        v1/docs/blog/General-Blogs/Update-by-id-Replace-by-id-API-Put-operation.html: v4/docs/apis-all/schema-apis/auto-generated-schema-based-update-by-id-api.html
+        v1/docs/blog/General-Blogs/Update-many-API-Put-operation.html: v4/docs/apis-all/schema-apis/auto-generated-schema-based-update-many-api.html
+        v1/docs/blog/General-Blogs/Remove-by-id-API-Delete-operation.html: v4/docs/apis-all/schema-apis/auto-generated-schema-based-remove-by-id-api.html
+        v1/docs/blog/General-Blogs/Remove-by-query-API.html: v4/docs/apis-all/schema-apis/auto-generated-schema-based-remove-by-query-api.html
+        v1/docs/blog/General-Blogs/Count-Distinct-Distinct-with-query.html: v4/docs/apis-all/schema-apis/auto-generated-schema-based-count-api.html
+        v1/docs/blog/General-Blogs/Query-for-get-data-API-Find-Join.html: v4/docs/apis-all/query-params/find.html#find-and-join-fields-of-related-tables
+        v1/docs/blog/General-Blogs/Deep-populate.html: v4/docs/apis-all/query-params/deep.html
+        v1/docs/blog/General-Blogs/Array-operations-API.html: v4/docs/apis-all/schema-apis/auto-generated-schema-based-array-operations-api.html
+        v1/docs/blog/General-Blogs/Auto-Increment.html: v4/docs/features/auto-increment.html
+        v1/docs/blog/General-Blogs/Headers.html: v4/docs/apis-all/header/requestHeader.html
+        v1/docs/blog/General-Blogs/Custom-API-Post-operation.html: v4/docs/apis-all/custom-apis/user-created-custom-api.html
+        v1/docs/blog/General-Blogs/System-APIs.html: v4/docs/apis-all/overview.html#system-apis
+        v1/docs/blog/General-Blogs/Call-external-APIs.html: v4/docs/apis-all/system-apis/system-generated-call-external-api.html
+        v1/docs/blog/General-Blogs/Schedulers.html: v4/docs/apis-all/schedulers/user-created-schedulers-api.html
+        v1/docs/blog/General-Blogs/Events.html: v4/docs/apis-all/events/user-created-events-api.html
+        v1/docs/blog/General-Blogs/Web-socket-Notifications.html: v4/docs/pages/web-socket-event-page.html
+        v1/docs/blog/General-Blogs/Third-party-API.html: v4/docs/apis-all/custom-apis/user-created-custom-api.html
+        v1/docs/blog/General-Blogs/API-authorization.html: v4/docs/authorization/handle-role-based-permissions.html
+        v1/docs/blog/General-Blogs/Automatic-Caching.html: v4/docs/features/automatic-caching.html
+        v1/docs/blog/General-Blogs/Logging.html: v4/docs/logs/logs-and-dashboards.html#log-profiles
+        v1/docs/blog/General-Blogs/Internationalization.html: v4/docs/i18/i18.html
+        v1/docs/blog/General-Blogs/Database-migration.html: v4/docs/features/database-migration.html
+        v1/docs/blog/General-Blogs/Git-Integration.html: v4/docs/Git/git.html
+        v1/docs/blog/General-Blogs/API-Testing-Environment.html: v4/docs/features/developer-tools.html#api-testing-page
+        v1/docs/glossary.html: v4/docs/apis-all/overview.html
+        v1/docs/pages/instance-database-collection-apis-page.html: v4/docs/apis-all/overview.html#instances
+        v1/docs/pages/custom-api-page.html: v4/docs/apis-all/custom-apis/user-created-custom-api.html
+        v1/docs/pages/system-api-page.html: v4/docs/settings/systemApiSettings.html
+        v1/docs/pages/third-party-apis-page.html: v4/docs/apis-all/custom-apis/user-created-custom-api.html
+        v1/docs/pages/event-page.html: v4/docs/apis-all/events/user-created-events-api.html
+        v1/docs/pages/scheduler-page.html: v4/docs/apis-all/schedulers/user-created-schedulers-api.html
+        v1/docs/pages/api-testing-page.html: v4/docs/features/developer-tools.html#api-testing-page
+        v1/docs/apis-response/docs/instance-apis-response.html: v4/docs/features/developer-tools.html#api-testing-page
+        v1/examples/logger/debug.html: v4/docs/pre-defined-terms/global-object-g.html#glogger-and-gshared
+        v1/examples/logger/log.html: v4/docs/pre-defined-terms/global-object-g.html#glogger-and-gshared
+        v1/examples/logger/info.html: v4/docs/pre-defined-terms/global-object-g.html#glogger-and-gshared
+        v1/examples/logger/warn.html: v4/docs/pre-defined-terms/global-object-g.html#glogger-and-gshared
+        v1/examples/logger/error.html: v4/docs/pre-defined-terms/global-object-g.html#glogger-and-gshared
+        v1/examples/sys/schema/schema.html: v4/docs/schema/schema.html
+        # Removed with the deprecated features : third party APIs and their store, Notes, UI Maker.
+        v1/docs/apis-all/thirdParty-apis/installed-third-party-api.html: v4/docs/apis-all/custom-apis/user-created-custom-api.html
+        v1/docs/apis-all/thirdParty-apis/am-store.html: v4/docs/apis-all/custom-apis/user-created-custom-api.html
+        v1/docs/settings/thirdPartyApiSettings.html: v4/docs/settings/customApiSettings.html
+        v1/docs/apis-all/system-apis/system-generated-reset-redis-cache-third-party-api.html: v4/docs/apis-all/system-apis/system-generated-reset-redis-cache-custom-api.html
+        v1/docs/apis-all/system-apis/system-generated-is-valid-data-for-third-party-api.html: v4/docs/apis-all/system-apis/system-generated-is-valid-data-for-custom-api.html
+        v1/examples/sys/cache/resetCacheThirdPartyApis.html: v4/docs/apis-all/system-apis/system-generated-reset-redis-cache-custom-api.html#from-code
+        v1/examples/sys/system/isValidDataForThirdPartyAPI.html: v4/docs/apis-all/system-apis/system-generated-is-valid-data-for-custom-api.html#from-code
+        v1/docs/notes/notes.html: v4/docs/features/developer-tools.html
+        v1/extensions/ui_maker/adding_checkbox_field_in_form.html: v4/docs/apis-all/overview.html
+        v1/extensions/ui_maker/adding_date_field_in_form.html: v4/docs/apis-all/overview.html
+        v1/extensions/ui_maker/api_call_overrides.html: v4/docs/apis-all/overview.html
+        v1/extensions/ui_maker/code_separation_from_config.html: v4/docs/apis-all/overview.html
+        v1/extensions/ui_maker/csv_import.html: v4/docs/apis-all/overview.html
+        v1/extensions/ui_maker/custom_global_css_and_js.html: v4/docs/apis-all/overview.html
+        v1/extensions/ui_maker/export_in_csv.html: v4/docs/apis-all/overview.html
+        v1/extensions/ui_maker/external_css_js_cdn.html: v4/docs/apis-all/overview.html
+        v1/extensions/ui_maker/fields_inside_fields.html: v4/docs/apis-all/overview.html
+        v1/extensions/ui_maker/form_controls/accordion_form_control.html: v4/docs/apis-all/overview.html
+        v1/extensions/ui_maker/form_controls/auto_complete_form_control.html: v4/docs/apis-all/overview.html
+        v1/extensions/ui_maker/form_controls/button_form_control.html: v4/docs/apis-all/overview.html
+        v1/extensions/ui_maker/form_controls/checkbox_form_control.html: v4/docs/apis-all/overview.html
+        v1/extensions/ui_maker/form_controls/color_picker_form_control.html: v4/docs/apis-all/overview.html
+        v1/extensions/ui_maker/form_controls/customHTML_form_control.html: v4/docs/apis-all/overview.html
+        v1/extensions/ui_maker/form_controls/date_picker_form_control.html: v4/docs/apis-all/overview.html
+        v1/extensions/ui_maker/form_controls/divider_form_control.html: v4/docs/apis-all/overview.html
+        v1/extensions/ui_maker/form_controls/dropdown_form_control.html: v4/docs/apis-all/overview.html
+        v1/extensions/ui_maker/form_controls/editor_form_control.html: v4/docs/apis-all/overview.html
+        v1/extensions/ui_maker/form_controls/file_upload_form_control.html: v4/docs/apis-all/overview.html
+        v1/extensions/ui_maker/form_controls/grid_form_control.html: v4/docs/apis-all/overview.html
+        v1/extensions/ui_maker/form_controls/image_form_control.html: v4/docs/apis-all/overview.html
+        v1/extensions/ui_maker/form_controls/inputMask_form_control.html: v4/docs/apis-all/overview.html
+        v1/extensions/ui_maker/form_controls/inputNumber_form_control.html: v4/docs/apis-all/overview.html
+        v1/extensions/ui_maker/form_controls/inputOtp_form_control.html: v4/docs/apis-all/overview.html
+        v1/extensions/ui_maker/form_controls/input_form_control.html: v4/docs/apis-all/overview.html
+        v1/extensions/ui_maker/form_controls/knob_form_control.html: v4/docs/apis-all/overview.html
+        v1/extensions/ui_maker/form_controls/multi_select_form_control.html: v4/docs/apis-all/overview.html
+        v1/extensions/ui_maker/form_controls/password_form_control.html: v4/docs/apis-all/overview.html
+        v1/extensions/ui_maker/form_controls/radio_form_control.html: v4/docs/apis-all/overview.html
+        v1/extensions/ui_maker/form_controls/rating_form_control.html: v4/docs/apis-all/overview.html
+        v1/extensions/ui_maker/form_controls/tab_view_form_control.html: v4/docs/apis-all/overview.html
+        v1/extensions/ui_maker/form_controls/textarea_form_control.html: v4/docs/apis-all/overview.html
+        v1/extensions/ui_maker/format_date_in_grid.html: v4/docs/apis-all/overview.html
+        v1/extensions/ui_maker/getting_started.html: v4/docs/apis-all/overview.html
+        v1/extensions/ui_maker/getting_started_with_form.html: v4/docs/apis-all/overview.html
+        v1/extensions/ui_maker/grid_top_level.html: v4/docs/apis-all/overview.html
+        v1/extensions/ui_maker/integrate_in_application.html: v4/docs/apis-all/overview.html
+        v1/extensions/ui_maker/introduction.html: v4/docs/apis-all/overview.html
+        v1/extensions/ui_maker/list_of_all_supported_controls_in_form.html: v4/docs/apis-all/overview.html
+        v1/extensions/ui_maker/more_fields_in_grid.html: v4/docs/apis-all/overview.html
+        v1/extensions/ui_maker/supported_themes.html: v4/docs/apis-all/overview.html
+        # Internal prompts, no longer published.
+        v4/docs/blog/release-notes/v2-to-v3-prompt.html: v4/docs/blog/release-notes/v3.0.0.html
+        # Simpler getting started (2026-11-10) : API Maker Launchpad is the one way to install API Maker, and the tour
+        # of the admin panel is a short part of the page about the panel.
+        v4/docs/getting-started/install-by-hand.html: v4/docs/getting-started/install-on-server.html
+        v4/docs/getting-started/product-tour.html: v4/docs/getting-started/admin-panel.html#the-guided-tour
+        # Pages merged into others (review of 2026-10-24).
+        v4/docs/getting-started/local-setup.html: v4/docs/getting-started/local-run.html
+        v4/docs/blog/index.html: v4/docs/guides/index.html
+        v4/docs/blog/General-Blogs/Playwright.html: v4/docs/guides/browser-automation.html#playwright-on-the-native-process
+        v4/docs/blog/General-Blogs/Playwright-in-sandbox.html: v4/docs/guides/browser-automation.html#playwright-in-the-sandbox
+        v4/docs/blog/General-Blogs/setup-puppeteer-and-use-in-Native-custom-APIs.html: v4/docs/guides/browser-automation.html#puppeteer-on-the-native-process
+        v4/docs/blog/MongoDB_6_Start_database_with_single_replica.html: v4/docs/getting-started/install-on-server.html
+        v4/examples/sys/db/systemApis.html: v4/examples/sys/system/system.html
+        v4/extensions/index.html: v4/extensions/index_maker/introduction.html
+        v4/docs/dev-accounts/dev-accounts.html: v4/docs/features/team-work.html#developer-accounts
+        v4/docs/features/mask-database.html: v4/docs/features/team-work.html#mask-database-names
+        v4/docs/features/code-finder.html: v4/docs/features/ide.html
+        v4/docs/features/code-comparator.html: v4/docs/features/team-work.html#compare-code
+        v4/docs/apis-all/query-params/skip.html: v4/docs/apis-all/query-params/query-params.html#skip
+        v4/docs/apis-all/query-params/limit.html: v4/docs/apis-all/query-params/query-params.html#limit
+        v4/docs/apis-all/query-params/sort.html: v4/docs/apis-all/query-params/query-params.html#sort
+        v4/docs/apis-all/query-params/getTotalCount.html: v4/docs/apis-all/query-params/query-params.html#getTotalCount
+        v4/docs/apis-all/query-params/upsert.html: v4/docs/apis-all/query-params/query-params.html#upsert
+        v4/docs/apis-all/query-params/returnDocument.html: v4/docs/apis-all/query-params/query-params.html#returnDocument
+        v4/examples/sys/system/decrypt.html: v4/docs/apis-all/system-apis/system-generated-decrypt-data-api.html#from-code
+        v4/examples/sys/system/emitEvent.html: v4/docs/apis-all/system-apis/system-generated-emit-event-api.html#from-code
+        v4/examples/sys/system/emitEventWS.html: v4/docs/apis-all/system-apis/system-generated-emit-event-ws-api.html#from-code
+        v4/examples/sys/system/encrypt.html: v4/docs/apis-all/system-apis/system-generated-encrypt-data-api.html#from-code
+        v4/examples/sys/system/getSecret.html: v4/docs/apis-all/system-apis/system-generated-get-secret-by-name-api.html#from-code
+        v4/examples/sys/system/isValidDataForCustomAPI.html: v4/docs/apis-all/system-apis/system-generated-is-valid-data-for-custom-api.html#from-code
+        v4/examples/sys/system/isValidDataForTable.html: v4/docs/apis-all/system-apis/system-generated-is-valid-data-for-table-api.html#from-code
+        v4/examples/sys/cache/setKey.html: v4/docs/apis-all/system-apis/system-generated-set-redis-key-api.html#from-code
+        v4/examples/sys/cache/removeKey.html: v4/docs/apis-all/system-apis/system-generated-remove-redis-key-api.html#from-code
+        v4/examples/sys/cache/resetCacheCustomApis.html: v4/docs/apis-all/system-apis/system-generated-reset-redis-cache-custom-api.html#from-code
+        v4/examples/sys/system/getTableMeta.html: v4/docs/apis-all/system-apis/system-generated-get-table-meta-api.html#from-code
+        v4/examples/sys/system/multiTenantInstanceUpdated.html: v4/docs/apis-all/system-apis/system-generated-multi-tenant-instance-updated-api.html#from-code
+        v4/examples/sys/cache/getKey.html: v4/docs/apis-all/system-apis/system-generated-get-redis-key-api.html#from-code
+        v4/examples/sys/cache/resetCacheDB.html: v4/docs/apis-all/system-apis/system-generated-reset-redis-cache-db-api.html#from-code
+        v4/examples/sys/cache/resetCacheSystemApis.html: v4/docs/apis-all/system-apis/system-generated-reset-redis-cache-system-api.html#from-code
+        v4/examples/sys/system/hash.html: v4/docs/apis-all/system-apis/system-generated-hash-data-api.html#look-up-a-hashed-column
+        v4/examples/sys/system/getToken.html: v4/docs/apis-all/system-apis/system-generated-token-api.html#from-code
+        v4/examples/sys/db/gen/getAllGen.html: v4/examples/sys/db/getAll.html#without-a-schema
+        v4/examples/sys/db/gen/getAllByStreamGen.html: v4/examples/sys/db/getAllByStream.html#without-a-schema
+        v4/examples/sys/db/gen/getByIdGen.html: v4/examples/sys/db/getById.html#without-a-schema
+        v4/examples/sys/db/gen/saveSingleOrMultipleGen.html: v4/examples/sys/db/saveSingleOrMultiple.html#without-a-schema
+        v4/examples/sys/db/gen/masterSaveGen.html: v4/examples/sys/db/masterSave.html#without-a-schema
+        v4/examples/sys/db/gen/arrayOperationsGen.html: v4/examples/sys/db/arrayOperations.html#without-a-schema
+        v4/examples/sys/db/gen/updateByIdGen.html: v4/examples/sys/db/updateById.html#without-a-schema
+        v4/examples/sys/db/gen/updateManyGen.html: v4/examples/sys/db/updateMany.html#without-a-schema
+        v4/examples/sys/db/gen/replaceByIdGen.html: v4/examples/sys/db/replaceById.html#without-a-schema
+        v4/examples/sys/db/gen/removeByIdGen.html: v4/examples/sys/db/removeById.html#without-a-schema
+        v4/examples/sys/db/gen/queryGen.html: v4/examples/sys/db/query.html#without-a-schema
+        v4/examples/sys/db/gen/queryByStreamGen.html: v4/examples/sys/db/queryByStream.html#without-a-schema
+        v4/examples/sys/db/gen/removeByQueryGen.html: v4/examples/sys/db/removeByQuery.html#without-a-schema
+        v4/examples/sys/db/gen/aggregateGen.html: v4/examples/sys/db/aggregate.html#without-a-schema
+        v4/examples/sys/db/gen/countGen.html: v4/examples/sys/db/count.html#without-a-schema
+        v4/examples/sys/db/gen/distinctGen.html: v4/examples/sys/db/distinct.html#without-a-schema
+        v4/examples/sys/db/gen/distinctQueryGen.html: v4/examples/sys/db/distinctQuery.html#without-a-schema
+        v4/docs/apis-all/generated-apis/auto-generated-aggregate-api.html: v4/docs/apis-all/schema-apis/auto-generated-schema-based-aggregate-api.html#without-a-schema
+        v4/docs/apis-all/generated-apis/auto-generated-array-operations-api.html: v4/docs/apis-all/schema-apis/auto-generated-schema-based-array-operations-api.html#without-a-schema
+        v4/docs/apis-all/generated-apis/auto-generated-count-api.html: v4/docs/apis-all/schema-apis/auto-generated-schema-based-count-api.html#without-a-schema
+        v4/docs/apis-all/generated-apis/auto-generated-distinct-api.html: v4/docs/apis-all/schema-apis/auto-generated-schema-based-distinct-api.html#without-a-schema
+        v4/docs/apis-all/generated-apis/auto-generated-distinct-with-query-api.html: v4/docs/apis-all/schema-apis/auto-generated-schema-based-distinct-with-query-api.html#without-a-schema
+        v4/docs/apis-all/generated-apis/auto-generated-get-all-api.html: v4/docs/apis-all/schema-apis/auto-generated-schema-based-get-all-api.html#without-a-schema
+        v4/docs/apis-all/generated-apis/auto-generated-get-all-by-stream-api.html: v4/docs/apis-all/schema-apis/auto-generated-schema-based-get-all-by-stream-api.html#without-a-schema
+        v4/docs/apis-all/generated-apis/auto-generated-get-by-id-api.html: v4/docs/apis-all/schema-apis/auto-generated-schema-based-get-by-id-api.html#without-a-schema
+        v4/docs/apis-all/generated-apis/auto-generated-master-save-api.html: v4/docs/apis-all/schema-apis/auto-generated-schema-based-master-save-api.html#without-a-schema
+        v4/docs/apis-all/generated-apis/auto-generated-query-for-get-data-api.html: v4/docs/apis-all/schema-apis/auto-generated-schema-based-query-for-get-data-api.html#without-a-schema
+        v4/docs/apis-all/generated-apis/auto-generated-query-for-get-data-by-stream-api.html: v4/docs/apis-all/schema-apis/auto-generated-schema-based-query-for-get-data-by-stream-api.html#without-a-schema
+        v4/docs/apis-all/generated-apis/auto-generated-remove-by-id-api.html: v4/docs/apis-all/schema-apis/auto-generated-schema-based-remove-by-id-api.html#without-a-schema
+        v4/docs/apis-all/generated-apis/auto-generated-remove-by-query-api.html: v4/docs/apis-all/schema-apis/auto-generated-schema-based-remove-by-query-api.html#without-a-schema
+        v4/docs/apis-all/generated-apis/auto-generated-replace-by-id-api.html: v4/docs/apis-all/schema-apis/auto-generated-schema-based-replace-by-id-api.html#without-a-schema
+        v4/docs/apis-all/generated-apis/auto-generated-save-single-or-multiple-api.html: v4/docs/apis-all/schema-apis/auto-generated-schema-based-save-single-or-multiple-api.html#without-a-schema
+        v4/docs/apis-all/generated-apis/auto-generated-update-by-id-api.html: v4/docs/apis-all/schema-apis/auto-generated-schema-based-update-by-id-api.html#without-a-schema
+        v4/docs/apis-all/generated-apis/auto-generated-update-many-api.html: v4/docs/apis-all/schema-apis/auto-generated-schema-based-update-many-api.html#without-a-schema
+        v4/examples/req/body/reqBody.html: v4/examples/req/req.html#body
+        v4/examples/req/headers/reqHeaders.html: v4/examples/req/req.html#headers
+        v4/examples/req/params/reqParams.html: v4/examples/req/req.html#params
+        v4/examples/req/query/reqQueryParams.html: v4/examples/req/req.html#query-params
+        v4/examples/req/event-data/reqEventData.html: v4/examples/req/req.html#event-data
+        v4/examples/res/output/output.html: v4/examples/res/res.html#output
+        v4/examples/res/status-code/statusCode.html: v4/examples/res/res.html#status-code
+        v4/examples/res/errors/errors.html: v4/examples/res/res.html#errors
+        v4/examples/res/warnings/warnings.html: v4/examples/res/res.html#warnings
+        v4/examples/res/shared/shared.html: v4/examples/res/res.html#shared
+        v4/examples/res/contentType/contentType.html: v4/examples/res/res.html#content-types
+        v4/examples/res/contentType/HTML.html: v4/examples/res/res.html#html
+        v4/examples/res/contentType/JSON.html: v4/examples/res/res.html#json
+        v4/examples/res/contentType/OCTET_STREAM.html: v4/examples/res/res.html#octet-stream
+        v4/examples/res/contentType/TEXT.html: v4/examples/res/res.html#text
+        v4/examples/res/contentType/XML.html: v4/examples/res/res.html#xml
+        v4/examples/res/contentType/YAML.html: v4/examples/res/res.html#yaml
+        v4/docs/authorization/Google.html: v4/docs/authorization/sign-in-providers.html#google
+        v4/docs/authorization/Azure.html: v4/docs/authorization/sign-in-providers.html#azure
+        v4/docs/authorization/AWS.html: v4/docs/authorization/sign-in-providers.html#aws
+        v4/docs/features/single-sign-on-authentication.html: v4/docs/authorization/sign-in-providers.html
+        v4/examples/req/auth/authAMUser.html: v4/examples/req/auth/auth.html#api-user
+        v4/examples/req/auth/authAMDB.html: v4/examples/req/auth/auth.html#database-user
+        v4/examples/req/auth/authGoogle.html: v4/examples/req/auth/auth.html#providers
+        v4/examples/req/auth/authAzure.html: v4/examples/req/auth/auth.html#providers
+        v4/examples/req/auth/authAWS.html: v4/examples/req/auth/auth.html#providers
+        v4/docs/logs/log-profile.html: v4/docs/logs/logs-and-dashboards.html#log-profiles
+        v4/docs/logs/log-table.html: v4/docs/logs/logs-and-dashboards.html#log-explorer
+        v4/docs/dashboard/node-dashboard.html: v4/docs/logs/logs-and-dashboards.html#servers
+        v4/docs/dashboard/redis-dashboard.html: v4/docs/logs/logs-and-dashboards.html#redis
+        v4/docs/dashboard/diagram.html: v4/docs/logs/logs-and-dashboards.html#er-diagram
+        v4/examples/sys/system/getIndexes.html: v4/docs/apis-all/system-apis/system-generated-get-indexes-api.html#from-code
+        v4/examples/sys/system/dropIndexes.html: v4/docs/apis-all/system-apis/system-generated-drop-indexes-api.html#from-code
+        v4/examples/sys/system/createIndexes.html: v4/docs/apis-all/system-apis/system-generated-create-indexes-api.html#from-code
+        # Tables of a project moved from Supabase on another database : removed (Supabase's APIs run on PostgreSQL only).
+        v4/docs/supabase/other-databases.html: v4/docs/supabase/index.html

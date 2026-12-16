@@ -1,0 +1,41 @@
+# Builds the whole site on every pull request and every push to main, as README.md "Build the site" says.
+# It deploys nothing.
+name: Build
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      # The whole history : the sitemap takes the last change date of each page from git log.
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - run: pip install -r requirements.txt
+      - run: npm ci
+      - run: mkdocs build
+      - run: npm run build
+      - run: npm run test-skills

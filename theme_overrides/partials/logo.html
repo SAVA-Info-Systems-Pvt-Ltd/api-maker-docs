@@ -1,0 +1,26 @@
+{#-
+  Overrides the stock Material logo partial (which emits a single
+  config.theme.logo image) so the mark can follow the active colour scheme.
+
+  Two colourways of the same artwork are emitted on every page:
+    logo-on-dark.svg   white + #2FB36A green  -> for the dark navy header
+    logo-on-light.svg  #0C53A4 blue + green   -> for the light header
+
+  assets/css/theme-overrides.css hides whichever one does not belong on the
+  current scheme's header surface, so the swap happens instantly on toggle
+  with no JavaScript and no flash of the wrong logo.
+
+  This partial is included by both header.html and nav.html (the mobile
+  drawer title); both surfaces track the scheme, so one rule covers each.
+
+  alt is intentionally empty: the wrapping <a> already carries
+  aria-label="{{ config.site_name }}", so alt text here would be announced
+  twice by screen readers.
+
+  loading="lazy" (page speed) : the colourway the scheme hides (display: none)
+  is never downloaded, the other one loads once the header is laid out.
+  width and height (the viewBox of both files) keep its room meanwhile, so
+  the site name next to it never moves.
+-#}
+<img src="{{ 'assets/logo-on-dark.svg' | url }}" alt="" class="am-logo am-logo--on-dark" width="212" height="145" loading="lazy">
+<img src="{{ 'assets/logo-on-light.svg' | url }}" alt="" class="am-logo am-logo--on-light" width="212" height="145" loading="lazy">

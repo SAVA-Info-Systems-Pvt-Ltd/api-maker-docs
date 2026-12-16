@@ -1,0 +1,39 @@
+<div class="am-diagram">
+<svg viewBox="0 0 760 214" role="img" aria-label="Without a row scoping pre hook, Diya calling get all on orders gets every order of the table, hers and Kabir's. With the hook, API Maker adds her customer id to the filter with $and before the query runs, and she gets only her two orders.">
+<title>The row gate : the same call, without and with the row scoping pre hook</title>
+<defs>
+    <marker id="rs-arr-bad" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0.5 L8 4 L0 7.5 Z" class="am-d__arrow am-d__arrow--bad"/></marker>
+    <marker id="rs-arr-ok" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0.5 L8 4 L0 7.5 Z" class="am-d__arrow am-d__arrow--ok"/></marker>
+</defs>
+
+<text x="14" y="22" class="am-d__tag am-d__c--red">without the hook</text>
+<rect x="14" y="32" width="170" height="64" rx="10" class="am-d__node am-d__node--raised"/>
+<text x="26" y="52" class="am-d__code">GET …/sales/orders</text>
+<text x="26" y="70" class="am-d__x">Diya signed in :</text>
+<text x="26" y="84" class="am-d__x">customer_id 2</text>
+<path d="M184 64 H212" class="am-d__wire am-d__wire--bad am-d__flow" marker-end="url(#rs-arr-bad)"/>
+<rect x="214" y="32" width="160" height="128" rx="10" class="am-d__node am-d__node--bad am-d__fill--bad"/>
+<text x="226" y="52" class="am-d__t">every order</text>
+<text x="226" y="72" class="am-d__code">1001 · Diya</text>
+<text x="226" y="90" class="am-d__code am-d__c--red">1002 · Kabir</text>
+<text x="226" y="108" class="am-d__code">1003 · Diya</text>
+<text x="226" y="126" class="am-d__code am-d__c--red">1004 · Kabir</text>
+<text x="226" y="146" class="am-d__x">and every other customer</text>
+
+<text x="398" y="22" class="am-d__tag am-d__c--green">with the row scoping pre hook</text>
+<rect x="398" y="32" width="200" height="88" rx="10" class="am-d__node am-d__node--your am-d__fill--your"/>
+<text x="410" y="52" class="am-d__t">the hook adds the owner</text>
+<text x="410" y="72" class="am-d__code">find = { $and: [</text>
+<text x="410" y="88" class="am-d__code">&#160;&#160;what Diya sent,</text>
+<text x="410" y="104" class="am-d__code">&#160;&#160;{ customer_id: 2 } ] }</text>
+<path d="M598 64 H624" class="am-d__wire am-d__wire--ok am-d__flow" marker-end="url(#rs-arr-ok)"/>
+<rect x="626" y="32" width="120" height="88" rx="10" class="am-d__node am-d__node--ok am-d__fill--ok"/>
+<text x="638" y="52" class="am-d__t">her orders</text>
+<text x="638" y="72" class="am-d__code">1001 · Diya</text>
+<text x="638" y="90" class="am-d__code">1003 · Diya</text>
+
+<text x="398" y="142" class="am-d__x">Nothing Diya sends can widen it : $and keeps her filter and adds the owner.</text>
+<text x="398" y="158" class="am-d__x">Writes get the owner stamped ; aggregate and distinct are refused.</text>
+<text x="380" y="196" text-anchor="middle" class="am-d__s">Groups decide which APIs the app may call. Only the hook knows which rows are Diya's.</text>
+</svg>
+</div>

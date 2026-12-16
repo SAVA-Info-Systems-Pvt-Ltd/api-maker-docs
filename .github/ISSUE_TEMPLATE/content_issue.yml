@@ -1,0 +1,38 @@
+name: Wrong or old information
+description: A page says something that is not true, not clear, or not true any more, or an example does not work.
+title: "[Content] "
+labels: ["content"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for the report. **Do not use this form for a security problem**: read the [security policy](https://github.com/SAVA-Info-Systems-Pvt-Ltd/api-maker-docs/security/policy).
+  - type: input
+    id: url
+    attributes:
+      label: Page
+      placeholder: https://docs.apimaker.dev/v4/docs/...
+    validations:
+      required: true
+  - type: textarea
+    id: quote
+    attributes:
+      label: The sentence, number or example that is wrong
+      description: Copy it from the page.
+    validations:
+      required: true
+  - type: textarea
+    id: correct
+    attributes:
+      label: What is correct
+      description: Say what is true, and how we can check it (a link, a command you ran, the error you got).
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version of API Maker
+      description: If the problem is an example that does not work.
+      placeholder: "4.8.0"
+    validations:
+      required: false

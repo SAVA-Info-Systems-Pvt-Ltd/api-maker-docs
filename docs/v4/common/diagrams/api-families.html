@@ -1,0 +1,64 @@
+<div class="am-diagram">
+<svg viewBox="0 0 760 246" role="img" aria-label="The API families of API Maker on one base URL : schema APIs under /api/schema, generated APIs under /api/gen, custom APIs under /api/custom-api, system APIs under /api/system-api, your own code in TypeScript or JavaScript, and the code API Maker runs on its own : events, schedulers, WebSocket events, process initializers and migrations.">
+<title>The API families : one base URL, one token, four HTTP families, your code and the code API Maker runs for you</title>
+<defs>
+    <marker id="af-arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0.5 L8 4 L0 7.5 Z" class="am-d__arrow am-d__arrow--req"/></marker>
+</defs>
+
+<!-- base url -->
+<rect x="14" y="14" width="732" height="34" rx="9" class="am-d__node am-d__node--am am-d__fill--req"/>
+<text x="30" y="36" class="am-d__code">https://api.example.com<tspan class="am-d__c--blue" font-weight="700">/api/…</tspan></text>
+<text x="730" y="36" text-anchor="end" class="am-d__s">one host, one token header, every family below</text>
+
+<!-- row 1 -->
+<g>
+    <rect x="14" y="66" width="172" height="70" rx="10" class="am-d__node am-d__node--ok"/>
+    <text x="26" y="86" class="am-d__t">Schema APIs</text>
+    <text x="26" y="102" class="am-d__code am-d__c--green">/api/schema/…</text>
+    <text x="26" y="117" class="am-d__x">17 per table · types, rules,</text>
+    <text x="26" y="129" class="am-d__x">encryption, ids from the schema</text>
+</g>
+<g>
+    <rect x="200" y="66" width="172" height="70" rx="10" class="am-d__node am-d__node--req"/>
+    <text x="212" y="86" class="am-d__t">Generated APIs</text>
+    <text x="212" y="102" class="am-d__code am-d__c--blue">/api/gen/…</text>
+    <text x="212" y="117" class="am-d__x">17 per table · schemaless,</text>
+    <text x="212" y="129" class="am-d__x">data passes as it is</text>
+</g>
+<g>
+    <rect x="386" y="66" width="172" height="70" rx="10" class="am-d__node am-d__node--your am-d__fill--your"/>
+    <text x="398" y="86" class="am-d__t">Custom APIs</text>
+    <text x="398" y="102" class="am-d__code am-d__c--purple">/api/custom-api/…</text>
+    <text x="398" y="117" class="am-d__x">your function, in TypeScript,</text>
+    <text x="398" y="129" class="am-d__x">any path and method</text>
+</g>
+<g>
+    <rect x="572" y="66" width="174" height="70" rx="10" class="am-d__node"/>
+    <text x="584" y="86" class="am-d__t">System APIs</text>
+    <text x="584" y="102" class="am-d__code">/api/system-api/…</text>
+    <text x="584" y="117" class="am-d__x">ready-made : tokens, encrypt,</text>
+    <text x="584" y="129" class="am-d__x">cache, events, indexes, checks</text>
+</g>
+
+<!-- row 2 -->
+<g>
+    <rect x="14" y="150" width="172" height="80" rx="10" class="am-d__node am-d__node--your am-d__fill--your"/>
+    <text x="26" y="170" class="am-d__t">Your code</text>
+    <text x="26" y="186" class="am-d__x">TypeScript and JavaScript,</text>
+    <text x="26" y="198" class="am-d__x">on Node.js or Bun</text>
+    <text x="26" y="216" class="am-d__x am-d__c--purple">one object, g, everywhere</text>
+</g>
+<g>
+    <rect x="200" y="150" width="546" height="80" rx="10" class="am-d__node am-d__node--raised"/>
+    <text x="212" y="172" class="am-d__t">Run by API Maker, not called over HTTP</text>
+    <text x="212" y="193" class="am-d__s"><tspan class="am-d__c--blue" font-weight="700">Events</tspan> after an API hit or from your code · <tspan class="am-d__c--blue" font-weight="700">Schedulers</tspan> on intervals and cron · <tspan class="am-d__c--blue" font-weight="700">WebSocket events</tspan> pushed to clients</text>
+    <text x="212" y="212" class="am-d__s"><tspan class="am-d__c--blue" font-weight="700">Process initializers</tspan> when a sandbox starts · <tspan class="am-d__c--blue" font-weight="700">Migration scripts</tspan> on deploy · <tspan class="am-d__c--blue" font-weight="700">Hooks</tspan> around every API · <tspan class="am-d__c--blue" font-weight="700">Test cases</tspan></text>
+</g>
+
+<!-- arrows from base url -->
+<path d="M100 48 V64" class="am-d__wire am-d__wire--req am-d__flow" marker-end="url(#af-arr)"/>
+<path d="M286 48 V64" class="am-d__wire am-d__wire--req am-d__flow" marker-end="url(#af-arr)"/>
+<path d="M472 48 V64" class="am-d__wire am-d__wire--req am-d__flow" marker-end="url(#af-arr)"/>
+<path d="M659 48 V64" class="am-d__wire am-d__wire--req am-d__flow" marker-end="url(#af-arr)"/>
+</svg>
+</div>

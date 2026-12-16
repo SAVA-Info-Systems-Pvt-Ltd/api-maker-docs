@@ -1,0 +1,58 @@
+<div class="am-diagram">
+<svg viewBox="0 0 760 300" role="img" aria-label="API Maker in one picture : your apps call API Maker ; API Maker gives every table of your databases ready-made APIs, runs your own code and checks who may call what, then reads and writes your databases. You set it up in the admin panel, in your browser. API Maker Launchpad, a desktop app, installs it on your computer or on your servers.">
+<title>API Maker in one picture : your apps → API Maker (ready-made APIs, your code, security) → your databases</title>
+<defs>
+    <marker id="bp-arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0.5 L8 4 L0 7.5 Z" class="am-d__arrow am-d__arrow--req"/></marker>
+    <marker id="bp-arr-ok" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0.5 L8 4 L0 7.5 Z" class="am-d__arrow am-d__arrow--ok"/></marker>
+    <marker id="bp-arr-your" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0.5 L8 4 L0 7.5 Z" class="am-d__arrow am-d__arrow--your"/></marker>
+</defs>
+
+<!-- your apps -->
+<text x="20" y="42" class="am-d__tag am-d__c--blue">Your apps</text>
+<rect x="14" y="52" width="150" height="34" rx="9" class="am-d__node am-d__node--req"/>
+<text x="89" y="73" text-anchor="middle" class="am-d__t">Website, web app</text>
+<rect x="14" y="96" width="150" height="34" rx="9" class="am-d__node am-d__node--req"/>
+<text x="89" y="117" text-anchor="middle" class="am-d__t">Mobile app</text>
+<rect x="14" y="140" width="150" height="34" rx="9" class="am-d__node am-d__node--req"/>
+<text x="89" y="161" text-anchor="middle" class="am-d__t">Other servers, AI agents</text>
+<text x="89" y="194" text-anchor="middle" class="am-d__x">they call URLs, with a token</text>
+
+<!-- api maker -->
+<rect x="210" y="22" width="316" height="180" rx="14" class="am-d__node am-d__node--am am-d__fill--req"/>
+<text x="368" y="46" text-anchor="middle" class="am-d__t">API Maker</text>
+<rect x="226" y="58" width="284" height="38" rx="8" class="am-d__node am-d__node--raised"/>
+<text x="240" y="74" class="am-d__t">Ready-made APIs</text>
+<text x="240" y="88" class="am-d__x">for every table : read, search, save, update, delete</text>
+<rect x="226" y="102" width="284" height="38" rx="8" class="am-d__node am-d__node--your am-d__fill--your"/>
+<text x="240" y="118" class="am-d__t">Your own code</text>
+<text x="240" y="132" class="am-d__x">custom APIs, hooks, events, schedulers · TypeScript</text>
+<rect x="226" y="146" width="284" height="38" rx="8" class="am-d__node am-d__node--raised"/>
+<text x="240" y="162" class="am-d__t">Security</text>
+<text x="240" y="176" class="am-d__x">locked by default : you say which app may call what</text>
+<text x="368" y="197" text-anchor="middle" class="am-d__x">and built in : cache · logs · WebSockets · Git</text>
+
+<!-- your databases -->
+<rect x="572" y="52" width="174" height="122" rx="12" class="am-d__node am-d__node--ok am-d__fill--ok"/>
+<text x="659" y="76" text-anchor="middle" class="am-d__t">Your databases</text>
+<text x="659" y="100" text-anchor="middle" class="am-d__x">PostgreSQL · MySQL</text>
+<text x="659" y="115" text-anchor="middle" class="am-d__x">MariaDB · MongoDB</text>
+<text x="659" y="130" text-anchor="middle" class="am-d__x">TiDB · Percona</text>
+<text x="659" y="156" text-anchor="middle" class="am-d__x am-d__c--green">your data stays here</text>
+
+<!-- you -->
+<rect x="210" y="232" width="200" height="54" rx="12" class="am-d__node am-d__node--raised"/>
+<text x="310" y="254" text-anchor="middle" class="am-d__t">Admin panel</text>
+<text x="310" y="270" text-anchor="middle" class="am-d__x">you build, test and watch, in your browser</text>
+<rect x="430" y="232" width="316" height="54" rx="12" class="am-d__node am-d__node--raised"/>
+<text x="588" y="254" text-anchor="middle" class="am-d__t">API Maker Launchpad</text>
+<text x="588" y="270" text-anchor="middle" class="am-d__x">a desktop app : installs API Maker on your computer or your servers</text>
+
+<!-- wires -->
+<path d="M164 69 Q188 69 188 92 V100 Q188 112 208 112" class="am-d__wire am-d__wire--req am-d__flow" marker-end="url(#bp-arr)"/>
+<path d="M164 113 H208" class="am-d__wire am-d__wire--req am-d__flow" marker-end="url(#bp-arr)"/>
+<path d="M164 157 Q188 157 188 134 V126 Q188 114 208 114" class="am-d__wire am-d__wire--req am-d__flow"/>
+<path d="M528 113 H570" class="am-d__wire am-d__wire--ok am-d__flow" marker-start="url(#bp-arr-ok)" marker-end="url(#bp-arr-ok)"/>
+<path d="M310 230 V204" class="am-d__wire am-d__wire--your am-d__flow am-d__flow--slow" marker-end="url(#bp-arr-your)"/>
+<path d="M500 230 V204" class="am-d__wire am-d__flow am-d__flow--slow" marker-end="url(#bp-arr-your)"/>
+</svg>
+</div>

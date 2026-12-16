@@ -1,0 +1,90 @@
+<div class="am-diagram">
+<svg viewBox="0 0 760 196" role="img" aria-label="What a schema API does to every write : refuses unknown keys, converts the types, trims and cases strings, runs your conversion function, encrypts or hashes, fills ids and defaults, runs the rules and your validator function, then saves and answers 201, or answers 400 with every error at once and saves nothing.">
+<title>The stages of a write through a schema API, in order, from the request to 201 or 400</title>
+<defs>
+    <marker id="sp-arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0.5 L8 4 L0 7.5 Z" class="am-d__arrow am-d__arrow--req"/></marker>
+    <marker id="sp-arr-ok" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0.5 L8 4 L0 7.5 Z" class="am-d__arrow am-d__arrow--ok"/></marker>
+    <marker id="sp-arr-bad" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0.5 L8 4 L0 7.5 Z" class="am-d__arrow am-d__arrow--bad"/></marker>
+</defs>
+
+<!-- request -->
+<rect x="14" y="52" width="86" height="62" rx="10" class="am-d__node am-d__node--req am-d__fill--req"/>
+<text x="57" y="74" text-anchor="middle" class="am-d__t">POST body</text>
+<text x="57" y="90" text-anchor="middle" class="am-d__code">"price": "25"</text>
+<text x="57" y="104" text-anchor="middle" class="am-d__code">"name": " Mouse "</text>
+
+<!-- stages -->
+<g>
+    <rect x="118" y="52" width="64" height="62" rx="9" class="am-d__node"/>
+    <text x="150" y="72" text-anchor="middle" class="am-d__t">Keys</text>
+    <text x="150" y="87" text-anchor="middle" class="am-d__x">not in the</text>
+    <text x="150" y="99" text-anchor="middle" class="am-d__x">schema : 400</text>
+</g>
+<g>
+    <rect x="192" y="52" width="64" height="62" rx="9" class="am-d__node"/>
+    <text x="224" y="72" text-anchor="middle" class="am-d__t">Types</text>
+    <text x="224" y="87" text-anchor="middle" class="am-d__x">"25" → 25</text>
+    <text x="224" y="99" text-anchor="middle" class="am-d__x">date, objectId</text>
+</g>
+<g>
+    <rect x="266" y="52" width="64" height="62" rx="9" class="am-d__node"/>
+    <text x="298" y="72" text-anchor="middle" class="am-d__t">Clean</text>
+    <text x="298" y="87" text-anchor="middle" class="am-d__x">trim, case</text>
+    <text x="298" y="99" text-anchor="middle" class="am-d__x">defaults</text>
+</g>
+<g>
+    <rect x="340" y="52" width="70" height="62" rx="9" class="am-d__node am-d__node--your am-d__fill--your"/>
+    <text x="375" y="72" text-anchor="middle" class="am-d__t am-d__c--purple">conversionFun</text>
+    <text x="375" y="87" text-anchor="middle" class="am-d__x">your function,</text>
+    <text x="375" y="99" text-anchor="middle" class="am-d__x">its return is kept</text>
+</g>
+<g>
+    <rect x="420" y="52" width="64" height="62" rx="9" class="am-d__node"/>
+    <text x="452" y="72" text-anchor="middle" class="am-d__t">Secure</text>
+    <text x="452" y="87" text-anchor="middle" class="am-d__x">encrypt · hash</text>
+    <text x="452" y="99" text-anchor="middle" class="am-d__x">with your secret</text>
+</g>
+<g>
+    <rect x="494" y="52" width="64" height="62" rx="9" class="am-d__node"/>
+    <text x="526" y="72" text-anchor="middle" class="am-d__t">Ids</text>
+    <text x="526" y="87" text-anchor="middle" class="am-d__x">ObjectID, UUID</text>
+    <text x="526" y="99" text-anchor="middle" class="am-d__x">auto increment</text>
+</g>
+<g>
+    <rect x="568" y="52" width="64" height="62" rx="9" class="am-d__node"/>
+    <text x="600" y="72" text-anchor="middle" class="am-d__t">Rules</text>
+    <text x="600" y="87" text-anchor="middle" class="am-d__x">required, min,</text>
+    <text x="600" y="99" text-anchor="middle" class="am-d__x">length, email, enum</text>
+</g>
+<g>
+    <rect x="642" y="52" width="70" height="62" rx="9" class="am-d__node am-d__node--your am-d__fill--your"/>
+    <text x="677" y="72" text-anchor="middle" class="am-d__t am-d__c--purple">validatorFun</text>
+    <text x="677" y="87" text-anchor="middle" class="am-d__x">your rule, with</text>
+    <text x="677" y="99" text-anchor="middle" class="am-d__x">the whole object</text>
+</g>
+
+<!-- arrows between stages -->
+<path d="M100 83 H116" class="am-d__wire am-d__wire--req am-d__flow" marker-end="url(#sp-arr)"/>
+<path d="M182 83 H190" class="am-d__wire am-d__wire--req am-d__flow" marker-end="url(#sp-arr)"/>
+<path d="M256 83 H264" class="am-d__wire am-d__wire--req am-d__flow" marker-end="url(#sp-arr)"/>
+<path d="M330 83 H338" class="am-d__wire am-d__wire--req am-d__flow" marker-end="url(#sp-arr)"/>
+<path d="M410 83 H418" class="am-d__wire am-d__wire--req am-d__flow" marker-end="url(#sp-arr)"/>
+<path d="M484 83 H492" class="am-d__wire am-d__wire--req am-d__flow" marker-end="url(#sp-arr)"/>
+<path d="M558 83 H566" class="am-d__wire am-d__wire--req am-d__flow" marker-end="url(#sp-arr)"/>
+<path d="M632 83 H640" class="am-d__wire am-d__wire--req am-d__flow" marker-end="url(#sp-arr)"/>
+
+<!-- outcomes -->
+<path d="M712 83 H732 V130 Q732 140 722 140 H560" class="am-d__wire am-d__wire--ok am-d__flow" marker-end="url(#sp-arr-ok)"/>
+<rect x="420" y="124" width="138" height="32" rx="8" class="am-d__node am-d__node--ok am-d__fill--ok"/>
+<text x="489" y="140" text-anchor="middle" class="am-d__t am-d__c--green">201 · saved, row returned</text>
+<text x="489" y="152" text-anchor="middle" class="am-d__x">ids and defaults filled in</text>
+
+<path d="M600 114 V166 Q600 174 590 174 H318" class="am-d__wire am-d__wire--bad am-d__flow" marker-end="url(#sp-arr-bad)"/>
+<path d="M150 114 V174 H180" class="am-d__wire am-d__wire--bad am-d__wire--faint"/>
+<rect x="180" y="160" width="138" height="30" rx="8" class="am-d__node am-d__node--bad am-d__fill--bad"/>
+<text x="249" y="175" text-anchor="middle" class="am-d__t am-d__c--red">400 · every error at once</text>
+<text x="249" y="186" text-anchor="middle" class="am-d__x">nothing is saved</text>
+<text x="14" y="140" class="am-d__x">Generated APIs (/api/gen)</text>
+<text x="14" y="152" class="am-d__x">skip all of this.</text>
+</svg>
+</div>

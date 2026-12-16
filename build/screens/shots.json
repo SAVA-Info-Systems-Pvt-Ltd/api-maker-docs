@@ -1,0 +1,1209 @@
+{
+    "about": "Screenshots of the docs (build/screens/make.mjs). from : a frame of a capture flow of api_maker_video_work_rust/media. crop and boxes : CSS pixels of the 1440 x 810 window, or \"<step>.target\" / \"<step>.<region>\" of the flow.json of that frame.",
+    "shots": [
+        {
+            "name": "lp-welcome",
+            "from": "55_local_run/public/captures/setup/002-new-project-before.jpg",
+            "alt": "The welcome screen of API Maker Launchpad, with the New project button",
+            "caption": "The welcome screen of Launchpad.",
+            "boxes": [
+                {
+                    "at": "new-project.target",
+                    "label": "**New project** makes a folder and sets API Maker up in it."
+                },
+                {
+                    "at": "welcome.system",
+                    "label": "**System check** : Docker must show a green tick."
+                }
+            ]
+        },
+        {
+            "name": "lp-new-project",
+            "from": "55_local_run/public/captures/setup/005-folder-name-after.jpg",
+            "crop": "new-project.dialog",
+            "cropPad": 24,
+            "size": "medium",
+            "alt": "The New API Maker project dialog : a folder name, where to create it, and Create",
+            "boxes": [
+                {
+                    "at": "folder-name.target",
+                    "label": "A name for the folder of the project."
+                },
+                {
+                    "at": "browse.target",
+                    "label": "Where to create it."
+                },
+                {
+                    "at": "create-folder.target",
+                    "label": "**Create**."
+                }
+            ]
+        },
+        {
+            "name": "lp-architecture",
+            "from": "55_local_run/public/captures/setup/013-native-after.jpg",
+            "crop": {
+                "x": 408,
+                "y": 236,
+                "w": 880,
+                "h": 574
+            },
+            "alt": "Set up API Maker in this folder : the choice between Native and Full Docker",
+            "boxes": [
+                {
+                    "at": {
+                        "x": 429,
+                        "y": 263,
+                        "w": 411,
+                        "h": 455
+                    },
+                    "label": "**Native** : API Maker runs as a program, its databases in Docker. Pick this one."
+                },
+                {
+                    "at": {
+                        "x": 856,
+                        "y": 263,
+                        "w": 411,
+                        "h": 455
+                    },
+                    "label": "**Full Docker** : everything runs in Docker."
+                }
+            ]
+        },
+        {
+            "name": "lp-version",
+            "from": "55_local_run/public/captures/setup/019-name-after.jpg",
+            "crop": {
+                "x": 408,
+                "y": 212,
+                "w": 880,
+                "h": 570
+            },
+            "alt": "The project name and the version of API Maker to install",
+            "boxes": [
+                {
+                    "at": "name.target",
+                    "label": "The name of your project."
+                },
+                {
+                    "at": "versions.versions",
+                    "label": "The version of API Maker. The newest is chosen for you."
+                },
+                {
+                    "at": "next-edition.target",
+                    "label": "**Next**."
+                }
+            ]
+        },
+        {
+            "name": "lp-review",
+            "from": "55_local_run/public/captures/setup/033-next-review-after.jpg",
+            "crop": {
+                "x": 408,
+                "y": 240,
+                "w": 880,
+                "h": 545
+            },
+            "alt": "Ready for take-off : the summary of the project and the Install and start button",
+            "boxes": [
+                {
+                    "at": "next-review.review",
+                    "label": "What Launchpad will set up."
+                },
+                {
+                    "at": "next-review.create",
+                    "label": "**Install & start**."
+                }
+            ]
+        },
+        {
+            "name": "lp-dashboard",
+            "from": "55_local_run/public/captures/dashboard/001-dashboard-after.jpg",
+            "crop": {
+                "x": 256,
+                "y": 90,
+                "w": 1184,
+                "h": 600
+            },
+            "alt": "The dashboard of a running project : Open admin panel, the endpoints and the users to sign in with",
+            "boxes": [
+                {
+                    "at": {
+                        "x": 491,
+                        "y": 270,
+                        "w": 192,
+                        "h": 45
+                    },
+                    "label": "**Open admin panel** opens it in your browser."
+                },
+                {
+                    "at": "dashboard.endpoints",
+                    "label": "The addresses of the admin panel and of your APIs."
+                },
+                {
+                    "at": "dashboard.users",
+                    "label": "The email and password to sign in with. The eye shows the password."
+                }
+            ]
+        },
+        {
+            "name": "lp-databases",
+            "from": "56_local_run_databases/public/captures/add/014-database-after.jpg",
+            "crop": "mysql.dialog",
+            "size": "medium",
+            "alt": "The dialog to add a MySQL database in Launchpad : name, version, database and the Add button",
+            "boxes": [
+                {
+                    "at": "name.target",
+                    "label": "A name for the database server."
+                },
+                {
+                    "at": "version.target",
+                    "label": "Its version."
+                },
+                {
+                    "at": "database.target",
+                    "label": "The database to make in it."
+                },
+                {
+                    "at": "add-mysql.target",
+                    "label": "**Add MySQL**."
+                }
+            ]
+        },
+        {
+            "name": "lp-create-instance",
+            "from": "56_local_run_databases/public/captures/add/024-catalog-instance-after.jpg",
+            "crop": "catalog-instance.card",
+            "cropPad": 12,
+            "size": "medium",
+            "alt": "The card of a database in Launchpad, with Create instance in API Maker",
+            "boxes": [
+                {
+                    "at": "catalog-instance.instance",
+                    "label": "**Create instance in API Maker** : its APIs are ready at once."
+                }
+            ]
+        },
+        {
+            "name": "lp-local-client",
+            "from": "57_local_run_projects/public/captures/local-client/004-open-in-after.jpg",
+            "crop": {
+                "x": 270,
+                "y": 345,
+                "w": 1160,
+                "h": 300
+            },
+            "alt": "The Local Client page of Launchpad : the folder kept in sync, and the buttons to open it in an editor",
+            "boxes": [
+                {
+                    "at": "local-client.stats",
+                    "label": "What was synced, both ways."
+                },
+                {
+                    "at": "open-in.ides",
+                    "label": "**Open in** your editor."
+                }
+            ]
+        },
+        {
+            "name": "panel-login",
+            "from": "69_first_api_quick_start/public/captures/sign-in/006-sign-in-before.jpg",
+            "crop": {
+                "x": 900,
+                "y": 210,
+                "w": 500,
+                "h": 400
+            },
+            "size": "small",
+            "alt": "The sign-in card of the admin panel : email, password, captcha and Login",
+            "boxes": [
+                {
+                    "at": "email.target",
+                    "label": "Your email."
+                },
+                {
+                    "at": "password.target",
+                    "label": "Your password."
+                },
+                {
+                    "at": "login.captcha",
+                    "label": "Type the letters of the picture."
+                },
+                {
+                    "at": "sign-in.target",
+                    "label": "**Login**."
+                }
+            ]
+        },
+        {
+            "name": "panel-dashboard",
+            "from": "01_panel_tour/public/captures/welcome/001-dashboard-after.jpg",
+            "alt": "The home page of the admin panel : four groups of pages and a search box",
+            "boxes": [
+                {
+                    "at": "dashboard.search",
+                    "label": "**Search** : type a word, the pages that match stay lit."
+                },
+                {
+                    "at": "dashboard.apis",
+                    "label": "**APIs & Logic** : your APIs and your code."
+                },
+                {
+                    "at": "dashboard.security",
+                    "label": "**Security** : who may call what, secrets, the security report."
+                },
+                {
+                    "at": "dashboard.database",
+                    "label": "**Database** : tables, indexes, migrations."
+                },
+                {
+                    "at": "dashboard.operations",
+                    "label": "**Operations** : logs, analytics, Git, backups, servers."
+                }
+            ]
+        },
+        {
+            "name": "panel-menu",
+            "from": "01_panel_tour/public/captures/welcome/009-menu-apis-after.jpg",
+            "crop": {
+                "x": 0,
+                "y": 0,
+                "w": 900,
+                "h": 480
+            },
+            "alt": "The APIs and Logic menu of the top bar of the admin panel",
+            "boxes": [
+                {
+                    "at": "menu-apis.target",
+                    "label": "The menus of the top bar reach every page from anywhere."
+                },
+                {
+                    "at": "menu-apis.menu",
+                    "label": "The pages of that group."
+                }
+            ]
+        },
+        {
+            "name": "fa-secret",
+            "from": "69_first_api_quick_start/public/captures/token/003-api-password.jpg",
+            "crop": "api-password.dialog",
+            "alt": "The default secret in its editor : a password for the API user default",
+            "boxes": [
+                {
+                    "at": "api-password.password",
+                    "label": "`apiUserPasswords.default` : a password for the API user `default`."
+                },
+                {
+                    "at": "save.target",
+                    "label": "**Update Secret**."
+                }
+            ]
+        },
+        {
+            "name": "fa-installer",
+            "from": "69_first_api_quick_start/public/captures/installer/004-data.jpg",
+            "crop": "data.dialog",
+            "alt": "The Database Installer : PostgreSQL named shop, with its default data and its instance",
+            "boxes": [
+                {
+                    "at": "name.name",
+                    "label": "The name : `shop`. It names the container, its data and the instance."
+                },
+                {
+                    "at": "data.data",
+                    "label": "**Insert default data** : a small shop of 6 tables and 166 rows, and samples which use it."
+                },
+                {
+                    "at": "data.attach",
+                    "label": "**Create its API Maker instance** : its APIs work at once."
+                },
+                {
+                    "at": "install.target",
+                    "label": "**Install and create instance**."
+                }
+            ]
+        },
+        {
+            "name": "fa-request",
+            "from": "69_first_api_quick_start/public/captures/first-rows/013-product-body.jpg",
+            "alt": "API Testing : the instance, database and table, the API Save single-multiple, its body, and SEND",
+            "boxes": [
+                {
+                    "at": {
+                        "x": 295,
+                        "y": 48,
+                        "w": 497,
+                        "h": 24
+                    },
+                    "label": "The instance, the database and the table."
+                },
+                {
+                    "at": "pick-api-product.api",
+                    "label": "The API : **Save single-multiple**."
+                },
+                {
+                    "at": "product-body.body",
+                    "label": "The **Body** : the row to save, in JSON."
+                },
+                {
+                    "at": "send-product.target",
+                    "label": "**SEND**."
+                }
+            ]
+        },
+        {
+            "name": "fa-saved",
+            "from": "69_first_api_quick_start/public/captures/first-rows/014-send-product.jpg",
+            "crop": {
+                "x": 716,
+                "y": 100,
+                "w": 724,
+                "h": 700
+            },
+            "size": "medium",
+            "alt": "The answer of the save : 201 Created, and the row as it was saved",
+            "boxes": [
+                {
+                    "at": "send-product.status",
+                    "label": "`201 Created` : the row is saved."
+                },
+                {
+                    "at": "send-product.sku",
+                    "label": "`sku` : no spaces, in capitals."
+                },
+                {
+                    "at": {
+                        "x": 791,
+                        "y": 412,
+                        "w": 640,
+                        "h": 42
+                    },
+                    "label": "`stock` and `status` : their default values."
+                }
+            ]
+        },
+        {
+            "name": "fa-read",
+            "from": "69_first_api_quick_start/public/captures/first-rows/020-send-read.jpg",
+            "alt": "Get all with the query params find, select and deep, and the answer with the category inside the product",
+            "boxes": [
+                {
+                    "at": "pick-get-all.api",
+                    "label": "The API : **Get all**."
+                },
+                {
+                    "at": {
+                        "x": 9,
+                        "y": 252,
+                        "w": 708,
+                        "h": 246
+                    },
+                    "label": "`find` : only `GT-100`. `select` : four columns. `deep` : its category, read for you."
+                },
+                {
+                    "at": {
+                        "x": 791,
+                        "y": 370,
+                        "w": 640,
+                        "h": 126
+                    },
+                    "label": "`category_id` : the category itself, inside the product."
+                }
+            ]
+        },
+        {
+            "name": "fa-errors",
+            "from": "69_first_api_quick_start/public/captures/first-rows/024-send-bad.jpg",
+            "crop": {
+                "x": 716,
+                "y": 100,
+                "w": 724,
+                "h": 700
+            },
+            "size": "medium",
+            "alt": "A refused save : 400 Bad Request and one error for every broken rule",
+            "boxes": [
+                {
+                    "at": "send-bad.status",
+                    "label": "`400 Bad Request` : nothing was saved."
+                },
+                {
+                    "at": {
+                        "x": 791,
+                        "y": 286,
+                        "w": 640,
+                        "h": 500
+                    },
+                    "label": "One error for each broken rule, all at once."
+                }
+            ]
+        },
+        {
+            "name": "ca-dialog",
+            "from": "14_custom_apis_first_steps/public/captures/create/018-basic-info-after.jpg",
+            "crop": {
+                "x": 50,
+                "y": 28,
+                "w": 1340,
+                "h": 250
+            },
+            "alt": "A new custom API : its name, path, method and access in the Basic Info tab",
+            "boxes": [
+                {
+                    "at": "add.tabs",
+                    "label": "Tabs : **Basic Info**, **Code**, **Docs**."
+                },
+                {
+                    "at": {
+                        "x": 119,
+                        "y": 156,
+                        "w": 1270,
+                        "h": 84
+                    },
+                    "label": "Its name, its path, its method, who may call it."
+                }
+            ]
+        },
+        {
+            "name": "ca-code",
+            "from": "14_custom_apis_first_steps/public/captures/create/061-type-rest-after.jpg",
+            "crop": "add.dialog",
+            "alt": "The Code tab of a custom API : the language picker and the code of the function",
+            "boxes": [
+                {
+                    "at": "tab-code.picker",
+                    "label": "The language and its runtime : TypeScript is the default."
+                },
+                {
+                    "at": {
+                        "x": 119,
+                        "y": 93,
+                        "w": 1270,
+                        "h": 470
+                    },
+                    "label": "Your function. `g` brings the request and every API of API Maker."
+                }
+            ]
+        },
+        {
+            "name": "ca-tree",
+            "from": "14_custom_apis_first_steps/public/captures/create/072-saved-after.jpg",
+            "crop": {
+                "x": 0,
+                "y": 40,
+                "w": 1440,
+                "h": 320
+            },
+            "alt": "The new custom API in the tree of the Custom API page, with its Test button",
+            "boxes": [
+                {
+                    "at": "saved.leaf",
+                    "label": "Your custom API, in its folder."
+                },
+                {
+                    "at": "saved.test",
+                    "label": "**Test** opens it in API Testing."
+                }
+            ]
+        },
+        {
+            "name": "ca-test",
+            "from": "14_custom_apis_first_steps/public/captures/test/004-send-cold-after.jpg",
+            "alt": "The custom API in API Testing : SEND and its answer",
+            "boxes": [
+                {
+                    "at": "send-cold.target",
+                    "label": "**SEND** calls it."
+                },
+                {
+                    "at": "send-cold.status",
+                    "label": "The status and the time it took."
+                },
+                {
+                    "at": {
+                        "x": 723,
+                        "y": 230,
+                        "w": 708,
+                        "h": 560
+                    },
+                    "label": "What your function returned."
+                }
+            ]
+        },
+        {
+            "name": "sec-group",
+            "from": "24_authorization_basics/public/captures/group/015-crm-after.jpg",
+            "alt": "API Group Permissions : from left to right, the group, the kind of API, the instance and database, then the tables",
+            "boxes": [
+                {
+                    "at": {
+                        "x": 4,
+                        "y": 48,
+                        "w": 352,
+                        "h": 80
+                    },
+                    "label": "The groups. Pick one."
+                },
+                {
+                    "at": {
+                        "x": 356,
+                        "y": 48,
+                        "w": 272,
+                        "h": 120
+                    },
+                    "label": "The kind of API : the APIs of your tables, custom APIs, system APIs."
+                },
+                {
+                    "at": {
+                        "x": 629,
+                        "y": 49,
+                        "w": 478,
+                        "h": 380
+                    },
+                    "label": "The instance, then the database."
+                },
+                {
+                    "at": {
+                        "x": 1108,
+                        "y": 48,
+                        "w": 332,
+                        "h": 150
+                    },
+                    "label": "The tables. Then tick the APIs of each table it may call."
+                }
+            ],
+            "crop": {
+                "x": 0,
+                "y": 40,
+                "w": 1440,
+                "h": 430
+            }
+        },
+        {
+            "name": "sec-api-user",
+            "from": "24_authorization_basics/public/captures/api-user/014-password-path-after.jpg",
+            "crop": "add.dialog",
+            "cropPad": 10,
+            "size": "medium",
+            "alt": "A new API user : its name, username and the path of its password in the secret",
+            "boxes": [
+                {
+                    "at": "name.target",
+                    "label": "A name : the app that will call."
+                },
+                {
+                    "at": "username.target",
+                    "label": "Its username."
+                },
+                {
+                    "at": {
+                        "x": 505,
+                        "y": 373,
+                        "w": 473,
+                        "h": 32
+                    },
+                    "label": "Where its password is kept in the secret."
+                },
+                {
+                    "at": "save-user.target",
+                    "label": "**Save User**."
+                }
+            ]
+        },
+        {
+            "name": "sec-user-groups",
+            "from": "24_authorization_basics/public/captures/calls/029-tick-group-after.jpg",
+            "alt": "API User Permissions : an API user on the left, the groups it belongs to on the right",
+            "boxes": [
+                {
+                    "at": {
+                        "x": 6,
+                        "y": 137,
+                        "w": 707,
+                        "h": 31
+                    },
+                    "label": "The API user. Pick it."
+                },
+                {
+                    "at": "tick-group.row",
+                    "label": "Tick the groups it belongs to."
+                },
+                {
+                    "at": "save-groups.target",
+                    "label": "**Save**."
+                }
+            ],
+            "crop": {
+                "x": 0,
+                "y": 40,
+                "w": 1440,
+                "h": 200
+            }
+        },
+        {
+            "name": "sec-refused",
+            "from": "24_authorization_basics/public/captures/calls/024-send-refused-after.jpg",
+            "crop": {
+                "x": 716,
+                "y": 100,
+                "w": 724,
+                "h": 400
+            },
+            "size": "medium",
+            "alt": "A call refused with 403 : no group of the API user allows this API",
+            "boxes": [
+                {
+                    "at": "send-refused.status",
+                    "label": "`403` : no group of this API user allows the call."
+                },
+                {
+                    "at": "send-refused.message",
+                    "label": "The reason."
+                }
+            ]
+        },
+        {
+            "name": "sec-report",
+            "from": "27_security_report/public/captures/export/001-final-after.jpg",
+            "alt": "APIs Security Report and Actions : a score of 95 out of 100, and where the risks are",
+            "boxes": [
+                {
+                    "at": {
+                        "x": 1345,
+                        "y": 57,
+                        "w": 83,
+                        "h": 30
+                    },
+                    "label": "**Scan** the account again after a change."
+                },
+                {
+                    "at": "final.ring",
+                    "label": "The score, out of 100."
+                },
+                {
+                    "at": "final.cats",
+                    "label": "Where the risks are. Open one to see the finding and its fix."
+                }
+            ],
+            "crop": {
+                "x": 0,
+                "y": 30,
+                "w": 1440,
+                "h": 450
+            }
+        },
+        {
+            "name": "cloud-mode",
+            "from": "58_cloud_run/public/captures/cloud-home/005-environment-after.jpg",
+            "alt": "Launchpad in Cloud mode : the Local and Cloud switch, the sidebar and a project with its environment",
+            "boxes": [
+                {
+                    "at": "cloud.target",
+                    "label": "**Cloud** : Launchpad now works on your servers."
+                },
+                {
+                    "at": {
+                        "x": 0,
+                        "y": 40,
+                        "w": 256,
+                        "h": 360
+                    },
+                    "label": "Your projects, servers and operations."
+                },
+                {
+                    "at": "environment.env",
+                    "label": "An environment : one API Maker with its servers."
+                }
+            ]
+        },
+        {
+            "name": "cloud-add-server",
+            "from": "58_cloud_run/public/captures/add-server/012-fill-after.jpg",
+            "crop": "add.dialog",
+            "size": "medium",
+            "alt": "Add a server : paste the email of your provider, and the form fills itself in",
+            "boxes": [
+                {
+                    "at": "paste-open.target",
+                    "label": "Paste the email your provider sent."
+                },
+                {
+                    "at": {
+                        "x": 363,
+                        "y": 204,
+                        "w": 714,
+                        "h": 143
+                    },
+                    "label": "The name, address and user are filled in for you."
+                },
+                {
+                    "at": "test.target",
+                    "label": "**Test the connection**, then **Save**."
+                }
+            ]
+        },
+        {
+            "name": "cloud-layout",
+            "from": "58_cloud_run/public/captures/layouts/012-all-in-one-after.jpg",
+            "crop": "choose-layout.dialog",
+            "alt": "Choose a layout : All in one, App and data, Dedicated databases, Load balanced",
+            "boxes": [
+                {
+                    "at": "all-in-one.preset",
+                    "label": "**All in one** : one server runs everything. Start here."
+                },
+                {
+                    "at": {
+                        "x": 155,
+                        "y": 217,
+                        "w": 268,
+                        "h": 319
+                    },
+                    "label": "Bigger layouts, for later."
+                },
+                {
+                    "at": "apply.target",
+                    "label": "**Use this layout**."
+                }
+            ]
+        },
+        {
+            "name": "cloud-review",
+            "from": "58_cloud_run/public/captures/deploy/010-plan-after.jpg",
+            "crop": "review.dialog",
+            "size": "medium",
+            "alt": "Review and deploy : what will be installed on every server, then Deploy",
+            "boxes": [
+                {
+                    "at": {
+                        "x": 330,
+                        "y": 100,
+                        "w": 780,
+                        "h": 600
+                    },
+                    "label": "What will be installed, server by server."
+                },
+                {
+                    "at": "deploy.target",
+                    "label": "**Deploy**."
+                }
+            ]
+        },
+        {
+            "name": "cloud-deployed",
+            "from": "58_cloud_run/public/captures/deploy/014-deployed-after.jpg",
+            "crop": {
+                "x": 256,
+                "y": 230,
+                "w": 1184,
+                "h": 560
+            },
+            "alt": "The deployment, done : its stages and the output of every server",
+            "boxes": [
+                {
+                    "at": "deployed.head",
+                    "label": "Deployed : API Maker runs on your server."
+                }
+            ]
+        },
+        {
+            "name": "v3-check",
+            "from": "67_launchpad_v3_migration/public/captures/check/005-checks-after.jpg",
+            "alt": "V3 to V4 Migration : the checks of a server of API Maker v3",
+            "boxes": [
+                {
+                    "at": "open.target",
+                    "label": "**V3 to V4 Migration**, in Cloud mode."
+                },
+                {
+                    "at": "checks.checks",
+                    "label": "The checks : what runs on the server, and whether it can move."
+                },
+                {
+                    "at": "v3.v3",
+                    "label": "What API Maker v3 runs with today."
+                }
+            ]
+        },
+        {
+            "name": "ref-apis",
+            "from": "06_generated_apis_tour/public/captures/apis/010-gen-apis-after.jpg",
+            "crop": {
+                "x": 520,
+                "y": 40,
+                "w": 920,
+                "h": 400
+            },
+            "alt": "Instance API : the instance, the database, the table products and the list of its APIs",
+            "boxes": [
+                {
+                    "at": "products.count",
+                    "label": "How many APIs the table has."
+                },
+                {
+                    "at": {
+                        "x": 535,
+                        "y": 80,
+                        "w": 903,
+                        "h": 340
+                    },
+                    "label": "Each API of the table : its method and its URL. **Test** opens it in API Testing."
+                }
+            ]
+        },
+        {
+            "name": "ref-schema",
+            "from": "03_schemas/public/captures/mongo-schema/011-arrays-after.jpg",
+            "crop": "edit-schema.dialog",
+            "alt": "The schema of the table products in its editor",
+            "boxes": [
+                {
+                    "at": "arrays.images",
+                    "label": "One field : its type, its rules, its default value."
+                }
+            ]
+        },
+        {
+            "name": "ref-table-designer",
+            "from": "54_table_designer/public/captures/design/050-quick-after.jpg",
+            "crop": "design.dialog",
+            "alt": "The Table Designer : the name of the table, its columns, and common columns in one click",
+            "boxes": [
+                {
+                    "at": "design.strip",
+                    "label": "The name of the table, and a comment."
+                },
+                {
+                    "at": "design.presets",
+                    "label": "Common columns in one click : ids, dates."
+                },
+                {
+                    "at": "quick.grid",
+                    "label": "The columns : name, type, not null, unique, default value."
+                },
+                {
+                    "at": "create.target",
+                    "label": "**Create table**."
+                }
+            ]
+        },
+        {
+            "name": "ref-hook",
+            "from": "18_hooks/public/captures/db-hook/019-code-after.jpg",
+            "crop": "pre-hooks.dialog",
+            "alt": "A pre hook of the database sales, in its editor",
+            "boxes": [
+                {
+                    "at": "code.cap",
+                    "label": "The hook changes the request before the API runs : here, at most 50 rows."
+                }
+            ]
+        },
+        {
+            "name": "ref-event",
+            "from": "21_events/public/captures/event/046-save-listener-after.jpg",
+            "crop": {
+                "x": 0,
+                "y": 40,
+                "w": 1440,
+                "h": 200
+            },
+            "alt": "Events : the event orders/placed on the left, its listeners on the right",
+            "boxes": [
+                {
+                    "at": {
+                        "x": 5,
+                        "y": 80,
+                        "w": 713,
+                        "h": 120
+                    },
+                    "label": "The events, in folders."
+                },
+                {
+                    "at": {
+                        "x": 722,
+                        "y": 80,
+                        "w": 713,
+                        "h": 120
+                    },
+                    "label": "Its listeners : the code that runs when the event happens."
+                }
+            ]
+        },
+        {
+            "name": "ref-scheduler",
+            "from": "23_schedulers/public/captures/create/040-save-interval-2-after.jpg",
+            "crop": "add.dialog",
+            "alt": "A scheduler : its name and timeout, its intervals, and its next runs",
+            "boxes": [
+                {
+                    "at": "timeout.form",
+                    "label": "Its name, how long it may run, and whether it is on."
+                },
+                {
+                    "at": "save-interval-2.intervals",
+                    "label": "When it runs : every minute, or a cron."
+                },
+                {
+                    "at": "save-interval-2.upcoming",
+                    "label": "Its next runs, in its time zone."
+                }
+            ]
+        },
+        {
+            "name": "ref-test-cases",
+            "from": "37_test_cases/public/captures/write-and-run/017-failed-after.jpg",
+            "alt": "Test cases : the tests in the editor, the run, and a failed test with its reason",
+            "boxes": [
+                {
+                    "at": "tests.editor",
+                    "label": "Your tests."
+                },
+                {
+                    "at": "run.target",
+                    "label": "**Run**."
+                },
+                {
+                    "at": "failed.test",
+                    "label": "A test that failed, and why."
+                }
+            ]
+        },
+        {
+            "name": "ref-logs",
+            "from": "45_logging/public/captures/search/008-enter-after.jpg",
+            "alt": "Log Explorer : the search box, the filters on the left and the calls",
+            "boxes": [
+                {
+                    "at": "slash.search",
+                    "label": "Search : a table, a path, a status."
+                },
+                {
+                    "at": "enter.facets",
+                    "label": "Filters : method, status, API, user."
+                },
+                {
+                    "at": "enter.table",
+                    "label": "The calls. Open one to see everything about it."
+                }
+            ]
+        },
+        {
+            "name": "ref-git",
+            "from": "41_git_integration/public/captures/connect/016-carries-after.jpg",
+            "alt": "Git Integration : the branches, the changes of the account, and the commit",
+            "boxes": [
+                {
+                    "at": "main.branches",
+                    "label": "The branches. **main** is the one you work on."
+                },
+                {
+                    "at": "carries.files",
+                    "label": "What changed : schemas, APIs, code, settings."
+                },
+                {
+                    "at": "carries.commit",
+                    "label": "A message, then **Commit**."
+                }
+            ]
+        },
+        {
+            "name": "ref-cache",
+            "from": "29_automatic_caching/public/captures/turn-on/014-enable-after.jpg",
+            "crop": {
+                "x": 740,
+                "y": 110,
+                "w": 700,
+                "h": 700
+            },
+            "size": "medium",
+            "alt": "The settings of the table order_events with enableCaching set to true",
+            "boxes": [
+                {
+                    "at": "enable.settings",
+                    "label": "The settings of the table : `enableCaching: true`, then **Save**."
+                }
+            ]
+        },
+        {
+            "name": "ref-deploy",
+            "from": "47_deploy_api_maker/public/captures/deploy-page/002-open-after.jpg",
+            "crop": {
+                "x": 260,
+                "y": 220,
+                "w": 920,
+                "h": 400
+            },
+            "alt": "Upgrade/Downgrade Engine : the version that runs, and two ways to deploy another one",
+            "boxes": [
+                {
+                    "at": "open.version",
+                    "label": "The version that runs now."
+                },
+                {
+                    "at": "open.methods",
+                    "label": "Deploy another version : from npm, or a file you upload."
+                }
+            ]
+        },
+        {
+            "name": "ref-sandbox",
+            "from": "46_sandboxes_runtimes/public/captures/tour/012-python-after.jpg",
+            "alt": "Sandbox Settings : the languages, the settings of Python, and its packages",
+            "boxes": [
+                {
+                    "at": "python.languages",
+                    "label": "The languages."
+                },
+                {
+                    "at": "python.language",
+                    "label": "Its runtime and its version."
+                },
+                {
+                    "at": "python.packages",
+                    "label": "The packages your code may import."
+                }
+            ]
+        },
+        {
+            "name": "ref-ssr",
+            "from": "48_ssr_first_steps/public/captures/workspace/003-tour-after.jpg",
+            "alt": "The workspace of a website : its files, the editor and the live preview",
+            "boxes": [
+                {
+                    "at": "tour.files",
+                    "label": "The files of the website."
+                },
+                {
+                    "at": "tour.editor",
+                    "label": "The page, in TSX."
+                },
+                {
+                    "at": "tour.preview",
+                    "label": "The preview, live."
+                }
+            ]
+        },
+        {
+            "name": "ref-backup",
+            "from": "80_automatic_backup/public/captures/plan/021-preview-after.jpg",
+            "crop": "new.dialog",
+            "alt": "A backup plan : what, when, where, and its next five runs",
+            "boxes": [
+                {
+                    "at": "new.tabs",
+                    "label": "What to back up, when, where, and how safe."
+                },
+                {
+                    "at": "time.time",
+                    "label": "The time of the backup."
+                },
+                {
+                    "at": "preview.preview",
+                    "label": "Its next runs."
+                }
+            ]
+        },
+        {
+            "name": "ref-migration",
+            "from": "32_database_migration/public/captures/add/016-timeout-after.jpg",
+            "crop": {
+                "x": 50,
+                "y": 28,
+                "w": 1340,
+                "h": 420
+            },
+            "alt": "A new migration script : its name, label, order and timeout",
+            "boxes": [
+                {
+                    "at": "name.name",
+                    "label": "A name."
+                },
+                {
+                    "at": "label.label",
+                    "label": "What it does, in words."
+                },
+                {
+                    "at": "order.order",
+                    "label": "Scripts run in this order."
+                },
+                {
+                    "at": "timeout.timeout",
+                    "label": "How long it may run."
+                }
+            ]
+        },
+        {
+            "name": "ref-debug",
+            "from": "38_debugging/public/captures/debugger/028-step-over-after.jpg",
+            "alt": "The debugger : the line where the code stopped, and its variables",
+            "boxes": [
+                {
+                    "at": "step-over.line",
+                    "label": "The line where the code stopped."
+                },
+                {
+                    "at": "step-over.target",
+                    "label": "Step over, continue."
+                },
+                {
+                    "at": "step-over.variables",
+                    "label": "The variables at this moment."
+                }
+            ]
+        },
+        {
+            "name": "ref-index-maker",
+            "from": "30_index_maker/public/captures/suggestion/013-suggestions-after.jpg",
+            "alt": "Index Maker : the indexes it suggests, from the queries it saw",
+            "boxes": [
+                {
+                    "at": "suggestions.strip",
+                    "label": "What it saw : the queries of a period."
+                },
+                {
+                    "at": {
+                        "x": 65,
+                        "y": 241,
+                        "w": 1310,
+                        "h": 495
+                    },
+                    "label": "The indexes it suggests. Create one in a click."
+                }
+            ]
+        },
+        {
+            "name": "ref-i18n",
+            "from": "34_i18n/public/captures/dictionary/013-dictionary-after.jpg",
+            "crop": "add-new.dialog",
+            "alt": "i18N Management : a French dictionary of messages",
+            "boxes": [
+                {
+                    "at": "name.target",
+                    "label": "The language : `fr`."
+                },
+                {
+                    "at": "add-new.editor",
+                    "label": "Its messages, by key."
+                }
+            ]
+        },
+        {
+            "name": "ref-import",
+            "from": "79_import_export/public/captures/import/014-compared-after.jpg",
+            "crop": "import-open.dialog",
+            "alt": "Import into Database : the file compared with the database, table by table",
+            "boxes": [
+                {
+                    "at": "compared.compare",
+                    "label": "Each table of the file, compared with the database."
+                },
+                {
+                    "at": "compared.summary",
+                    "label": "What will change."
+                }
+            ]
+        }
+    ]
+}

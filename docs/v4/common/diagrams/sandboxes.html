@@ -1,0 +1,44 @@
+<div class="am-diagram">
+<svg viewBox="0 0 760 236" role="img" aria-label="One API Maker process per server hands the code of each account to the sandboxes of that account : Docker containers, more of them while they are busy, up to the sandbox count. Code marked runOnNativeProcess runs on the machine instead, beside API Maker. The containers run without privileges but without a memory limit : they guard against faulty code more than against hostile code.">
+<title>Where code runs : sandboxes per account, and the native process</title>
+<defs>
+    <marker id="sb-arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0.5 L8 4 L0 7.5 Z" class="am-d__arrow am-d__arrow--req"/></marker>
+    <marker id="sb-arr-your" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0.5 L8 4 L0 7.5 Z" class="am-d__arrow am-d__arrow--your"/></marker>
+</defs>
+
+<rect x="14" y="30" width="150" height="120" rx="10" class="am-d__node am-d__node--am"/>
+<text x="26" y="52" class="am-d__t">API Maker</text>
+<text x="26" y="70" class="am-d__x">one process per server,</text>
+<text x="26" y="84" class="am-d__x">every core ; settings and</text>
+<text x="26" y="98" class="am-d__x">schemas run here</text>
+<text x="26" y="124" class="am-d__x">a run past its time is</text>
+<text x="26" y="138" class="am-d__x">cut short, an error ends it</text>
+
+<text x="196" y="24" class="am-d__tag am-d__c--blue">sandboxes : Docker containers of each account</text>
+<rect x="196" y="30" width="250" height="56" rx="10" class="am-d__node am-d__node--your am-d__fill--your"/>
+<text x="208" y="50" class="am-d__t">account shop · TypeScript</text>
+<text x="208" y="68" class="am-d__x">1 sandbox, more while busy, up to the count</text>
+<rect x="196" y="94" width="250" height="56" rx="10" class="am-d__node am-d__node--your"/>
+<text x="208" y="114" class="am-d__t">account shop · a separate sandbox</text>
+<text x="208" y="132" class="am-d__x">its own packages and Dockerfile</text>
+<rect x="196" y="158" width="250" height="40" rx="10" class="am-d__node am-d__node--your"/>
+<text x="208" y="182" class="am-d__t">account crm · TypeScript</text>
+
+<rect x="476" y="30" width="270" height="56" rx="10" class="am-d__node am-d__node--raised"/>
+<text x="488" y="50" class="am-d__t">native process · runOnNativeProcess</text>
+<text x="488" y="68" class="am-d__x">on the machine, beside API Maker : not isolated</text>
+
+<rect x="476" y="100" width="270" height="98" rx="10" class="am-d__node am-d__fill--amber"/>
+<text x="488" y="120" class="am-d__t am-d__c--amber">The trust model</text>
+<text x="488" y="140" class="am-d__x">Containers run unprivileged, with no memory</text>
+<text x="488" y="154" class="am-d__x">limit : a guard against faulty code more</text>
+<text x="488" y="168" class="am-d__x">than hostile code. Separate clients :</text>
+<text x="488" y="182" class="am-d__x">separate servers.</text>
+
+<path d="M164 58 H194" class="am-d__wire am-d__wire--your am-d__flow" marker-end="url(#sb-arr-your)"/>
+<path d="M164 122 H194" class="am-d__wire am-d__wire--your am-d__flow" marker-end="url(#sb-arr-your)"/>
+<path d="M164 140 C 180 170, 180 178, 194 178" class="am-d__wire am-d__wire--your am-d__flow" marker-end="url(#sb-arr-your)"/>
+<path d="M90 30 V7 H611 V28" class="am-d__wire am-d__wire--req am-d__flow" marker-end="url(#sb-arr)"/>
+<text x="380" y="222" text-anchor="middle" class="am-d__x">Like the sandboxes, the native runner answers what the code asks of g.sys itself, and hands only the answer back.</text>
+</svg>
+</div>

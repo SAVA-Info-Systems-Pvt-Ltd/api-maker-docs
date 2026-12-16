@@ -1,0 +1,47 @@
+<div class="am-diagram">
+<svg viewBox="0 0 760 186" role="img" aria-label="A change goes live through Git : it is committed to a branch and reviewed in a pull request, then pulled on the environment from the Git panel or a deployment hook. The pull replaces the items of the account in one MongoDB transaction, so a pull which fails changes nothing. The migration scripts not yet run on this environment run after it, in order, and the change is live.">
+<title>From a branch to live : pull request, pull, one transaction, migration scripts</title>
+<defs>
+    <marker id="gp-arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0.5 L8 4 L0 7.5 Z" class="am-d__arrow am-d__arrow--req"/></marker>
+    <marker id="gp-arr-bad" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0.5 L8 4 L0 7.5 Z" class="am-d__arrow am-d__arrow--bad"/></marker>
+</defs>
+
+<rect x="14" y="24" width="132" height="86" rx="10" class="am-d__node am-d__node--raised"/>
+<text x="26" y="46" class="am-d__tag am-d__c--blue">1 · branch</text>
+<text x="26" y="66" class="am-d__t">Commit and push</text>
+<text x="26" y="84" class="am-d__x">from the panel, or</text>
+<text x="26" y="98" class="am-d__x">from your editor</text>
+
+<rect x="166" y="24" width="132" height="86" rx="10" class="am-d__node am-d__node--raised"/>
+<text x="178" y="46" class="am-d__tag am-d__c--blue">2 · review</text>
+<text x="178" y="66" class="am-d__t">Pull request</text>
+<text x="178" y="84" class="am-d__x">on your Git host ;</text>
+<text x="178" y="98" class="am-d__x">secrets are not in it</text>
+
+<rect x="318" y="24" width="132" height="86" rx="10" class="am-d__node am-d__node--am"/>
+<text x="330" y="46" class="am-d__tag am-d__c--blue">3 · pull</text>
+<text x="330" y="66" class="am-d__t">On the environment</text>
+<text x="330" y="84" class="am-d__x">the Pull button, or a</text>
+<text x="330" y="98" class="am-d__x">deployment hook of CI</text>
+
+<rect x="470" y="24" width="132" height="86" rx="10" class="am-d__node am-d__node--your am-d__fill--your"/>
+<text x="482" y="46" class="am-d__tag am-d__c--purple">4 · all or none</text>
+<text x="482" y="66" class="am-d__t">One transaction</text>
+<text x="482" y="84" class="am-d__x">every item of the</text>
+<text x="482" y="98" class="am-d__x">branch replaces its own</text>
+
+<rect x="622" y="24" width="124" height="86" rx="10" class="am-d__node am-d__node--ok am-d__fill--ok"/>
+<text x="634" y="46" class="am-d__tag am-d__c--green">5 · migrations</text>
+<text x="634" y="66" class="am-d__t">Then live</text>
+<text x="634" y="84" class="am-d__x">the scripts not run</text>
+<text x="634" y="98" class="am-d__x">here yet, in order</text>
+
+<path d="M146 67 H164" class="am-d__wire am-d__wire--req am-d__flow" marker-end="url(#gp-arr)"/>
+<path d="M298 67 H316" class="am-d__wire am-d__wire--req am-d__flow" marker-end="url(#gp-arr)"/>
+<path d="M450 67 H468" class="am-d__wire am-d__wire--req am-d__flow" marker-end="url(#gp-arr)"/>
+<path d="M602 67 H620" class="am-d__wire am-d__wire--req am-d__flow" marker-end="url(#gp-arr)"/>
+<path d="M536 110 V132" class="am-d__wire am-d__wire--bad" marker-end="url(#gp-arr-bad)"/>
+<text x="536" y="150" text-anchor="middle" class="am-d__s am-d__c--red">a stage with errors : rolled back, nothing changes</text>
+<text x="380" y="174" text-anchor="middle" class="am-d__x">DEV, QA, UAT and PROD each pull the same branch, with their own secrets and data.</text>
+</svg>
+</div>

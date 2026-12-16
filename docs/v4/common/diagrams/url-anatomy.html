@@ -1,0 +1,65 @@
+<div class="am-diagram">
+<svg viewBox="0 0 760 150" role="img" aria-label="Anatomy of a database API URL : /api, then the family schema or gen, then the user path of the account, the instance, the database, the table, and the operation with its parameters.">
+<title>Anatomy of a database API URL : /api/schema/admin/mysql8/inventory/customers/get-by-id/42</title>
+<defs>
+    <marker id="ua-arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0.5 L8 4 L0 7.5 Z" class="am-d__arrow"/></marker>
+</defs>
+
+<!-- the url, one segment per box -->
+<g class="am-d__code" font-size="12">
+    <rect x="14" y="30" width="52" height="34" rx="7" class="am-d__node"/>
+    <text x="40" y="52" text-anchor="middle" class="am-d__code" font-size="12">/api</text>
+
+    <rect x="72" y="30" width="80" height="34" rx="7" class="am-d__node am-d__node--ok am-d__fill--ok"/>
+    <text x="112" y="52" text-anchor="middle" class="am-d__code am-d__c--green" font-size="12" font-weight="700">/schema</text>
+
+    <rect x="158" y="30" width="72" height="34" rx="7" class="am-d__node am-d__node--your am-d__fill--your"/>
+    <text x="194" y="52" text-anchor="middle" class="am-d__code am-d__c--purple" font-size="12" font-weight="700">/admin</text>
+
+    <rect x="236" y="30" width="82" height="34" rx="7" class="am-d__node am-d__node--req am-d__fill--req"/>
+    <text x="277" y="52" text-anchor="middle" class="am-d__code am-d__c--blue" font-size="12" font-weight="700">/mysql8</text>
+
+    <rect x="324" y="30" width="96" height="34" rx="7" class="am-d__node am-d__node--req am-d__fill--req"/>
+    <text x="372" y="52" text-anchor="middle" class="am-d__code am-d__c--blue" font-size="12" font-weight="700">/inventory</text>
+
+    <rect x="426" y="30" width="104" height="34" rx="7" class="am-d__node am-d__node--req am-d__fill--req"/>
+    <text x="478" y="52" text-anchor="middle" class="am-d__code am-d__c--blue" font-size="12" font-weight="700">/customers</text>
+
+    <rect x="536" y="30" width="210" height="34" rx="7" class="am-d__node am-d__fill--amber"/>
+    <text x="641" y="52" text-anchor="middle" class="am-d__code am-d__c--amber" font-size="12" font-weight="700">/get-by-id/42</text>
+</g>
+
+<!-- labels -->
+<g>
+    <path d="M40 66 V82" class="am-d__wire am-d__wire--faint"/>
+    <text x="40" y="98" text-anchor="middle" class="am-d__s">prefix</text>
+    <text x="40" y="111" text-anchor="middle" class="am-d__x">always</text>
+
+    <path d="M112 66 V82" class="am-d__wire am-d__wire--faint"/>
+    <text x="112" y="98" text-anchor="middle" class="am-d__s">family</text>
+    <text x="112" y="111" text-anchor="middle" class="am-d__x">schema or gen</text>
+
+    <path d="M194 66 V82" class="am-d__wire am-d__wire--faint"/>
+    <text x="194" y="98" text-anchor="middle" class="am-d__s">user path</text>
+    <text x="194" y="111" text-anchor="middle" class="am-d__x">of the account</text>
+    <text x="194" y="123" text-anchor="middle" class="am-d__x">(admin, dev1…)</text>
+
+    <path d="M277 66 V82" class="am-d__wire am-d__wire--faint"/>
+    <text x="277" y="98" text-anchor="middle" class="am-d__s">instance</text>
+    <text x="277" y="111" text-anchor="middle" class="am-d__x">a database server</text>
+    <text x="277" y="123" text-anchor="middle" class="am-d__x">crm::acme for a tenant</text>
+
+    <path d="M372 66 V82" class="am-d__wire am-d__wire--faint"/>
+    <text x="372" y="98" text-anchor="middle" class="am-d__s">database</text>
+
+    <path d="M478 66 V82" class="am-d__wire am-d__wire--faint"/>
+    <text x="478" y="98" text-anchor="middle" class="am-d__s">table / collection</text>
+
+    <path d="M641 66 V82" class="am-d__wire am-d__wire--faint"/>
+    <text x="641" y="98" text-anchor="middle" class="am-d__s">operation and its params</text>
+    <text x="641" y="111" text-anchor="middle" class="am-d__x">nothing = get all · get-by-id/:id/:primaryKey</text>
+    <text x="641" y="123" text-anchor="middle" class="am-d__x">query · count · distinct/:field · save-single-or-multiple …</text>
+</g>
+<text x="14" y="144" class="am-d__x">Query params follow the URL : ?find={…}&amp;select=…&amp;limit=10&amp;deep=[…]</text>
+</svg>
+</div>

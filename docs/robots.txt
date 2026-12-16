@@ -1,0 +1,12 @@
+User-agent: *
+Disallow:
+
+# Googlebot reads every page, but not the files written for language models : llms.txt and the files under /ai/ list
+# the Markdown twin of each page, and Google counted each twin it found as a page it does not index (Search Console,
+# 10 Dec 2026). The twins answer with noindex (Caddyfile of docs.apimaker.dev).
+User-agent: Googlebot
+Disallow: /llms
+Disallow: /ai/
+
+Sitemap: https://docs.apimaker.dev/sitemap.xml
+Sitemap: https://docs.apimaker.dev/v1/sitemap.xml

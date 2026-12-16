@@ -1,0 +1,93 @@
+---
+title: "api-maker-client: supabase-js with Your Own Engine"
+description: "The client of API Maker in JavaScript is supabase-js with API Maker as the engine: install, options, API_MAKER=off, browsers, shadow mode, every registry."
+keywords: api-maker-client, npm, pnpm, yarn, bun, PyPI, Go modules, crates.io, NuGet, Maven Central, Packagist, supabase-js, createClient, client, api maker, supabase alternative
+---
+
+# The client package
+
+The client of API Maker has one name in every language : `{{ am.client_name }}`. In JavaScript, `{{ am.client_js }}` is supabase-js, with API Maker as its engine. It exports what supabase-js exports ; `createClient` takes the same arguments and gives the same client.
+
+!!! abstract "In short"
+    - In Node.js, the first `createClient` of a local URL attaches the engine of `./api_maker`, starting it when it does not run.
+    - In a browser, a worker or an edge runtime, it is supabase-js against the URL it is given.
+    - `API_MAKER=off` makes it plain supabase-js : back to Supabase in one variable.
+    - Every language installs `{{ am.client_name }}` from its own registry : npm, PyPI, Go modules, crates.io, NuGet, Maven Central, Packagist.
+
+```ts
+import { createClient } from '{{ am.client_js }}'
+import type { Database } from './database.types'
+
+const supabase = createClient<Database>(process.env.SUPABASE_URL!, process.env.SUPABASE_ANON_KEY!)
+const { data, error } = await supabase.from('tasks').select('id, title, project:projects(name)').eq('status', 'todo')
+```
+
+`createClient<Database>(…)` keeps its types, as with supabase-js.
+
+## Install
+
+The JavaScript client comes from the npm registry. Any package manager of Node.js installs it :
+
+```sh
+npm install {{ am.client_js }}
+pnpm add {{ am.client_js }}
+yarn add {{ am.client_js }}
+bun add {{ am.client_js }}
+```
+
+The client brings two packages with it, also from npm :
+
+| Package | What it is |
+|---|---|
+| `@supabase/supabase-js` | The client itself : `{{ am.client_js }}` gives supabase-js. |
+| `{{ am.client_engine }}` | The engine of the machine and `npx api-maker`. An optional dependency : npm installs the build of your platform, and skips it where it cannot run (a browser bundle, an edge runtime). |
+
+## Where the clients come from { #packages }
+
+The client is `{{ am.client_name }}` in every language, from the registry of that language. JavaScript gets a whole client ; the other languages keep their Supabase SDK and add a small adapter, which attaches the engine and gives its address : see [From other languages](languages.md).
+
+| Language | Registry | Package | Install |
+|---|---|---|---|
+| JavaScript, TypeScript | [npm](https://www.npmjs.com) (npm, pnpm, yarn, bun) | `{{ am.client_js }}` | `npm install {{ am.client_js }}` |
+| Python | [PyPI](https://pypi.org) (pip, uv, poetry) | `{{ am.client_python }}` | `pip install {{ am.client_python }}` |
+| Go | [Go modules](https://pkg.go.dev) | `{{ am.client_go }}` | `go get {{ am.client_go }}` |
+| Rust | [crates.io](https://crates.io) (cargo) | `{{ am.client_rust }}` | `cargo add {{ am.client_rust }}` |
+| C#, .NET | [NuGet](https://www.nuget.org) | `{{ am.client_dotnet }}` | `dotnet add package {{ am.client_dotnet }}` |
+| Kotlin, Java | [Maven Central](https://central.sonatype.com) (Gradle, Maven) | `{{ am.client_maven_group }}:{{ am.client_maven_artifact }}` | `implementation("{{ am.client_maven_group }}:{{ am.client_maven_artifact }}:{{ am.client_version }}")` |
+| PHP | [Packagist](https://packagist.org) (Composer) | `{{ am.client_php }}` | `composer require {{ am.client_php }}` |
+
+What an app writes does not name the package : `from api_maker_client import create_client` in Python, `api_maker_client::` in Rust, `using ApiMaker;` in C#, `dev.apimaker` in Kotlin and Java, `\ApiMaker\Engine` in PHP, `apimaker` in Go.
+
+## Options
+
+The third argument may hold an `apiMaker` block, only when the defaults do not fit :
+
+```ts
+createClient(url, key, { apiMaker: { engine: 'auto', project: './api_maker' } })
+```
+
+| `engine` | What the client does |
+|---|---|
+| `auto` (default) | A URL of this machine (`127.0.0.1`, `localhost`) : the engine of the folder is attached, started when it does not run. Another URL : that server. |
+| `local` | Always the engine of the folder. |
+| `remote` | The URL only : nothing is started. |
+| `off` | Plain supabase-js. |
+
+`project` names the api_maker folder (default `./api_maker`, or `API_MAKER_PROJECT`).
+
+## The engine of the machine
+
+Every client runs the API Maker engine of the machine : one program, whatever the language of the app.
+
+- **JavaScript** : `{{ am.client_js }}` depends on the engine package, `{{ am.client_engine }}` from npm. npm installs the build of your platform with the client, and the client gives `npx api-maker` : [the command line](cli.md).
+- **The other languages** : the adapter runs the program `AM_ENGINE_PATH` names, else `api_maker_be` on the `PATH`, else `npx api-maker`. Install the engine package once next to the app : `npm install {{ am.client_engine }}`. Without any of them, the client says so, and names the package to install.
+
+`AM_ENGINE_PATH` names another engine program, in every language : a build of your own, or the program of a server.
+
+## Shadow mode { #shadow-mode }
+
+While the app still runs on Supabase, `API_MAKER_SHADOW=1` (or `apiMaker: { shadow: true }`) tries each read on the engine too. Supabase answers the app, as before. The same read goes to the engine, and each difference (the statuses, or the first value which differs, as a path like `$[0].title`) is sent to the engine's local address and kept in `api_maker/.run/shadow.log`. Writes are never sent twice. The page **Shadow mode** of the panel lists the differences : when it stays empty while the app is used, the reads are the same.
+
+## Browsers, workers, serverless
+
+The `browser` and `worker` builds hold no Node.js code : the client is supabase-js against the URL it is given, an API Maker server or Supabase. On a serverless host, where nothing can run beside the app, point `SUPABASE_URL` at an API Maker server.

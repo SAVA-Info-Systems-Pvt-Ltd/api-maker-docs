@@ -1,0 +1,10 @@
+# The Python packages of `mkdocs build` and `mkdocs serve` (the versions the site is built with).
+# python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+mkdocs==1.6.1
+mkdocs-material==9.7.7
+mkdocs-material-extensions==1.3.1
+mkdocs-markdownextradata-plugin==0.2.6
+pymdown-extensions==12.2
+Markdown==3.11
+Pygments==2.21.0
+PyYAML==6.0.3

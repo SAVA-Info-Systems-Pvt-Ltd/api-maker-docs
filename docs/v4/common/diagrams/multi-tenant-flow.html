@@ -1,0 +1,52 @@
+<div class="am-diagram">
+<svg viewBox="0 0 760 214" role="img" aria-label="A request names its tenant, crm::acme in the path or the header x-am-tenant-username. On the first request of the tenant, API Maker reads its row in the tenants table, opens a connection pool for it, and the request runs on the database of the tenant. The next requests reuse the pool. A request without a tenant runs on the structure database of the instance.">
+<title>Multi-tenant : one instance, one database per tenant, a pool per tenant</title>
+<defs>
+    <marker id="mt-arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0.5 L8 4 L0 7.5 Z" class="am-d__arrow am-d__arrow--req"/></marker>
+    <marker id="mt-arr-your" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0.5 L8 4 L0 7.5 Z" class="am-d__arrow am-d__arrow--your"/></marker>
+    <marker id="mt-arr-ok" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0.5 L8 4 L0 7.5 Z" class="am-d__arrow am-d__arrow--ok"/></marker>
+</defs>
+
+<text x="14" y="22" class="am-d__tag am-d__c--blue">1 · name the tenant</text>
+<rect x="14" y="32" width="196" height="84" rx="10" class="am-d__node am-d__node--raised"/>
+<text x="26" y="52" class="am-d__code">GET /api/schema/admin/</text>
+<text x="26" y="68" class="am-d__code am-d__c--purple">  crm::acme/crm/customers</text>
+<text x="26" y="88" class="am-d__x">or the header</text>
+<text x="26" y="104" class="am-d__code am-d__c--purple">x-am-tenant-username: acme</text>
+
+<text x="244" y="22" class="am-d__tag am-d__c--blue">2 · instance crm, one set of APIs</text>
+<rect x="244" y="32" width="212" height="84" rx="10" class="am-d__node am-d__node--am"/>
+<text x="256" y="52" class="am-d__t">API Maker</text>
+<text x="256" y="70" class="am-d__x">the same APIs, schemas, hooks and</text>
+<text x="256" y="84" class="am-d__x">groups serve every tenant ; caches</text>
+<text x="256" y="98" class="am-d__x">and tokens are kept per tenant</text>
+
+<rect x="244" y="138" width="212" height="58" rx="10" class="am-d__node am-d__node--your am-d__fill--your"/>
+<text x="256" y="158" class="am-d__t">tenants table · first request only</text>
+<text x="256" y="176" class="am-d__code">acme → …/crm_acme</text>
+<text x="256" y="190" class="am-d__code">globex → …/crm_globex</text>
+
+<text x="490" y="22" class="am-d__tag am-d__c--blue">3 · a pool per tenant</text>
+<rect x="490" y="32" width="126" height="48" rx="10" class="am-d__node am-d__node--ok am-d__fill--ok"/>
+<text x="502" y="52" class="am-d__t">pool of acme</text>
+<text x="502" y="68" class="am-d__x">kept, reused</text>
+<rect x="490" y="92" width="126" height="40" rx="10" class="am-d__node"/>
+<text x="502" y="116" class="am-d__x">pool of globex</text>
+
+<rect x="640" y="32" width="106" height="48" rx="10" class="am-d__node am-d__node--ok"/>
+<text x="652" y="52" class="am-d__t">crm_acme</text>
+<text x="652" y="68" class="am-d__x">acme's data only</text>
+<rect x="640" y="92" width="106" height="40" rx="10" class="am-d__node"/>
+<text x="652" y="116" class="am-d__x">crm_globex</text>
+<rect x="640" y="146" width="106" height="50" rx="10" class="am-d__node"/>
+<text x="652" y="166" class="am-d__x">crm : structure</text>
+<text x="652" y="180" class="am-d__x">no tenant named</text>
+
+<path d="M210 74 H242" class="am-d__wire am-d__wire--req am-d__flow" marker-end="url(#mt-arr)"/>
+<path d="M350 116 V136" class="am-d__wire am-d__wire--your am-d__flow" marker-end="url(#mt-arr-your)"/>
+<path d="M456 56 H488" class="am-d__wire am-d__wire--ok am-d__flow" marker-end="url(#mt-arr-ok)"/>
+<path d="M616 56 H638" class="am-d__wire am-d__wire--ok am-d__flow" marker-end="url(#mt-arr-ok)"/>
+<path d="M616 112 H638" class="am-d__wire am-d__wire--faint"/>
+<path d="M456 108 C 466 160, 486 171, 520 171 H 638" class="am-d__wire am-d__wire--faint"/>
+</svg>
+</div>

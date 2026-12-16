@@ -1,0 +1,83 @@
+<div class="am-diagram">
+<svg viewBox="0 0 760 360" role="img" aria-label="A call of an API : the guard of the installation counts its address before its body is read ; once its caller is known (the API user, the end user, the tenant), the rules of the account block or allow it, its plan is found (a rule, a column of the user, a group, the default plan), and every limit of its plan, of its rules and of the settings of its API is counted in the memory of the server, with no wait ; the servers add their counts together in the Redis of the installation several times a second. The call passes with RateLimit headers, or is refused with 429 and Retry-After. The plans and the rules are rows of tables of your own database : your apps write them, and every server reads them again at once.">
+<title>Rate limits : how one call is counted</title>
+<defs>
+    <marker id="rl-arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0.5 L8 4 L0 7.5 Z" class="am-d__arrow am-d__arrow--req"/></marker>
+    <marker id="rl-arr-ok" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0.5 L8 4 L0 7.5 Z" class="am-d__arrow am-d__arrow--ok"/></marker>
+    <marker id="rl-arr-your" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0.5 L8 4 L0 7.5 Z" class="am-d__arrow am-d__arrow--your"/></marker>
+</defs>
+
+<text x="14" y="20" class="am-d__tag am-d__c--blue">one call of an API</text>
+
+<rect x="14" y="28" width="112" height="84" rx="10" class="am-d__node am-d__node--raised"/>
+<text x="26" y="50" class="am-d__t">The caller</text>
+<text x="26" y="68" class="am-d__x">through Cloudflare,</text>
+<text x="26" y="82" class="am-d__x">a proxy, or straight :</text>
+<text x="26" y="96" class="am-d__x">its real address</text>
+<circle cx="114" cy="42" r="4" class="am-d__dot am-d__pulse"/>
+
+<rect x="146" y="28" width="118" height="84" rx="10" class="am-d__node am-d__node--am"/>
+<text x="158" y="50" class="am-d__t">The guard</text>
+<text x="158" y="68" class="am-d__x">every address, before</text>
+<text x="158" y="82" class="am-d__x">its body is read ;</text>
+<text x="158" y="96" class="am-d__x">Cloudflare only ?</text>
+
+<rect x="284" y="28" width="128" height="84" rx="10" class="am-d__node am-d__node--raised am-d__fill--req"/>
+<text x="296" y="50" class="am-d__t">Who calls</text>
+<text x="296" y="68" class="am-d__x">API user, end user,</text>
+<text x="296" y="82" class="am-d__x">tenant, groups :</text>
+<text x="296" y="96" class="am-d__x">after the access</text>
+
+<rect x="432" y="28" width="140" height="84" rx="10" class="am-d__node am-d__node--raised am-d__fill--amber"/>
+<text x="444" y="50" class="am-d__t am-d__c--amber">Rules and plan</text>
+<text x="444" y="68" class="am-d__x">block, allow ; the plan</text>
+<text x="444" y="82" class="am-d__x">of a rule, a column,</text>
+<text x="444" y="96" class="am-d__x">a group, the default</text>
+
+<rect x="592" y="28" width="154" height="84" rx="10" class="am-d__node am-d__node--am"/>
+<text x="604" y="50" class="am-d__t">Counted in memory</text>
+<text x="604" y="68" class="am-d__x">every limit of the call :</text>
+<text x="604" y="82" class="am-d__x">all pass and count, or none</text>
+<text x="604" y="96" class="am-d__x">shared with every server</text>
+
+<path d="M126 70 H142" class="am-d__wire am-d__wire--req am-d__flow" marker-end="url(#rl-arr)"/>
+<path d="M264 70 H280" class="am-d__wire am-d__wire--req am-d__flow" marker-end="url(#rl-arr)"/>
+<path d="M412 70 H428" class="am-d__wire am-d__wire--req am-d__flow" marker-end="url(#rl-arr)"/>
+<path d="M572 70 H588" class="am-d__wire am-d__wire--req am-d__flow" marker-end="url(#rl-arr)"/>
+
+<rect x="592" y="132" width="154" height="44" rx="10" class="am-d__node am-d__node--ok am-d__fill--ok"/>
+<text x="604" y="151" class="am-d__t">200 · it passes</text>
+<text x="604" y="167" class="am-d__x">RateLimit-Remaining …</text>
+
+<rect x="592" y="186" width="154" height="44" rx="10" class="am-d__node am-d__node--raised am-d__fill--amber"/>
+<text x="604" y="205" class="am-d__t am-d__c--amber">429 · one too many</text>
+<text x="604" y="221" class="am-d__x">Retry-After, the rule</text>
+
+<path d="M669 112 V128" class="am-d__wire am-d__wire--ok am-d__flow" marker-end="url(#rl-arr-ok)"/>
+<path d="M592 100 H582 V208 H588" class="am-d__wire am-d__wire--req am-d__flow am-d__flow--slow" marker-end="url(#rl-arr)"/>
+
+<text x="14" y="252" class="am-d__tag am-d__c--purple">your database : the plans and the rules are rows</text>
+
+<rect x="14" y="260" width="196" height="84" rx="10" class="am-d__node am-d__node--your am-d__fill--your"/>
+<text x="26" y="282" class="am-d__t">rate_limit_plans</text>
+<text x="26" y="300" class="am-d__x">free : 100 calls a day ;</text>
+<text x="26" y="314" class="am-d__x">pro : 10 000 ; exports :</text>
+<text x="26" y="328" class="am-d__x">5 an hour…</text>
+
+<rect x="230" y="260" width="196" height="84" rx="10" class="am-d__node am-d__node--your am-d__fill--your"/>
+<text x="242" y="282" class="am-d__t">rate_limit_rules</text>
+<text x="242" y="300" class="am-d__x">tenant acme : pro ;</text>
+<text x="242" y="314" class="am-d__x">203.0.113.0/24 : blocked</text>
+<text x="242" y="328" class="am-d__x">until 18:00…</text>
+
+<rect x="446" y="260" width="300" height="84" rx="10" class="am-d__node am-d__node--raised"/>
+<text x="458" y="282" class="am-d__t">Every server, at once</text>
+<text x="458" y="300" class="am-d__x">read and kept in memory : no read per call ;</text>
+<text x="458" y="314" class="am-d__x">a row written through API Maker is told to</text>
+<text x="458" y="328" class="am-d__x">every server ; SQL of your own, at the next read</text>
+
+<path d="M210 302 H226" class="am-d__wire am-d__wire--your"/>
+<path d="M426 302 H442" class="am-d__wire am-d__wire--your am-d__flow" marker-end="url(#rl-arr-your)"/>
+<path d="M502 260 V120" class="am-d__wire am-d__wire--your am-d__flow am-d__flow--slow" marker-end="url(#rl-arr-your)"/>
+</svg>
+</div>

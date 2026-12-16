@@ -1,0 +1,25 @@
+name: Idea or missing page
+description: A question the docs do not answer, a clearer explanation, a new example or guide.
+title: "[Idea] "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is missing
+      description: What could you not find, not understand or not do with the docs of today?
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What you propose
+    validations:
+      required: true
+  - type: checkboxes
+    id: pr
+    attributes:
+      label: Pull request
+      options:
+        - label: I want to make the change myself, after a maintainer agrees to it.
+          required: false

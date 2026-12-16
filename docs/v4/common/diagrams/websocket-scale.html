@@ -1,0 +1,51 @@
+<div class="am-diagram">
+<svg viewBox="0 0 760 392" role="img" aria-label="How API Maker serves N WebSocket users : the clients keep a WebSocket open to a load balancer, which passes each one to an API Maker server ; every server holds the clients which reached it, about 8 to 9 KB each ; all the servers share one Redis, which keeps a key and a channel per subscription and carries every notification to the server which holds the client, and one MongoDB. More users : more servers.">
+<title>N WebSocket users : a load balancer, API Maker servers which each hold their clients, one Redis they share</title>
+<defs>
+    <marker id="wsn-arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0.5 L8 4 L0 7.5 Z" class="am-d__arrow am-d__arrow--req"/></marker>
+    <marker id="wsn-arr-ok" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0.5 L8 4 L0 7.5 Z" class="am-d__arrow am-d__arrow--ok"/></marker>
+    <marker id="wsn-arr-your" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0.5 L8 4 L0 7.5 Z" class="am-d__arrow am-d__arrow--your"/></marker>
+</defs>
+
+<!-- the users -->
+<rect x="150" y="10" width="458" height="44" rx="9" class="am-d__node am-d__node--req"/><text x="379" y="28" text-anchor="middle" class="am-d__t">N users : browsers, mobile apps, devices</text><text x="379" y="41" text-anchor="middle" class="am-d__x">each keeps one WebSocket open : wss://ws.example.com/?x-am-authorization=…&x-am-user-authorization=…</text>
+<path d="M379 54 V78" class="am-d__wire am-d__wire--req am-d__flow" marker-end="url(#wsn-arr)"/>
+
+<!-- the load balancer -->
+<rect x="150" y="78" width="458" height="44" rx="9" class="am-d__node "/><text x="379" y="96" text-anchor="middle" class="am-d__t">Load balancer : Caddy, HAProxy, or the one of your cloud</text><text x="379" y="109" text-anchor="middle" class="am-d__x">ends TLS, hands each WebSocket to one server. No sticky session : a WebSocket stays where it connected</text>
+
+<!-- the servers -->
+<rect x="140" y="136" width="478" height="100" rx="12" class="am-d__node am-d__node--am"/>
+<rect x="150" y="150" width="142" height="74" rx="9" class="am-d__node am-d__node--raised"/><text x="221" y="168" text-anchor="middle" class="am-d__t">API Maker server 1</text><text x="221" y="181" text-anchor="middle" class="am-d__x">holds the clients which</text><text x="221" y="194" text-anchor="middle" class="am-d__x">reached it : a socket,</text><text x="221" y="207" text-anchor="middle" class="am-d__x am-d__c--blue">about 8 to 9 KB each</text>
+<path d="M221 122 V150" class="am-d__wire am-d__wire--req am-d__flow" marker-end="url(#wsn-arr)"/>
+<path d="M221 224 V262" class="am-d__wire am-d__wire--ok am-d__flow am-d__flow--back" marker-start="url(#wsn-arr-ok)"/>
+<rect x="308" y="150" width="142" height="74" rx="9" class="am-d__node am-d__node--raised"/><text x="379" y="168" text-anchor="middle" class="am-d__t">API Maker server 2</text><text x="379" y="181" text-anchor="middle" class="am-d__x">holds the clients which</text><text x="379" y="194" text-anchor="middle" class="am-d__x">reached it : a socket,</text><text x="379" y="207" text-anchor="middle" class="am-d__x am-d__c--blue">about 8 to 9 KB each</text>
+<path d="M379 122 V150" class="am-d__wire am-d__wire--req am-d__flow" marker-end="url(#wsn-arr)"/>
+<path d="M379 224 V262" class="am-d__wire am-d__wire--ok am-d__flow am-d__flow--back" marker-start="url(#wsn-arr-ok)"/>
+<rect x="466" y="150" width="142" height="74" rx="9" class="am-d__node am-d__node--raised"/><text x="537" y="168" text-anchor="middle" class="am-d__t">API Maker server 3</text><text x="537" y="181" text-anchor="middle" class="am-d__x">holds the clients which</text><text x="537" y="194" text-anchor="middle" class="am-d__x">reached it : a socket,</text><text x="537" y="207" text-anchor="middle" class="am-d__x am-d__c--blue">about 8 to 9 KB each</text>
+<path d="M537 122 V150" class="am-d__wire am-d__wire--req am-d__flow" marker-end="url(#wsn-arr)"/>
+<path d="M537 224 V262" class="am-d__wire am-d__wire--ok am-d__flow am-d__flow--back" marker-start="url(#wsn-arr-ok)"/>
+<text x="458" y="147" text-anchor="middle" class="am-d__tag am-d__c--blue">API Maker servers</text>
+
+<!-- one more -->
+<rect x="632" y="150" width="116" height="74" rx="9" class="am-d__node am-d__node--your am-d__fill--your"/>
+<text x="690" y="170" text-anchor="middle" class="am-d__t am-d__c--purple">+ 1 server</text>
+<text x="690" y="185" text-anchor="middle" class="am-d__x">+ 26k to 3.66M clients,</text>
+<text x="690" y="198" text-anchor="middle" class="am-d__x">by its memory.</text>
+<text x="690" y="211" text-anchor="middle" class="am-d__x">Nothing else changes</text>
+
+<!-- redis and mongodb -->
+<rect x="150" y="262" width="300" height="62" rx="9" class="am-d__node am-d__node--ok am-d__fill--ok"/><text x="300" y="280" text-anchor="middle" class="am-d__t">Redis of API Maker (internal)</text><text x="300" y="293" text-anchor="middle" class="am-d__x">a key and a channel for every subscription :</text><text x="300" y="306" text-anchor="middle" class="am-d__x am-d__c--green">about 1.0 to 1.1 KB per client · carries every notification</text><text x="300" y="319" text-anchor="middle" class="am-d__x">to the server which holds the client</text>
+<rect x="466" y="262" width="142" height="62" rx="9" class="am-d__node "/><text x="537" y="280" text-anchor="middle" class="am-d__t">MongoDB of API Maker</text><text x="537" y="293" text-anchor="middle" class="am-d__x">accounts, events, groups,</text><text x="537" y="306" text-anchor="middle" class="am-d__x">the can user connect code</text><text x="537" y="319" text-anchor="middle" class="am-d__x">(read once, then kept)</text>
+
+<!-- what notifies -->
+<rect x="12" y="150" width="116" height="74" rx="9" class="am-d__node am-d__node--your am-d__fill--your"/><text x="70" y="168" text-anchor="middle" class="am-d__t am-d__c--purple">What notifies</text><text x="70" y="181" text-anchor="middle" class="am-d__x">an API call which</text><text x="70" y="194" text-anchor="middle" class="am-d__x">succeeds, on any server,</text><text x="70" y="207" text-anchor="middle" class="am-d__code">or emitEventWS(…)</text>
+<path d="M70 224 V293 H150" class="am-d__wire am-d__wire--your am-d__flow" marker-end="url(#wsn-arr-your)"/>
+<text x="76" y="252" class="am-d__x am-d__c--purple">publish</text>
+
+<!-- the rule -->
+<rect x="12" y="338" width="736" height="44" rx="9" class="am-d__node"/>
+<text x="24" y="356" class="am-d__t">Servers = N ÷ clients one server holds, + 1 spare.</text>
+<text x="24" y="371" class="am-d__x">Memory of the API servers : N × 8 to 9 KB, over the servers. Memory of Redis : N × 1.0 to 1.1 KB per subscription. Measured : 1,915,960 clients on 2 servers, 1,619,372 on 4.</text>
+</svg>
+</div>

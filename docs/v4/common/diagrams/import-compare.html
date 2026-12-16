@@ -1,0 +1,60 @@
+<div class="am-diagram">
+<svg viewBox="0 0 760 252" role="img" aria-label="An import table by table : each table of the file is set beside the table of the same name in the database of now. A table the database lacks is new, one whose rows, columns or indexes differ is changed, one which is equal is the same, and a table only the database has is there now only. For each one you choose : replace it by the file's, merge the rows of the file which are not there, keep it as it is, or remove a table the file does not have. What replaces or removes rows asks for the name of the database first, and every table is counted again after the import.">
+<title>An import table by table : the file beside the database of now</title>
+<defs>
+    <marker id="ic-arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0.5 L8 4 L0 7.5 Z" class="am-d__arrow am-d__arrow--req"/></marker>
+    <marker id="ic-arr-ok" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0.5 L8 4 L0 7.5 Z" class="am-d__arrow am-d__arrow--ok"/></marker>
+</defs>
+
+<text x="14" y="20" class="am-d__tag am-d__c--blue">the file</text>
+<rect x="14" y="28" width="170" height="168" rx="10" class="am-d__node am-d__node--req am-d__fill--req"/>
+<text x="26" y="50" class="am-d__t">shop · 3 Nov 02:00</text>
+<text x="26" y="76" class="am-d__x">orders · 100 rows</text>
+<text x="26" y="100" class="am-d__x">items · 5 rows</text>
+<text x="26" y="124" class="am-d__x">customers · 40 rows</text>
+<text x="26" y="176" class="am-d__x">its snapshot : rows, bytes,</text>
+<text x="26" y="190" class="am-d__x">columns and indexes</text>
+
+<text x="214" y="20" class="am-d__tag">the database of now</text>
+<rect x="214" y="28" width="170" height="168" rx="10" class="am-d__node am-d__node--raised"/>
+<text x="226" y="50" class="am-d__t">shop · now</text>
+<text x="226" y="76" class="am-d__x">orders · 90 rows</text>
+<text x="226" y="100" class="am-d__x am-d__c--red">items · dropped</text>
+<text x="226" y="124" class="am-d__x">customers · 40 rows</text>
+<text x="226" y="148" class="am-d__x">coupons · 3 rows</text>
+<text x="226" y="190" class="am-d__x">read from its catalog</text>
+
+<path d="M184 73 H210" class="am-d__wire am-d__wire--req am-d__flow" marker-end="url(#ic-arr)"/>
+<path d="M184 97 H210" class="am-d__wire am-d__wire--req am-d__flow" marker-end="url(#ic-arr)"/>
+<path d="M184 121 H210" class="am-d__wire am-d__wire--req am-d__flow" marker-end="url(#ic-arr)"/>
+<path d="M384 110 H410" class="am-d__wire am-d__wire--req am-d__flow am-d__flow--slow" marker-end="url(#ic-arr)"/>
+
+<text x="414" y="20" class="am-d__tag am-d__c--amber">what it finds · what you choose</text>
+<rect x="414" y="28" width="332" height="168" rx="10" class="am-d__node am-d__node--raised"/>
+<rect x="426" y="62" width="70" height="18" rx="9" class="am-d__node am-d__fill--amber am-d__pop"/>
+<text x="461" y="75" text-anchor="middle" class="am-d__s">changed</text>
+<text x="506" y="75" class="am-d__x">orders · +10 rows</text>
+<text x="640" y="75" class="am-d__x am-d__c--blue">Replace · Merge</text>
+<rect x="426" y="86" width="70" height="18" rx="9" class="am-d__node am-d__fill--ok am-d__pop am-d__pop--2"/>
+<text x="461" y="99" text-anchor="middle" class="am-d__s">new</text>
+<text x="506" y="99" class="am-d__x">items · made again</text>
+<text x="640" y="99" class="am-d__x am-d__c--blue">Replace</text>
+<rect x="426" y="110" width="70" height="18" rx="9" class="am-d__node"/>
+<text x="461" y="123" text-anchor="middle" class="am-d__s">the same</text>
+<text x="506" y="123" class="am-d__x">customers</text>
+<text x="640" y="123" class="am-d__x am-d__c--blue">Keep</text>
+<rect x="426" y="134" width="70" height="18" rx="9" class="am-d__node am-d__fill--your am-d__pop am-d__pop--3"/>
+<text x="461" y="147" text-anchor="middle" class="am-d__s">now only</text>
+<text x="506" y="147" class="am-d__x">coupons</text>
+<text x="640" y="147" class="am-d__x am-d__c--blue">Keep · Remove</text>
+<text x="426" y="50" class="am-d__t">3 tables to choose</text>
+<text x="426" y="176" class="am-d__x">Replace or remove what holds rows : type the name</text>
+<text x="426" y="190" class="am-d__x">of the database first. Then each table is counted.</text>
+
+<path d="M580 196 V214" class="am-d__wire am-d__wire--ok am-d__flow am-d__flow--slow" marker-end="url(#ic-arr-ok)"/>
+<rect x="414" y="218" width="332" height="28" rx="10" class="am-d__node am-d__node--ok am-d__fill--ok"/>
+<text x="426" y="236" class="am-d__x">orders 100 = 100 · items 5 = 5 · coupons kept : checked after the import</text>
+<text x="14" y="226" class="am-d__x">A file which can not be compared (a script of another tool)</text>
+<text x="14" y="240" class="am-d__x">goes in whole, with the options of its database.</text>
+</svg>
+</div>

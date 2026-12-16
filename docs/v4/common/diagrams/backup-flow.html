@@ -1,0 +1,92 @@
+<div class="am-diagram">
+<svg viewBox="0 0 760 318" role="img" aria-label="A backup : the moment of a plan comes, one server takes it, the database's own program dumps it at the least priority of the server, the archive is encrypted with the password of the plan and sent into the bucket in parts of 8 MB, the old backups go by the rules of the plan, and the run is written in the log. A restore : the backup comes back from the bucket, is decrypted and checked, compared with the database of now, and only the tables you choose go back, each checked after.">
+<title>Automatic Backup : a backup into S3, and a restore table by table</title>
+<defs>
+    <marker id="bk-arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0.5 L8 4 L0 7.5 Z" class="am-d__arrow am-d__arrow--req"/></marker>
+    <marker id="bk-arr-ok" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0.5 L8 4 L0 7.5 Z" class="am-d__arrow am-d__arrow--ok"/></marker>
+    <marker id="bk-arr-your" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0.5 L8 4 L0 7.5 Z" class="am-d__arrow am-d__arrow--your"/></marker>
+</defs>
+
+<text x="14" y="20" class="am-d__tag am-d__c--blue">a backup : every moment of the plan</text>
+
+<rect x="14" y="28" width="118" height="78" rx="10" class="am-d__node am-d__node--am"/>
+<text x="26" y="50" class="am-d__t">The plan</text>
+<text x="26" y="68" class="am-d__x">every day 02:00,</text>
+<text x="26" y="82" class="am-d__x">Europe/Berlin</text>
+<text x="26" y="96" class="am-d__x">one server takes it</text>
+<circle cx="120" cy="42" r="4" class="am-d__dot am-d__pulse"/>
+
+<rect x="156" y="28" width="132" height="78" rx="10" class="am-d__node am-d__node--raised"/>
+<text x="168" y="50" class="am-d__t">The dump</text>
+<text x="168" y="68" class="am-d__x">mongodump, pg_dump,</text>
+<text x="168" y="82" class="am-d__x">mysqldump… gently :</text>
+<text x="168" y="96" class="am-d__x">nice 19, idle I/O</text>
+
+<rect x="312" y="28" width="124" height="78" rx="10" class="am-d__node am-d__node--raised am-d__fill--req"/>
+<text x="324" y="50" class="am-d__t">Encrypted</text>
+<text x="324" y="68" class="am-d__x">AES-256-GCM, the</text>
+<text x="324" y="82" class="am-d__x">password of the plan,</text>
+<text x="324" y="96" class="am-d__x">1 MB at a time</text>
+
+<rect x="460" y="28" width="138" height="78" rx="10" class="am-d__node am-d__node--your am-d__fill--your"/>
+<text x="472" y="50" class="am-d__t">The bucket of S3</text>
+<text x="472" y="68" class="am-d__x">parts of 8 MB, two</text>
+<text x="472" y="82" class="am-d__x">at a time, each tried</text>
+<text x="472" y="96" class="am-d__x">again ; its description</text>
+
+<rect x="622" y="28" width="124" height="78" rx="10" class="am-d__node am-d__node--ok am-d__fill--ok"/>
+<text x="634" y="50" class="am-d__t">Kept, and logged</text>
+<text x="634" y="68" class="am-d__x">the newest 7, one a</text>
+<text x="634" y="82" class="am-d__x">day, week, month ;</text>
+<text x="634" y="96" class="am-d__x">the log, never in git</text>
+
+<path d="M132 67 H152" class="am-d__wire am-d__wire--req am-d__flow" marker-end="url(#bk-arr)"/>
+<path d="M288 67 H308" class="am-d__wire am-d__wire--req am-d__flow" marker-end="url(#bk-arr)"/>
+<path d="M436 67 H456" class="am-d__wire am-d__wire--req am-d__flow" marker-end="url(#bk-arr)"/>
+<path d="M598 67 H618" class="am-d__wire am-d__wire--ok am-d__flow am-d__flow--slow" marker-end="url(#bk-arr-ok)"/>
+
+<rect x="472" y="114" width="114" height="4" rx="2" class="am-d__seg"/>
+<rect x="472" y="114" width="70" height="4" rx="2" class="am-d__seg am-d__seg--now am-d__grow"/>
+
+<path d="M529 122 V168" class="am-d__wire am-d__wire--your am-d__flow am-d__flow--slow" marker-end="url(#bk-arr-your)"/>
+<text x="538" y="150" class="am-d__x am-d__c--purple">restore</text>
+
+<text x="14" y="164" class="am-d__tag am-d__c--purple">a restore : one click, then what you choose</text>
+
+<rect x="460" y="172" width="138" height="78" rx="10" class="am-d__node am-d__node--your"/>
+<text x="472" y="194" class="am-d__t">Brought back</text>
+<text x="472" y="212" class="am-d__x">by ranges, decrypted,</text>
+<text x="472" y="226" class="am-d__x">its SHA-256 checked</text>
+<text x="472" y="240" class="am-d__x">against its description</text>
+
+<rect x="312" y="172" width="124" height="78" rx="10" class="am-d__node am-d__node--raised"/>
+<text x="324" y="194" class="am-d__t">Compared</text>
+<text x="324" y="212" class="am-d__x">with the database of</text>
+<text x="324" y="226" class="am-d__x">now : rows, columns,</text>
+<text x="324" y="240" class="am-d__x">indexes of each table</text>
+
+<rect x="156" y="172" width="132" height="78" rx="10" class="am-d__node am-d__node--raised am-d__fill--amber"/>
+<text x="168" y="194" class="am-d__t am-d__c--amber">You choose</text>
+<text x="168" y="212" class="am-d__x">replace, merge, keep</text>
+<text x="168" y="226" class="am-d__x">or remove each table ;</text>
+<text x="168" y="240" class="am-d__x">losses : type the name</text>
+
+<rect x="14" y="172" width="118" height="78" rx="10" class="am-d__node am-d__node--ok am-d__fill--ok"/>
+<text x="26" y="194" class="am-d__t">Restored</text>
+<text x="26" y="212" class="am-d__x">each table checked</text>
+<text x="26" y="226" class="am-d__x">after : rows now</text>
+<text x="26" y="240" class="am-d__x">beside the backup's</text>
+
+<path d="M460 211 H440" class="am-d__wire am-d__wire--your am-d__flow" marker-end="url(#bk-arr-your)"/>
+<path d="M312 211 H292" class="am-d__wire am-d__wire--your am-d__flow" marker-end="url(#bk-arr-your)"/>
+<path d="M156 211 H136" class="am-d__wire am-d__wire--ok am-d__flow" marker-end="url(#bk-arr-ok)"/>
+
+<rect x="168" y="258" width="20" height="10" rx="3" class="am-d__node am-d__fill--ok am-d__pop"/>
+<rect x="194" y="258" width="20" height="10" rx="3" class="am-d__node am-d__fill--amber am-d__pop am-d__pop--2"/>
+<rect x="220" y="258" width="20" height="10" rx="3" class="am-d__node am-d__pop am-d__pop--3"/>
+<text x="248" y="267" class="am-d__x">new · changed · the same</text>
+
+<text x="14" y="296" class="am-d__x">The driver of S3 is made when a run needs it, and let go 2 minutes after the last one : an idle server keeps nothing of it.</text>
+<text x="14" y="311" class="am-d__x">A moment no server was there for (a server stopped for hours) is noted missed, never backed up late at an hour nobody chose.</text>
+</svg>
+</div>

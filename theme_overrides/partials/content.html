@@ -1,0 +1,66 @@
+{#-
+  Material's partials/content.html (9.6) plus the section path above the page title
+  ("APIs / Query params"), so a page says where it sits in the docs even on a phone, where
+  the tabs and the left nav are hidden. Each section links to its first page, like the
+  BreadcrumbList in main.html. Styled by .am-crumbs in assets/css/theme-overrides.css.
+
+  The pages of the learning path (extra.am_learn of mkdocs.yml : page, url, title, text) also get a bar
+  above their title, which says which step this is and links every step, and a "Next step" card under the
+  page. Styled by .am-path and .am-path-next in assets/css/am-components.css.
+-#}
+{% include "partials/tags.html" %}
+{% include "partials/actions.html" %}
+{#- page.is_homepage is false here: index.md sits inside the "Getting started" section. -#}
+{% if page.ancestors and page.url not in ['', '.', './', 'index.html'] %}
+  <nav class="am-crumbs" aria-label="Section">
+    {% for a in page.ancestors | reverse %}
+      {% if not loop.first %}<span class="am-crumbs__sep" aria-hidden="true">/</span>{% endif %}
+      {% set first = a.children[0] if a.children else none %}
+      {% if first and first.is_page and first.url != page.url %}
+        <a class="am-crumbs__item" href="{{ first.url | url }}">{{ a.title }}</a>
+      {% else %}
+        <span class="am-crumbs__item">{{ a.title }}</span>
+      {% endif %}
+    {% endfor %}
+  </nav>
+{% endif %}
+{% set am_learn = config.extra.am_learn or [] %}
+{% set am_step = namespace(at=-1) %}
+{% for step in am_learn %}{% if step.page == page.file.src_uri %}{% set am_step.at = loop.index0 %}{% endif %}{% endfor %}
+{% if am_step.at >= 0 %}
+  <nav class="am-path" aria-label="Learning path">
+    <span class="am-path__label">Learning path · step {{ am_step.at + 1 }} of {{ am_learn | length }}</span>
+    <ol class="am-path__steps">
+      {% for step in am_learn %}
+        <li class="am-path__step{% if loop.index0 < am_step.at %} is-done{% elif loop.index0 == am_step.at %} is-now{% endif %}">
+          <a href="{{ step.url | url }}"{% if loop.index0 == am_step.at %} aria-current="step"{% endif %}><span class="am-path__t"><span class="am-path__n">{{ loop.index }}</span><span class="am-path__name">{{ step.title }}</span></span></a>
+        </li>
+      {% endfor %}
+    </ol>
+  </nav>
+{% endif %}
+{% if "\x3ch1" not in page.content %}
+  <h1>{{ page.title | d(config.site_name, true)}}</h1>
+{% endif %}
+{{ page.content }}
+{% if am_step.at >= 0 %}
+  {% if am_step.at + 1 < am_learn | length %}
+    {% set am_next = am_learn[am_step.at + 1] %}
+    <a class="am-path-next" href="{{ am_next.url | url }}">
+      <span class="am-path-next__label">Next step · {{ am_step.at + 2 }} of {{ am_learn | length }}</span>
+      <span class="am-path-next__title">{{ am_next.title }}</span>
+      <span class="am-path-next__text">{{ am_next.text }}</span>
+      <span class="am-path-next__arrow" aria-hidden="true">→</span>
+    </a>
+  {% elif config.extra.am_learn_done %}
+    <a class="am-path-next" href="{{ config.extra.am_learn_done.url | url }}">
+      <span class="am-path-next__label">You finished the learning path</span>
+      <span class="am-path-next__title">{{ config.extra.am_learn_done.title }}</span>
+      <span class="am-path-next__text">{{ config.extra.am_learn_done.text }}</span>
+      <span class="am-path-next__arrow" aria-hidden="true">→</span>
+    </a>
+  {% endif %}
+{% endif %}
+{% include "partials/source-file.html" %}
+{% include "partials/feedback.html" %}
+{% include "partials/comments.html" %}
