@@ -101,7 +101,7 @@ Auth, status `400`, `invalid_credentials`. No such user, or a wrong password : A
 | `PGRST204` | 400 | `Could not find the '…' column` | [Above](#pgrst204) |
 | `PGRST205` | 404 | `Could not find the table '…'` | [Above](#pgrst205) |
 | `PGRST301` | 401 | The JWT can not be used | It is no JWT of this project, or it was changed |
-| `PGRST303` | 401 | The claims of the JWT can not be used : it expired | `supabase.auth.refreshSession()`, or sign in again |
+| `PGRST303` | 401 | The claims of the JWT can not be used : it expired more than 30 seconds ago, it is not valid yet, or its claims are no object | `supabase.auth.refreshSession()`, or sign in again |
 
 ## PostgreSQL : five characters { #postgresql }
 
@@ -184,7 +184,9 @@ create policy "Own folder" on storage.objects for insert to authenticated
 |---|---|---|---|
 | `UNAUTHORIZED_NO_AUTH_HEADER` | 401 | No `Authorization` header, and the function checks JWTs | Sign in, or `verify_jwt = false` for this function |
 | `UNAUTHORIZED_INVALID_JWT_FORMAT` | 401 | The header holds no JWT | `Authorization: Bearer <token>` |
-| `UNAUTHORIZED_JWT` | 401 | The token is not of this project, or too old | Refresh the session |
+| `UNAUTHORIZED_JWT` | 401 | The token (HS256) is not of this project, or too old | Refresh the session |
+| `UNAUTHORIZED_ASYMMETRIC_JWT` | 401 | The token (ES256, RS256) is not signed by a key of the project or of a service of `[auth.third_party]`, or it is too old | Refresh the session ; for another service, look at its settings |
+| `UNAUTHORIZED_UNSUPPORTED_TOKEN_ALGORITHM` | 401 | The token is signed with an algorithm the functions do not take (`HS512`, `none`…) | Sign it with HS256, ES256 or RS256 |
 | `WORKER_ERROR` | 500 | Your code threw | Look at the log of the function |
 | `BOOT_ERROR` | 503 | The function could not start | An import which is not there, a mistake of syntax |
 | `WORKER_LIMIT` (on supabase.com `WORKER_RESOURCE_LIMIT`) | 546 | The function took too long, or too much memory | Answer first, and go on with `EdgeRuntime.waitUntil()` |

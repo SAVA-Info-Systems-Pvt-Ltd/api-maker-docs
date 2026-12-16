@@ -61,7 +61,7 @@ Prefer buttons ? The page **Supabase To API Maker** of [API Maker Launchpad](mig
 
 ## How close is it ?
 
-TeamBoard is a Supabase app which uses most of Supabase : 12 tables, 40 policies, 26 SQL functions, 6 Edge Functions, storage, live updates, cron jobs. It has 143 tests. Their answers were recorded on Supabase itself, then the same tests ran on API Maker, with Supabase stopped : the answers are the same. [Compatibility](compatibility.md) lists every part, and what is not done yet.
+TeamBoard is a Supabase app which uses most of Supabase : 14 tables, 44 policies, 26 SQL functions, 6 Edge Functions, storage, live updates, cron jobs, and the settings of `config.jsonc` (secrets of Vault, seed files, a bucket with its files, a role, the tokens of another sign-in service). It has 191 tests. They ran on Supabase itself first, then on API Maker with Supabase stopped : the answers are the same. [Compatibility](compatibility.md) lists every part, and what is not done yet.
 
 ## Going back
 

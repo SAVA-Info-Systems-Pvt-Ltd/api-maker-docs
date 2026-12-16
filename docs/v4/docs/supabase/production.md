@@ -31,7 +31,7 @@ API Maker starts PostgreSQL and Redis in Docker for you (`[db] docker`, `[redis]
 
 You need a Linux server (x86-64 or ARM64) with [Docker](https://docs.docker.com/engine/install/) and [Node.js 22 or newer](https://nodejs.org/en/download), and two domains which point at it. Here : `api.example.com` and `panel.example.com`.
 
-The engine runs on Ubuntu 22.04, Debian 12, Fedora 39, and on newer ones : it needs glibc 2.35. Red Hat 9, Amazon Linux 2023 and Alpine do not have it. The commands of this page were run on Ubuntu 24.04 (ARM64).
+The engine runs on Ubuntu 22.04, Debian 12, Fedora 39, and on newer ones : it needs glibc 2.35. Red Hat 9, Amazon Linux 2023 and Alpine do not have it. The commands of this page were run on Ubuntu 24.04, on ARM64 and on x64 (a server of the Internet, its certificates from Let's Encrypt).
 
 Close the server first. API Maker listens on every address of the machine, and the web should reach it through Caddy only :
 

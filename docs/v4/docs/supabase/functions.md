@@ -32,7 +32,7 @@ Edge Functions are not custom APIs : they never show in the list of custom APIs.
 | `static_files` of `[functions.<name>]`, files beside the code | Read with `Deno.readFile` |
 | Files in `/tmp` | Written and read |
 | Web Workers | Work. On supabase.com they do not |
-| `Deno.env.get('X')` | The [secrets](#secrets) of the functions, and Supabase's own names. Nothing else of the engine's environment |
+| `Deno.env.get('X')` | The [secrets](#secrets) of the functions, and Supabase's own names. Nothing else of the engine's environment ; on Windows also `SystemRoot`, `TEMP` and `TMP`, which Windows itself reads (its sockets, temporary files) |
 
 Not there : `Supabase.ai`, `Deno.openKv`, `Deno.cron`, and starting other programs (`Deno.Command`). [The import report](import-report.md) names the functions which use them. For a schedule, use [cron jobs in PostgreSQL](compatibility.md#works).
 
@@ -76,7 +76,7 @@ A changed value is read within seconds, with no restart of the engine. A change 
 
 ## verify_jwt
 
-With `verify_jwt` (the default), a call needs a JWT of the project in `Authorization: Bearer …`, or in `apikey` when there is no `Authorization` ; a publishable or secret key in `apikey` passes too. Else the answer is `401` with `sb-error-code` : `UNAUTHORIZED_NO_AUTH_HEADER`, `UNAUTHORIZED_INVALID_JWT_FORMAT` or `UNAUTHORIZED_JWT`, as on Supabase. A name no function has answers `404`, `Function not found`.
+With `verify_jwt` (the default), a call needs a JWT of the project in `Authorization: Bearer …`, or in `apikey` when there is no `Authorization` ; a publishable or secret key in `apikey` passes too, and in `Authorization` when `apikey` holds one as well. A token of a service of `[auth.third_party]` passes too. Else the answer is `401` with `sb-error-code`, as on Supabase : `UNAUTHORIZED_NO_AUTH_HEADER`, `UNAUTHORIZED_INVALID_JWT_FORMAT`, `UNAUTHORIZED_JWT` (HS256), `UNAUTHORIZED_ASYMMETRIC_JWT` (ES256, RS256) or `UNAUTHORIZED_UNSUPPORTED_TOKEN_ALGORITHM`. A name no function has answers `404`, `Function not found`.
 
 ## Limits
 

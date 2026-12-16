@@ -1,6 +1,6 @@
 ---
 title: "Supabase Compatible: What API Maker Answers Today"
-description: "Which parts of Supabase work on API Maker, what is not done yet, and how it is checked: 143 tests whose answers were recorded on Supabase itself."
+description: "Which parts of Supabase work on API Maker, what is not done yet, and how it is checked: 191 tests which ran on Supabase itself first."
 keywords: supabase compatible, supabase compatibility, supabase alternative, drop-in replacement, postgrest, gotrue, realtime, storage, edge functions, api maker
 ---
 
@@ -73,12 +73,12 @@ What of Supabase API Maker answers today, how it is checked, and what is not don
 
 ## How it is checked { #checked }
 
-TeamBoard is a Supabase app made for this : teams, projects, tasks, comments, labels, files, live updates. It uses most of Supabase : 12 tables, 26 SQL functions, 40 policies, 4 triggers, 2 views, a second schema, 6 Edge Functions, 2 cron jobs, a database webhook, secrets of Vault, two buckets.
+TeamBoard is a Supabase app made for this : teams, projects, tasks, comments, labels, files, live updates. It uses most of Supabase : 14 tables, 26 SQL functions, 44 policies, 4 triggers, 2 views, a second schema, 6 Edge Functions, 2 cron jobs, a database webhook, secrets of Vault, three buckets, seed files, a role of `roles.sql`, the tokens of another sign-in service. Its settings are in `config.jsonc`, the file `supabase init` writes today.
 
-1. Its 143 tests ran against Supabase itself : CLI 3.6.0, supabase-js 2.120.0, Postgres 17.12, GoTrue 2.199.0, PostgREST 16.7, Realtime 2.190.3, Storage 1.106.5. Each answer was kept.
+1. Its 191 tests ran against Supabase itself : CLI 3.6.0, supabase-js 2.120.0, Postgres 17.12, GoTrue 2.199.0, PostgREST 16.7, Realtime 2.190.3, Storage 1.106.5. The answers of 184 of them were kept. The other 7 check that what `config.jsonc` says is what is served. 35 send tokens which REST, Auth, Storage and the functions must refuse : their words were kept too.
 2. Supabase was stopped. The same tests ran on API Maker, with the same code.
-3. The answers are the same, on a Mac and on Linux (Ubuntu 24.04, ARM64). Last run : 16 December 2026.
+3. The answers are the same on a Mac, on a Linux server of the Internet (Ubuntu 24.04, x64 : all 191, twice) and on Windows 11 (the engine for x64 : all 191). The 143 tests of the suite before 16 December passed on Linux ARM64 too. Last run : 16 December 2026.
 
-The import of the same app names 166 of 166 objects as working as on Supabase.
+The import of the same app names 178 of 178 objects as working as on Supabase.
 
 Something answers differently in your app ? [Shadow mode](client.md#shadow-mode) finds it, and we want to know : [{{ am.contact }}](mailto:{{ am.contact }}).
