@@ -1,18 +1,68 @@
-# API Maker® documentation
+<div align="center">
+  <a href="https://docs.apimaker.dev">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="docs/assets/logo-on-dark.svg"/>
+      <img width="220" src="docs/assets/logo-on-light.svg" alt="API Maker logo"/>
+    </picture>
+  </a>
+
+  <h1>docs.apimaker.dev</h1>
+
+  <p><strong>The documentation of API Maker®, the open source Supabase alternative.</strong></p>
+
+  <a href="https://docs.apimaker.dev/v4/docs/supabase/index.html">
+    <img src="docs/assets/images/og-supabase.png" width="720"
+         alt="API Maker, the open source drop-in replacement for Supabase: keep supabase-js, change one import. REST, Auth, Storage, Realtime, Edge Functions.">
+  </a>
+
+  <p><b>Run your Supabase app on your own server. Keep supabase-js. Change one import.</b></p>
+
+  <p>
+    <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-0C53A4?style=flat-square" alt="License: Apache-2.0"></a>
+    <a href="https://docs.apimaker.dev/v4/docs/supabase/compatibility.html#checked"><img src="https://img.shields.io/badge/Supabase%20drop--in-143%20tests%2C%20same%20answers-3ECF8E?style=flat-square&logo=supabase&logoColor=white" alt="Supabase drop-in: 143 tests, same answers"></a>
+    <img src="https://img.shields.io/badge/MkDocs-Material-526CFE?style=flat-square&logo=materialformkdocs&logoColor=white" alt="MkDocs with Material for MkDocs">
+    <a href="https://docs.apimaker.dev/llms-supabase.txt"><img src="https://img.shields.io/badge/for%20AI%20agents-llms--supabase.txt-6741D9?style=flat-square" alt="For AI agents: llms-supabase.txt"></a>
+  </p>
+
+  <p>
+    <a href="https://docs.apimaker.dev"><strong>Documentation</strong></a> ·
+    <a href="https://docs.apimaker.dev/v4/docs/supabase/index.html">Move from Supabase</a> ·
+    <a href="https://docs.apimaker.dev/v4/docs/supabase/compatibility.html">Compatibility</a> ·
+    <a href="https://apimaker.dev">Website</a> ·
+    <a href="CONTRIBUTING.md">Contributing</a>
+  </p>
+</div>
+
+---
 
 Source of [docs.apimaker.dev](https://docs.apimaker.dev), the documentation of [API Maker®](https://apimaker.dev): an
 open source backend that gives every table of your databases ready APIs, runs your own logic in TypeScript, and is a
-drop-in replacement for Supabase, on your own server.
+**drop-in replacement for Supabase, on your own server**.
 
-[![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
+API Maker answers the APIs of Supabase: `/rest/v1`, `/auth/v1`, `/storage/v1`, `/realtime/v1`, `/functions/v1` and
+`/graphql/v1`. Your app keeps supabase-js. Your data stays in PostgreSQL, and your Row Level Security policies still decide
+who reads what. It is free and open source, under the Apache License 2.0: you host it, so there is no plan and no meter.
 
-- [MkDocs](https://www.mkdocs.org) with the [Material for MkDocs](https://squidfunk.github.io/mkdocs-material/) theme.
-  Every page is a Markdown file under `docs/`.
-- A small TypeScript step after `mkdocs build` writes what search engines and AI assistants read: the sitemap,
-  `llms.txt`, `llms-full.txt`, a Markdown copy of every page and the public pack of skills for AI agents.
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <h3>Moving a Supabase app?</h3>
+      Start at <a href="https://docs.apimaker.dev/v4/docs/supabase/index.html">Run a Supabase app on API Maker</a>, or <a href="#find-the-page-you-need">find the page you need</a>.
+    </td>
+    <td width="50%" valign="top">
+      <h3>Working on the docs?</h3>
+      Jump to <a href="#requirements">Requirements</a> and <a href="#quick-start">Quick start</a>.
+    </td>
+  </tr>
+</table>
 
 ## Contents
 
+- [Move a Supabase app in three commands](#move-a-supabase-app-in-three-commands)
+- [Find the page you need](#find-the-page-you-need)
+- [How close is it to Supabase?](#how-close-is-it-to-supabase)
+- [For AI agents and assistants](#for-ai-agents-and-assistants)
+- [About this repository](#about-this-repository)
 - [Requirements](#requirements)
 - [Quick start](#quick-start)
 - [Build the site](#build-the-site)
@@ -20,8 +70,101 @@ drop-in replacement for Supabase, on your own server.
 - [Repository layout](#repository-layout)
 - [How the pages are organised](#how-the-pages-are-organised)
 - [Maintainer scripts](#maintainer-scripts)
+- [Help the project grow](#help-the-project-grow)
 - [Contributing and security](#contributing-and-security)
 - [License](#license)
+
+## Move a Supabase app in three commands
+
+In the folder of your Supabase app:
+
+```sh
+npm install @sava-info-systems/api-maker-client   # the client, and the engine of this machine
+npx api-maker supabase import --plan              # what the move does, what to answer first; nothing changes
+npx api-maker supabase import                     # the move: restore point, api_maker/, a copy of the database
+npx api-maker dev                                 # runs the engine of the project
+```
+
+In a file which imports supabase-js, one line changes:
+
+```ts
+import { createClient } from '@sava-info-systems/api-maker-client'   // was '@supabase/supabase-js'
+
+const supabase = createClient(process.env.SUPABASE_URL!, process.env.SUPABASE_ANON_KEY!)
+```
+
+The import may also stay as it is: the engine answers on Supabase's URL, so supabase-js itself works against it.
+
+> [!TIP]
+> **Going back is one command too.** `npx api-maker supabase restore` puts the project back at its restore point.
+> `API_MAKER=off` makes the client plain supabase-js again, against `SUPABASE_URL`.
+
+## Find the page you need
+
+Every page of the **Supabase** tab of the docs, by what you want to do. The last column is its source in this repository.
+
+| You want to… | Page | Source |
+|---|---|---|
+| See the whole picture first | [Run a Supabase app on API Maker](https://docs.apimaker.dev/v4/docs/supabase/index.html) | [index.md](docs/v4/docs/supabase/index.md) |
+| Migrate a Supabase project of your computer, and go back | [Migrate from Supabase in one command, and back](https://docs.apimaker.dev/v4/docs/supabase/migrate.html) | [migrate.md](docs/v4/docs/supabase/migrate.md) |
+| Move a project of supabase.com: schema, rows, users, files | [Move a supabase.com project to your own server](https://docs.apimaker.dev/v4/docs/supabase/hosted.html) | [hosted.md](docs/v4/docs/supabase/hosted.md) |
+| Self-host the backend of a Lovable, Bolt, v0 or Cursor app | [Lovable, Bolt, v0 and Cursor apps](https://docs.apimaker.dev/v4/docs/supabase/lovable.html) | [lovable.md](docs/v4/docs/supabase/lovable.md) |
+| Go live: keys, HTTPS, start at boot, backups | [Self-host a Supabase app on your own server](https://docs.apimaker.dev/v4/docs/supabase/production.html) | [production.md](docs/v4/docs/supabase/production.md) |
+| Query the database: selects, embeds, filters, upserts, RPC, sums | [Supabase REST API (PostgREST)](https://docs.apimaker.dev/v4/docs/supabase/rest.html) | [rest.md](docs/v4/docs/supabase/rest.md) |
+| Sign people in: passwords, magic links, OAuth, SAML, passkeys, MFA | [Supabase Auth (GoTrue API)](https://docs.apimaker.dev/v4/docs/supabase/auth.html) | [auth.md](docs/v4/docs/supabase/auth.md) |
+| Keep your Row Level Security policies | [Row Level Security](https://docs.apimaker.dev/v4/docs/supabase/policies.html) | [policies.md](docs/v4/docs/supabase/policies.md) |
+| Store files: buckets, signed URLs, image transformations, TUS, S3 | [Supabase Storage on your server or S3 bucket](https://docs.apimaker.dev/v4/docs/supabase/storage.html) | [storage.md](docs/v4/docs/supabase/storage.md) |
+| Listen to changes: database changes, broadcast, presence | [Supabase Realtime](https://docs.apimaker.dev/v4/docs/supabase/realtime.html) | [realtime.md](docs/v4/docs/supabase/realtime.md) |
+| Run your Edge Functions, in Deno | [Supabase Edge Functions](https://docs.apimaker.dev/v4/docs/supabase/functions.html) | [functions.md](docs/v4/docs/supabase/functions.md) |
+| Use GraphQL (pg_graphql) | [Supabase GraphQL](https://docs.apimaker.dev/v4/docs/supabase/graphql.html) | [graphql.md](docs/v4/docs/supabase/graphql.md) |
+| Use queues (pgmq) | [Supabase Queues](https://docs.apimaker.dev/v4/docs/supabase/queues.html) | [queues.md](docs/v4/docs/supabase/queues.md) |
+| Send the mails and SMS of Auth with your own provider | [Auth emails and SMS](https://docs.apimaker.dev/v4/docs/supabase/mail.html) | [mail.md](docs/v4/docs/supabase/mail.md) |
+| Find a supabase-js call fast | [supabase-js cheat sheet](https://docs.apimaker.dev/v4/docs/supabase/supabase-js-cheat-sheet.html) | [supabase-js-cheat-sheet.md](docs/v4/docs/supabase/supabase-js-cheat-sheet.md) |
+| Fix an error like `PGRST116`, `42501` or `23505` | [Supabase error codes](https://docs.apimaker.dev/v4/docs/supabase/error-codes.html) | [error-codes.md](docs/v4/docs/supabase/error-codes.md) |
+| Know the `api_maker/` folder and `config.toml` | [The api_maker folder](https://docs.apimaker.dev/v4/docs/supabase/project-mode.html) | [project-mode.md](docs/v4/docs/supabase/project-mode.md) |
+| Type the Supabase CLI commands you know | [Supabase CLI commands on API Maker](https://docs.apimaker.dev/v4/docs/supabase/cli.html) | [cli.md](docs/v4/docs/supabase/cli.md) |
+| Read what the move found | [The import report](https://docs.apimaker.dev/v4/docs/supabase/import-report.html) | [import-report.md](docs/v4/docs/supabase/import-report.md) |
+| Use the client package, shadow mode, `API_MAKER=off` | [The client package](https://docs.apimaker.dev/v4/docs/supabase/client.html) | [client.md](docs/v4/docs/supabase/client.md) |
+| Call it from Python, Go, Rust, C#, Kotlin, Java or PHP | [Supabase SDKs of other languages](https://docs.apimaker.dev/v4/docs/supabase/languages.html) | [languages.md](docs/v4/docs/supabase/languages.md) |
+| Replace Supabase Studio | [The admin panel](https://docs.apimaker.dev/v4/docs/supabase/panel.html) | [panel.md](docs/v4/docs/supabase/panel.md) |
+| Know what works, and what does not yet | [Compatibility](https://docs.apimaker.dev/v4/docs/supabase/compatibility.html) | [compatibility.md](docs/v4/docs/supabase/compatibility.md) |
+| Get answers before you decide | [Questions and answers](https://docs.apimaker.dev/v4/docs/supabase/questions.html) | [questions.md](docs/v4/docs/supabase/questions.md) |
+
+New to API Maker itself? The **Getting started** tab is a path of seven steps, from how it works to a server:
+[docs.apimaker.dev](https://docs.apimaker.dev).
+
+## How close is it to Supabase?
+
+TeamBoard is a Supabase app made to test the move. It uses most of Supabase: 12 tables, 26 SQL functions, 40 policies,
+4 triggers, 2 views, 6 Edge Functions, 2 cron jobs, a database webhook, secrets of Vault and two buckets.
+
+1. Its 143 tests ran against Supabase itself (CLI 3.6.0, supabase-js 2.120.0). Each answer was kept.
+2. Supabase was stopped. The same tests ran on API Maker, with the same code.
+3. The answers are the same, on a Mac and on Linux. Last run: 16 December 2026.
+
+What is not done yet is listed whole, part by part, on [Compatibility](https://docs.apimaker.dev/v4/docs/supabase/compatibility.html#not-yet).
+The main ones: a phone as the second factor, CAPTCHA, `Supabase.ai` in Edge Functions, `explain()`, `geojson()` and `listV2()`
+of supabase-js, branching and Supabase's Management API.
+
+## For AI agents and assistants
+
+The docs are written to be read by machines too:
+
+- **[`llms-supabase.txt`](https://docs.apimaker.dev/llms-supabase.txt)**: the whole Supabase tab in one text file. Give it to
+  your assistant before it moves an app.
+- **[`llms.txt`](https://docs.apimaker.dev/llms.txt)** and **[`llms-full.txt`](https://docs.apimaker.dev/llms-full.txt)**:
+  the map of the docs, and every page in one file. One file for each tab too.
+- **A Markdown copy of every page**: the buttons **View Markdown** and **Copy as Markdown** on each page.
+- **The skill `api-maker-moving-from-supabase`**: an agent such as Claude Code, Codex, Cursor, Copilot or Gemini CLI moves a
+  Supabase app with it. It knows the commands of the move, the import report, shadow mode and what is not the same.
+  [Skills for AI agents](https://docs.apimaker.dev/v4/docs/ai/skills.html#supabase).
+
+## About this repository
+
+- [MkDocs](https://www.mkdocs.org) with the [Material for MkDocs](https://squidfunk.github.io/mkdocs-material/) theme.
+  Every page is a Markdown file under `docs/`.
+- A small TypeScript step after `mkdocs build` writes what search engines and AI assistants read: the sitemap,
+  `llms.txt`, `llms-full.txt`, a Markdown copy of every page and the public pack of skills for AI agents.
 
 ## Requirements
 
@@ -59,7 +202,8 @@ on the local preview too.
 npm run build                    # the sitemap, llms.txt, the Markdown copies and the skills pack, in site/
 ```
 
-Run both, in this order. `site/` is then the whole site, as it is served at docs.apimaker.dev.
+> [!IMPORTANT]
+> Run both, in this order. `site/` is then the whole site, as it is served at docs.apimaker.dev.
 
 ## Scripts
 
@@ -72,8 +216,9 @@ Run both, in this order. `site/` is then the whole site, as it is served at docs
 | `npm run test-skills` | Tests the pack of skills (`build/SkillsPack.ts`). |
 | `python3 build/release_notes_summary.py` | Writes the summary page of the release notes. `mkdocs build` and `mkdocs serve` run it too. |
 
-The `.js` files next to the `.ts` files of `docs/assets/ts/` are compiled output, committed so that `mkdocs` alone
-builds a working site. Change the `.ts` file and compile it again: do not edit the `.js` file by hand.
+> [!CAUTION]
+> The `.js` files next to the `.ts` files of `docs/assets/ts/` are compiled output, committed so that `mkdocs` alone
+> builds a working site. Change the `.ts` file and compile it again: do not edit the `.js` file by hand.
 
 ## Repository layout
 
@@ -81,6 +226,7 @@ builds a working site. Change the `.ts` file and compile it again: do not edit t
 |---|---|
 | `docs/index.md` | The home page. |
 | `docs/v4/docs/` | The pages, one folder per subject. The path of a file is the URL of its page. |
+| `docs/v4/docs/supabase/` | The **Supabase** tab: moving a Supabase app, and a page for each of its APIs. |
 | `docs/v4/common/` | Parts that several pages include (`--8<--`): snippets, diagrams and screenshots. Not pages of their own. |
 | `docs/v4/examples/`, `docs/v4/extensions/` | Examples of code and pages about extensions. |
 | `docs/assets/` | CSS, the scripts of the pages, fonts, images and video thumbnails. |
@@ -89,9 +235,10 @@ builds a working site. Change the `.ts` file and compile it again: do not edit t
 | `build/` | The hooks of MkDocs and the steps after the build. |
 | `mkdocs.yml` | The navigation, the redirects of old addresses, the theme and the Markdown extensions. |
 
-Page URLs never change: every page keeps its file path (`use_directory_urls: false`, so
-`docs/v4/docs/schema/schema.md` is `https://docs.apimaker.dev/v4/docs/schema/schema.html`). When a page moves or is
-removed, add its old address to `extra.am_redirects` of `mkdocs.yml`.
+> [!IMPORTANT]
+> Page URLs never change: every page keeps its file path (`use_directory_urls: false`, so
+> `docs/v4/docs/schema/schema.md` is `https://docs.apimaker.dev/v4/docs/schema/schema.html`). When a page moves or is
+> removed, add its old address to `extra.am_redirects` of `mkdocs.yml`.
 
 ## How the pages are organised
 
@@ -101,6 +248,15 @@ The first pages of the **Getting started** tab are a path of seven steps: how it
 the admin panel, the first API, the first custom API, security, a server. `extra.am_learn` of `mkdocs.yml` lists them in
 the order of the nav: each of them gets a bar of the steps above its title and a "Next step" card under it
 (`theme_overrides/partials/content.html`). Change both lists together.
+
+### The Supabase tab
+
+The pages of `docs/v4/docs/supabase/` form the **Supabase** tab of the nav: the move, the APIs, the project. The build
+writes the whole tab into one file, `llms-supabase.txt`, as it does for every tab.
+
+Each page starts with a `title`, a `description` and `keywords`. `theme_overrides/main.html` turns them into the title of
+the page, its description, its `keywords` meta tag and its cards for social networks. Write them the way people search:
+"Supabase Auth on Your Own Server", not "Auth".
 
 ### Pages about API Maker Enterprise
 
@@ -115,8 +271,9 @@ its boxes and the line under each box.
 
 ## Maintainer scripts
 
-These scripts read the other repositories of API Maker or private recordings, which are not part of this repository.
-They do not work on a plain clone, and a normal change of the docs does not need them.
+> [!NOTE]
+> These scripts read the other repositories of API Maker or private recordings, which are not part of this repository.
+> They do not work on a plain clone, and a normal change of the docs does not need them.
 
 - `build/screens/make.mjs` makes the screenshots from frames of the video recordings
   (`SHARP=<folder of the sharp package>` and `CAPTURES=<folder of the recordings>`).
@@ -124,6 +281,14 @@ They do not work on a plain clone, and a normal change of the docs does not need
 - The skills pack also takes the skills of the API Maker engine, when its repository is next to this one. Without it,
   `npm run build` says so and the pack has the skills of this repository only.
 - `build/page_speed.py` is used by the hooks to keep the pages fast; it needs no setup.
+
+## Help the project grow
+
+- **Star this repository** so more people find an open source way to run their Supabase app.
+- **A Supabase call answers differently on API Maker?** [Shadow mode](https://docs.apimaker.dev/v4/docs/supabase/client.html#shadow-mode)
+  finds it. Tell us at [contact@apimaker.dev](mailto:contact@apimaker.dev): we want to know.
+- **A page is wrong, old or unclear?** Open an issue with the form "Wrong or old information".
+- **A page is missing?** Open an issue with the form "Idea or missing page".
 
 ## Contributing and security
 
@@ -139,3 +304,8 @@ The API Maker® name and logo, the other logos and marks, and the images of this
 license: [NOTICE](NOTICE) lists them, together with the third-party software in this repository and its license.
 
 API Maker® is a trademark of SAVA Info Systems Private Limited.
+
+API Maker is made by SAVA Info Systems. It is not part of Supabase, and Supabase does not endorse it. Supabase is a
+trademark of its owner.
+
+<p align="right"><a href="#readme">Back to top</a></p>
