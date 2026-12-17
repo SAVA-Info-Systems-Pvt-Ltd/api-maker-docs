@@ -68,6 +68,7 @@ mode = "events"                # the engine delivers the database webhooks ; "da
 | `[api] external_url` | The address the APIs are reached at from outside : the links of Auth, the OAuth callbacks, the issuer of the tokens. Default `http://127.0.0.1:<port>`. |
 | `[api] schemas`, `extra_search_path`, `max_rows` | As in the settings of Supabase. Default schemas : `public` and `graphql_public`, as Supabase's ; add `pgmq_public` for [Queues](queues.md). |
 | `[api] aggregates` | `true` turns `sum()`, `avg()` and the others on in `select` ([Sums and groups](rest.md#aggregates)). |
+| `[api] prepared_statements` | `true` by default : PostgreSQL parses and plans each statement of `/rest/v1` and `/graphql/v1` once per connection, as PostgREST does. Set `false` when a pooler in transaction mode stands between the engine and the database (PgBouncer, Supavisor on port 6543). `pgrst.db_prepared_statements` in the database wins, as for PostgREST. |
 | `[db] url` | The database. Without it, a project of the Supabase CLI uses the CLI's local database (`127.0.0.1:54322`). |
 | `[db] docker` | `true`, or `{ image, port, volume }` : PostgreSQL in Docker (the image `supabase/postgres` by default), started by the engine. A fresh database gets what Supabase's own services make (the `auth`, `storage` and `realtime` schemas), then the migrations of `supabase/migrations`, then `supabase/seed.sql`, as `supabase start` does the first time ([what is left out](compatibility.md#not-yet)). |
 | `[redis] url`, `[redis] docker` | The Redis of the engine. |

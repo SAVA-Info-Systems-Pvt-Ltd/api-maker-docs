@@ -12,6 +12,7 @@ keywords: API Maker, documentation, tutorial, getting started, open source backe
         <a class="am-btn am-btn--primary" href="/v4/docs/getting-started/how-it-works.html">Start learning</a>
         <a class="am-btn" href="/v4/docs/getting-started/local-run.html">Install API Maker</a>
         <a class="am-btn" href="/v4/docs/supabase/index.html">Coming from Supabase?</a>
+        <a class="am-btn" href="https://github.com/SAVA-Info-Systems-Pvt-Ltd/api-maker" target="_blank" rel="noopener" title="The source code of API Maker on GitHub">★ Star on GitHub</a>
     </div>
 </div>
 
@@ -24,7 +25,7 @@ keywords: API Maker, documentation, tutorial, getting started, open source backe
 - **You add your own logic when you need it.** A custom API is one function, in TypeScript or JavaScript.
 - **Nothing is open until you say so.** You choose which app may call which API.
 - **You work in one admin panel**, in your browser. **API Maker Launchpad**, a free desktop app, installs everything for you.
-- **It is free and open source**, under the Apache License 2.0, on one server or on many. [API Maker Enterprise](/v4/docs/enterprise/index.html) adds more for large teams.
+- **It is free and open source**, under the Apache License 2.0, on one server or on many. The code is on [GitHub](https://github.com/SAVA-Info-Systems-Pvt-Ltd/api-maker), and so are these docs ([api-maker-docs](https://github.com/SAVA-Info-Systems-Pvt-Ltd/api-maker-docs)): fix a page with a pull request. [API Maker Enterprise](/v4/docs/enterprise/index.html) adds more for large teams.
 
 ## Coming from Supabase ? { #supabase }
 

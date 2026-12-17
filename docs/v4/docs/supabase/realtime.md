@@ -17,7 +17,7 @@ keywords: supabase realtime self hosted, supabase realtime alternative, realtime
 
 The engine reads the changes of the database by logical replication, with the SQL of Supabase Realtime itself : each change goes to the subscriptions whose role sees the row (`realtime.apply_rls`), with their filters (`eq`, `neq`, `lt`, `lte`, `gt`, `gte`, `in`). It needs `wal_level = logical`, as Supabase does : `npx api-maker doctor` checks it.
 
-The replication slots are temporary : they live while a client is joined, and go with the engine.
+The engine reads the changes only while something needs them : a client joined to a channel, an API Maker WebSocket client which waits for one of the [events of the tables](#websocket-events-of-the-account), or the [database webhooks](#database-webhooks). A project at rest reads nothing. The replication slots are temporary : they live while the engine reads, and go with it.
 
 ## Broadcast and presence
 
@@ -32,7 +32,7 @@ The replication slots are temporary : they live while a client is joined, and go
 
 ## WebSocket events of the account
 
-Each change of a table of the publication is told as the WebSocket event `supabase/realtime/<schema>/<table>` of the project's account too, with Supabase's payload (`schema`, `table`, `commit_timestamp`, `eventType`, `new`, `old`, `errors`). API Maker's own WebSocket clients hear the table, with the conditions of their subscriptions. The importer writes one event per table : its code (who may hear it) lets in the secret key only, until you open it.
+Each change of a table of the publication is told as the WebSocket event `supabase/realtime/<schema>/<table>` of the project's account too, with Supabase's payload (`schema`, `table`, `commit_timestamp`, `eventType`, `new`, `old`, `errors`). API Maker's own WebSocket clients hear the table, with the conditions of their subscriptions. The importer writes one event per table : its code (who may hear it) lets in the secret key only, until you open it. A client is told that it is registered once the engine reads the changes : what is written from then on reaches it.
 
 The [database webhooks](#database-webhooks) are told the same way, as `supabase/webhooks/<name>`.
 
