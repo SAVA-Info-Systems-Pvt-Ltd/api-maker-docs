@@ -8,9 +8,6 @@ keywords: api maker engine in process, embedded engine, ffi, library, supabase-j
 
 The client of every language runs the engine of the app's `api_maker/` folder inside the app's own process. Your Supabase SDK keeps its calls ; each request reaches the engine as a call of a function of its library. No HTTP request is made, and no port is opened.
 
-!!! info "Part of API Maker Enterprise"
-    This page is about [API Maker Enterprise](/v4/docs/enterprise/index.html), which you get on AWS, Google Cloud and Azure Marketplace.
-
 !!! abstract "In short"
     - A local URL (`127.0.0.1`, `localhost`) and an `api_maker/` folder : the engine runs inside the app's process, started by the first client.
     - REST, Storage, Auth, Realtime and [`g`](g.md) reach it by calls of its library : the network is not used.

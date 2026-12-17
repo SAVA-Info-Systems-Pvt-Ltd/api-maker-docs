@@ -91,6 +91,7 @@ const rows = await g.sys.system.executeQuery({
 
 - `values` keeps the values apart from the SQL : nobody can write SQL into your query.
 - **It runs as the caller.** A call which brings a key of the project and a user's JWT ([the headers](policies.md#api-makers-own-apis)) sees the rows the policies give that user, also in a sum. A call without them, such as a scheduler, sees every row.
+- **In the code of your app's server : the same call.** `g` of the client gives your app `g.sys.system.executeQuery`, with the same arguments. It runs for the project's account : every row. See [`g` in your app](g.md).
 - A server of yours may send its SQL with the secret key too, to the same system API. That is off until you allow it : `api_maker/src/groups/service_role/service_role.yaml` says how. Never do it from a browser.
 
 ## Keys and roles

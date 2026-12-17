@@ -1,17 +1,18 @@
 ---
-title: "supabase-js Cheat Sheet: Queries, Auth, Storage"
-description: "The most used calls of supabase-js on one page: select, filters, joins, upsert, rpc, sign-in, MFA, storage, signed URLs, realtime, Edge Functions, queues."
-keywords: supabase-js cheat sheet, supabase js examples, supabase select, supabase filter, supabase join, supabase upsert, supabase rpc, supabase auth example, supabase storage upload, supabase realtime example, createClient, api maker
+title: "supabase-js Cheat Sheet: Queries, Auth, Storage, and g of API Maker"
+description: "The most used calls of supabase-js on one page: select, filters, joins, upsert, rpc, sign-in, MFA, storage, signed URLs, realtime, Edge Functions, queues. Then g, the calls of API Maker's code, for your server : streams, SQL, locks, rate limits, events, secrets, the cache."
+keywords: supabase-js cheat sheet, supabase js examples, supabase select, supabase filter, supabase join, supabase upsert, supabase rpc, supabase auth example, supabase storage upload, supabase realtime example, createClient, g.sys, createG, getAllGen, executeQuery, getLock, rateLimit, api maker
 ---
 
 # supabase-js cheat sheet
 
-The calls of supabase-js an app uses most, ready to copy. They work on Supabase, and on API Maker with the same code : the conformance tests of API Maker run most of them, and compare the answers with the ones Supabase gave.
+The calls of supabase-js an app uses most, ready to copy. They work on Supabase, and on API Maker with the same code : the conformance tests of API Maker run most of them, and compare the answers with the ones Supabase gave. The last part, [`g`](#g), is API Maker's own : the calls of its code, for your server.
 
 !!! abstract "In short"
     - Every call answers `{ data, error }` : look at `error` first.
     - `from()` reads and writes tables, `rpc()` calls SQL functions, `auth` signs people in, `storage` keeps files, `channel()` listens, `functions.invoke()` calls Edge Functions.
     - An error has a `code` : the [error codes](error-codes.md) page says what each one means.
+    - On API Maker, your server also gets [`g`](#g) : the calls of API Maker's code, as a custom API makes them.
 
 ## The client
 
@@ -219,6 +220,8 @@ await admin.auth.admin.inviteUserByEmail(email)
 await admin.auth.admin.deleteUser(id)
 ```
 
+On API Maker, the code of your server has [`g`](#g) too : rows, SQL, locks and the cache, without the policies.
+
 ## Files { #storage }
 
 ```ts
@@ -288,6 +291,62 @@ await queues.rpc('send', { queue_name: 'emails', message: { to: 'ann@example.com
 await queues.rpc('read', { queue_name: 'emails', sleep_seconds: 30, n: 5 })
 await queues.rpc('archive', { queue_name: 'emails', message_id: 1 })
 ```
+
+## `g` : API Maker's code on your server { #g }
+
+supabase-js does what a Supabase app does. On API Maker, the code of your server also gets `g` : the calls a custom API of API Maker makes. Big tables read row by row, SQL of your own, locks across your servers, rate limits, events to the browsers, secrets, the cache.
+
+The engine makes each call for the project's account, without the policies. So `g` runs on a server, never in a browser.
+
+```ts
+import { createG } from '{{ am.client_js }}/g'
+
+const g = createG()   // next to ./api_maker : the engine of the folder. Elsewhere : createG({ url, key }), with the secret key
+const notes = { instance: 'supabase', database: 'postgres', collection: 'public.notes' }
+
+// Rows, one row, a count. A table which a migration made has no schema of API Maker : use g.sys.db.gen
+await g.sys.db.gen.getAllGen({ ...notes, queryParams: { find: { done: false }, sort: '-created_at', limit: 10 } })
+await g.sys.db.gen.getByIdGen({ ...notes, primaryKey: 'id', id: 7 })      // null when there is none
+await g.sys.db.gen.countGen({ ...notes, find: { done: false } })
+
+// Write, change, remove
+await g.sys.db.gen.saveSingleOrMultipleGen({ ...notes, saveData: { text: 'Call the bank' } })
+await g.sys.db.gen.updateByIdGen({ ...notes, primaryKey: 'id', id: 7, updateData: { done: true } })
+await g.sys.db.gen.removeByQueryGen({ ...notes, find: { done: true } })
+
+// A million rows, without holding them in memory : each row is awaited before the next one is read
+await g.sys.db.gen.queryByStreamGen({ ...notes, sort: 'id' }, async note => { /* one row */ })
+
+// SQL of your own, the values kept apart
+await g.sys.system.executeQuery({
+  instance: 'supabase', database: 'postgres',
+  query: { text: 'select done, count(*)::int as count from public.notes where created_at > $1 group by done', values: ['2026-12-01'] },
+})
+
+// A job which runs once across your servers
+const lock = await g.sys.system.getLock({ name: 'nightly-report', ttlSeconds: 600 })
+if (lock.acquired) {
+  try { /* the job */ } finally { await g.sys.system.releaseLock(lock) }
+}
+
+// A limit for each user : five exports an hour
+const limit = await g.sys.system.rateLimit({ key: `export:${userId}`, maxCalls: 5, windowSeconds: 3600 })
+if (!limit.allowed) throw new Error(`Try again in ${limit.retryAfterSeconds} s`)
+
+// Tell the browsers, read a secret, keep an answer five minutes
+await g.sys.system.emitEventWS('order-paid', { orderId: 42 })
+await g.sys.system.getSecret('STRIPE_KEY')
+await g.sys.cache.setKey('fx-rates', JSON.stringify(rates), 300)
+await g.sys.cache.getKey('fx-rates')
+
+// Another API, with retries
+await g.sys.system.callExternalApi({ url: 'https://api.example.com/v1/invoices', method: 'POST', body: { amount: 120 }, retry: 3 })
+```
+
+A call answers its data. When it fails, it throws the list of its errors : `errors[0].code`, `errors[0].message`.
+
+- [`g` in your app](g.md) : how `g` finds the engine, the types of your tables, every call.
+- [Recipes for your app](/v4/examples/app/g.html) : the same calls in Python, PHP, C#, Go, Rust, Java and Kotlin too.
 
 ## Read the error { #errors }
 

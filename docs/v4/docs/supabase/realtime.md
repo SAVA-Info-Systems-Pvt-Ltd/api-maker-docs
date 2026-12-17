@@ -36,6 +36,8 @@ Each change of a table of the publication is told as the WebSocket event `supaba
 
 The [database webhooks](#database-webhooks) are told the same way, as `supabase/webhooks/<name>`.
 
+The code of your server tells API Maker's WebSocket clients too, with [`g`](g.md) : `await g.sys.system.emitEventWS('order-paid', { orderId: 42 })`.
+
 ## Database webhooks { #database-webhooks }
 
 The webhooks of Supabase's Dashboard (`supabase_functions.http_request`) are delivered by the engine, from the change feed of the database (`[webhooks] mode = "events"`, the default of an import which finds them) : every change of their table counts, whoever wrote it, and each is sent once in the cluster, with Supabase's payload (`type`, `table`, `record`, `schema`, `old_record`), its method, headers, parameters and time limit. A webhook gets the changes of its table in the order they were made. An Edge Function of the project is called inside the engine. The page **Webhooks** of the panel shows the deliveries. `[webhooks] mode = "database"` keeps the triggers : pg_net sends, as before.

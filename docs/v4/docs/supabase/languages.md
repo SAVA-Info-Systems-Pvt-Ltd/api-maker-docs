@@ -6,7 +6,7 @@ keywords: supabase python, supabase-py, supabase go, supabase rust, supabase csh
 
 # From other languages
 
-The engine answers Supabase's APIs over HTTP, so the Supabase SDK of every language talks to it unchanged : point it at the engine's URL. The client of a language, `{{ am.client_name }}`, does one thing more : it attaches the engine of the app's `api_maker/` folder, started when it does not run.
+The engine answers Supabase's APIs over HTTP, so the Supabase SDK of every language talks to it unchanged : point it at the engine's URL. The client of a language, `{{ am.client_name }}`, does one thing more : it runs the engine of the app's `api_maker/` folder inside the app's own process ([The engine inside your app](in-process.md)).
 
 !!! abstract "In short"
     - Any Supabase SDK works against the engine's URL, with the project's keys.
@@ -45,7 +45,7 @@ supabase = create_client(os.environ["SUPABASE_URL"], os.environ["SUPABASE_ANON_K
 rows = supabase.table("tasks").select("id, title").eq("status", "todo").execute()
 ```
 
-`create_client` takes supabase-py's arguments and gives supabase-py's client ; `acreate_client` gives the async one, with Realtime. For a local URL, the first client attaches the engine of `./api_maker`. `api_maker={"engine": "remote"}` uses the URL only ; `{"project": "./other/api_maker"}` names another folder.
+`create_client` takes supabase-py's arguments and gives supabase-py's client ; `acreate_client` gives the async one, with Realtime. For a local URL, the first client runs the engine of `./api_maker` inside the app's process. `api_maker={"engine": "remote"}` uses the URL only ; `{"project": "./other/api_maker"}` names another folder.
 
 Checked with supabase-py 2.34 : a select, an insert, a sign-in, an upload and a download, a function, a Realtime broadcast.
 
@@ -145,4 +145,4 @@ The package gives the address ; any PHP client of PostgREST, Storage or Auth tak
 
 ## The rules of every client
 
-For a local URL (`127.0.0.1`, `localhost`), the engine of `./api_maker` is attached first, started when it does not run, and its address is given back ; another URL is used as it is. The options are the same everywhere : `engine` (`auto`, `local`, `remote`, `off`) and `project`. The engine is found by `AM_ENGINE_PATH` (an `api_maker_be` program), else `api_maker_be` on the `PATH`, else `npx api-maker`. The cases every client is tested with are one file (`clients/spec/cases.json` of API Maker's sources). Any other language : its Supabase SDK against the engine's URL, which `npx api-maker supabase status -o env` prints.
+For a local URL (`127.0.0.1`, `localhost`), the engine of `./api_maker` runs inside the app's process ; another URL is used as it is. The options are the same everywhere : `engine` (`auto`, `local`, `remote`, `off`) and `project`. The library of the engine is found by `AM_ENGINE_LIBRARY`, else next to `AM_ENGINE_PATH` or to `api_maker_be` on the `PATH`, else in the engine package of the app's `node_modules` : [The library of the engine](in-process.md#library). The cases every client is tested with are one file (`clients/spec/cases.json` of API Maker's sources). Any other language : its Supabase SDK against the engine's URL, which `npx api-maker supabase status -o env` prints.

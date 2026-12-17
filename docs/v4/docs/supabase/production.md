@@ -359,4 +359,5 @@ Realtime passes its messages from server to server through Redis. A database web
 
 - [The api_maker folder](project-mode.md) : every setting of `config.toml`.
 - [The command line](cli.md) : every command, and what `doctor` finds.
+- [`g` in your app](g.md#remote) : the calls of API Maker's code from your app, to the engine of this server.
 - [Before you go live](/v4/docs/security/go-live.html) : the checklist of the admin panel and of API Maker's own APIs.

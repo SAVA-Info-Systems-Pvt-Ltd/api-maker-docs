@@ -8,9 +8,6 @@ keywords: api maker examples, g.sys examples, getAllGen, getByIdGen, countGen, q
 
 Each recipe is code of your app, on a server : `g` of the client, the calls of the code of API Maker ([`g` in your app](/v4/docs/supabase/g.html) says how it finds the engine). The calls are the ones of [the other pages of this section](/v4/examples/index.html), with the same arguments. Pick your language in the tabs : every recipe of the page shows it from then on.
 
-!!! info "Part of API Maker Enterprise"
-    This page is about [API Maker Enterprise](/v4/docs/enterprise/index.html), which you get on AWS, Google Cloud and Azure Marketplace.
-
 Every recipe starts with the same lines :
 
 === "TypeScript"
@@ -87,7 +84,7 @@ Every recipe starts with the same lines :
     use std::io::Write;
 
     use api_maker_client::am::{
-        self, CallExternalApi, Count, ExecuteQuery, GetAll, GetById, GetLock, Query, RateLimit, RemoveById, RemoveByQuery,
+        self, CallExternalApi, Count, ExecuteQuery, GetAll, GetById, GetLock, Query, RemoveById, RemoveByQuery,
         Save, UpdateById, UpdateMany, Value, json,
     };
     use api_maker_client::{G, GOptions};
@@ -719,6 +716,9 @@ The lock frees itself after `ttlSeconds`, even when the server which holds it go
 
 ## A limit for each user { #rate-limit }
 
+!!! info "Part of API Maker Enterprise"
+    The rate limits of `g.sys.system` come with [API Maker Enterprise](/v4/docs/enterprise/index.html), which you get on AWS, Google Cloud and Azure Marketplace.
+
 === "TypeScript"
 
     ```typescript linenums="1"
@@ -798,7 +798,7 @@ The lock frees itself after `ttlSeconds`, even when the server which holds it go
 
     ```rust linenums="1"
     fn may_export(g: &G, user_id: &str) -> Result<(), am::Errors> {
-        let limit = g.sys.system.rate_limit(RateLimit::new(format!("export:{user_id}"), 5, 3600.0))?;
+        let limit = g.sys.system.rate_limit(am::RateLimit::new(format!("export:{user_id}"), 5, 3600.0))?;
         if !limit.allowed {
             return Err(am::fail(429, format!("Try again in {} s", limit.retry_after_seconds)));
         }

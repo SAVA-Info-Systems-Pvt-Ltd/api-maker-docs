@@ -58,6 +58,7 @@ Prefer buttons ? The page **Supabase To API Maker** of [API Maker Launchpad](mig
 | Realtime, database webhooks | Supabase Realtime, pg_net | The same channels ; each change is a WebSocket event of the account too |
 | Mails and SMS of Auth | Your own provider. The mail server built in is for tests | [Your own provider](mail.md) : one command. On your computer nothing to set up |
 | Studio | Supabase Studio | The admin panel of API Maker : its [Supabase section](panel.md) |
+| Code of your server | supabase-js with the secret key | The same, and [`g`](g.md) : the calls of API Maker's code (streams, SQL, locks, rate limits, events, the cache) |
 
 ## How close is it ?
 
@@ -73,8 +74,8 @@ A project moved with `npx api-maker supabase import` (or Launchpad) goes back to
 
 - **Move** : [a project of your computer](migrate.md), [a project of supabase.com](hosted.md), [on your own server](production.md), [Lovable, Bolt, v0 and Cursor apps](lovable.md).
 - **The APIs** : [Database REST](rest.md), [Auth](auth.md), [Row Level Security](policies.md), [Storage](storage.md), [Realtime](realtime.md), [Edge Functions](functions.md), [GraphQL](graphql.md), [Queues](queues.md), [Mail and SMS](mail.md).
-- **At hand** : the [supabase-js cheat sheet](supabase-js-cheat-sheet.md), the [error codes](error-codes.md) and how to fix them.
-- **Your project** : [the api_maker folder](project-mode.md), [the command line](cli.md), [the import report](import-report.md), [the client package](client.md), [other languages](languages.md), [the panel](panel.md).
+- **At hand** : the [supabase-js cheat sheet](supabase-js-cheat-sheet.md), the [error codes](error-codes.md) and how to fix them, [recipes of `g` for your app](/v4/examples/app/g.html).
+- **Your project** : [the api_maker folder](project-mode.md), [the command line](cli.md), [the import report](import-report.md), [the client package](client.md), [`g` in your app](g.md), [other languages](languages.md), [the panel](panel.md).
 - **Before you decide** : [Compatibility](compatibility.md), [Questions](questions.md), and [API Maker and Supabase side by side](https://apimaker.dev/compare/supabase) on the website.
 
 An AI agent moves a project with the skill [`api-maker-moving-from-supabase`](/v4/docs/ai/skills.html#supabase), or with this whole section in one text file : [`llms-supabase.txt`]({{ am.docs }}/llms-supabase.txt).

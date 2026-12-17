@@ -9,7 +9,7 @@ keywords: api-maker-client, npm, pnpm, yarn, bun, PyPI, Go modules, crates.io, N
 The client of API Maker has one name in every language : `{{ am.client_name }}`. In JavaScript, `{{ am.client_js }}` is supabase-js, with API Maker as its engine. It exports what supabase-js exports ; `createClient` takes the same arguments and gives the same client.
 
 !!! abstract "In short"
-    - In Node.js, the first `createClient` of a local URL attaches the engine of `./api_maker`, starting it when it does not run.
+    - In Node.js, the first `createClient` of a local URL runs the engine of `./api_maker` inside the app's process : [The engine inside your app](in-process.md).
     - In a browser, a worker or an edge runtime, it is supabase-js against the URL it is given.
     - `API_MAKER=off` makes it plain supabase-js : back to Supabase in one variable.
     - Every language installs `{{ am.client_name }}` from its own registry : npm, PyPI, Go modules, crates.io, NuGet, Maven Central, Packagist.
@@ -44,7 +44,7 @@ The client brings two packages with it, also from npm :
 
 ## Where the clients come from { #packages }
 
-The client is `{{ am.client_name }}` in every language, from the registry of that language. JavaScript gets a whole client ; the other languages keep their Supabase SDK and add a small adapter, which attaches the engine and gives its address : see [From other languages](languages.md).
+The client is `{{ am.client_name }}` in every language, from the registry of that language. JavaScript gets a whole client ; the other languages keep their Supabase SDK and add a small adapter, which runs the engine inside the app's process : see [From other languages](languages.md).
 
 | Language | Registry | Package | Install |
 |---|---|---|---|
@@ -68,7 +68,7 @@ createClient(url, key, { apiMaker: { engine: 'auto', project: './api_maker' } })
 
 | `engine` | What the client does |
 |---|---|
-| `auto` (default) | A URL of this machine (`127.0.0.1`, `localhost`) : the engine of the folder is attached, started when it does not run. Another URL : that server. |
+| `auto` (default) | A URL of this machine (`127.0.0.1`, `localhost`) : the engine of the folder, inside the app's process. Another URL : that server. |
 | `local` | Always the engine of the folder. |
 | `remote` | The URL only : nothing is started. |
 | `off` | Plain supabase-js. |
@@ -93,8 +93,8 @@ While the app still runs on Supabase, `API_MAKER_SHADOW=1` (or `apiMaker: { shad
 ## `g` : the calls of the code of API Maker { #g }
 
 `{{ am.client_js }}/g` gives your app `g.sys`, the object of API Maker's custom APIs : rows as they arrive, related rows,
-SQL of your own, events, locks, rate limits, secrets, the cache. Each call is made by the engine for the project's
-account, on a server : [`g` in your app](g.md).
+SQL of your own, events, locks, secrets, the cache. Each call is made by the engine for the project's
+account, on a server : [`g` in your app](g.md). The [cheat sheet](supabase-js-cheat-sheet.md#g) has the calls an app uses most, and [Recipes for your app](/v4/examples/app/g.html) the same in every language.
 
 ```ts
 import { createG } from '{{ am.client_js }}/g'

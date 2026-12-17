@@ -100,6 +100,10 @@ Yes. They share the database, Redis, the keys and the files : [the list](product
 
 Every language with a Supabase SDK : JavaScript, Flutter, Swift, Python, C#, Kotlin, and others. The engine answers over HTTP, on Supabase's paths. [From other languages](languages.md).
 
+### Can the code of my server do more than supabase-js ?
+
+Yes, on API Maker. `g` of the client gives your server the calls of API Maker's code : big tables read row by row, SQL of your own, locks across servers, rate limits, events to the browsers, secrets, the cache. In JavaScript, Python, Go, Rust, C#, Java, Kotlin and PHP : [`g` in your app](g.md), and [the cheat sheet](supabase-js-cheat-sheet.md#g).
+
 ### Is there a Studio ?
 
 The admin panel of API Maker has a [Supabase section](panel.md) : users, buckets, policies, functions, queues, mails, webhooks and GraphQL.

@@ -1,21 +1,18 @@
 ---
 title: "g in Your App: the Calls of API Maker's Code, from Node.js, Python, Go, Rust, C#, Java, PHP"
-description: "The client gives your app g.sys, the object of API Maker's custom APIs : rows, streams, master save, SQL, events, locks, rate limits, secrets, the cache. Same calls, same types, in every language, made by the engine inside your app's process."
-keywords: api maker client, g.sys, g object, api maker library, custom api code in app, getAll, getAllByStream, masterSave, executeQuery, emitEventWS, getLock, rateLimit, getSecret, setKey, typescript types, node.js, python, go, rust, csharp, java, kotlin, php, api maker
+description: "The client gives your app g.sys, the object of API Maker's custom APIs : rows, streams, master save, SQL, events, locks, secrets, the cache. Same calls, same types, in every language, made by the engine inside your app's process."
+keywords: api maker client, g.sys, g object, api maker library, custom api code in app, getAll, getAllByStream, masterSave, executeQuery, emitEventWS, getLock, getSecret, setKey, typescript types, node.js, python, go, rust, csharp, java, kotlin, php, api maker
 ---
 
 # `g` in your app
 
-A custom API of API Maker gets `g` : `g.sys.db.getAll(…)`, `g.sys.system.executeQuery(…)`, `g.sys.cache.setKey(…)`… The client gives your app the same `g.sys`. A call written in a custom API is written the same way in your app, with the same arguments, the same answers and the same types, in every language.
-
-!!! info "Part of API Maker Enterprise"
-    This page is about [API Maker Enterprise](/v4/docs/enterprise/index.html), which you get on AWS, Google Cloud and Azure Marketplace.
+A custom API of API Maker gets `g` : `g.sys.db.getAll(…)`, `g.sys.system.executeQuery(…)`, `g.sys.cache.setKey(…)`… The client gives your app the same `g.sys`. A call written in a custom API is written the same way in your app, with the same arguments, the same answers and the same types, in every language of the clients.
 
 !!! abstract "In short"
     - `const g = createG()` : `g.sys.db`, `g.sys.system`, `g.sys.cache`, as in a custom API.
     - The engine makes each call for the project's account, as its code makes it. So `g` runs on a server, never in a browser.
     - Next to `./api_maker`, the engine of the folder runs inside your app's process : each call is a call of its library, with no key and no network ([The engine inside your app](in-process.md)). An engine of another machine takes `url` and the secret `key` (or `SUPABASE_URL` and `SUPABASE_SECRET_KEY`).
-    - JavaScript, Python, Go, Rust, C#, Java, Kotlin and PHP : each language gets the library its custom APIs get.
+    - JavaScript, Python, Go, Rust, C#, Java, Kotlin and PHP : each language gets the same calls, with types of its own.
     - A table made by a migration has no schema of API Maker : call it through `g.sys.db.gen` (`getAllGen`…).
 
 ## Why `g` in the app
@@ -25,9 +22,9 @@ supabase-js reaches your tables as a browser does : through the policies, one ta
 - **Rows as they arrive** : `getAllByStream` reads a million rows without holding them in memory.
 - **Related rows in one call** : `deep` populates rows of other tables, even of another database ; `masterSave` saves a tree of rows in one transaction.
 - **SQL of your own** : `executeQuery`, with bound values.
-- **The engine's tools** : WebSocket events to the browsers (`emitEventWS`), locks across your servers (`getLock`), rate limits (`rateLimit`), secrets (`getSecret`), encryption, your keys in Redis, calls of other APIs with retries (`callExternalApi`).
+- **The engine's tools** : WebSocket events to the browsers (`emitEventWS`), locks across your servers (`getLock`), [rate limits](../features/rate-limiting.md) (`rateLimit`), secrets (`getSecret`), encryption, your keys in Redis, calls of other APIs with retries (`callExternalApi`).
 
-Code moves both ways : start a piece of logic in the app, move it into a custom API later (or back), and nothing changes but the place it runs.
+Code moves both ways : start a piece of logic in the app, move it into a custom API later (or back), and nothing changes but the place it runs. A custom API is written in TypeScript or JavaScript ; [API Maker Enterprise](/v4/docs/enterprise/index.html) also runs the other languages of the clients.
 
 ## The first call { #first-call }
 
@@ -86,11 +83,11 @@ createG({
 |---|---|---|
 | `g.sys.db` | `getAll`, `getById`, `query`, `saveSingleOrMultiple`, `masterSave`, `updateById`, `updateMany`, `replaceById`, `arrayOperations`, `removeById`, `removeByQuery`, `aggregate`, `count`, `distinct`, `distinctQuery`, `getAllByStream`, `queryByStream` | [Database APIs](/v4/examples/sys/db/getAll.html) |
 | `g.sys.db.gen` | the same, without schema : `getAllGen`, `saveSingleOrMultipleGen`, `queryByStreamGen`… | |
-| `g.sys.system` | `executeQuery`, `emitEvent`, `emitEventWS`, `getLock`, `releaseLock`, `rateLimit`, `rateLimitStatus`, `resetRateLimit`, `getSecret`, `encrypt`, `decrypt`, `hash`, `getToken`, `callExternalApi`, `getTableMeta`, `getIndexes`, `createIndexes`, `dropIndexes`, `isValidDataForTable`, `isValidDataForCustomAPI`, `applyRecordedChanges`… | [System APIs from code](/v4/examples/sys/system/system.html) |
+| `g.sys.system` | `executeQuery`, `emitEvent`, `emitEventWS`, `getLock`, `releaseLock`, `rateLimit`, `rateLimitStatus`, `resetRateLimit` ([rate limits](../features/rate-limiting.md)), `getSecret`, `encrypt`, `decrypt`, `hash`, `getToken`, `callExternalApi`, `getTableMeta`, `getIndexes`, `createIndexes`, `dropIndexes`, `isValidDataForTable`, `isValidDataForCustomAPI`, `applyRecordedChanges`… | [System APIs from code](/v4/examples/sys/system/system.html) |
 | `g.sys.cache` | `getKey`, `setKey`, `removeKey`, `resetCacheDB`, `resetCacheCustomApis`, `resetCacheSystemApis` | |
 | `g.logger` | `log`, `info`, `warn`, `error`, `debug` : the console of your app | |
 
-Each page of [Code examples](/v4/examples/index.html) shows a call of `g.sys` in every language : write it the same way in your app. [Recipes for your app](/v4/examples/app/g.html) are examples made for `g`.
+Each page of [Code examples](/v4/examples/index.html) shows a call of `g.sys` in every language : write it the same way in your app. [Recipes for your app](/v4/examples/app/g.html) are examples made for `g`. The [supabase-js cheat sheet](supabase-js-cheat-sheet.md#g) has the calls an app uses most, on one page.
 
 **Schema or no schema.** `g.sys.db.getAll` and the others read the [schema](/v4/docs/schema/schema.html) of the table : conversions, validations, encryption, relations for `deep`. A table a migration made has none : its calls are the ones of `g.sys.db.gen`, as `/rest/v1` makes them, and its columns come back as PostgreSQL gives them. Without a schema, a call by id names the primary key : `g.sys.db.gen.updateByIdGen({ …, primaryKey: 'id', id: 42, updateData: { done: true } })`, and the same for `getByIdGen`, `replaceByIdGen` and `removeByIdGen`. Save a schema of the table in the admin panel, and its `g.sys.db` calls work too.
 

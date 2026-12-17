@@ -125,3 +125,4 @@ Exit codes : `0` done, `1` something must be answered first (nothing was changed
 - [Mail and SMS](mail.md) : nothing to set on your computer, your own provider on the Internet.
 - [The import report](import-report.md) : what each statement of your migrations became.
 - [The api_maker folder](project-mode.md) : its settings.
+- [`g` in your app](g.md) : the calls of API Maker's code from your server, beside supabase-js.

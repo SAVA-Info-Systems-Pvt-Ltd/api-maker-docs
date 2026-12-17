@@ -72,7 +72,7 @@ The functions read, the later over the earlier :
 | `[edge_runtime.secrets]` of the settings, of `supabase/` or of `api_maker/` | `NAME = "env(NAME)"` |
 | `supabase/functions/<name>/.env`, then `api_maker/edge_functions/<name>/.env` | that function alone reads it, as `supabase functions serve` does. A name which begins with `SUPABASE_` is skipped |
 
-A changed value is read within seconds, with no restart of the engine. A change of the settings is read at the next start. The code of the project's account reads the same values with `g.sys.system.getSecret('NAME')`. The page **Secrets** of the Supabase section, and the page **Secret Management** of the account, show each name, where it comes from and a SHA-256 digest of its value : never the value. The `.env` file of one function is not on these pages.
+A changed value is read within seconds, with no restart of the engine. A change of the settings is read at the next start. The code of the project's account reads the same values with `g.sys.system.getSecret('NAME')`, and so does your app's server with [`g`](g.md). The page **Secrets** of the Supabase section, and the page **Secret Management** of the account, show each name, where it comes from and a SHA-256 digest of its value : never the value. The `.env` file of one function is not on these pages.
 
 ## verify_jwt
 
