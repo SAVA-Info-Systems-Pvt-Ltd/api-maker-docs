@@ -1,0 +1,13 @@
+{#-
+  The filter of the left nav, at the top of the pages of the open tab (theme_overrides/partials/nav-item.html, level 1).
+  It is in the HTML from the first paint, so nothing moves when the script starts. docs/assets/ts/utils.ts does the rest :
+  it reads every page of the nav from assets/nav.json (build/mkdocs_hooks.py, write_nav_json) the first time the field is
+  used, and while the field has words, a list of the pages that match takes the place of the tree : the pages of this
+  tab first, then those of the other tabs. The arrows move in the list, Enter opens a page, Escape empties the field.
+-#}
+<div class="am-nav-filter" data-am-nav-src="{{ 'assets/nav.json' | url }}?v={{ config.extra.am_nav_version }}" data-am-tab="{{ nav_item.title | e }}">
+  <span class="am-nav-filter__icon" aria-hidden="true">{% include ".icons/material/filter-variant.svg" %}</span>
+  <input class="am-nav-filter__input" type="text" placeholder="Filter pages" aria-label="Filter the pages of {{ nav_item.title | e }}" aria-controls="am-nav-filter-results" aria-autocomplete="list" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go">
+  <button type="button" class="am-nav-filter__clear" aria-label="Clear the filter" title="Clear the filter (Esc)" hidden>{% include ".icons/material/close.svg" %}</button>
+</div>
+<div class="am-nav-filter__results" id="am-nav-filter-results" aria-live="polite" hidden></div>

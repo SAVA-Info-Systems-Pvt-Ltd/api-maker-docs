@@ -137,6 +137,6 @@ The rows go to the database as you send them : nothing is converted, checked, fi
 
 - On MongoDB, a nested object stays an embedded document. It is not saved to another collection : that needs the relations of a schema.
 - On an SQL table, every key must be a column.
-- On SQL, the answer is what the database says about the insert (`affectedRows`…). Without a schema, API Maker knows no column to read the rows back by. `returnData=false` answers `{ savedRowsCount }` here too.
+- On SQL, the answer is what the database gives for the insert : the saved rows on PostgreSQL (a list, even for one row), the header of the statement on MySQL and MariaDB (`affectedRows`, `insertId`…), the number of the last row on SQL Server (`[{ "ID": 6 }]`). Without a schema, API Maker knows no column to read the rows back by. `returnData=false` answers `{ savedRowsCount }` here too.
 
 --8<-- "docs/v4/common/commonText.md:opFooter"

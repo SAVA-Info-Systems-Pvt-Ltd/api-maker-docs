@@ -8,6 +8,9 @@ keywords: API Maker code examples, g.sys.db, g.sys.system, g.sys.cache, custom A
 
 Custom APIs, hooks, events, schedulers, migrations, process initializers and test cases all receive the same [global object `g`](/v4/docs/pre-defined-terms/global-object-g.html). Every page of this section is one method of it, with examples you can paste into the editor of the admin panel, in every [language](/v4/docs/languages/index.html) : pick yours in the tabs, and every page shows it from then on.
 
+!!! tip "The same calls in your app"
+    The client of your language gives your app the same `g.sys` : [`g` in your app](/v4/docs/supabase/g.html), and [recipes](/v4/examples/app/g.html).
+
 !!! tip "New to your own code ?"
     Start with [Your own code](/v4/docs/getting-started/first-custom-api.html) : one custom API, step by step, on the real screens.
 

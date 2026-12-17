@@ -84,9 +84,24 @@ Every client runs the API Maker engine of the machine : one program, whatever th
 
 `AM_ENGINE_PATH` names another engine program, in every language : a build of your own, or the program of a server.
 
+The engine can also run inside the app's own process, without the network : [The engine inside your app](in-process.md).
+
 ## Shadow mode { #shadow-mode }
 
 While the app still runs on Supabase, `API_MAKER_SHADOW=1` (or `apiMaker: { shadow: true }`) tries each read on the engine too. Supabase answers the app, as before. The same read goes to the engine, and each difference (the statuses, or the first value which differs, as a path like `$[0].title`) is sent to the engine's local address and kept in `api_maker/.run/shadow.log`. Writes are never sent twice. The page **Shadow mode** of the panel lists the differences : when it stays empty while the app is used, the reads are the same.
+
+## `g` : the calls of the code of API Maker { #g }
+
+`{{ am.client_js }}/g` gives your app `g.sys`, the object of API Maker's custom APIs : rows as they arrive, related rows,
+SQL of your own, events, locks, rate limits, secrets, the cache. Each call is made by the engine for the project's
+account, on a server : [`g` in your app](g.md).
+
+```ts
+import { createG } from '{{ am.client_js }}/g'
+
+const g = createG()
+const notes = await g.sys.db.gen.getAllGen({ instance: 'supabase', database: 'postgres', collection: 'public.notes' })
+```
 
 ## Browsers, workers, serverless
 

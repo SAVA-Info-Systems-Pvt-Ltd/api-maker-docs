@@ -1216,7 +1216,7 @@ A master save returns the rows it saved. With `returnData: false` it returns `{ 
 
 ## Without a schema { #without-a-schema }
 
-`g.sys.db.gen.masterSaveGen` takes the same arguments and calls the [master save generated API](/v4/docs/apis-all/schema-apis/auto-generated-schema-based-master-save-api.html#without-a-schema) : no schema, so the data is read and written as it is in the table, without the conversions, validations and defaults of the schema.
+`g.sys.db.gen.masterSaveGen` takes the same arguments and calls the [master save generated API](/v4/docs/apis-all/schema-apis/auto-generated-schema-based-master-save-api.html#without-a-schema) : no schema, so the data is read and written as it is in the table, without the conversions, validations and defaults of the schema. Every row is inserted, and the answer is the one of [`saveSingleOrMultipleGen`](/v4/examples/sys/db/saveSingleOrMultiple.html#without-a-schema).
 
 | Language | The call |
 |---|---|

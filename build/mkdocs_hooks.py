@@ -53,6 +53,7 @@ ENTERPRISE_NOTE = 'This page is about [API Maker Enterprise]'  # in the Markdown
 ENTERPRISE_HOME = 'v4/docs/enterprise/'
 BENCHMARKS_DIR = 'v4/docs/benchmarks/'  # measured on API Maker Enterprise
 _enterprise_pages = set()  # the addresses of those pages : v4/docs/features/ide.html
+_nav = None  # the navigation of the build (on_nav), for write_nav_json
 
 
 def on_startup(command, dirty):
@@ -182,6 +183,9 @@ def on_page_content(html_text, page, config, files):
 
 
 def on_config(config):
+    # The filter of the left nav reads assets/nav.json (write_nav_json) : its address carries the hash of the nav, so a
+    # browser takes the new file when the nav changes (theme_overrides/partials/am-nav-filter.html).
+    config.extra['am_nav_version'] = hashlib.sha1(json.dumps(config.nav, sort_keys=True).encode('utf-8')).hexdigest()[:10]
     # 7. of build/page_speed.py : each stylesheet and script of the site is linked with the hash of its file
     _asset_versions.clear()
     for path in list(config.extra_css) + [getattr(script, 'path', script) for script in config.extra_javascript]:
@@ -201,6 +205,12 @@ def on_files(files, config):
                 if ENTERPRISE_NOTE in f.read():
                     _enterprise_pages.add(file.dest_uri)
     return files
+
+
+def on_nav(nav, config, files):
+    global _nav
+    _nav = nav
+    return nav
 
 
 def on_post_page(output, page, config):
@@ -272,6 +282,7 @@ def on_post_build(config):
         minify_stylesheets(config)
     write_redirects(config)
     write_moved_folders(config)
+    write_nav_json(config)
     if not _serving:
         return
     ts_node = os.path.join(ROOT_DIR, 'node_modules', '.bin', 'ts-node')
@@ -364,3 +375,28 @@ def write_redirects(config):
             f.write(page)
     if redirects:
         log.info('%d redirect pages written', len(redirects))
+
+
+def write_nav_json(config):
+    """<site>/assets/nav.json : every page of the nav, for the filter of the left nav (docs/assets/ts/utils.ts). The left
+    nav of a page holds the pages of its tab only, and only the groups of the page open (navigation.prune) : the filter
+    finds the other pages here. {"tabs": [title of each tab], "pages": [[tab index, title, url, "Group › Sub-group"]]}.
+    The url is from the root of the site (v4/docs/x.html) ; a link of the nav to another site, or to /v1/, is as given."""
+    if _nav is None:
+        return
+    tabs, pages = [], []
+
+    def walk(items, tab, trail):
+        for item in items:
+            if item.children:
+                walk(item.children, tab, trail + [item.title])
+            elif item.url is not None and item.title:
+                pages.append([tab, item.title, item.url, ' › '.join(trail)])
+
+    for item in _nav.items:
+        tabs.append(item.title)
+        walk(item.children if item.children else [item], len(tabs) - 1, [])
+    folder = os.path.join(config.site_dir, 'assets')
+    os.makedirs(folder, exist_ok=True)
+    with open(os.path.join(folder, 'nav.json'), 'w', encoding='utf-8') as f:
+        json.dump({'tabs': tabs, 'pages': pages}, f, ensure_ascii=False, separators=(',', ':'))

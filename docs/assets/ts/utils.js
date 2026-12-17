@@ -446,7 +446,7 @@ function textMapUrlOf(selectedText) {
 class Main {
     processEventData(eventData) {
         // A double click selects a word, maybe with spaces around it : the name of a method, in any case and language.
-        let selectedText = ((eventData && eventData.selectedText) || '').trim();
+        let selectedText = ((eventData === null || eventData === void 0 ? void 0 : eventData.selectedText) || '').trim();
         let textMapUrl = textMapUrlOf(selectedText);
         // The query goes before the #anchor of a section, and only on a page which was found
         if (textMapUrl && eventData.hideHeaderFooter) {
@@ -875,13 +875,14 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && amTipFor)
 window.addEventListener('scroll', () => { if (amTipFor)
     hideAmTip(); }, { passive: true, capture: true });
 // ==== Tooltips (data-am-tip) end ====
-
 // The raw output of the benchmark runs (autocannon, am_ws_load) starts folded : a button in its bar unfolds it
 function initFoldedTerminals() {
-    if (location.pathname.indexOf('/benchmarks/') < 0) return;
+    if (location.pathname.indexOf('/benchmarks/') < 0)
+        return;
     document.querySelectorAll('.am-term').forEach((term) => {
         const bar = term.querySelector('.am-term__bar');
-        if (!bar || bar.querySelector('.am-term__toggle')) return;
+        if (!bar || bar.querySelector('.am-term__toggle'))
+            return;
         const button = document.createElement('button');
         button.type = 'button';
         button.className = 'am-term__toggle';
@@ -895,10 +896,10 @@ function initFoldedTerminals() {
         set(true);
     });
 }
-if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initFoldedTerminals);
-else initFoldedTerminals();
-"use strict";
-"use strict";
+if (document.readyState === 'loading')
+    document.addEventListener('DOMContentLoaded', initFoldedTerminals);
+else
+    initFoldedTerminals();
 // Videos (build/am_videos.py) : the thumbnail is a button. A click puts the player of YouTube in its place, which starts at
 // once : no request to YouTube before the click, so the page stays fast.
 //
@@ -1133,3 +1134,247 @@ document.addEventListener('click', e => {
     if (button)
         playVideo(button);
 });
+// ==== Search : Cmd + K on a Mac, Ctrl + K elsewhere, puts the cursor in the search field of the header and opens the
+// search, as / and s do. Material's bundle may not be there yet (build/page_speed.py) : the search opens with its toggle
+// (CSS), and Material, once started, finds it open. theme-overrides.css shows the key in the empty field. ====
+function isEditable(target) {
+    const el = target;
+    return !!el && (el.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName));
+}
+function openSearch() {
+    const input = document.querySelector('.md-search__input');
+    if (!input)
+        return false;
+    const toggle = document.getElementById('__search');
+    if (toggle && !toggle.checked) {
+        toggle.checked = true;
+        toggle.dispatchEvent(new Event('change', { bubbles: true }));
+    }
+    // Before Material's bundle (window.document$ is one of its globals), build/page_speed.py gives the focus again once it runs
+    if (!('document$' in window))
+        window.amSearchOpened = true;
+    input.focus();
+    input.select();
+    return true;
+}
+document.addEventListener('keydown', (e) => {
+    if (e.altKey || e.shiftKey || !(e.metaKey || e.ctrlKey))
+        return;
+    if (e.code !== 'KeyK' && (e.key || '').toLowerCase() !== 'k')
+        return;
+    const mac = document.documentElement.classList.contains('am-mac');
+    // Ctrl + K in a text field of a Mac deletes to the end of the line : it stays so
+    if (mac && !e.metaKey && isEditable(e.target))
+        return;
+    if (openSearch())
+        e.preventDefault();
+}, true);
+const NAV_OTHER_TABS_MAX = 25;
+let navJson = null;
+function loadNavJson(src) {
+    if (!navJson) {
+        navJson = fetch(src, { credentials: 'same-origin' })
+            .then(response => (response.ok ? response.json() : null))
+            .catch(() => null)
+            .then(data => {
+            if (!data)
+                navJson = null; // tried again at the next word
+            return data;
+        });
+    }
+    return navJson;
+}
+function navWords(text) {
+    return text.toLowerCase().split(/\s+/).filter(Boolean);
+}
+// 0 : the title starts with what was typed, 1 : has it, 2 : has every word, 3 : the words are in its groups too
+function navRank(title, trail, query, words) {
+    const lower = title.toLowerCase();
+    if (lower.startsWith(query))
+        return 0;
+    if (lower.indexOf(query) >= 0)
+        return 1;
+    if (words.every(word => lower.indexOf(word) >= 0))
+        return 2;
+    const all = lower + ' ' + trail.toLowerCase();
+    return words.every(word => all.indexOf(word) >= 0) ? 3 : -1;
+}
+// The text, with each word that was typed in a <mark>
+function markWords(parent, text, words) {
+    const lower = text.toLowerCase();
+    const marked = new Array(text.length).fill(false);
+    for (const word of words) {
+        let at = lower.indexOf(word);
+        while (at >= 0) {
+            for (let i = at; i < at + word.length; i++)
+                marked[i] = true;
+            at = lower.indexOf(word, at + word.length);
+        }
+    }
+    let i = 0;
+    while (i < text.length) {
+        let j = i;
+        while (j < text.length && marked[j] === marked[i])
+            j++;
+        const part = text.slice(i, j);
+        if (marked[i]) {
+            const mark = document.createElement('mark');
+            mark.textContent = part;
+            parent.appendChild(mark);
+        }
+        else {
+            parent.appendChild(document.createTextNode(part));
+        }
+        i = j;
+    }
+}
+function initNavFilter(box) {
+    const input = box.querySelector('.am-nav-filter__input');
+    const clear = box.querySelector('.am-nav-filter__clear');
+    const results = box.nextElementSibling;
+    const nav = box.parentElement;
+    const src = box.getAttribute('data-am-nav-src');
+    if (!input || !clear || !results || !results.classList.contains('am-nav-filter__results') || !nav || !src)
+        return;
+    const tabTitle = box.getAttribute('data-am-tab') || '';
+    const root = new URL('..', new URL(src, location.href)); // nav.json is in assets/
+    const here = location.pathname.replace(/\/index\.html$/, '/');
+    let active = -1;
+    const hrefOf = (url) => {
+        const target = new URL(url === 'index.html' ? '' : url, root);
+        return target.origin === location.origin ? target.pathname + target.search + target.hash : target.href;
+    };
+    const hits = () => Array.from(results.querySelectorAll('.am-nav-filter__hit'));
+    const setActive = (index) => {
+        const all = hits();
+        if (!all.length) {
+            active = -1;
+            return;
+        }
+        active = (index + all.length) % all.length;
+        all.forEach((hit, i) => hit.classList.toggle('is-active', i === active));
+        all[active].scrollIntoView({ block: 'nearest' });
+    };
+    const heading = (text) => {
+        const title = document.createElement('div');
+        title.className = 'am-nav-filter__heading';
+        title.textContent = text;
+        results.appendChild(title);
+    };
+    const hitOf = (hit, words, tabs, showTab) => {
+        const link = document.createElement('a');
+        link.className = 'am-nav-filter__hit';
+        link.href = hrefOf(hit.url);
+        if (link.pathname.replace(/\/index\.html$/, '/') === here && link.origin === location.origin)
+            link.setAttribute('aria-current', 'page');
+        const title = document.createElement('span');
+        title.className = 'am-nav-filter__title';
+        markWords(title, hit.title, words);
+        link.appendChild(title);
+        const trail = [showTab ? tabs[hit.tab] : '', hit.trail].filter(Boolean).join(' › ');
+        if (trail) {
+            const where = document.createElement('span');
+            where.className = 'am-nav-filter__trail';
+            markWords(where, trail, words);
+            link.appendChild(where);
+        }
+        results.appendChild(link);
+    };
+    const render = (data, query) => {
+        if (input.value.trim().toLowerCase() !== query)
+            return; // a newer word came meanwhile
+        results.textContent = '';
+        active = -1;
+        if (!data) {
+            heading('The list of pages could not be read. Try again.');
+            return;
+        }
+        const words = navWords(query);
+        const tab = data.tabs.indexOf(tabTitle);
+        const found = [];
+        data.pages.forEach((page, order) => {
+            const rank = navRank(page[1], page[3], query, words);
+            if (rank >= 0)
+                found.push({ tab: page[0], title: page[1], url: page[2], trail: page[3], rank: rank, order: order });
+        });
+        found.sort((a, b) => a.rank - b.rank || a.order - b.order);
+        const mine = found.filter(hit => hit.tab === tab);
+        const others = found.filter(hit => hit.tab !== tab).slice(0, NAV_OTHER_TABS_MAX);
+        if (!mine.length && !others.length) {
+            heading('No page matches « ' + input.value.trim() + ' ».');
+            return;
+        }
+        if (!mine.length)
+            heading('Nothing in ' + tabTitle + '.');
+        mine.forEach(hit => hitOf(hit, words, data.tabs, false));
+        if (others.length) {
+            heading('In other tabs');
+            others.forEach(hit => hitOf(hit, words, data.tabs, true));
+        }
+        setActive(0);
+    };
+    const update = () => {
+        const query = input.value.trim().toLowerCase();
+        const filtering = query.length > 0;
+        clear.hidden = !input.value;
+        nav.classList.toggle('am-nav--filtering', filtering);
+        results.hidden = !filtering;
+        if (!filtering) {
+            results.textContent = '';
+            active = -1;
+            return;
+        }
+        // The results start at the top of the card
+        const wrap = box.closest('.md-sidebar__scrollwrap');
+        if (wrap)
+            wrap.scrollTop = 0;
+        loadNavJson(src).then(data => render(data, query));
+    };
+    // The list of pages comes as soon as the reader goes to the field, so the first word finds it there
+    const preload = () => { loadNavJson(src); };
+    input.addEventListener('focus', preload, { once: true });
+    input.addEventListener('pointerenter', preload, { once: true });
+    input.addEventListener('input', update);
+    clear.addEventListener('click', () => {
+        input.value = '';
+        update();
+        input.focus();
+    });
+    input.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+            if (results.hidden)
+                return;
+            e.preventDefault();
+            setActive(active + (e.key === 'ArrowDown' ? 1 : -1));
+        }
+        else if (e.key === 'Enter') {
+            const hit = hits()[active < 0 ? 0 : active];
+            if (!hit)
+                return;
+            e.preventDefault();
+            hit.click();
+        }
+        else if (e.key === 'Escape') {
+            e.preventDefault();
+            e.stopPropagation();
+            if (input.value) {
+                input.value = '';
+                update();
+            }
+            else {
+                input.blur();
+            }
+        }
+    });
+    // The page shown again by the back button keeps what was typed : the list follows it
+    if (input.value)
+        update();
+}
+function initNavFilters() {
+    Array.from(document.querySelectorAll('.am-nav-filter')).forEach(initNavFilter);
+}
+if (document.readyState === 'loading')
+    document.addEventListener('DOMContentLoaded', initNavFilters);
+else
+    initNavFilters();
+// ==== Filter of the left nav end ====

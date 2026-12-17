@@ -500,6 +500,147 @@ h4 { font-weight: 400!important; }
 }
 
 
+/* Icons of the top tabs (theme_overrides/partials/tabs-item.html, extra.am_tab_icons of mkdocs.yml) : an inline SVG
+   in front of the title, in the colour of the text. */
+.md-tabs__link { display: inline-flex; align-items: center; gap: 0.3rem; }
+.am-tab-icon { display: inline-flex; flex: none; }
+.am-tab-icon svg { width: 0.8rem; height: 0.8rem; fill: currentColor; }
+li.md-tabs__item:not(.md-tabs__item--active) .am-tab-icon { opacity: 0.85; }
+
+/* The key of the search (Cmd/Ctrl + K, utils.ts) at the right end of the empty search field of the header. It goes
+   as soon as the search opens, the field has the focus or keeps the words of a search. Columns only : below 60em the search is a button. */
+@media screen and (min-width: 60em) {
+    .md-search__form::after {
+        content: "Ctrl K";
+        position: absolute;
+        top: 50%;
+        right: 0.45rem;
+        transform: translateY(-50%);
+        padding: 0.12rem 0.32rem;
+        border: 1px solid currentColor;
+        border-radius: 4px;
+        font-size: 0.55rem;
+        font-weight: 700;
+        line-height: 1.2;
+        letter-spacing: 0.04em;
+        opacity: 0.5;
+        pointer-events: none;
+    }
+    .am-mac .md-search__form::after { content: "\2318 K"; }
+    [data-md-toggle="search"]:checked ~ .md-header .md-search__form::after,
+    .md-search__form:focus-within::after,
+    .md-search__form:has(.md-search__input:not(:placeholder-shown))::after { display: none; }
+}
+
+/* Filter of the left nav (theme_overrides/partials/am-nav-filter.html, utils.ts) : a field at the top of the pages of the
+   tab. While it has words, the list of the pages that match takes the place of the tree (.am-nav--filtering).
+   In the column (76.25em and up) it sits under the title band of the card, stays there when the list scrolls, and
+   looks like the lower half of the band. In Material's drawer it stays under the title of the drawer. */
+.am-nav-filter {
+    --am-filter-pad-l: 0.6rem;
+    --am-filter-pad-r: 0.6rem;
+    position: sticky;
+    top: 2.4rem;
+    /* Under the deeper panels of Material's drawer, which slide in over this one */
+    z-index: 0;
+    display: flex;
+    align-items: center;
+    padding: 0.4rem var(--am-filter-pad-r) 0.4rem var(--am-filter-pad-l);
+    background: var(--md-default-bg-color);
+}
+.am-nav-filter__icon {
+    position: absolute;
+    left: calc(var(--am-filter-pad-l) + 0.4rem);
+    display: inline-flex;
+    color: var(--am-nav-fg-passed);
+    pointer-events: none;
+}
+.am-nav-filter__icon svg,
+.am-nav-filter__clear svg { width: 0.8rem; height: 0.8rem; fill: currentColor; }
+.am-nav-filter__input {
+    width: 100%;
+    min-width: 0;
+    padding: 0.3rem 1.5rem 0.3rem 1.55rem;
+    border: 1px solid var(--am-card-border);
+    border-radius: 6px;
+    background: var(--am-nav-hover-bg);
+    color: var(--am-nav-section-fg);
+    font: inherit;
+    font-size: 0.68rem;
+    line-height: 1.3;
+    outline: none;
+    transition: border-color 125ms, box-shadow 125ms;
+}
+.am-nav-filter__input::placeholder { color: var(--am-nav-fg-passed); opacity: 1; }
+.am-nav-filter__input:focus {
+    border-color: var(--am-nav-active-ring);
+    box-shadow: 0 0 0 2px var(--am-nav-active-bg);
+}
+.am-nav-filter__clear {
+    position: absolute;
+    right: calc(var(--am-filter-pad-r) + 0.25rem);
+    display: inline-flex;
+    padding: 0.15rem;
+    border-radius: 4px;
+    color: var(--am-nav-fg-passed);
+    cursor: pointer;
+}
+.am-nav-filter__clear[hidden] { display: none; }
+.am-nav-filter__clear:is(:hover, :focus-visible) { color: var(--am-nav-fg-hover); background-color: var(--am-nav-hover-bg); }
+
+.am-nav--filtering > .md-nav__list { display: none; }
+.am-nav-filter__results { padding: 0.1rem 0.6rem 0.6rem; }
+.am-nav-filter__results[hidden] { display: none; }
+.am-nav-filter__heading {
+    margin: 0.7rem 0.45rem 0.25rem;
+    color: var(--am-nav-fg-passed);
+    font-size: 0.6rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+.am-nav-filter__results > .am-nav-filter__heading:first-child { margin-top: 0.35rem; }
+.am-nav-filter__hit {
+    display: block;
+    margin-top: 1px;
+    padding: 0.25rem 0.45rem;
+    border-radius: 6px;
+    color: var(--am-nav-fg);
+    font-size: 0.7rem;
+    line-height: 1.3;
+    scroll-margin: 3rem 0 0.5rem;
+    transition: color 125ms, background-color 125ms;
+}
+.am-nav-filter__hit:is(:hover, :focus-visible, .is-active) { color: var(--am-nav-fg-hover); background-color: var(--am-nav-hover-bg); }
+.am-nav-filter__hit.is-active { box-shadow: inset 0 0 0 1px var(--am-nav-active-ring); }
+.am-nav-filter__hit[aria-current="page"] { color: var(--am-nav-active-fg); font-weight: 600; }
+.am-nav-filter__title { display: block; }
+.am-nav-filter__trail {
+    display: block;
+    margin-top: 0.1rem;
+    color: var(--am-nav-fg-passed);
+    font-size: 0.58rem;
+    font-weight: 400;
+}
+.am-nav-filter__hit mark { background: none; color: var(--am-nav-active-fg); font-weight: 700; }
+
+@media screen and (min-width: 76.25em) {
+    .md-nav--lifted .am-nav-filter {
+        /* The field lines up with the rows of the list ; the strip spans the card, like the band above it */
+        --am-filter-pad-l: 0.75rem;
+        --am-filter-pad-r: 0.55rem;
+        top: var(--am-band-h);
+        z-index: 2;
+        margin: -0.3rem 0 0.3rem;
+        padding-top: 0.45rem;
+        padding-bottom: 0.5rem;
+        border-bottom: 1px solid var(--am-band-line);
+        background: var(--am-band-bg);
+    }
+    .md-nav--lifted .am-nav-filter__results { padding: 0 0.3rem 0.5rem 0.35rem; }
+}
+
+
 /* =====================================================================
    2. DARK — [data-md-color-scheme="slate"]
    ===================================================================== */

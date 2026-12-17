@@ -26,6 +26,10 @@ The engine answers Supabase's APIs over HTTP, so the Supabase SDK of every langu
 
 Each client runs the engine of the machine : install it once next to the app with `npm install {{ am.client_engine }}`, or name a program with `AM_ENGINE_PATH` (see [The engine of the machine](client.md#the-engine-of-the-machine)). JavaScript has a whole client of its own : [The client package](client.md).
 
+Every client also gives your app `g.sys` of the code of API Maker, with the library of its language : [`g` in your app](g.md#languages).
+
+The engine can also run inside the app's own process, without the network : [The engine inside your app](in-process.md).
+
 ## Python
 
 From PyPI, with pip, uv or poetry :

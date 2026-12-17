@@ -1,11 +1,11 @@
 ---
-title: Operate
+title: Run and operate
 description: Run API Maker after the APIs are built - the configuration of a server, settings, caching, logs and dashboards, Git, upgrades and connection strings.
 ---
 
-# Operate
+# Run and operate
 
-The **Build** tab tells how to make APIs, code and websites. This tab tells how to run them : set a server up, keep it fast, watch it, ship changes and work as a team.
+The first sections of the **Build & run** tab tell how to make APIs, code and websites. This section tells how to run them : set a server up, keep it fast, watch it, ship changes and work as a team.
 
 <div class="am-cards am-cards--wide">
     <a class="am-card am-card--amber" href="/v4/docs/am-resources/api-maker-configurations.html"><span class="am-card__icon">⚙</span><span class="am-card__title">Configuration and settings</span><span class="am-card__text">The configuration of a server, then the settings of each database, table, API, system API and sandbox.</span></a>

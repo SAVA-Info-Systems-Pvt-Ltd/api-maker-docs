@@ -944,7 +944,7 @@ A vector is a list of numbers, a JSON column takes any object or list, and bytes
 
 ## Without a schema { #without-a-schema }
 
-`g.sys.db.gen.saveSingleOrMultipleGen` takes the same arguments and calls the [save single or multiple generated API](/v4/docs/apis-all/schema-apis/auto-generated-schema-based-save-single-or-multiple-api.html#without-a-schema) : no schema, so the data is read and written as it is in the table, without the conversions, validations and defaults of the schema.
+`g.sys.db.gen.saveSingleOrMultipleGen` takes the same arguments and calls the [save single or multiple generated API](/v4/docs/apis-all/schema-apis/auto-generated-schema-based-save-single-or-multiple-api.html#without-a-schema) : no schema, so the data is read and written as it is in the table, without the conversions, validations and defaults of the schema. It answers what the database gives : one row saved is the row on MongoDB, and a list of one row on PostgreSQL (`const [row] = [saved].flat()` reads both). MySQL, MariaDB and SQL Server do not answer the rows : [the API](/v4/docs/apis-all/schema-apis/auto-generated-schema-based-save-single-or-multiple-api.html#without-a-schema) says what they answer.
 
 | Language | The call |
 |---|---|

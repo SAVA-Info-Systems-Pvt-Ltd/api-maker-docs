@@ -87,10 +87,14 @@ nav:
                 - The command line: v4/docs/supabase/cli.md
                 - The import report: v4/docs/supabase/import-report.md
                 - The client package: v4/docs/supabase/client.md
+                - g in your app: v4/docs/supabase/g.md
                 - From other languages: v4/docs/supabase/languages.md
+                - The engine inside your app: v4/docs/supabase/in-process.md
                 - The Supabase section of the panel: v4/docs/supabase/panel.md
 
-    - Build:
+    # Build & run : how to make APIs, code and websites, then how to run them (the "Run and operate" section, which was
+    # a tab of its own until 17 Dec 2026). Its icon, like the icon of every tab : extra.am_tab_icons.
+    - Build & run:
           - v4/docs/apis-all/overview.md
           - Request and response:
                 - Response format: v4/docs/apis-all/response-format.md
@@ -190,6 +194,29 @@ nav:
                 - Examples: v4/docs/ssr/examples.md
                 - Reference: v4/docs/ssr/api-reference.md
                 - Guide for AI assistants: v4/docs/ssr/ai-guide.md
+          - Run and operate:
+                - v4/docs/guides/index.md
+                - Configuration and settings:
+                      - API Maker configuration: v4/docs/am-resources/api-maker-configurations.md
+                      - Database settings: v4/docs/settings/databaseSettings.md
+                      - Collection settings: v4/docs/settings/collectionSettings.md
+                      - API settings: v4/docs/settings/apiSettings.md
+                      - System API settings: v4/docs/settings/systemApiSettings.md
+                      - Sandbox settings: v4/docs/settings/sandboxSettings.md
+                - Automatic caching: v4/docs/features/automatic-caching.md
+                - Logs and dashboards: v4/docs/logs/logs-and-dashboards.md
+                - Git and deployment:
+                      - Git integration: v4/docs/Git/git.md
+                      - Deploy API Maker: v4/docs/features/deploy-api-maker.md
+                - Database Installer: v4/docs/features/database-installer.md
+                - Where API Maker keeps its data: v4/docs/features/where-api-maker-keeps-its-data.md
+                - Team work: v4/docs/features/team-work.md
+                - Operate API Maker using its API: v4/docs/am-resources/operate-api-maker-using-api.md
+                - Connection strings:
+                      - MongoDB: v4/docs/Database-connection-string/mongodb-connection-strings.md
+                      - MySQL: v4/docs/Database-connection-string/mysql-connection-strings.md
+                      - MariaDB: v4/docs/Database-connection-string/mariadb-connection-strings.md
+                      - PostgreSQL: v4/docs/Database-connection-string/postgres-connection-strings.md
 
     - Security:
           - v4/docs/security/overview.md
@@ -205,30 +232,6 @@ nav:
                 - Auth of API user: v4/docs/authorization/AMApiUser.md
           - Secrets: v4/docs/secrets/secrets.md
           - Security features: v4/docs/features/security-features.md
-
-    - Operate:
-          - v4/docs/guides/index.md
-          - Configuration and settings:
-                - API Maker configuration: v4/docs/am-resources/api-maker-configurations.md
-                - Database settings: v4/docs/settings/databaseSettings.md
-                - Collection settings: v4/docs/settings/collectionSettings.md
-                - API settings: v4/docs/settings/apiSettings.md
-                - System API settings: v4/docs/settings/systemApiSettings.md
-                - Sandbox settings: v4/docs/settings/sandboxSettings.md
-          - Automatic caching: v4/docs/features/automatic-caching.md
-          - Logs and dashboards: v4/docs/logs/logs-and-dashboards.md
-          - Git and deployment:
-                - Git integration: v4/docs/Git/git.md
-                - Deploy API Maker: v4/docs/features/deploy-api-maker.md
-          - Database Installer: v4/docs/features/database-installer.md
-          - Where API Maker keeps its data: v4/docs/features/where-api-maker-keeps-its-data.md
-          - Team work: v4/docs/features/team-work.md
-          - Operate API Maker using its API: v4/docs/am-resources/operate-api-maker-using-api.md
-          - Connection strings:
-                - MongoDB: v4/docs/Database-connection-string/mongodb-connection-strings.md
-                - MySQL: v4/docs/Database-connection-string/mysql-connection-strings.md
-                - MariaDB: v4/docs/Database-connection-string/mariadb-connection-strings.md
-                - PostgreSQL: v4/docs/Database-connection-string/postgres-connection-strings.md
 
     # What API Maker Enterprise adds : each page says so at its top ("Part of API Maker Enterprise"), and keeps its address.
     - Enterprise:
@@ -250,6 +253,7 @@ nav:
                 - Rust: v4/docs/languages/rust.md
                 - Java: v4/docs/languages/java.md
                 - Kotlin: v4/docs/languages/kotlin.md
+                - g in your app: v4/docs/supabase/g.md
           - Data:
                 - Multi-tenant: v4/docs/features/multi-tenant.md
                 - Multi tenant instance updated: v4/docs/apis-all/system-apis/system-generated-multi-tenant-instance-updated-api.md
@@ -295,6 +299,8 @@ nav:
                 - Call external API: v4/examples/sys/system/callExternalApi.md
           - Custom APIs:
                 - Custom API: v4/examples/custom-apis/custom-api.md
+          - In your app (g of the client):
+                - Recipes for your app: v4/examples/app/g.md
           - Request (g.req):
                 - The request: v4/examples/req/req.md
                 - Who calls (g.req.auth): v4/examples/req/auth/auth.md
@@ -472,6 +478,17 @@ extra:
     # Nav tabs whose groups are all open, at every depth, and never fold ; the index page of a group is a row of
     # its own (theme_overrides/partials/nav-item.html).
     am_open_tabs: [Benchmarks]
+    # The icon in front of each tab of the top bar, by the title of the tab (theme_overrides/partials/tabs-item.html) :
+    # a file of Material's .icons folder, without .svg. A tab not listed here has no icon.
+    am_tab_icons:
+        Getting started: material/rocket-launch-outline
+        Supabase: material/database-arrow-right-outline
+        Build & run: material/hammer-wrench
+        Security: material/shield-lock-outline
+        Enterprise: material/office-building-outline
+        Code examples: material/code-braces
+        Benchmarks: material/speedometer
+        Release notes: material/tag-outline
     # The learning path : a bar above the title of each of these pages and a "Next step" card under it
     # (theme_overrides/partials/content.html). Same order as the first pages of the nav. am_learn_done : where the
     # last page sends the reader.

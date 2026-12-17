@@ -206,7 +206,10 @@
         var near = ['pointerover', 'pointerdown', 'focusin', 'change'];
         for (var i = 0; i < near.length; i++) document.addEventListener(near[i], nearSearch, { capture: true, passive: true });
         document.addEventListener('keydown', function (event) {
-            if (/^[/sSfF]$/.test(event.key)) want();
+            // Cmd/Ctrl + K opens the search too (utils.ts). The letters typed in a field (the filter of the left nav) are not
+            // keys of the search.
+            var target = event.target, typing = target && (target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName));
+            if ((/^[/sSfF]$/.test(event.key) && !typing) || ((event.metaKey || event.ctrlKey) && /^[kK]$/.test(event.key))) want();
         }, true);
     })();
 </script>

@@ -1186,3 +1186,253 @@ document.addEventListener('click', e => {
     const button = e.target instanceof Element ? e.target.closest('.am-video__play') : null;
     if (button) playVideo(button);
 });
+
+
+// ==== Search : Cmd + K on a Mac, Ctrl + K elsewhere, puts the cursor in the search field of the header and opens the
+// search, as / and s do. Material's bundle may not be there yet (build/page_speed.py) : the search opens with its toggle
+// (CSS), and Material, once started, finds it open. theme-overrides.css shows the key in the empty field. ====
+function isEditable(target: EventTarget | null): boolean {
+    const el = target as HTMLElement | null;
+    return !!el && (el.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName));
+}
+
+function openSearch() {
+    const input = document.querySelector<HTMLInputElement>('.md-search__input');
+    if (!input) return false;
+    const toggle = document.getElementById('__search') as HTMLInputElement | null;
+    if (toggle && !toggle.checked) {
+        toggle.checked = true;
+        toggle.dispatchEvent(new Event('change', { bubbles: true }));
+    }
+    // Before Material's bundle (window.document$ is one of its globals), build/page_speed.py gives the focus again once it runs
+    if (!('document$' in window)) (window as any).amSearchOpened = true;
+    input.focus();
+    input.select();
+    return true;
+}
+
+document.addEventListener('keydown', (e: KeyboardEvent) => {
+    if (e.altKey || e.shiftKey || !(e.metaKey || e.ctrlKey)) return;
+    if (e.code !== 'KeyK' && (e.key || '').toLowerCase() !== 'k') return;
+    const mac = document.documentElement.classList.contains('am-mac');
+    // Ctrl + K in a text field of a Mac deletes to the end of the line : it stays so
+    if (mac && !e.metaKey && isEditable(e.target)) return;
+    if (openSearch()) e.preventDefault();
+}, true);
+// ==== Search end ====
+
+
+// ==== Filter of the left nav (theme_overrides/partials/am-nav-filter.html) : the left nav holds the pages of the open tab,
+// and only the groups of the open page (navigation.prune). The filter reads every page of the nav from assets/nav.json
+// (build/mkdocs_hooks.py, write_nav_json) the first time it is used. While it has words, the pages whose title (or group)
+// has every one of them take the place of the tree : those of this tab first, then those of the other tabs. ====
+interface INavJson {
+    tabs: string[];
+    pages: [number, string, string, string][];  // tab index, title, url from the root of the site, "Group › Sub-group"
+}
+
+interface INavHit {
+    tab: number;
+    title: string;
+    url: string;
+    trail: string;
+    rank: number;
+    order: number;
+}
+
+const NAV_OTHER_TABS_MAX = 25;
+let navJson: Promise<INavJson | null> | null = null;
+
+function loadNavJson(src: string): Promise<INavJson | null> {
+    if (!navJson) {
+        navJson = fetch(src, { credentials: 'same-origin' })
+            .then(response => (response.ok ? response.json() : null))
+            .catch(() => null)
+            .then(data => {
+                if (!data) navJson = null; // tried again at the next word
+                return data;
+            });
+    }
+    return navJson;
+}
+
+function navWords(text: string): string[] {
+    return text.toLowerCase().split(/\s+/).filter(Boolean);
+}
+
+// 0 : the title starts with what was typed, 1 : has it, 2 : has every word, 3 : the words are in its groups too
+function navRank(title: string, trail: string, query: string, words: string[]): number {
+    const lower = title.toLowerCase();
+    if (lower.startsWith(query)) return 0;
+    if (lower.indexOf(query) >= 0) return 1;
+    if (words.every(word => lower.indexOf(word) >= 0)) return 2;
+    const all = lower + ' ' + trail.toLowerCase();
+    return words.every(word => all.indexOf(word) >= 0) ? 3 : -1;
+}
+
+// The text, with each word that was typed in a <mark>
+function markWords(parent: HTMLElement, text: string, words: string[]) {
+    const lower = text.toLowerCase();
+    const marked: boolean[] = new Array(text.length).fill(false);
+    for (const word of words) {
+        let at = lower.indexOf(word);
+        while (at >= 0) {
+            for (let i = at; i < at + word.length; i++) marked[i] = true;
+            at = lower.indexOf(word, at + word.length);
+        }
+    }
+    let i = 0;
+    while (i < text.length) {
+        let j = i;
+        while (j < text.length && marked[j] === marked[i]) j++;
+        const part = text.slice(i, j);
+        if (marked[i]) {
+            const mark = document.createElement('mark');
+            mark.textContent = part;
+            parent.appendChild(mark);
+        } else {
+            parent.appendChild(document.createTextNode(part));
+        }
+        i = j;
+    }
+}
+
+function initNavFilter(box: HTMLElement) {
+    const input = box.querySelector<HTMLInputElement>('.am-nav-filter__input');
+    const clear = box.querySelector<HTMLButtonElement>('.am-nav-filter__clear');
+    const results = box.nextElementSibling as HTMLElement | null;
+    const nav = box.parentElement;
+    const src = box.getAttribute('data-am-nav-src');
+    if (!input || !clear || !results || !results.classList.contains('am-nav-filter__results') || !nav || !src) return;
+    const tabTitle = box.getAttribute('data-am-tab') || '';
+    const root = new URL('..', new URL(src, location.href)); // nav.json is in assets/
+    const here = location.pathname.replace(/\/index\.html$/, '/');
+    let active = -1;
+
+    const hrefOf = (url: string) => {
+        const target = new URL(url === 'index.html' ? '' : url, root);
+        return target.origin === location.origin ? target.pathname + target.search + target.hash : target.href;
+    };
+    const hits = () => Array.from(results.querySelectorAll<HTMLAnchorElement>('.am-nav-filter__hit'));
+    const setActive = (index: number) => {
+        const all = hits();
+        if (!all.length) { active = -1; return; }
+        active = (index + all.length) % all.length;
+        all.forEach((hit, i) => hit.classList.toggle('is-active', i === active));
+        all[active].scrollIntoView({ block: 'nearest' });
+    };
+    const heading = (text: string) => {
+        const title = document.createElement('div');
+        title.className = 'am-nav-filter__heading';
+        title.textContent = text;
+        results.appendChild(title);
+    };
+    const hitOf = (hit: INavHit, words: string[], tabs: string[], showTab: boolean) => {
+        const link = document.createElement('a');
+        link.className = 'am-nav-filter__hit';
+        link.href = hrefOf(hit.url);
+        if (link.pathname.replace(/\/index\.html$/, '/') === here && link.origin === location.origin) link.setAttribute('aria-current', 'page');
+        const title = document.createElement('span');
+        title.className = 'am-nav-filter__title';
+        markWords(title, hit.title, words);
+        link.appendChild(title);
+        const trail = [showTab ? tabs[hit.tab] : '', hit.trail].filter(Boolean).join(' › ');
+        if (trail) {
+            const where = document.createElement('span');
+            where.className = 'am-nav-filter__trail';
+            markWords(where, trail, words);
+            link.appendChild(where);
+        }
+        results.appendChild(link);
+    };
+
+    const render = (data: INavJson | null, query: string) => {
+        if (input.value.trim().toLowerCase() !== query) return; // a newer word came meanwhile
+        results.textContent = '';
+        active = -1;
+        if (!data) {
+            heading('The list of pages could not be read. Try again.');
+            return;
+        }
+        const words = navWords(query);
+        const tab = data.tabs.indexOf(tabTitle);
+        const found: INavHit[] = [];
+        data.pages.forEach((page, order) => {
+            const rank = navRank(page[1], page[3], query, words);
+            if (rank >= 0) found.push({ tab: page[0], title: page[1], url: page[2], trail: page[3], rank: rank, order: order });
+        });
+        found.sort((a, b) => a.rank - b.rank || a.order - b.order);
+        const mine = found.filter(hit => hit.tab === tab);
+        const others = found.filter(hit => hit.tab !== tab).slice(0, NAV_OTHER_TABS_MAX);
+        if (!mine.length && !others.length) {
+            heading('No page matches « ' + input.value.trim() + ' ».');
+            return;
+        }
+        if (!mine.length) heading('Nothing in ' + tabTitle + '.');
+        mine.forEach(hit => hitOf(hit, words, data.tabs, false));
+        if (others.length) {
+            heading('In other tabs');
+            others.forEach(hit => hitOf(hit, words, data.tabs, true));
+        }
+        setActive(0);
+    };
+
+    const update = () => {
+        const query = input.value.trim().toLowerCase();
+        const filtering = query.length > 0;
+        clear.hidden = !input.value;
+        nav.classList.toggle('am-nav--filtering', filtering);
+        results.hidden = !filtering;
+        if (!filtering) {
+            results.textContent = '';
+            active = -1;
+            return;
+        }
+        // The results start at the top of the card
+        const wrap = box.closest('.md-sidebar__scrollwrap');
+        if (wrap) wrap.scrollTop = 0;
+        loadNavJson(src).then(data => render(data, query));
+    };
+
+    // The list of pages comes as soon as the reader goes to the field, so the first word finds it there
+    const preload = () => { loadNavJson(src); };
+    input.addEventListener('focus', preload, { once: true });
+    input.addEventListener('pointerenter', preload, { once: true });
+    input.addEventListener('input', update);
+    clear.addEventListener('click', () => {
+        input.value = '';
+        update();
+        input.focus();
+    });
+    input.addEventListener('keydown', (e: KeyboardEvent) => {
+        if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+            if (results.hidden) return;
+            e.preventDefault();
+            setActive(active + (e.key === 'ArrowDown' ? 1 : -1));
+        } else if (e.key === 'Enter') {
+            const hit = hits()[active < 0 ? 0 : active];
+            if (!hit) return;
+            e.preventDefault();
+            hit.click();
+        } else if (e.key === 'Escape') {
+            e.preventDefault();
+            e.stopPropagation();
+            if (input.value) {
+                input.value = '';
+                update();
+            } else {
+                input.blur();
+            }
+        }
+    });
+    // The page shown again by the back button keeps what was typed : the list follows it
+    if (input.value) update();
+}
+
+function initNavFilters() {
+    Array.from(document.querySelectorAll<HTMLElement>('.am-nav-filter')).forEach(initNavFilter);
+}
+
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initNavFilters);
+else initNavFilters();
+// ==== Filter of the left nav end ====

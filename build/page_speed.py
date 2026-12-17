@@ -109,13 +109,18 @@ AFTER_PAINT_LOADER = '''<script data-cfasync="false">
             else delete document.addEventListener;
             document.removeEventListener('change', pick, true);
             if (picked) setTimeout(function () { picked.dispatchEvent(new Event('change', { bubbles: true })); }, 100);
-            // The key which woke the page was a key of the search (/, s, f) : the search opens, as Material would have done
+            // The key which woke the page was a key of the search (/, s, f) : the search opens, as Material would have done.
+            // Cmd/Ctrl + K (utils.ts) opened it before Material was there : the field has the focus, but Material only
+            // follows the focus it sees come, so the field gets it again.
             var first = window.amLater && window.amLater.first, target = first && first.target;
-            if (first && first.type === 'keydown' && /^[/sSfF]$/.test(first.key)
-                && !(target && (target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName)))) {
+            var opened = window.amSearchOpened;
+            if (opened || (first && first.type === 'keydown' && /^[/sSfF]$/.test(first.key)
+                && !(target && (target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName))))) {
                 setTimeout(function () {
                     var input = document.querySelector('.md-search__input');
-                    if (input) input.focus();
+                    if (!input) return;
+                    if (opened && document.activeElement === input) input.blur();
+                    input.focus();
                 }, 100);
             }
         });

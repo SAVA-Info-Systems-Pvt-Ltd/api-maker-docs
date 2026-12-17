@@ -1,5 +1,6 @@
 {#-
-  Material's partials/nav-item.html (9.6) with two changes, marked "am:" below.
+  Material's partials/nav-item.html (9.6) with three changes, marked "am:" below.
+  - The pages of a tab start with the filter of the left nav (partials/am-nav-filter.html).
   - A nav group named in extra.am_collapsed_groups (mkdocs.yml) is never rendered as an open
     section. It stays a closed row (with navigation.prune, a link to its first page) until one
     of its pages is open, and then a group that can be folded, like the nested groups deeper in
@@ -134,6 +135,10 @@
             <span class="md-nav__icon md-icon"></span>
             {{ nav_item.title }}
           </label>
+          {#- am: the filter of the left nav, above the pages of a tab -#}
+          {% if level == 1 %}
+            {% include "partials/am-nav-filter.html" %}
+          {% endif %}
           <ul class="md-nav__list" data-md-scrollfix>
             {% for item in nav_item.children %}
               {% if not index or item != index %}
