@@ -130,9 +130,9 @@ Name the older version, then run `docker compose up -d`. If that version can not
 | Tag | Points at |
 |---|---|
 | `4.8.0` | One release. It never moves. |
-| `4.7` | The newest fix of 4.7. |
+| `4.8` | The newest fix of 4.8. |
 | `4` and `latest` | The newest release of API Maker v4. |
-| `4.8.0-beta.1` and `beta` | Prereleases. They never become `latest`. |
+| `4.9.0-beta.1` and `beta` | Prereleases. They never become `latest`. |
 
 Every tag holds the image of both processors, with an SBOM and a provenance attestation.
 
