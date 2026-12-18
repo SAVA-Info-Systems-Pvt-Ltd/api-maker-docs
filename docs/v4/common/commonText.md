@@ -487,31 +487,32 @@ queryParams: {
 
 The files of the API Maker Launchpad release offered on https://apimaker.dev/download, in
 https://images.apimaker.dev/prod/api_maker_launchpad/ (the version is in the name of each file). A new release changes the
-version in every link : keep them in step with api_maker_website_rust/src/app/download/local-run-release.ts.
+version in every link : scripts/build.sh of the Launchpad repository writes it here and in the download page of the website
+(src/app/download/local-run-release.ts).
 
 --8<-- [start:localRunDownloads]
 <div class="am-dl">
 <div class="am-dl__card">
 <span class="am-dl__os"><span class="am-dl__icon">⌘</span>macOS</span>
 <span class="am-dl__req">13 Ventura or later · Apple silicon and Intel</span>
-<span class="am-dl__row"><span class="am-dl__arch">Universal</span><a class="am-dl__btn am-dl__btn--main" href="https://images.apimaker.dev/prod/api_maker_launchpad/API-Maker-Launchpad-1.0.2-macos-universal.dmg">Disk image <b>.dmg</b></a><a class="am-dl__btn" href="https://images.apimaker.dev/prod/api_maker_launchpad/API-Maker-Launchpad-1.0.2-macos-universal.zip">Zip <b>.zip</b></a></span>
+<span class="am-dl__row"><span class="am-dl__arch">Universal</span><a class="am-dl__btn am-dl__btn--main" href="https://images.apimaker.dev/prod/api_maker_launchpad/API-Maker-Launchpad-1.3.0-macos-universal.dmg">Disk image <b>.dmg</b></a><a class="am-dl__btn" href="https://images.apimaker.dev/prod/api_maker_launchpad/API-Maker-Launchpad-1.3.0-macos-universal.zip">Zip <b>.zip</b></a></span>
 <span class="am-dl__note">Open the .dmg and drag the app to Applications.</span>
 </div>
 <div class="am-dl__card">
 <span class="am-dl__os"><span class="am-dl__icon">⊞</span>Windows</span>
 <span class="am-dl__req">Windows 10 and 11</span>
-<span class="am-dl__row"><span class="am-dl__arch">x64</span><a class="am-dl__btn am-dl__btn--main" href="https://images.apimaker.dev/prod/api_maker_launchpad/API-Maker-Launchpad-1.0.2-windows-amd64-setup.exe">Installer <b>.exe</b></a><a class="am-dl__btn" href="https://images.apimaker.dev/prod/api_maker_launchpad/API-Maker-Launchpad-1.0.2-windows-amd64.zip">Portable <b>.zip</b></a></span>
-<span class="am-dl__row"><span class="am-dl__arch">ARM64</span><a class="am-dl__btn" href="https://images.apimaker.dev/prod/api_maker_launchpad/API-Maker-Launchpad-1.0.2-windows-arm64-setup.exe">Installer <b>.exe</b></a><a class="am-dl__btn" href="https://images.apimaker.dev/prod/api_maker_launchpad/API-Maker-Launchpad-1.0.2-windows-arm64.zip">Portable <b>.zip</b></a></span>
+<span class="am-dl__row"><span class="am-dl__arch">x64</span><a class="am-dl__btn am-dl__btn--main" href="https://images.apimaker.dev/prod/api_maker_launchpad/API-Maker-Launchpad-1.3.0-windows-amd64-setup.exe">Installer <b>.exe</b></a><a class="am-dl__btn" href="https://images.apimaker.dev/prod/api_maker_launchpad/API-Maker-Launchpad-1.3.0-windows-amd64.zip">Portable <b>.zip</b></a></span>
+<span class="am-dl__row"><span class="am-dl__arch">ARM64</span><a class="am-dl__btn" href="https://images.apimaker.dev/prod/api_maker_launchpad/API-Maker-Launchpad-1.3.0-windows-arm64-setup.exe">Installer <b>.exe</b></a><a class="am-dl__btn" href="https://images.apimaker.dev/prod/api_maker_launchpad/API-Maker-Launchpad-1.3.0-windows-arm64.zip">Portable <b>.zip</b></a></span>
 <span class="am-dl__note">Installs for your user, no administrator rights needed.</span>
 </div>
 <div class="am-dl__card">
 <span class="am-dl__os"><span class="am-dl__icon">&gt;_</span>Linux</span>
 <span class="am-dl__req">Ubuntu 22.04+, Debian 12+, Fedora 39+</span>
-<span class="am-dl__row"><span class="am-dl__arch">x64</span><a class="am-dl__btn am-dl__btn--main" href="https://images.apimaker.dev/prod/api_maker_launchpad/api-maker-launchpad_1.0.2_amd64.deb">Debian, Ubuntu <b>.deb</b></a><a class="am-dl__btn" href="https://images.apimaker.dev/prod/api_maker_launchpad/API-Maker-Launchpad-1.0.2-linux-amd64.tar.gz">Any distro <b>.tar.gz</b></a></span>
-<span class="am-dl__row"><span class="am-dl__arch">ARM64</span><a class="am-dl__btn" href="https://images.apimaker.dev/prod/api_maker_launchpad/api-maker-launchpad_1.0.2_arm64.deb">Debian, Ubuntu <b>.deb</b></a><a class="am-dl__btn" href="https://images.apimaker.dev/prod/api_maker_launchpad/API-Maker-Launchpad-1.0.2-linux-arm64.tar.gz">Any distro <b>.tar.gz</b></a></span>
+<span class="am-dl__row"><span class="am-dl__arch">x64</span><a class="am-dl__btn am-dl__btn--main" href="https://images.apimaker.dev/prod/api_maker_launchpad/api-maker-launchpad_1.3.0_amd64.deb">Debian, Ubuntu <b>.deb</b></a><a class="am-dl__btn" href="https://images.apimaker.dev/prod/api_maker_launchpad/API-Maker-Launchpad-1.3.0-linux-amd64.tar.gz">Any distro <b>.tar.gz</b></a></span>
+<span class="am-dl__row"><span class="am-dl__arch">ARM64</span><a class="am-dl__btn" href="https://images.apimaker.dev/prod/api_maker_launchpad/api-maker-launchpad_1.3.0_arm64.deb">Debian, Ubuntu <b>.deb</b></a><a class="am-dl__btn" href="https://images.apimaker.dev/prod/api_maker_launchpad/API-Maker-Launchpad-1.3.0-linux-arm64.tar.gz">Any distro <b>.tar.gz</b></a></span>
 <span class="am-dl__note">Needs GTK 3 and WebKitGTK 4.1 ; the .deb installs them.</span>
 </div>
-<div class="am-dl__foot">Version 1.0.2 · the SHA-256 checksum of every file and the install steps are on <a href="https://apimaker.dev/download">apimaker.dev/download</a></div>
+<div class="am-dl__foot">Version 1.3.0 · the SHA-256 checksum of every file and the install steps are on <a href="https://apimaker.dev/download">apimaker.dev/download</a></div>
 </div>
 --8<-- [end:localRunDownloads]
 
