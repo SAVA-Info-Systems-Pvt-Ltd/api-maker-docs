@@ -20,7 +20,7 @@ jobs:
     timeout-minutes: 30
     steps:
       # The whole history : the sitemap takes the last change date of each page from git log.
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
