@@ -29,6 +29,7 @@
     <a href="https://docs.apimaker.dev/v4/docs/supabase/index.html">Move from Supabase</a> ·
     <a href="https://docs.apimaker.dev/v4/docs/supabase/compatibility.html">Compatibility</a> ·
     <a href="https://apimaker.dev">Website</a> ·
+    <a href="https://github.com/SAVA-Info-Systems-Pvt-Ltd/api-maker">Source code, in Rust</a> ·
     <a href="CONTRIBUTING.md">Contributing</a>
   </p>
 </div>
@@ -36,7 +37,8 @@
 ---
 
 Source of [docs.apimaker.dev](https://docs.apimaker.dev), the documentation of [API Maker®](https://apimaker.dev): an
-open source backend that gives every table of your databases ready APIs, runs your own logic in TypeScript, and is a
+open source backend, [written in Rust](https://github.com/SAVA-Info-Systems-Pvt-Ltd/api-maker#written-in-rust), that
+gives every table of your databases ready APIs, runs your own logic in TypeScript, and is a
 **drop-in replacement for Supabase, on your own server**.
 
 API Maker answers the APIs of Supabase: `/rest/v1`, `/auth/v1`, `/storage/v1`, `/realtime/v1`, `/functions/v1` and
