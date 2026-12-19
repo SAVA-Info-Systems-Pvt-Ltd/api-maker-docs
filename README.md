@@ -19,7 +19,7 @@
 
   <p>
     <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-0C53A4?style=flat-square" alt="License: Apache-2.0"></a>
-    <a href="https://docs.apimaker.dev/v4/docs/supabase/compatibility.html#checked"><img src="https://img.shields.io/badge/Supabase%20drop--in-143%20tests%2C%20same%20answers-3ECF8E?style=flat-square&logo=supabase&logoColor=white" alt="Supabase drop-in: 143 tests, same answers"></a>
+    <a href="https://docs.apimaker.dev/v4/docs/supabase/compatibility.html#checked"><img src="https://img.shields.io/badge/Supabase%20drop--in-191%20tests%2C%20same%20answers-3ECF8E?style=flat-square&logo=supabase&logoColor=white" alt="Supabase drop-in: 191 tests, same answers"></a>
     <img src="https://img.shields.io/badge/MkDocs-Material-526CFE?style=flat-square&logo=materialformkdocs&logoColor=white" alt="MkDocs with Material for MkDocs">
     <a href="https://docs.apimaker.dev/llms-supabase.txt"><img src="https://img.shields.io/badge/for%20AI%20agents-llms--supabase.txt-6741D9?style=flat-square" alt="For AI agents: llms-supabase.txt"></a>
   </p>
@@ -138,12 +138,12 @@ New to API Maker itself? The **Getting started** tab is a path of seven steps, f
 
 ## How close is it to Supabase?
 
-TeamBoard is a Supabase app made to test the move. It uses most of Supabase: 12 tables, 26 SQL functions, 40 policies,
-4 triggers, 2 views, 6 Edge Functions, 2 cron jobs, a database webhook, secrets of Vault and two buckets.
+TeamBoard is a Supabase app made to test the move. It uses most of Supabase: 14 tables, 26 SQL functions, 44 policies,
+4 triggers, 2 views, 6 Edge Functions, 2 cron jobs, a database webhook, secrets of Vault and three buckets.
 
-1. Its 143 tests ran against Supabase itself (CLI 3.6.0, supabase-js 2.120.0). Each answer was kept.
+1. Its 191 tests ran against Supabase itself (CLI 3.6.0, supabase-js 2.120.0). The answers were kept.
 2. Supabase was stopped. The same tests ran on API Maker, with the same code.
-3. The answers are the same, on a Mac and on Linux. Last run: 16 December 2026.
+3. The answers are the same on a Mac, on a Linux server and on Windows 11. Last run: 16 December 2026.
 
 What is not done yet is listed whole, part by part, on [Compatibility](https://docs.apimaker.dev/v4/docs/supabase/compatibility.html#not-yet).
 The main ones: a phone as the second factor, CAPTCHA, `Supabase.ai` in Edge Functions, `explain()`, `geojson()` and `listV2()`
