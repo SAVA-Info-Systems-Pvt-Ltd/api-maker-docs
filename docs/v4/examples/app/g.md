@@ -1,6 +1,6 @@
 ---
-title: "Recipes for Your App: g.sys of API Maker from Node.js, Python, PHP, C#, Go, Rust, Java and Kotlin"
-description: "Working examples of g in your own app, in eight languages : paged reads with a total, one row and a count, writes, a big table streamed to a file, a nightly job behind a lock, a rate limit per user, live events to browsers, SQL reports, secrets, the cache, other APIs with retries, errors."
+title: "Recipes for Your App: API Maker g.sys in Eight Languages"
+description: "Working examples of g in your own app, in eight languages: paged reads, writes, streaming to a file, locks, rate limits, events, SQL reports, secrets."
 keywords: api maker examples, g.sys examples, getAllGen, getByIdGen, countGen, queryByStreamGen, getLock, rateLimit, emitEventWS, executeQuery, setKey, callExternalApi, export csv stream, nightly job lock, node.js, typescript, python, fastapi, php, csharp, go, rust, java, kotlin, api maker
 ---
 

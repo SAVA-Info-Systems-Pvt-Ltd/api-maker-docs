@@ -1,6 +1,6 @@
 ---
 title: Reverse Proxy settings as JSON
-description: Export every site and the web server settings of a server as one JSON file, change it, and import it back on any server - from the admin panel, from Launchpad, or from a program with the API of the reverse proxy. All or nothing.
+description: "Export every site and web server setting of a server as one JSON file, change it, and import it on any server. All or nothing."
 keywords: reverse proxy, JSON, export, import, API, token, PATCH, JSON Merge Patch, settings, sites, edge.json, Launchpad, built-in web server, API Maker
 ---
 

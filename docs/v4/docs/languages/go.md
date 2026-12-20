@@ -1,5 +1,5 @@
 ---
-title: Go
+title: "Go on API Maker: Custom APIs, Hooks and Schedulers"
 description: Write custom APIs, hooks, schedulers and event listeners of API Maker in Go - func Main(g *am.G), typed g.Sys.Db calls, am.Fail, Go modules and many examples.
 keywords: go, golang, custom api in go, func Main, am.G, g.Sys.Db.GetAll, go modules, API Maker
 ---

@@ -1,6 +1,6 @@
 ---
 title: CI/CD Deployment
-description: Build your Git repositories and deploy them from API Maker - builds with npm, yarn, pnpm or Bun without a script, copies to any server, calls of URLs, emails, restarts of containers, scripts of bash, Node.js or Bun on a server, in Docker or over SSH, secrets, webhooks of GitHub, GitLab, Bitbucket and Gitea, new commits, schedules, AI Assistant and MCP.
+description: "Build Git repositories and deploy them from API Maker: npm, yarn, pnpm or Bun builds, copies, SSH, Docker, webhooks, schedules and secrets."
 keywords: ci/cd, cicd, pipeline, deployment pipeline, continuous deployment, build, deploy, npm build, yarn, pnpm, bun, node.js script, deployment hook, webhook, github webhook, gitlab webhook, bitbucket webhook, gitea webhook, slack notification, health check, docker restart, ssh deploy, secrets in scripts, API Maker
 ---
 {% raw %}

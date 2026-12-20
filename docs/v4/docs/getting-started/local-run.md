@@ -1,5 +1,5 @@
 ---
-title: Install API Maker
+title: "Install API Maker on Your Computer with Launchpad"
 description: "Install the free, open source API Maker on your computer with Launchpad, a desktop app for macOS, Windows and Linux: press Install & start."
 keywords: install API Maker, open source backend, API Maker Launchpad, desktop app, local development, Docker, macOS, Windows, Linux, local client
 ---

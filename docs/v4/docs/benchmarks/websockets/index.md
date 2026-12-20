@@ -1,5 +1,5 @@
 ---
-title: "API Maker WebSocket benchmarks : connections per server, memory per client, scaling"
+title: "API Maker WebSocket Benchmarks: Clients per Server, Memory, Scaling"
 description: "API Maker WebSocket benchmarks on 7 Linode servers - up to 3.66 million clients on one server, 8.5 to 8.8 KB per client, and how to scale."
 keywords: API Maker WebSocket benchmark, WebSocket connections per server, concurrent WebSocket connections, memory per WebSocket connection, scale WebSockets, real-time notifications, can user connect code, emitEventWS, Redis pub/sub, autocannon, Linode, Rust WebSocket server
 ---

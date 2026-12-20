@@ -1,5 +1,5 @@
 ---
-title: Secrets
+title: "Secrets in API Maker: Encrypted Keys, Passwords, Connection Strings"
 description: The secret of an API Maker account - keys, API user passwords and connection strings in a TypeScript object, kept encrypted on the server, never in Git.
 keywords: secrets, secret management, connection strings, encryption key, secretFETransfer, apiUserPasswords, authProviders, getSecret, API Maker
 ---

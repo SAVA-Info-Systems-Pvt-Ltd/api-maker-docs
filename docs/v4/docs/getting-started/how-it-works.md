@@ -1,5 +1,5 @@
 ---
-title: How API Maker Works
+title: "How API Maker Works: APIs, Permissions and Where Your Code Runs"
 description: The big picture of API Maker in simple words - what happens when an app calls an API, the kinds of APIs, who may call what, and where your own code runs.
 keywords: how API Maker works, API Maker architecture, request lifecycle, API families, API user, groups, tokens, sandbox, hooks, schema
 ---

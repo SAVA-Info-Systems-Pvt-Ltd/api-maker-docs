@@ -1,5 +1,5 @@
 ---
-title: Kotlin
+title: "Kotlin on API Maker: Custom APIs, Hooks and Schedulers"
 description: Write custom APIs, hooks, schedulers and event listeners of API Maker in Kotlin - fun main, g.sys.db calls, data classes as JSON, Maven Central and examples.
 keywords: "kotlin, jvm, custom api in kotlin, fun main(g: G), am.G, g.sys.db.getAll, mapOf, data class, maven central, gradle, API Maker"
 ---

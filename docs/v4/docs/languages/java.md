@@ -1,5 +1,5 @@
 ---
-title: Java
+title: "Java on API Maker: Custom APIs, Hooks and Schedulers"
 description: Write custom APIs, hooks, schedulers and event listeners of API Maker in Java - static Object main(G g), g.req, g.res, g.sys.db, Maven Central and examples.
 keywords: java, jdk, custom api in java, static Object main(G g), am.G, am.Json, g.sys.db.getAll, maven central, gradle, API Maker
 ---

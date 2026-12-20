@@ -1,5 +1,5 @@
 ---
-title: C#
+title: "C# on API Maker: Custom APIs, Hooks and Schedulers on .NET"
 description: Write custom APIs, hooks, schedulers and event listeners of API Maker in C# on .NET - Main(G g), g.Req, g.Res, typed g.Sys.Db calls, NuGet and examples.
 keywords: c#, csharp, dotnet, .net, custom api in c#, Task Main(G g), g.Sys.Db.GetAll, nuget, API Maker
 ---

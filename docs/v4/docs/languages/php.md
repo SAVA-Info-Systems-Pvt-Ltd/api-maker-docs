@@ -1,5 +1,5 @@
 ---
-title: PHP
+title: "PHP on API Maker: Custom APIs, Hooks and Schedulers"
 description: Write custom APIs, hooks, schedulers and event listeners of API Maker in PHP 8.3+ - function main(AmG $g), $g->sys->db, Composer packages and many examples.
 keywords: php, custom api in php, function main, $g->sys->db->getAll, composer, packagist, API Maker
 ---

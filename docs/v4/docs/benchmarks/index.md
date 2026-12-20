@@ -1,5 +1,5 @@
 ---
-title: "API Maker benchmarks : requests per second and memory on real servers"
+title: "API Maker Benchmarks: Requests per Second on Real Servers"
 description: "API Maker benchmarks on 7 Linode servers, 1 to 8 vCPUs, shared and dedicated : requests per second, latency and memory on MongoDB, PostgreSQL and MySQL."
 keywords: API Maker benchmark, API Maker performance, requests per second, REST API benchmark, autocannon, MongoDB, PostgreSQL, MySQL, latency, memory usage, Linode, shared CPU, dedicated CPU, Rust API server
 ---

@@ -1,6 +1,6 @@
 ---
 title: "Supabase Error Codes: PGRST116, 42501, 23505"
-description: What each Supabase error means and how to fix it - PostgREST (PGRST116, PGRST205, PGRST204), row-level security 42501, Auth, Storage, Edge Functions and API keys.
+description: "What each Supabase error means and how to fix it: PostgREST (PGRST116, PGRST205), RLS 42501, Auth, Storage, Edge Functions, API keys."
 keywords: supabase error codes, error sending confirmation email, email rate limit exceeded, PGRST116, PGRST123, PGRST205, PGRST204, PGRST200, PGRST201, PGRST202, PGRST301, 42501, new row violates row-level security policy, 23505, invalid login credentials, otp_expired, no api key found in request, supabase storage error, WORKER_ERROR, BOOT_ERROR, api maker
 ---
 

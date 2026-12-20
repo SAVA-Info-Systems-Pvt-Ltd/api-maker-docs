@@ -1,6 +1,6 @@
 ---
 title: Move a supabase.com Project to Your Own Server
-description: Migrate a hosted Supabase project to API Maker - pull its schema and Edge Functions, dump the rows and users, import, load, copy the Storage files, set the keys.
+description: "Migrate a hosted Supabase project to API Maker: pull the schema and Edge Functions, dump rows and users, import, copy Storage files, set keys."
 keywords: migrate from supabase, supabase to self hosted, supabase db dump, supabase export data, supabase export users, move supabase project, leave supabase, supabase migration guide, api maker
 ---
 

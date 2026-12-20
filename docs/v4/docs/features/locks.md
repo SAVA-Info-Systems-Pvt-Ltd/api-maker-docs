@@ -1,5 +1,5 @@
 ---
-title: Locks
+title: "Locks in API Maker: One Run at a Time on Every Server"
 description: Locks in API Maker with g.sys.system.getLock and releaseLock - one run at a time (or a few) on every server and runner, kept in Redis, freed when time is up.
 keywords: distributed lock, getLock, releaseLock, mutex, semaphore, redis lock, redlock, parallel scheduler, API Maker
 ---

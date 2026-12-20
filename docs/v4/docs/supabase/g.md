@@ -1,6 +1,6 @@
 ---
-title: "g in Your App: the Calls of API Maker's Code, from Node.js, Python, Go, Rust, C#, Java, PHP"
-description: "The client gives your app g.sys, the object of API Maker's custom APIs : rows, streams, master save, SQL, events, locks, secrets, the cache. Same calls, same types, in every language, made by the engine inside your app's process."
+title: "g.sys in Your App: API Maker's Code Calls from Any Language"
+description: "The client gives your app g.sys, the object of API Maker's custom APIs: rows, streams, SQL, events, locks, secrets, cache. Same calls in every language."
 keywords: api maker client, g.sys, g object, api maker library, custom api code in app, getAll, getAllByStream, masterSave, executeQuery, emitEventWS, getLock, getSecret, setKey, typescript types, node.js, python, go, rust, csharp, java, kotlin, php, api maker
 ---
 

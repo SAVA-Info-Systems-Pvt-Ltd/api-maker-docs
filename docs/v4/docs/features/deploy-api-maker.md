@@ -1,5 +1,5 @@
 ---
-title: Deploy API Maker
+title: "Upgrade API Maker on Every Server: Panel, npm, Webhook, Rollback"
 description: Upgrade or downgrade API Maker v4 on every server of the cluster from the admin panel, npm, a package or a webhook, with live progress and automatic rollback.
 keywords: deploy API Maker, upgrade API Maker, downgrade API Maker, engine webhook, upgrade by API, cluster upgrade, npm version, package upload, rollback, systemd, API Maker
 ---

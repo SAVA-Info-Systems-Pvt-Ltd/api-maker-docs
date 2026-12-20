@@ -1,5 +1,5 @@
 ---
-title: Rust
+title: "Rust on API Maker: Custom APIs, Hooks and Schedulers"
 description: Write custom APIs, hooks, schedulers and event listeners of API Maker in Rust - pub fn main, g.req, g.res, g.sys.db, am::fail, crates.io and many examples.
 keywords: rust, custom api in rust, pub fn main, am::G, serde_json, g.sys.db.get_all, crates.io, cargo, API Maker
 ---

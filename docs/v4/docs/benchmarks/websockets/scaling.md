@@ -1,5 +1,5 @@
 ---
-title: "Scale API Maker WebSockets to N users : one big server or several small ones"
+title: "Scale API Maker WebSockets to N Users: One Big Server or Several"
 description: "How API Maker serves N WebSocket users - servers behind a load balancer sharing one Redis, how many you need, and one big server against several small ones."
 keywords: scale WebSockets, WebSocket architecture, WebSocket load balancing, concurrent WebSocket connections, one big server or many small servers, Redis pub/sub, sticky sessions, WebSocket capacity planning, API Maker, real-time
 ---

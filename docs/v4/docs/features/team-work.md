@@ -1,6 +1,6 @@
 ---
 title: Team Work
-description: Several developers on one API Maker project - an account for each developer, with its own path, secrets and branch, or one account together, and a diff before push.
+description: "Several developers on one API Maker project: an account each with its own path, secrets and branch, or one shared account, and a diff before push."
 keywords: developer accounts, team, multiple developers, compare code, git status, mask database names, API Maker
 ---
 

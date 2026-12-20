@@ -1,6 +1,6 @@
 ---
 title: Reverse Proxy
-description: The Reverse Proxy page of API Maker v4 sets up every rule of a Caddyfile in its built-in web server - conditions, redirects, rewrites, header rules, error pages, compression - from the admin panel or from Launchpad.
+description: "Set up every Caddyfile rule in API Maker's built-in web server: conditions, redirects, rewrites, headers, error pages, compression."
 keywords: reverse proxy, Caddyfile, Caddy, import Caddyfile, redirects, rewrites, headers, matchers, error pages, compression, gzip, zstd, brotli, basic auth, static sites, HTTPS, certificates, API Maker
 ---
 

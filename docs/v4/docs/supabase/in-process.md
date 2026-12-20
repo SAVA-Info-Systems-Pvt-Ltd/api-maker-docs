@@ -1,6 +1,6 @@
 ---
-title: "The Engine Inside Your App: Supabase SDKs Without the Network"
-description: "The client of every language runs the API Maker engine inside the app's own process : supabase-js, supabase-py, supabase-csharp, supabase-kt, Go, Rust and PHP reach it by calls of its library, never over HTTP."
+title: "API Maker Inside Your App: Supabase SDKs Without the Network"
+description: "The API Maker client runs the engine inside your app's process: supabase-js, supabase-py, supabase-csharp, supabase-kt, Go, Rust and PHP call its library."
 keywords: api maker engine in process, embedded engine, ffi, library, supabase-js, supabase-py, supabase-csharp, supabase-kt, go cgo, rust, php ffi, php-fpm preload, no network, api maker
 ---
 

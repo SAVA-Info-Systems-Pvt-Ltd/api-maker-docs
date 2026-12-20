@@ -1,5 +1,5 @@
 ---
-title: Python
+title: "Python on API Maker: Custom APIs, Hooks and Schedulers"
 description: Write custom APIs, hooks, schedulers and event listeners of API Maker in Python - main(g) sync or async, g.req, g.res, g.sys.db, PyPI packages and examples.
 keywords: python, custom api in python, async def main, g.sys.db.get_all, pip packages, pypi, API Maker
 ---

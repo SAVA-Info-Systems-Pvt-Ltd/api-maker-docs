@@ -1,6 +1,6 @@
 ---
-title: "supabase-js Cheat Sheet: Queries, Auth, Storage, and g of API Maker"
-description: "The most used calls of supabase-js on one page: select, filters, joins, upsert, rpc, sign-in, MFA, storage, signed URLs, realtime, Edge Functions, queues. Then g, the calls of API Maker's code, for your server : streams, SQL, locks, rate limits, events, secrets, the cache."
+title: "supabase-js Cheat Sheet: Queries, Auth, Storage and API Maker g"
+description: "The most used supabase-js calls on one page: select, filters, joins, upsert, rpc, auth, storage, realtime. Then g, the calls of API Maker's code."
 keywords: supabase-js cheat sheet, supabase js examples, supabase select, supabase filter, supabase join, supabase upsert, supabase rpc, supabase auth example, supabase storage upload, supabase realtime example, createClient, g.sys, createG, getAllGen, executeQuery, getLock, rateLimit, api maker
 ---
 

@@ -142,4 +142,4 @@ Every feature has a video, with chapters and a transcript : see the [video libra
 
 ## Stay in touch
 
-[Twitter](https://twitter.com/api_maker) · [LinkedIn](https://www.linkedin.com/company/api-maker) · [YouTube](https://www.youtube.com/@api_maker) · report a problem at [API Maker Planning](https://github.com/APIMaker-dev/API-Maker-Planning/issues) · write to [{{ am.contact }}](mailto:{{ am.contact }}).
+[Twitter](https://twitter.com/api_maker) · [LinkedIn](https://www.linkedin.com/company/api-maker) · [YouTube](https://www.youtube.com/@api_maker) · report a problem at [API Maker on GitHub](https://github.com/SAVA-Info-Systems-Pvt-Ltd/api-maker/issues) · write to [{{ am.contact }}](mailto:{{ am.contact }}).

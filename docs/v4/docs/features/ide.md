@@ -1,5 +1,5 @@
 ---
-title: IDE
+title: "IDE in the API Maker Panel: Search, Go to Definition, Debugger"
 description: An IDE in the API Maker admin panel - file explorer, search in all files, go to definition in every language, the debugger, and git history of each file.
 keywords: IDE, code editor, search code, find in files, go to file, go to definition, tabs, git blame, annotate, git history, debugger, API Maker
 ---
