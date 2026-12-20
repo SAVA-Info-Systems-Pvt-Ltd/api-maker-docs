@@ -1,0 +1,29 @@
+{#-
+  Material's partials/content.html (9.6) plus the section path above the page title
+  ("APIs / Query params"), so a page says where it sits in the docs even on a phone, where
+  the tabs and the left nav are hidden. Each section links to its first page, like the
+  BreadcrumbList in main.html. Styled by .am-crumbs in assets/css/theme-overrides.css.
+-#}
+{% include "partials/tags.html" %}
+{% include "partials/actions.html" %}
+{#- page.is_homepage is false here: index.md sits inside the "Getting started" section. -#}
+{% if page.ancestors and page.url not in ['', '.', './', 'index.html'] %}
+  <nav class="am-crumbs" aria-label="Section">
+    {% for a in page.ancestors | reverse %}
+      {% if not loop.first %}<span class="am-crumbs__sep" aria-hidden="true">/</span>{% endif %}
+      {% set first = a.children[0] if a.children else none %}
+      {% if first and first.is_page and first.url != page.url %}
+        <a class="am-crumbs__item" href="{{ first.url | url }}">{{ a.title }}</a>
+      {% else %}
+        <span class="am-crumbs__item">{{ a.title }}</span>
+      {% endif %}
+    {% endfor %}
+  </nav>
+{% endif %}
+{% if "\x3ch1" not in page.content %}
+  <h1>{{ page.title | d(config.site_name, true)}}</h1>
+{% endif %}
+{{ page.content }}
+{% include "partials/source-file.html" %}
+{% include "partials/feedback.html" %}
+{% include "partials/comments.html" %}

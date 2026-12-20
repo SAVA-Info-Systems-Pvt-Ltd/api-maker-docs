@@ -1,0 +1,635 @@
+# Formatter : https://codebeautify.org/yaml-beautifier#
+#
+# Page URLs never change : every page keeps its file path (use_directory_urls: false, so
+# docs/v1/docs/schema/schema.md is https://docs.apimaker.dev/v1/docs/schema/schema.html).
+# The nav below only decides the order of the pages, the tabs and the previous / next links.
+#
+# These are the docs of API Maker v1 to v3, served at https://docs.apimaker.dev/v1/ : the site holds everything
+# under /v1/ (docs/index.md is /v1/index.html, docs/assets is /v1/assets), so it never meets the docs of v4
+# (the main project of this repository, api-maker-docs) which have the rest of docs.apimaker.dev. This project is
+# the folder v1/ of that repository : build it from there (`mkdocs build -f v1/mkdocs.yml`, then `npm run build-v1`).
+# See build/mkdocs_hooks.py (on_files).
+site_name: "API Maker Documentation"
+site_description: "API Maker | The framework for AI era. ✅Generates ~30 APIs each table | 👉~700+ Req/Sec 1 CPU Core | ⚡️Custom APIs | 🔐Secure"
+site_author: API Maker
+copyright: "Copyright © SAVA Info Systems Private Limited · API Maker®"
+
+extra_css: [assets/css/base-classes.css, assets/css/theme-overrides.css, assets/css/am-components.css]
+
+# robots.txt of the host is the one of the v4 docs : this project has none.
+exclude_docs: |
+    /v1/extensions/ui_maker/form_controls_gen_src/*
+    /v1/common
+
+extra_javascript: [assets/ts/utils.js]
+
+# Writes the Markdown twin of every page on `mkdocs serve` (`npm run build` does it for `mkdocs build`).
+hooks: [build/mkdocs_hooks.py]
+
+use_directory_urls: false
+
+site_url: https://docs.apimaker.dev/v1/
+
+nav:
+    - Getting started:
+          - index.md
+          - How API Maker works: v1/docs/getting-started/how-it-works.md
+          - Install on a server: v1/docs/getting-started/install-on-server.md
+          - Local setup: v1/docs/getting-started/local-setup.md
+          - Run on your computer: v1/docs/getting-started/local-run.md
+          - Your first API: v1/docs/getting-started/first-api.md
+          - Cheat sheet: v1/docs/cheat-sheet.md
+          - Docs for AI assistants: v1/docs/ai/llms.md
+
+    - APIs:
+          - v1/docs/apis-all/overview.md
+          - Request and response:
+                - Response format: v1/docs/apis-all/response-format.md
+                - Request headers: v1/docs/apis-all/header/requestHeader.md
+                - Error messages: v1/docs/apis-all/error-codes.md
+          - Query params:
+                - All query params: v1/docs/apis-all/query-params/query-params.md
+                - find: v1/docs/apis-all/query-params/find.md
+                - skip: v1/docs/apis-all/query-params/skip.md
+                - limit: v1/docs/apis-all/query-params/limit.md
+                - sort: v1/docs/apis-all/query-params/sort.md
+                - select: v1/docs/apis-all/query-params/select.md
+                - deep: v1/docs/apis-all/query-params/deep.md
+                - getTotalCount: v1/docs/apis-all/query-params/getTotalCount.md
+                - upsert: v1/docs/apis-all/query-params/upsert.md
+                - returnDocument: v1/docs/apis-all/query-params/returnDocument.md
+          - Schema APIs:
+                - Get all: v1/docs/apis-all/schema-apis/auto-generated-schema-based-get-all-api.md
+                - Get all by stream: v1/docs/apis-all/schema-apis/auto-generated-schema-based-get-all-by-stream-api.md
+                - Get by id: v1/docs/apis-all/schema-apis/auto-generated-schema-based-get-by-id-api.md
+                - Save single or multiple: v1/docs/apis-all/schema-apis/auto-generated-schema-based-save-single-or-multiple-api.md
+                - Master save: v1/docs/apis-all/schema-apis/auto-generated-schema-based-master-save-api.md
+                - Array operations: v1/docs/apis-all/schema-apis/auto-generated-schema-based-array-operations-api.md
+                - Update by id: v1/docs/apis-all/schema-apis/auto-generated-schema-based-update-by-id-api.md
+                - Update many: v1/docs/apis-all/schema-apis/auto-generated-schema-based-update-many-api.md
+                - Replace by id: v1/docs/apis-all/schema-apis/auto-generated-schema-based-replace-by-id-api.md
+                - Remove by id: v1/docs/apis-all/schema-apis/auto-generated-schema-based-remove-by-id-api.md
+                - Query for get data: v1/docs/apis-all/schema-apis/auto-generated-schema-based-query-for-get-data-api.md
+                - Query for get data by stream: v1/docs/apis-all/schema-apis/auto-generated-schema-based-query-for-get-data-by-stream-api.md
+                - Remove by query: v1/docs/apis-all/schema-apis/auto-generated-schema-based-remove-by-query-api.md
+                - Aggregate: v1/docs/apis-all/schema-apis/auto-generated-schema-based-aggregate-api.md
+                - Count: v1/docs/apis-all/schema-apis/auto-generated-schema-based-count-api.md
+                - Distinct: v1/docs/apis-all/schema-apis/auto-generated-schema-based-distinct-api.md
+                - Distinct with query: v1/docs/apis-all/schema-apis/auto-generated-schema-based-distinct-with-query-api.md
+          - Generated APIs:
+                - Get all: v1/docs/apis-all/generated-apis/auto-generated-get-all-api.md
+                - Get all by stream: v1/docs/apis-all/generated-apis/auto-generated-get-all-by-stream-api.md
+                - Get by id: v1/docs/apis-all/generated-apis/auto-generated-get-by-id-api.md
+                - Save single or multiple: v1/docs/apis-all/generated-apis/auto-generated-save-single-or-multiple-api.md
+                - Master save: v1/docs/apis-all/generated-apis/auto-generated-master-save-api.md
+                - Array operations: v1/docs/apis-all/generated-apis/auto-generated-array-operations-api.md
+                - Update by id: v1/docs/apis-all/generated-apis/auto-generated-update-by-id-api.md
+                - Update many: v1/docs/apis-all/generated-apis/auto-generated-update-many-api.md
+                - Replace by id: v1/docs/apis-all/generated-apis/auto-generated-replace-by-id-api.md
+                - Remove by id: v1/docs/apis-all/generated-apis/auto-generated-remove-by-id-api.md
+                - Query for get data: v1/docs/apis-all/generated-apis/auto-generated-query-for-get-data-api.md
+                - Query for get data by stream: v1/docs/apis-all/generated-apis/auto-generated-query-for-get-data-by-stream-api.md
+                - Remove by query: v1/docs/apis-all/generated-apis/auto-generated-remove-by-query-api.md
+                - Aggregate: v1/docs/apis-all/generated-apis/auto-generated-aggregate-api.md
+                - Count: v1/docs/apis-all/generated-apis/auto-generated-count-api.md
+                - Distinct: v1/docs/apis-all/generated-apis/auto-generated-distinct-api.md
+                - Distinct with query: v1/docs/apis-all/generated-apis/auto-generated-distinct-with-query-api.md
+          - Custom APIs:
+                - Custom API: v1/docs/apis-all/custom-apis/user-created-custom-api.md
+                - Custom API settings: v1/docs/settings/customApiSettings.md
+          - Hooks:
+                - Pre hook: v1/docs/apis-all/hooks/preHook-api.md
+                - Post hook: v1/docs/apis-all/hooks/postHook-api.md
+          - System APIs:
+                - Encrypt data: v1/docs/apis-all/system-apis/system-generated-encrypt-data-api.md
+                - Decrypt data: v1/docs/apis-all/system-apis/system-generated-decrypt-data-api.md
+                - Hash data: v1/docs/apis-all/system-apis/system-generated-hash-data-api.md
+                - Get token: v1/docs/apis-all/system-apis/system-generated-token-api.md
+                - Call external API: v1/docs/apis-all/system-apis/system-generated-call-external-api.md
+                - Execute plain query: v1/docs/apis-all/system-apis/system-generated-execute-plain-query-api.md
+                - Get secret: v1/docs/apis-all/system-apis/system-generated-get-secret-by-name-api.md
+                - Get redis key: v1/docs/apis-all/system-apis/system-generated-get-redis-key-api.md
+                - Set redis key: v1/docs/apis-all/system-apis/system-generated-set-redis-key-api.md
+                - Remove redis key: v1/docs/apis-all/system-apis/system-generated-remove-redis-key-api.md
+                - Reset database cache: v1/docs/apis-all/system-apis/system-generated-reset-redis-cache-db-api.md
+                - Reset custom API cache: v1/docs/apis-all/system-apis/system-generated-reset-redis-cache-custom-api.md
+                - Reset system API cache: v1/docs/apis-all/system-apis/system-generated-reset-redis-cache-system-api.md
+                - Reset third party API cache: v1/docs/apis-all/system-apis/system-generated-reset-redis-cache-third-party-api.md
+                - Get table meta: v1/docs/apis-all/system-apis/system-generated-get-table-meta-api.md
+                - Create indexes: v1/docs/apis-all/system-apis/system-generated-create-indexes-api.md
+                - Drop indexes: v1/docs/apis-all/system-apis/system-generated-drop-indexes-api.md
+                - Get indexes: v1/docs/apis-all/system-apis/system-generated-get-indexes-api.md
+                - Emit event: v1/docs/apis-all/system-apis/system-generated-emit-event-api.md
+                - Emit WebSocket event: v1/docs/apis-all/system-apis/system-generated-emit-event-ws-api.md
+                - Is valid data for table: v1/docs/apis-all/system-apis/system-generated-is-valid-data-for-table-api.md
+                - Is valid data for custom API: v1/docs/apis-all/system-apis/system-generated-is-valid-data-for-custom-api.md
+                - Is valid data for third party API: v1/docs/apis-all/system-apis/system-generated-is-valid-data-for-third-party-api.md
+                - Multi tenant instance updated: v1/docs/apis-all/system-apis/system-generated-multi-tenant-instance-updated-api.md
+                - Is valid connection string: v1/docs/apis-all/system-apis/system-generated-is-valid-connection-string-api.md
+          - Events and WebSockets:
+                - Events: v1/docs/apis-all/events/user-created-events-api.md
+                - WebSocket events: v1/docs/pages/web-socket-event-page.md
+          - Schedulers:
+                - Schedulers: v1/docs/apis-all/schedulers/user-created-schedulers-api.md
+          - Utility classes:
+                - Utility classes: v1/docs/utility-class/utility-class.md
+          - Third party APIs (deprecated):
+                - Installed third party APIs: v1/docs/apis-all/thirdParty-apis/installed-third-party-api.md
+                - API Maker store: v1/docs/apis-all/thirdParty-apis/am-store.md
+
+    - Guides:
+          - v1/docs/guides/index.md
+          - Schema and data:
+                - Table schema: v1/docs/schema/schema.md
+                - Auto increment: v1/docs/features/auto-increment.md
+                - Optimistic concurrency control: v1/docs/features/optimistic-concurrency-control.md
+                - Multi-tenant: v1/docs/features/multi-tenant.md
+                - Database migration: v1/docs/features/database-migration.md
+          - Your code:
+                - Global object g: v1/docs/pre-defined-terms/global-object-g.md
+                - Process initializers: v1/docs/features/process-initializers.md
+                - Test cases: v1/docs/test-cases/test-cases.md
+                - Developer tools: v1/docs/features/developer-tools.md
+                - Git integration: v1/docs/Git/git.md
+                - Developer accounts: v1/docs/dev-accounts/dev-accounts.md
+                - Mask database names: v1/docs/features/mask-database.md
+                - Code finder: v1/docs/features/code-finder.md
+                - Browsers (Playwright, Puppeteer): v1/docs/guides/browser-automation.md
+                - Notes (deprecated): v1/docs/notes/notes.md
+          - Security and access:
+                - Secrets: v1/docs/secrets/secrets.md
+                - API group permission: v1/docs/apis-security/api-group-permission.md
+                - API user permission: v1/docs/apis-security/api-user-permission.md
+                - Handle role based permissions: v1/docs/authorization/handle-role-based-permissions.md
+                - APIs Security Report & Actions: v1/docs/apis-security/api-security-report.md
+                - Security features: v1/docs/features/security-features.md
+                - Single sign-on: v1/docs/features/single-sign-on-authentication.md
+                - Auth of API user: v1/docs/authorization/AMApiUser.md
+                - Auth of database user: v1/docs/authorization/AMDB.md
+                - Auth with AWS Cognito: v1/docs/authorization/AWS.md
+                - Auth with Azure AD: v1/docs/authorization/Azure.md
+                - Auth with Google: v1/docs/authorization/Google.md
+          - Settings:
+                - Database settings: v1/docs/settings/databaseSettings.md
+                - Collection settings: v1/docs/settings/collectionSettings.md
+                - API settings: v1/docs/settings/apiSettings.md
+                - System API settings: v1/docs/settings/systemApiSettings.md
+                - Third party API settings: v1/docs/settings/thirdPartyApiSettings.md
+                - Sandbox settings: v1/docs/settings/sandboxSettings.md
+                - API Maker configuration: v1/docs/am-resources/api-maker-configurations.md
+          - Performance and operations:
+                - Automatic caching: v1/docs/features/automatic-caching.md
+                - Index Maker: v1/extensions/index_maker/introduction.md
+                - Automatic indexes: v1/extensions/index_maker/automatic_indexes.md
+                - Redis dashboard: v1/docs/dashboard/redis-dashboard.md
+                - Log profile: v1/docs/logs/log-profile.md
+                - Log explorer: v1/docs/logs/log-table.md
+                - Node dashboard: v1/docs/dashboard/node-dashboard.md
+                - ER diagram: v1/docs/dashboard/diagram.md
+                - Internationalization: v1/docs/i18/i18.md
+                - Deploy API Maker: v1/docs/features/deploy-api-maker.md
+                - Operate API Maker using its API: v1/docs/am-resources/operate-api-maker-using-api.md
+          - Connection strings:
+                - MongoDB: v1/docs/Database-connection-string/mongodb-connection-strings.md
+                - MySQL: v1/docs/Database-connection-string/mysql-connection-strings.md
+                - MariaDB: v1/docs/Database-connection-string/mariadb-connection-strings.md
+                - PostgreSQL: v1/docs/Database-connection-string/postgres-connection-strings.md
+                - Oracle: v1/docs/Database-connection-string/oracledb-connection-strings.md
+                - SQL Server: v1/docs/Database-connection-string/sqlserver-connection-strings.md
+          # Collapsed until one of its pages is open: theme_overrides/partials/nav-item.html
+          # renders the groups named in am_collapsed_groups as a closed row, not a section.
+          - UI Maker (deprecated):
+                - Introduction: v1/extensions/ui_maker/introduction.md
+                - Getting started: v1/extensions/ui_maker/getting_started.md
+                - Add more fields in grid: v1/extensions/ui_maker/more_fields_in_grid.md
+                - Format date in grid: v1/extensions/ui_maker/format_date_in_grid.md
+                - Getting started with form: v1/extensions/ui_maker/getting_started_with_form.md
+                - Adding date field in form: v1/extensions/ui_maker/adding_date_field_in_form.md
+                - Adding checkbox field in form: v1/extensions/ui_maker/adding_checkbox_field_in_form.md
+                - Form controls:
+                      - All controls: v1/extensions/ui_maker/list_of_all_supported_controls_in_form.md
+                      - input: v1/extensions/ui_maker/form_controls/input_form_control.md
+                      - inputNumber: v1/extensions/ui_maker/form_controls/inputNumber_form_control.md
+                      - inputMask: v1/extensions/ui_maker/form_controls/inputMask_form_control.md
+                      - inputOtp: v1/extensions/ui_maker/form_controls/inputOtp_form_control.md
+                      - password: v1/extensions/ui_maker/form_controls/password_form_control.md
+                      - date_picker: v1/extensions/ui_maker/form_controls/date_picker_form_control.md
+                      - textarea: v1/extensions/ui_maker/form_controls/textarea_form_control.md
+                      - editor: v1/extensions/ui_maker/form_controls/editor_form_control.md
+                      - checkbox: v1/extensions/ui_maker/form_controls/checkbox_form_control.md
+                      - radio: v1/extensions/ui_maker/form_controls/radio_form_control.md
+                      - color_picker: v1/extensions/ui_maker/form_controls/color_picker_form_control.md
+                      - dropdown: v1/extensions/ui_maker/form_controls/dropdown_form_control.md
+                      - auto_complete: v1/extensions/ui_maker/form_controls/auto_complete_form_control.md
+                      - rating: v1/extensions/ui_maker/form_controls/rating_form_control.md
+                      - knob: v1/extensions/ui_maker/form_controls/knob_form_control.md
+                      - multi_select: v1/extensions/ui_maker/form_controls/multi_select_form_control.md
+                      - file_upload: v1/extensions/ui_maker/form_controls/file_upload_form_control.md
+                      - grid: v1/extensions/ui_maker/form_controls/grid_form_control.md
+                      - divider: v1/extensions/ui_maker/form_controls/divider_form_control.md
+                      - accordion: v1/extensions/ui_maker/form_controls/accordion_form_control.md
+                      - tab_view: v1/extensions/ui_maker/form_controls/tab_view_form_control.md
+                      - button: v1/extensions/ui_maker/form_controls/button_form_control.md
+                      - image: v1/extensions/ui_maker/form_controls/image_form_control.md
+                      - customHTML: v1/extensions/ui_maker/form_controls/customHTML_form_control.md
+                - Grid: v1/extensions/ui_maker/grid_top_level.md
+                - External CSS and JS via CDN: v1/extensions/ui_maker/external_css_js_cdn.md
+                - Custom global CSS and JS: v1/extensions/ui_maker/custom_global_css_and_js.md
+                - Code separation from config: v1/extensions/ui_maker/code_separation_from_config.md
+                - API call overrides: v1/extensions/ui_maker/api_call_overrides.md
+                - CSV import: v1/extensions/ui_maker/csv_import.md
+                - Export in CSV: v1/extensions/ui_maker/export_in_csv.md
+                - Themes: v1/extensions/ui_maker/supported_themes.md
+                - Integrate in any web app: v1/extensions/ui_maker/integrate_in_application.md
+                - Fields inside fields: v1/extensions/ui_maker/fields_inside_fields.md
+
+    - Code examples:
+          - v1/examples/index.md
+          - Database APIs (g.sys.db):
+                - Get all: v1/examples/sys/db/getAll.md
+                - Get all by stream: v1/examples/sys/db/getAllByStream.md
+                - Get by id: v1/examples/sys/db/getById.md
+                - Save single or multiple: v1/examples/sys/db/saveSingleOrMultiple.md
+                - Master save: v1/examples/sys/db/masterSave.md
+                - Array operations: v1/examples/sys/db/arrayOperations.md
+                - Update by id: v1/examples/sys/db/updateById.md
+                - Update many: v1/examples/sys/db/updateMany.md
+                - Replace by id: v1/examples/sys/db/replaceById.md
+                - Remove by id: v1/examples/sys/db/removeById.md
+                - Query for get data: v1/examples/sys/db/query.md
+                - Query for get data by stream: v1/examples/sys/db/queryByStream.md
+                - Remove by query: v1/examples/sys/db/removeByQuery.md
+                - Aggregate: v1/examples/sys/db/aggregate.md
+                - Count: v1/examples/sys/db/count.md
+                - Distinct: v1/examples/sys/db/distinct.md
+                - Distinct with query: v1/examples/sys/db/distinctQuery.md
+          - Generated APIs (g.sys.db.gen):
+                - Get all: v1/examples/sys/db/gen/getAllGen.md
+                - Get all by stream: v1/examples/sys/db/gen/getAllByStreamGen.md
+                - Get by id: v1/examples/sys/db/gen/getByIdGen.md
+                - Save single or multiple: v1/examples/sys/db/gen/saveSingleOrMultipleGen.md
+                - Master save: v1/examples/sys/db/gen/masterSaveGen.md
+                - Array operations: v1/examples/sys/db/gen/arrayOperationsGen.md
+                - Update by id: v1/examples/sys/db/gen/updateByIdGen.md
+                - Update many: v1/examples/sys/db/gen/updateManyGen.md
+                - Replace by id: v1/examples/sys/db/gen/replaceByIdGen.md
+                - Remove by id: v1/examples/sys/db/gen/removeByIdGen.md
+                - Query for get data: v1/examples/sys/db/gen/queryGen.md
+                - Query for get data by stream: v1/examples/sys/db/gen/queryByStreamGen.md
+                - Remove by query: v1/examples/sys/db/gen/removeByQueryGen.md
+                - Aggregate: v1/examples/sys/db/gen/aggregateGen.md
+                - Count: v1/examples/sys/db/gen/countGen.md
+                - Distinct: v1/examples/sys/db/gen/distinctGen.md
+                - Distinct with query: v1/examples/sys/db/gen/distinctQueryGen.md
+          - System APIs (g.sys.system):
+                - All system APIs: v1/examples/sys/system/system.md
+                - Encrypt data: v1/examples/sys/system/encrypt.md
+                - Decrypt data: v1/examples/sys/system/decrypt.md
+                - Hash data: v1/examples/sys/system/hash.md
+                - Get token: v1/examples/sys/system/getToken.md
+                - Execute query: v1/examples/sys/system/executeQuery.md
+                - Call external API: v1/examples/sys/system/callExternalApi.md
+                - Get secret: v1/examples/sys/system/getSecret.md
+                - Get table meta: v1/examples/sys/system/getTableMeta.md
+                - Create indexes: v1/examples/sys/system/createIndexes.md
+                - Drop indexes: v1/examples/sys/system/dropIndexes.md
+                - Get indexes: v1/examples/sys/system/getIndexes.md
+                - Emit event: v1/examples/sys/system/emitEvent.md
+                - Emit WebSocket event: v1/examples/sys/system/emitEventWS.md
+                - Is valid data for table: v1/examples/sys/system/isValidDataForTable.md
+                - Is valid data for custom API: v1/examples/sys/system/isValidDataForCustomAPI.md
+                - Is valid data for third party API: v1/examples/sys/system/isValidDataForThirdPartyAPI.md
+                - Multi tenant instance updated: v1/examples/sys/system/multiTenantInstanceUpdated.md
+          - Cache (g.sys.cache):
+                - Get key: v1/examples/sys/cache/getKey.md
+                - Set key: v1/examples/sys/cache/setKey.md
+                - Remove key: v1/examples/sys/cache/removeKey.md
+                - Reset database cache: v1/examples/sys/cache/resetCacheDB.md
+                - Reset custom API cache: v1/examples/sys/cache/resetCacheCustomApis.md
+                - Reset system API cache: v1/examples/sys/cache/resetCacheSystemApis.md
+                - Reset third party API cache: v1/examples/sys/cache/resetCacheThirdPartyApis.md
+          - Custom APIs:
+                - Custom API: v1/examples/custom-apis/custom-api.md
+          - Request (g.req):
+                - Body: v1/examples/req/body/reqBody.md
+                - Headers: v1/examples/req/headers/reqHeaders.md
+                - Params: v1/examples/req/params/reqParams.md
+                - Query params: v1/examples/req/query/reqQueryParams.md
+                - Event data: v1/examples/req/event-data/reqEventData.md
+                - Auth of API user: v1/examples/req/auth/authAMUser.md
+                - Auth of database user: v1/examples/req/auth/authAMDB.md
+                - Auth with AWS Cognito: v1/examples/req/auth/authAWS.md
+                - Auth with Azure AD: v1/examples/req/auth/authAzure.md
+                - Auth with Google: v1/examples/req/auth/authGoogle.md
+                - Custom auth provider: v1/examples/req/auth/authCustom.md
+          - Response (g.res):
+                - Output: v1/examples/res/output/output.md
+                - Status code: v1/examples/res/status-code/statusCode.md
+                - Errors: v1/examples/res/errors/errors.md
+                - Warnings: v1/examples/res/warnings/warnings.md
+                - Shared: v1/examples/res/shared/shared.md
+                - Content types: v1/examples/res/contentType/contentType.md
+                - HTML: v1/examples/res/contentType/HTML.md
+                - JSON: v1/examples/res/contentType/JSON.md
+                - Text: v1/examples/res/contentType/TEXT.md
+                - YAML: v1/examples/res/contentType/YAML.md
+                - XML: v1/examples/res/contentType/XML.md
+                - Octet stream: v1/examples/res/contentType/OCTET_STREAM.md
+          - Shared space (g.shared):
+                - Global shared: v1/examples/shared/globalShared.md
+
+    - Benchmarks:
+          - v1/docs/performance/api-maker/Linode/summary.md
+          - Linode shared CPU:
+                - 1 CPU | 1 GB RAM:
+                      - Get all | 10x10: v1/docs/performance/api-maker/Linode/5-Server/GetAll.md
+                      - Get all with caching | 10x10: v1/docs/performance/api-maker/Linode/5-Server/GetAllWithcache.md
+                      - Get all by stream: v1/docs/performance/api-maker/Linode/5-Server/Getallbystream.md
+                      - Custom API: v1/docs/performance/api-maker/Linode/5-Server/CustomWith10.md
+                      - Get by id: v1/docs/performance/api-maker/Linode/5-Server/GetbyID.md
+                      - Get by id with caching: v1/docs/performance/api-maker/Linode/5-Server/GetByIdWithcache.md
+                - 2 CPU | 4 GB RAM:
+                      - Get all | 10x10: v1/docs/performance/api-maker/Linode/20-Server/GetAll.md
+                      - Get all with caching | 10x10: v1/docs/performance/api-maker/Linode/20-Server/GetAllWithcache.md
+                      - Get all by stream: v1/docs/performance/api-maker/Linode/20-Server/Getallbystream.md
+                      - Custom API: v1/docs/performance/api-maker/Linode/20-Server/CustomWith10.md
+                      - Get by id: v1/docs/performance/api-maker/Linode/20-Server/GetbyID.md
+                      - Get by id with caching: v1/docs/performance/api-maker/Linode/20-Server/GetByIdWithcache.md
+                - 4 CPU | 8 GB RAM:
+                      - Get all | 10x10: v1/docs/performance/api-maker/Linode/40-Server/GetAll.md
+                      - Get all with caching | 10x10: v1/docs/performance/api-maker/Linode/40-Server/GetAllWithcache.md
+                      - Get all by stream: v1/docs/performance/api-maker/Linode/40-Server/Getallbystream.md
+                      - Custom API: v1/docs/performance/api-maker/Linode/40-Server/CustomWith10.md
+                      - Get by id: v1/docs/performance/api-maker/Linode/40-Server/GetbyID.md
+                      - Get by id with caching: v1/docs/performance/api-maker/Linode/40-Server/GetByIdWithcache.md
+                - 8 CPU | 32 GB RAM:
+                      - Get all | 10x10: v1/docs/performance/api-maker/Linode/960-Server/GetAll.md
+                      - Get all with caching | 10x10: v1/docs/performance/api-maker/Linode/960-Server/GetAllWithcache.md
+                      - Get all by stream: v1/docs/performance/api-maker/Linode/960-Server/Getallbystream.md
+                      - Custom API: v1/docs/performance/api-maker/Linode/960-Server/CustomWith10.md
+                      - Get by id: v1/docs/performance/api-maker/Linode/960-Server/GetbyID.md
+                      - Get by id with caching: v1/docs/performance/api-maker/Linode/960-Server/GetByIdWithcache.md
+          - Linode dedicated CPU:
+                - 2 CPU | 4 GB RAM:
+                      - Get all | 10x10: v1/docs/performance/api-maker/Linode/Dedicated-CPU/30-Server/GetAll.md
+                      - Get all with caching | 10x10: v1/docs/performance/api-maker/Linode/Dedicated-CPU/30-Server/GetAllWithcache.md
+                      - Get all by stream: v1/docs/performance/api-maker/Linode/Dedicated-CPU/30-Server/Getallbystream.md
+                      - Custom API: v1/docs/performance/api-maker/Linode/Dedicated-CPU/30-Server/CustomWith10.md
+                      - Get by id: v1/docs/performance/api-maker/Linode/Dedicated-CPU/30-Server/GetbyID.md
+                      - Get by id with caching: v1/docs/performance/api-maker/Linode/Dedicated-CPU/30-Server/GetByIdWithcache.md
+                - 4 CPU | 8 GB RAM:
+                      - Get all | 10x10: v1/docs/performance/api-maker/Linode/Dedicated-CPU/60-Server/GetAll.md
+                      - Get all with caching | 10x10: v1/docs/performance/api-maker/Linode/Dedicated-CPU/60-Server/GetAllWithcache.md
+                      - Get all by stream: v1/docs/performance/api-maker/Linode/Dedicated-CPU/60-Server/Getallbystream.md
+                      - Custom API: v1/docs/performance/api-maker/Linode/Dedicated-CPU/60-Server/CustomWith10.md
+                      - Get by id: v1/docs/performance/api-maker/Linode/Dedicated-CPU/60-Server/GetbyID.md
+                      - Get by id with caching: v1/docs/performance/api-maker/Linode/Dedicated-CPU/60-Server/GetByIdWithcache.md
+          - Older runs:
+                - Linode, first runs: v1/docs/performance/api-maker/server.md
+                - DigitalOcean droplets: v1/docs/performance/digital-ocean/server.md
+
+    - Blogs:
+          - v1/docs/blog/index.md
+          - Playwright on the native process: v1/docs/blog/General-Blogs/Playwright.md
+          - Playwright in the sandbox: v1/docs/blog/General-Blogs/Playwright-in-sandbox.md
+          - Puppeteer in native custom APIs: v1/docs/blog/General-Blogs/setup-puppeteer-and-use-in-Native-custom-APIs.md
+          - MongoDB replica set with Docker: v1/docs/blog/MongoDB_6_Start_database_with_single_replica.md
+
+    - Release notes:
+          - v1/docs/blog/release-notes/release_notes_summary.md
+          - v3:
+                - v3.3.0: v1/docs/blog/release-notes/v3.3.0.md
+                - v3.2.0: v1/docs/blog/release-notes/v3.2.0.md
+                - v3.1.0: v1/docs/blog/release-notes/v3.1.0.md
+                - v3.0.0: v1/docs/blog/release-notes/v3.0.0.md
+                - v2 to v3 migration prompt: v1/docs/blog/release-notes/v2-to-v3-prompt.md
+          - v2:
+                - v2.3.0: v1/docs/blog/release-notes/v2.3.0.md
+                - v2.2.0: v1/docs/blog/release-notes/v2.2.0.md
+                - v2.1.1: v1/docs/blog/release-notes/v2.1.1.md
+                - v2.1.0: v1/docs/blog/release-notes/v2.1.0.md
+                - v2.0.1: v1/docs/blog/release-notes/v2.0.1.md
+          - v1:
+                - v1.21.0: v1/docs/blog/release-notes/v1.21.0.md
+                - v1.20.3: v1/docs/blog/release-notes/v1.20.3.md
+                - v1.20.2: v1/docs/blog/release-notes/v1.20.2.md
+                - v1.20.0: v1/docs/blog/release-notes/v1.20.0.md
+                - v1.19.8: v1/docs/blog/release-notes/v1.19.8.md
+                - v1.19.7: v1/docs/blog/release-notes/v1.19.7.md
+                - v1.19.6: v1/docs/blog/release-notes/v1.19.6.md
+                - v1.19.5: v1/docs/blog/release-notes/v1.19.5.md
+                - v1.19.4: v1/docs/blog/release-notes/v1.19.4.md
+                - v1.19.3: v1/docs/blog/release-notes/v1.19.3.md
+                - v1.19.1: v1/docs/blog/release-notes/v1.19.1.md
+                - v1.19.0: v1/docs/blog/release-notes/v1.19.0.md
+                - v1.18.3: v1/docs/blog/release-notes/v1.18.3.md
+                - v1.17.2: v1/docs/blog/release-notes/v1.17.2.md
+                - v1.17.1: v1/docs/blog/release-notes/v1.17.1.md
+                - v1.17.0: v1/docs/blog/release-notes/v1.17.0.md
+                - v1.16.0: v1/docs/blog/release-notes/v1.16.0.md
+                - v1.15.1: v1/docs/blog/release-notes/v1.15.1.md
+                - v1.15.0: v1/docs/blog/release-notes/v1.15.0.md
+                - v1.14.0: v1/docs/blog/release-notes/v1.14.0.md
+                - v1.13.0: v1/docs/blog/release-notes/v1.13.0.md
+                - v1.12.0: v1/docs/blog/release-notes/v1.12.0.md
+                - v1.11.0: v1/docs/blog/release-notes/v1.11.0.md
+                - v1.10.0: v1/docs/blog/release-notes/v1.10.0.md
+                - v1.9.0: v1/docs/blog/release-notes/v1.9.0.md
+                - v1.8.3: v1/docs/blog/release-notes/v1.8.3.md
+                - v1.8.2: v1/docs/blog/release-notes/v1.8.2.md
+                - v1.8.0: v1/docs/blog/release-notes/v1.8.0.md
+                - v1.7.0: v1/docs/blog/release-notes/v1.7.0.md
+                - v1.6.0: v1/docs/blog/release-notes/v1.6.0.md
+                - v1.5.3: v1/docs/blog/release-notes/v1.5.3.md
+                - v1.5.2: v1/docs/blog/release-notes/v1.5.2.md
+                - v1.5.0: v1/docs/blog/release-notes/v1.5.0.md
+                - v1.4.0: v1/docs/blog/release-notes/v1.4.0.md
+                - v1.3.3: v1/docs/blog/release-notes/v1.3.3.md
+                - v1.3.2: v1/docs/blog/release-notes/v1.3.2.md
+                - v1.3.1: v1/docs/blog/release-notes/v1.3.1.md
+                - v1.3.0: v1/docs/blog/release-notes/v1.3.0.md
+                - v1.2.1: v1/docs/blog/release-notes/v1.2.1.md
+                - v1.2.0: v1/docs/blog/release-notes/v1.2.0.md
+                - v1.1.1: v1/docs/blog/release-notes/v1.1.1.md
+                - v1.1.0: v1/docs/blog/release-notes/v1.1.0.md
+                - v1.0.5: v1/docs/blog/release-notes/v1.0.5.md
+                - v1.0.3: v1/docs/blog/release-notes/v1.0.3.md
+                - v1.0.2: v1/docs/blog/release-notes/v1.0.2.md
+                - v1.0.0: v1/docs/blog/release-notes/API-Maker-1.0.0-Released.md
+
+theme:
+    name: material
+    custom_dir: theme_overrides
+    # Inert: theme_overrides/partials/logo.html is overridden and emits both
+    # assets/logo-on-dark.svg and assets/logo-on-light.svg, picking between
+    # them per colour scheme in CSS. Kept pointing at a real file so the
+    # setting never dangles if that override is ever removed.
+    logo: assets/logo-on-dark.svg
+
+    # Default values, taken from mkdocs_theme.yml
+    language: en
+    features:
+        #     - navigation.instant
+        - navigation.sections
+        - navigation.tabs
+        - navigation.tracking
+        - navigation.indexes
+        - navigation.top
+        - navigation.footer
+        - navigation.prune
+        - toc.follow
+        - search.suggest
+        - search.highlight
+        - content.tabs.link
+        - content.tooltips
+        # Page speed : Material sets up a code block (its copy button) when it comes into view, not all of them at load.
+        # content.code.annotate is off : no page has annotations, and it made Material look through every block for them.
+        - content.lazy
+        - content.code.copy
+    #     - navigation.expand
+    # Brand palette — "custom" hands the primary/accent colours to
+    # assets/css/theme-overrides.css, which sets them to the API Maker / SAVA
+    # brand blue (#0C53A4 / #61AFEF) and green (#00893F). Previously red/indigo.
+    #
+    # Both schemes are fully themed. slate is listed first so it stays the
+    # default on a first visit; the header toggle switches between the two and
+    # Material persists the choice in localStorage. Each toggle icon depicts
+    # the scheme you land on when you click it.
+    palette:
+        - scheme: slate
+          primary: custom
+          accent: custom
+          toggle:
+              icon: material/weather-sunny
+              name: Switch to light mode
+        - scheme: default
+          primary: custom
+          accent: custom
+          toggle:
+              icon: material/weather-night
+              name: Switch to dark mode
+    # No Google Fonts : Roboto comes from this site (docs/assets/fonts, the fonts block of theme_overrides/main.html),
+    # code is in the monospace font of the system. Google Fonts made 8 files the first paint waited for (page speed).
+    font: false
+    #    code: JetBrains Mono #It seems causing issue.
+    favicon: assets/favicon.png
+    icon:
+        logo: logo
+
+plugins:
+    - search:
+          separator: '[\s\-,:!=\[\]()"`/]+|\.(?!\d)|&[lg]t;|(?!\b)(?=[A-Z][a-z])'
+    - markdownextradata
+
+markdown_extensions:
+    - abbr
+    - admonition
+    - attr_list
+    - def_list
+    - footnotes
+    - md_in_html
+    - tables
+    - toc:
+          permalink: "¶"
+          permalink_title: Link to this section
+          toc_depth: 4
+    - pymdownx.betterem
+    - pymdownx.details
+    - pymdownx.emoji:
+          emoji_index: !!python/name:material.extensions.emoji.twemoji
+          emoji_generator: !!python/name:material.extensions.emoji.to_svg
+    # The line numbers of code are plain text, not links (anchor_linenums: false) : no page links a line, and the two
+    # links per line made the pages with much code twice as large to load and lay out (page speed).
+    - pymdownx.highlight:
+          anchor_linenums: false
+    - pymdownx.inlinehilite
+    - pymdownx.keys
+    - pymdownx.mark
+    - pymdownx.snippets:
+          base_path: [!relative $config_dir]
+    - pymdownx.superfences:
+          custom_fences:
+              - name: mermaid
+                class: mermaid
+                format: !!python/name:pymdownx.superfences.fence_code_format
+    - pymdownx.tabbed:
+          alternate_style: true
+    - pymdownx.tasklist:
+          custom_checkbox: true
+
+extra:
+    analytics:
+        provider: google
+        property: G-2ENJES00FX
+    settings:
+        port: Your name here
+        version: v1
+    # Nav groups which stay closed until one of their pages is open (theme_overrides/partials/nav-item.html).
+    am_collapsed_groups: ["UI Maker (deprecated)"]
+    # Values used in the pages through markdownextradata : {{ am.version }} etc.
+    am:
+        version: v3.3.0
+        node: "22"
+        install: "curl -fsSL https://apimaker.dev/v1/install.sh > install.sh && bash install.sh --default --version=latest --license_key=YOUR_KEY"
+        website: https://apimaker.dev
+        docs: https://docs.apimaker.dev
+        download: https://apimaker.dev/download
+        contact: contact@apimaker.dev
+    # Pages which were removed or moved : build/mkdocs_hooks.py writes a small page at the old URL which
+    # sends the visitor on to the new one (the #anchor of the old link comes along when the new URL has none),
+    # so links from other sites, the npm README and search engines keep working. Old URL: new URL.
+    # The Caddyfile of docs.apimaker.dev answers the same old URLs with a real 301 (Google skipped these small
+    # pages as noindex) : keep both lists the same.
+    am_redirects:
+        v1/docs/blog/install-api-maker.html: v1/docs/getting-started/install-on-server.html
+        v1/docs/blog/How-to-do-local-setup-of-API-Maker-in-readme.html: v1/docs/getting-started/local-setup.html
+        v1/docs/blog/install-nodejs-18-on-ubuntu-using-nvm.html: v1/docs/getting-started/install-on-server.html#nodejs
+        v1/docs/blog/install-docker-on-ubuntu-for-api-maker-v1.html: v1/docs/getting-started/install-on-server.html#docker
+        v1/docs/blog/install-redis-7-using-docker-compose.html: v1/docs/getting-started/install-on-server.html#redis
+        v1/docs/blog/install-d2.html: v1/docs/dashboard/diagram.html
+        v1/docs/blog/General-Blogs/API-Maker-intro.html: v1/docs/getting-started/how-it-works.html
+        v1/docs/blog/General-Blogs/GET-API-in-API-Maker.html: v1/docs/apis-all/schema-apis/auto-generated-schema-based-get-all-api.html
+        v1/docs/blog/General-Blogs/Save-Single-or-Multiple-API-Records.html: v1/docs/apis-all/schema-apis/auto-generated-schema-based-save-single-or-multiple-api.html
+        v1/docs/blog/General-Blogs/Master-Save-Update-Save-Single-or-Multiple-API-Records.html: v1/docs/apis-all/schema-apis/auto-generated-schema-based-master-save-api.html
+        v1/docs/blog/General-Blogs/Update-by-id-Replace-by-id-API-Put-operation.html: v1/docs/apis-all/schema-apis/auto-generated-schema-based-update-by-id-api.html
+        v1/docs/blog/General-Blogs/Update-many-API-Put-operation.html: v1/docs/apis-all/schema-apis/auto-generated-schema-based-update-many-api.html
+        v1/docs/blog/General-Blogs/Remove-by-id-API-Delete-operation.html: v1/docs/apis-all/schema-apis/auto-generated-schema-based-remove-by-id-api.html
+        v1/docs/blog/General-Blogs/Remove-by-query-API.html: v1/docs/apis-all/schema-apis/auto-generated-schema-based-remove-by-query-api.html
+        v1/docs/blog/General-Blogs/Count-Distinct-Distinct-with-query.html: v1/docs/apis-all/schema-apis/auto-generated-schema-based-count-api.html
+        v1/docs/blog/General-Blogs/Query-for-get-data-API-Find-Join.html: v1/docs/apis-all/query-params/find.html#find-and-join-fields-of-related-tables
+        v1/docs/blog/General-Blogs/Deep-populate.html: v1/docs/apis-all/query-params/deep.html
+        v1/docs/blog/General-Blogs/Array-operations-API.html: v1/docs/apis-all/schema-apis/auto-generated-schema-based-array-operations-api.html
+        v1/docs/blog/General-Blogs/Auto-Increment.html: v1/docs/features/auto-increment.html
+        v1/docs/blog/General-Blogs/Headers.html: v1/docs/apis-all/header/requestHeader.html
+        v1/docs/blog/General-Blogs/Custom-API-Post-operation.html: v1/docs/apis-all/custom-apis/user-created-custom-api.html
+        v1/docs/blog/General-Blogs/System-APIs.html: v1/docs/apis-all/overview.html#system-apis
+        v1/docs/blog/General-Blogs/Call-external-APIs.html: v1/docs/apis-all/system-apis/system-generated-call-external-api.html
+        v1/docs/blog/General-Blogs/Schedulers.html: v1/docs/apis-all/schedulers/user-created-schedulers-api.html
+        v1/docs/blog/General-Blogs/Events.html: v1/docs/apis-all/events/user-created-events-api.html
+        v1/docs/blog/General-Blogs/Web-socket-Notifications.html: v1/docs/pages/web-socket-event-page.html
+        v1/docs/blog/General-Blogs/Third-party-API.html: v1/docs/apis-all/thirdParty-apis/installed-third-party-api.html
+        v1/docs/blog/General-Blogs/API-authorization.html: v1/docs/authorization/handle-role-based-permissions.html
+        v1/docs/blog/General-Blogs/Automatic-Caching.html: v1/docs/features/automatic-caching.html
+        v1/docs/blog/General-Blogs/Logging.html: v1/docs/logs/log-profile.html
+        v1/docs/blog/General-Blogs/Internationalization.html: v1/docs/i18/i18.html
+        v1/docs/blog/General-Blogs/Database-migration.html: v1/docs/features/database-migration.html
+        v1/docs/blog/General-Blogs/Git-Integration.html: v1/docs/Git/git.html
+        v1/docs/blog/General-Blogs/API-Testing-Environment.html: v1/docs/features/developer-tools.html#api-testing-page
+        v1/docs/glossary.html: v1/docs/apis-all/overview.html
+        v1/docs/pages/instance-database-collection-apis-page.html: v1/docs/apis-all/overview.html#instances
+        v1/docs/pages/custom-api-page.html: v1/docs/apis-all/custom-apis/user-created-custom-api.html
+        v1/docs/pages/system-api-page.html: v1/docs/settings/systemApiSettings.html
+        v1/docs/pages/third-party-apis-page.html: v1/docs/apis-all/thirdParty-apis/installed-third-party-api.html
+        v1/docs/pages/event-page.html: v1/docs/apis-all/events/user-created-events-api.html
+        v1/docs/pages/scheduler-page.html: v1/docs/apis-all/schedulers/user-created-schedulers-api.html
+        v1/docs/pages/api-testing-page.html: v1/docs/features/developer-tools.html#api-testing-page
+        v1/docs/apis-response/docs/instance-apis-response.html: v1/docs/features/developer-tools.html#api-testing-page
+        v1/examples/logger/debug.html: v1/docs/pre-defined-terms/global-object-g.html#glogger-and-gshared
+        v1/examples/logger/log.html: v1/docs/pre-defined-terms/global-object-g.html#glogger-and-gshared
+        v1/examples/logger/info.html: v1/docs/pre-defined-terms/global-object-g.html#glogger-and-gshared
+        v1/examples/logger/warn.html: v1/docs/pre-defined-terms/global-object-g.html#glogger-and-gshared
+        v1/examples/logger/error.html: v1/docs/pre-defined-terms/global-object-g.html#glogger-and-gshared
+        v1/examples/sys/schema/schema.html: v1/docs/schema/schema.html
+        # The notes of v3.2.1 became the notes of v3.3.0 (that release kept the next number). The old release
+        # notes live in the v4 docs now (`moved_to` of each page), so this one goes there too.
+        v1/docs/blog/release-notes/v3.2.1.html: v4/docs/blog/release-notes/v3.3.0.html

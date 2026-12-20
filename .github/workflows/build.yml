@@ -39,3 +39,6 @@ jobs:
       - run: mkdocs build
       - run: npm run build
       - run: npm run test-skills
+      # The docs of v1 to v3 (folder v1/), served at docs.apimaker.dev/v1/.
+      - run: mkdocs build -f v1/mkdocs.yml
+      - run: npm run build-v1

@@ -1,0 +1,807 @@
+/* =====================================================================
+   API Maker docs — brand theme.
+
+   Brand colours (from the API Maker logo + savainfosystems.com, and matching
+   the api_maker_fe app theme):
+       blue    #0C53A4   bright blue  #61AFEF   deep blue #0a4585
+       green   #00893F   bright green #2FB36A
+       dark    canvas #080c12  surface #141c29  raised #1b2636  code #0E1726
+       light   canvas #eef2f7  surface #ffffff  raised #eef3fa  code #f3f7fc
+
+   Layout is organised in three sections:
+       1. SHARED      — structure/spacing, identical in both schemes
+       2. DARK/slate  — every colour that is dark-only
+       3. LIGHT/default — the light-mode counterpart of each of those
+
+   Anything that paints a colour MUST live in section 2 or 3, scoped by
+   [data-md-color-scheme], so the two schemes can never bleed into each other.
+   The sidebar and code block rules of section 1 only read the --am-card-*,
+   --am-nav-*, --am-band-* and --am-code-* tokens, which each scheme defines
+   at its top.
+   ===================================================================== */
+
+
+/* =====================================================================
+   1. SHARED — structure only, no scheme-specific colours.
+   ===================================================================== */
+
+/* Logo sizing. Kept as two rules, not one selector list: a list containing an
+   unsupported pseudo-class is dropped wholesale, so pairing the legacy
+   :-webkit-any() with the modern :is() in one list would break both. */
+.md-header__button.md-logo :-webkit-any(img,svg) { height: 1.7rem; }
+.md-header__button.md-logo :is(img,svg) { height: 1.7rem; }
+.md-header__button.md-logo { margin: 0 0.2rem; padding: 0 0.4rem; }
+
+/* partials/logo.html emits both colourways; the scheme sections below hide
+   whichever one does not belong on the current header surface. */
+.am-logo { width: auto; }
+.md-nav--primary .md-nav__item--active>.md-nav__link { font-weight: bold; }
+.md-nav__list { border-radius: 10px; }
+.md-main__inner { margin-top: 0; }
+
+/* Full width. Material caps .md-grid (header, tabs, page, footer) at 61rem
+   and centres it, which left wide empty gutters on large screens. The page
+   now spans the window with a small gutter on each side, and the two
+   sidebars grow a little on wide screens so the nav and the table of
+   contents wrap less. The primary sidebar is the slide-in drawer below
+   76.25em, where Material animates it by its 12.1rem width, so widths only
+   change above that breakpoint. */
+.md-grid { max-width: none; }
+
+@media screen and (min-width: 76.25em) {
+    .md-header__inner,
+    .md-main__inner,
+    .md-footer__inner,
+    .md-footer-meta__inner { padding-left: 0.6rem; padding-right: 0.6rem; }
+    .md-tabs .md-grid { padding-left: 0.6rem; padding-right: 0.6rem; }
+    .md-sidebar { width: 12.6rem; }
+    /* Material pads the sidebar with calc(100% - 11.5rem) to keep the nav
+       11.5rem wide; let the nav use the wider sidebar instead. */
+    [dir] .md-sidebar__inner { padding-right: 0.2rem; }
+}
+
+@media screen and (min-width: 100em) {
+    .md-sidebar { width: 13.4rem; }
+}
+
+/* Side panels hidden with Cmd/Ctrl + \ or the "Hide panels" button of the page tool bar (utils.ts initPanelToggle ;
+   main.html sets the class before the first paint, so the next page opens the same way). The content takes the
+   room. Columns only : below 76.25em the left nav is Material's drawer, and below 60em the table of contents
+   moves into it, so both stay reachable there. */
+@media screen and (min-width: 76.25em) {
+    .am-panels-hidden .md-sidebar--primary { display: none; }
+}
+
+@media screen and (min-width: 60em) {
+    .am-panels-hidden .md-sidebar--secondary { display: none; }
+}
+
+/* Content sits above the canvas grid overlay (which is z-index: 0).
+   Only .md-main needs raising — Material already gives .md-header z-index 4
+   (position: sticky, must not be touched) and .md-tabs z-index 3. */
+.md-main { position: relative; z-index: 1; }
+.md-footer { position: relative; z-index: 1; }
+
+/* Page title. Left aligned and bold like the rest of the page, over a
+   hairline with a short brand blue -> green bar at its start (both drawn as
+   backgrounds, colours per scheme below). The home page hero styles its own
+   h1 (.am-hero__title in am-components.css) and resets all of this. */
+article.md-typeset h1 {
+    margin: 0 0 1em;
+    padding: 0 0 0.45em;
+    text-align: left;
+    font-size: 1.7em;
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+    background-repeat: no-repeat;
+    background-position: left bottom, left bottom;
+    background-size: 3.2rem 3px, 100% 1px;
+}
+
+/* Section path above the page title (partials/content.html). */
+.md-typeset .am-crumbs {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.3rem;
+    margin: 0.2rem 0 0.35rem;
+    font-size: 0.62rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    line-height: 1.4;
+}
+.md-typeset .am-crumbs__sep { opacity: 0.55; font-weight: 400; }
+
+.md-typeset h2 { font-weight: 500; letter-spacing: -0.005em; }
+.md-typeset h3 { font-weight: 600; }
+
+.md-typeset table:not([class]) { border: none; background-color: transparent; }
+table tr th:not(.filename), table tr td { padding: .3em 1em !important; }
+
+/* Sidebar card titles: the section name at the top of the left nav and
+   "Table of contents" at the top of the right one. Each is the header band
+   of its sidebar card: flush with the card edges, rounded top corners, a
+   hairline under it, and still sticky, so the list scrolls under it.
+   The band reaches past its list's padding with negative margins and the
+   card clips it at its border (overflow: clip, unlike hidden, keeps the
+   sticky title working), so it stays flush whatever the nested paddings or
+   the scrollbar width are. Its text lines up with the rows below it.
+   Desktop only: below 76.25em the left nav is Material's drawer and the
+   same element is a plain list row there. Colours come from the
+   --am-band-* tokens of each scheme. --am-band-h is the band's height
+   (padding + one 1.3 line of .72rem + the hairline), used by the cards
+   below to paint the band under the scrollbar. */
+.md-sidebar { --am-band-h: calc(1rem + 0.72rem * 1.3 + 1px); }
+
+@media screen and (min-width: 76.25em) {
+    .md-sidebar--primary .md-sidebar__inner { overflow: clip; }
+    .md-nav--lifted > .md-nav__list > .md-nav__item--active > .md-nav__link {
+        margin: 0 -1.2rem 0.3rem -1.2rem;
+        padding: 0.5rem 1.2rem 0.5rem 1.4rem;
+        border-radius: 0;
+        border-bottom: 1px solid var(--am-band-line);
+        background: var(--am-band-wash), var(--am-band-bg);
+        box-shadow: var(--am-band-shadow);
+        color: var(--am-band-fg);
+        font-size: 0.72rem;
+        font-weight: 700;
+        line-height: 1.3;
+        letter-spacing: 0.01em;
+    }
+}
+
+@media screen and (min-width: 60em) {
+    .md-sidebar--secondary .md-sidebar__inner { overflow: clip; }
+    .md-sidebar--secondary .md-nav--secondary > .md-nav__title {
+        margin: 0 -1.2rem 0.3rem -1.2rem;
+        padding: 0.5rem 1.8rem 0.5rem 2rem;
+        border-radius: 0;
+        border-bottom: 1px solid var(--am-band-line);
+        background: var(--am-band-wash), var(--am-band-bg);
+        box-shadow: var(--am-band-shadow);
+        color: var(--am-band-fg);
+        font-size: 0.72rem;
+        font-weight: 700;
+        line-height: 1.3;
+        letter-spacing: 0.01em;
+    }
+}
+
+/* Sidebar cards. The frame (border, rounded corners, glow) is on the scroll
+   box, .md-sidebar__scrollwrap, so it stays put while the list scrolls
+   inside it. It used to be on the list: its top edge scrolled away under
+   the sticky title and its bottom edge only showed at the end of the list.
+   Material sets the scroll box height inline (the room left in the window,
+   less once the footer comes into view); utils.js copies it to
+   --am-sidebar-h on the sidebar and it becomes a max-height here, so the
+   card around a short list stays short. The fallback is Material's value
+   at the top of a page. Columns only: below 76.25em the left nav is
+   Material's drawer, and below 60em the table of contents moves into it.
+   The title band also runs under the scrollbar. The title sits inside the
+   scroll box, which clips it at the scrollbar gutter and left a notch at
+   the right end of the band; only the box's own background paints under
+   the scrollbar, so the band is painted there too, at the title's height
+   (a background stays put while the list scrolls). The title covers it
+   everywhere else, and the wash ends flat, so the two meet without a step
+   whatever the sidebar and scrollbar widths. The glow at the top of the
+   card is a background layer under the band, not an inset shadow: a
+   shadow paints over the box's background and tinted the band there. */
+@media screen and (min-width: 60em) {
+    .md-sidebar--secondary .md-sidebar__scrollwrap {
+        height: auto !important;
+        max-height: var(--am-sidebar-h, calc(100vh - 7.25rem));
+        border: 1px solid var(--am-card-border);
+        border-radius: 8px;
+        background: linear-gradient(var(--am-band-line), var(--am-band-line)) 0 calc(var(--am-band-h) - 1px) / 100% 1px no-repeat,
+            var(--am-band-wash) 0 0 / 100% var(--am-band-h) no-repeat,
+            linear-gradient(var(--am-band-bg), var(--am-band-bg)) 0 0 / 100% var(--am-band-h) no-repeat,
+            var(--am-card-glow),
+            var(--am-card-bg);
+    }
+}
+@media screen and (min-width: 76.25em) {
+    .md-sidebar--primary .md-sidebar__scrollwrap {
+        height: auto !important;
+        max-height: var(--am-sidebar-h, calc(100vh - 7.25rem));
+        border: 1px solid var(--am-card-border);
+        border-radius: 8px;
+        background: linear-gradient(var(--am-band-line), var(--am-band-line)) 0 calc(var(--am-band-h) - 1px) / 100% 1px no-repeat,
+            var(--am-band-wash) 0 0 / 100% var(--am-band-h) no-repeat,
+            linear-gradient(var(--am-band-bg), var(--am-band-bg)) 0 0 / 100% var(--am-band-h) no-repeat,
+            var(--am-card-glow),
+            var(--am-card-bg);
+    }
+    /* A page outside the nav (kept for old links) has no section to list:
+       no empty card. */
+    .md-sidebar--primary:not(:has(.md-nav__item--active)) .md-sidebar__scrollwrap { visibility: hidden; }
+}
+
+/* Sidebar rows (columns only, as above). Every row is a rounded pill:
+   tinted on hover, filled and ringed for the current page (left) or the
+   heading being read (right). Row text lines up with the card title.
+   The rows under a section, a nested group or a heading hang from it as a
+   tree: a guide line .35rem right of the parent's text and a rounded elbow
+   from the line into each child's pill; the last child ends the line in
+   its elbow. The line and elbows that lead to the current page or heading
+   take the accent colour.
+   Geometry: rows are padded .2rem .45rem with 1px between them, a child
+   list sits .8rem (.45 + .35) right of its parent's pill, and each child
+   leaves .6rem for its elbow, which bends at the middle of the first text
+   line (1px + .2rem + half the 1.3 line height).
+   Nothing here is positioned: Material centres the current page in the
+   left card and follows the heading being read in the right one with
+   offsetTop, which a positioned row would make relative to the row (the
+   card then stayed at the top). The guide line is a 1px background down
+   the left edge of every child but the last; each row is flow-root, so the
+   1px above its pill stays inside it and the lines of consecutive rows
+   meet. The elbow is a ::before floated into the row's left padding (its
+   margin box has no width, so the pill does not move): only its .45rem
+   curve on a row the line runs past, from the top of the row on the last
+   child, which closes the line, and on the row of the current item, so
+   the accent line runs straight into its elbow. A float paints over the
+   row's background, so on the accent rows above the current item the
+   curve starts in the accent colour where it leaves the line. */
+@media screen and (min-width: 76.25em) {
+    .md-nav--lifted .md-nav[data-md-level="1"] > .md-nav__list { padding-left: 0.35rem; }
+    .md-nav--lifted .md-nav[data-md-level="1"] .md-nav__link {
+        margin: 1px 0.3rem 0 0;
+        padding: 0.2rem 0.45rem;
+        border-radius: 6px;
+        color: var(--am-nav-fg);
+        transition: color 125ms, background-color 125ms, box-shadow 125ms;
+    }
+    .md-nav--lifted .md-nav[data-md-level="1"] .md-nav__link:is(:hover, :focus-visible) {
+        color: var(--am-nav-fg-hover);
+        background-color: var(--am-nav-hover-bg);
+    }
+    .md-nav--lifted .md-nav[data-md-level="1"] .md-nav__link--active,
+    .md-nav--lifted .md-nav[data-md-level="1"] .md-nav__link--active:is(:hover, :focus-visible) {
+        color: var(--am-nav-active-fg);
+        background-color: var(--am-nav-active-bg);
+        box-shadow: inset 0 0 0 1px var(--am-nav-active-ring);
+        font-weight: 600;
+    }
+
+    .md-nav--lifted .md-nav[data-md-level="1"] .md-nav__item--section { margin: 0.9em 0 0; }
+    .md-nav--lifted .md-nav[data-md-level="1"] > .md-nav__list > .md-nav__item--section:first-child { margin-top: 0.2em; }
+    .md-nav--lifted .md-nav[data-md-level="1"] .md-nav__item--section > .md-nav__link {
+        color: var(--am-nav-section-fg);
+        font-weight: 700;
+        letter-spacing: 0.01em;
+    }
+    .md-nav--lifted .md-nav[data-md-level="1"] .md-nav__item--nested:not(.md-nav__item--section) > .md-nav__link { font-weight: 600; }
+
+    .md-nav--lifted .md-nav[data-md-level="1"] .md-nav__item > .md-nav { margin-left: 0; }
+    .md-nav--lifted .md-nav[data-md-level="1"] .md-nav__item > .md-nav > .md-nav__list { margin-left: 0.8rem; padding-left: 0; }
+    .md-nav--lifted .md-nav[data-md-level="1"] .md-nav__item .md-nav__item {
+        display: flow-root;
+        padding-left: 0.6rem;
+        background: linear-gradient(var(--am-nav-line), var(--am-nav-line)) 0 0 / 1px 100% no-repeat;
+    }
+    .md-nav--lifted .md-nav[data-md-level="1"] .md-nav__item .md-nav__item:last-child { background: none; }
+    .md-nav--lifted .md-nav[data-md-level="1"] .md-nav__item .md-nav__item::before {
+        content: "";
+        float: left;
+        width: calc(0.6rem - 1px);
+        height: 0.45rem;
+        margin: calc(1px + 0.2rem + 0.65em - 0.45rem) -0.6rem 0 -0.6rem;
+        border: 0 solid var(--am-nav-line);
+        border-width: 0 0 1px 1px;
+        border-bottom-left-radius: 0.45rem;
+    }
+    .md-nav--lifted .md-nav[data-md-level="1"] .md-nav__item .md-nav__item:last-child::before,
+    .md-nav--lifted .md-nav[data-md-level="1"] .md-nav__item .md-nav__item--active::before { margin-top: 0; height: calc(1px + 0.2rem + 0.65em); }
+    .md-nav--lifted .md-nav[data-md-level="1"] .md-nav__item .md-nav__item--active::before { border-color: var(--am-nav-line-active); }
+    .md-nav--lifted .md-nav[data-md-level="1"] .md-nav__item .md-nav__item:has(~ .md-nav__item--active) { background-image: linear-gradient(var(--am-nav-line-active), var(--am-nav-line-active)); }
+    .md-nav--lifted .md-nav[data-md-level="1"] .md-nav__item .md-nav__item:has(~ .md-nav__item--active)::before { border-left-color: var(--am-nav-line-active); }
+
+    /* A collapsed group (extra.am_collapsed_groups in mkdocs.yml, like
+       "UI Maker (deprecated)" at the end of Guides) sits among the sections
+       with their spacing and heading colour, but as a row that opens:
+       closed it links to its first page, open it folds like any group. */
+    .md-nav--lifted .md-nav[data-md-level="1"] > .md-nav__list > .md-nav__item--nested:not(.md-nav__item--section) { margin: 0.9em 0 0; }
+    .md-nav--lifted .md-nav[data-md-level="1"] > .md-nav__list > .md-nav__item--nested:not(.md-nav__item--section) > .md-nav__link {
+        color: var(--am-nav-section-fg);
+        font-weight: 700;
+        letter-spacing: 0.01em;
+    }
+    .md-nav--lifted .md-nav[data-md-level="1"] > .md-nav__list > .md-nav__item--nested:not(.md-nav__item--section) > .md-nav__link:is(:hover, :focus-visible) { color: var(--am-nav-fg-hover); }
+}
+
+/* A pointer on every row of both sidebars and every top tab, whether a
+   link or the label that folds a group. Material only sets it on hover of
+   some of them, and a label's default cursor is the arrow. Section
+   headings and the card titles are not clickable and keep the arrow. */
+.md-nav__link[href],
+.md-nav__link[for],
+.md-tabs__link { cursor: pointer; }
+
+@media screen and (min-width: 60em) {
+    .md-sidebar--secondary .md-nav--secondary > .md-nav__list { padding-left: 0.35rem; }
+    .md-sidebar--secondary .md-nav--secondary .md-nav__link {
+        margin: 1px 0.3rem 0 0;
+        padding: 0.2rem 0.45rem;
+        border-radius: 6px;
+        color: var(--am-nav-fg);
+        transition: color 125ms, background-color 125ms, box-shadow 125ms;
+    }
+    .md-sidebar--secondary .md-nav--secondary .md-nav__link--passed { color: var(--am-nav-fg-passed); }
+    .md-sidebar--secondary .md-nav--secondary .md-nav__link:is(:hover, :focus-visible) {
+        color: var(--am-nav-fg-hover);
+        background-color: var(--am-nav-hover-bg);
+    }
+    .md-sidebar--secondary .md-nav--secondary .md-nav__link--active,
+    .md-sidebar--secondary .md-nav--secondary .md-nav__link--active:is(:hover, :focus-visible) {
+        color: var(--am-nav-active-fg);
+        background-color: var(--am-nav-active-bg);
+        box-shadow: inset 0 0 0 1px var(--am-nav-active-ring);
+    }
+
+    .md-sidebar--secondary .md-nav--secondary .md-nav__item > .md-nav > .md-nav__list { margin-left: 0.8rem; padding-left: 0; }
+    .md-sidebar--secondary .md-nav--secondary .md-nav__item .md-nav__item {
+        display: flow-root;
+        padding-left: 0.6rem;
+        background: linear-gradient(var(--am-nav-line), var(--am-nav-line)) 0 0 / 1px 100% no-repeat;
+    }
+    .md-sidebar--secondary .md-nav--secondary .md-nav__item .md-nav__item:last-child { background: none; }
+    .md-sidebar--secondary .md-nav--secondary .md-nav__item .md-nav__item::before {
+        content: "";
+        float: left;
+        width: calc(0.6rem - 1px);
+        height: 0.45rem;
+        margin: calc(1px + 0.2rem + 0.65em - 0.45rem) -0.6rem 0 -0.6rem;
+        border: 0 solid var(--am-nav-line);
+        border-width: 0 0 1px 1px;
+        border-bottom-left-radius: 0.45rem;
+    }
+    .md-sidebar--secondary .md-nav--secondary .md-nav__item .md-nav__item:last-child::before,
+    .md-sidebar--secondary .md-nav--secondary .md-nav__item .md-nav__item:has(.md-nav__link--active)::before { margin-top: 0; height: calc(1px + 0.2rem + 0.65em); }
+    .md-sidebar--secondary .md-nav--secondary .md-nav__item .md-nav__item:has(.md-nav__link--active)::before { border-color: var(--am-nav-line-active); }
+    .md-sidebar--secondary .md-nav--secondary .md-nav__item .md-nav__item:has(~ .md-nav__item .md-nav__link--active) { background-image: linear-gradient(var(--am-nav-line-active), var(--am-nav-line-active)); }
+    .md-sidebar--secondary .md-nav--secondary .md-nav__item .md-nav__item:has(~ .md-nav__item .md-nav__link--active)::before { border-left-color: var(--am-nav-line-active); }
+}
+
+/* Top tabs. Every tab carries the same pill box, so the active one no longer
+   sits lower than its neighbours or pushes the row sideways; the item keeps
+   only a small gap. The pill is centred in the 2.4rem tall item.
+   Material flags the active tab on the <li> as .md-tabs__item--active (it
+   never emits .md-tabs__link--active). */
+.md-tabs__item { padding: 0 0.15rem; }
+.md-tabs__item:first-child { padding-left: 0; }
+.md-tabs .md-tabs__list { margin-left: 0; margin-right: 0; }
+.md-tabs__link {
+    margin-top: 0.48rem;
+    padding: 0.22rem 0.6rem;
+    line-height: 1.3;
+    border-radius: 6px;
+    border: 1px solid transparent;
+    transition: transform .4s cubic-bezier(.1, .7, .1, 1), opacity .25s, background-color .15s, border-color .15s;
+}
+li.md-tabs__item--active a.md-tabs__link {
+    color: #fff;
+    opacity: 1;
+    font-weight: 700;
+    background-color: #16273d;
+    background-image: linear-gradient(135deg, rgba(12, 83, 164, 0.70) 0%, rgba(10, 106, 95, 0.55) 55%, rgba(0, 137, 63, 0.55) 100%);
+}
+
+div.md-typeset__table { margin-bottom: 0; padding: 0.5rem .8rem; }
+
+.md-typeset h3 { margin: 1.6em 0 0; }
+.md-typeset__scrollwrap { margin: 0 -.8rem; }
+
+.md-sidebar__inner { padding-bottom: 10px; }
+
+.md-typeset blockquote, .md-typeset dl, .md-typeset figure, .md-typeset ol, .md-typeset pre, .md-typeset ul {
+    margin-top: 0;
+}
+
+.md-typeset ul li, .md-typeset ol li {
+    margin-bottom: 0.2em!important;
+}
+
+p { margin-bottom: 0; }
+
+code { font-family: "JetBrains Mono", monospace, Monaco, "Monospaced", "Consolas"; }
+
+h4 { font-weight: 400!important; }
+
+.highlighttable .linenodiv {
+    padding-top: 6px !important;
+    box-shadow: none !important;
+}
+/* The line numbers are plain text, not links (anchor_linenums: false in mkdocs.yml, page speed) : the colour of the links
+   they were. */
+.md-typeset .highlighttable .linenodiv pre { color: var(--md-typeset-a-color); }
+
+.highlighttable .code { padding: 0 !important; }
+
+/* Code blocks: every kind gets the site's box radius, 8px, like the cards,
+   the admonitions and the sidebars. Material rounds them by 2px, and the
+   blocks with line numbers (a table: title row, numbers cell, code cell)
+   had square corners. That table now rounds and clips its cells, so the
+   cells lose their own corners. On phones Material runs the code blocks
+   at the top level of a page edge to edge with square corners; those
+   stay square (blocks inside lists and admonitions stay rounded).
+   Every block also has one hairline frame around all of it, with a
+   hairline under its title and one between the line numbers and the code
+   (colours: the --am-code-* tokens of each scheme). The frame is on the
+   outer box of each kind: the code alone, the title and the code under it,
+   or the table. The table's cells used to take the site's table cell
+   border instead: no frame around the title, and cut off at the rounded
+   corners. On phones the edge to edge blocks keep only the top and bottom
+   lines. */
+.md-typeset .highlight > pre > code,
+.md-typeset .highlighttable { border-radius: 8px; }
+.md-typeset .highlighttable { overflow: hidden; }
+.md-typeset .highlight > span.filename { border-radius: 8px 8px 0 0; }
+.md-typeset .highlight > span.filename + pre > code { border-radius: 0 0 8px 8px; }
+.md-typeset .highlighttable .linenos,
+.md-typeset .highlighttable span.filename,
+.md-typeset .highlighttable code { border-radius: 0; }
+.md-typeset .highlight > pre > code,
+.md-typeset .highlight > span.filename,
+.md-typeset .highlighttable { border: 1px solid var(--am-code-border); }
+.md-typeset .highlight > span.filename + pre > code { border-top: 0; }
+.md-typeset .highlight span.filename { border-bottom: 1px solid var(--am-code-line); }
+.md-typeset .highlighttable td { border: 0; }
+.md-typeset .highlighttable .linenos { border-right: 1px solid var(--am-code-line); }
+@media screen and (max-width: 44.984375em) {
+    .md-content__inner > .highlight > pre > code,
+    .md-content__inner > .highlight > span.filename,
+    .md-content__inner > .highlight > span.filename + pre > code,
+    .md-content__inner > .highlight > .highlighttable { border-radius: 0; }
+    .md-content__inner > .highlight > pre > code,
+    .md-content__inner > .highlight > span.filename,
+    .md-content__inner > .highlight > .highlighttable { border-left-width: 0; border-right-width: 0; }
+}
+
+/* Light/dark switch in the header — keep it visible and give it a hit area
+   that matches the other header buttons. */
+.md-header__option > label.md-header__button { cursor: pointer; }
+
+/* Phones: the site name got cut to "API Maker Documentati…" between the
+   menu button and the theme and search buttons. A little less indent and a
+   smaller size fit it whole down to 360px. */
+@media screen and (max-width: 30em) {
+    [dir] .md-header__title { margin-left: 0.4rem; margin-right: 0.2rem; font-size: 0.8rem; }
+}
+
+
+/* =====================================================================
+   2. DARK — [data-md-color-scheme="slate"]
+   ===================================================================== */
+
+[data-md-color-scheme="slate"] {
+    /* Material derives every slate surface from --md-hue. 40 was a warm
+       brown-amber; 215 puts the whole generated ramp on the brand blue axis. */
+    --md-hue: 215;
+
+    --md-primary-fg-color: #0C53A4;
+    --md-primary-fg-color--light: #3D8BE0;
+    --md-primary-fg-color--dark: #0a4585;
+    --md-accent-fg-color: #61AFEF;
+    --md-accent-fg-color--transparent: rgba(97, 175, 239, 0.14);
+
+    /* Pin the canvas / code slab to the exact app values rather than the
+       hue-derived approximations. */
+    --md-default-bg-color: #080c12;
+    --md-code-bg-color: #0E1726;
+    --md-typeset-a-color: #61AFEF;
+    --md-typeset-table-color: rgba(97, 175, 239, 0.18);
+    --md-footer-bg-color: #0a1018;
+    --md-footer-bg-color--dark: #080c12;
+    --md-default-fg-color--light: #9fb3cc;
+
+    /* Sidebar cards and rows (section 1): brand-blue hairline, a thin navy
+       wash over the canvas grid and a brand-blue glow fading down from the
+       top (what shows of it below the title band). */
+    --am-card-border: rgba(97, 175, 239, 0.22);
+    --am-card-bg: rgba(8, 13, 21, 0.38);
+    --am-card-glow: linear-gradient(180deg, rgba(12, 83, 164, 0.22) 0, rgba(12, 83, 164, 0.06) 2.4rem, rgba(12, 83, 164, 0) 4.4rem);
+    --am-nav-fg: #c6cfdd;
+    --am-nav-fg-hover: #8cc6ff;
+    --am-nav-fg-passed: #7d90a8;
+    --am-nav-section-fg: #eef4fb;
+    --am-nav-hover-bg: rgba(97, 175, 239, 0.09);
+    --am-nav-active-fg: #8cc6ff;
+    --am-nav-active-bg: rgba(97, 175, 239, 0.14);
+    --am-nav-active-ring: rgba(97, 175, 239, 0.34);
+    /* Tree lines are solid (the blue at ~24% / 85% over the card): the
+       elbows overlap the guide line, and see-through lines would add up
+       into a dashed look where they do. */
+    --am-nav-line: #223b57;
+    --am-nav-line-active: #5aa3e0;
+    /* Sidebar card title bands (section 1): opaque (the list scrolls under
+       them), brand blue fading to green, hairline below. */
+    --am-band-bg: #101b2b;
+    --am-band-wash: linear-gradient(90deg, rgba(12, 83, 164, 0.42) 0%, rgba(12, 83, 164, 0.12) 60%, rgba(0, 137, 63, 0.18) 85%, rgba(0, 137, 63, 0.18) 100%);
+    --am-band-line: rgba(97, 175, 239, 0.24);
+    --am-band-fg: #e6edf6;
+    --am-band-shadow: 0 6px 10px -9px rgba(0, 0, 0, 0.6);
+    /* Code block frame and its inner hairlines (section 1). */
+    --am-code-border: rgba(97, 175, 239, 0.2);
+    --am-code-line: rgba(97, 175, 239, 0.14);
+
+    /* Brand canvas: blue (top-left) -> dark navy -> green (bottom-right)
+       with faint diagonal streaks — the same background the app uses. */
+    background-color: #080c12;
+    background-image:
+        repeating-linear-gradient(135deg, transparent 0 140px, rgba(97, 175, 239, 0.04) 140px 141px, transparent 141px 320px),
+        radial-gradient(120% 110% at 100% 100%, rgba(0, 137, 63, 0.45) 0%, rgba(0, 137, 63, 0) 55%),
+        radial-gradient(120% 110% at 0% 0%, rgba(12, 83, 164, 0.55) 0%, rgba(12, 83, 164, 0) 55%),
+        linear-gradient(135deg, #0c1626 0%, #0a1018 45%, #08120c 100%);
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    background-size: cover;
+}
+
+/* Square-box grid overlay behind the page content (matches the app). */
+[data-md-color-scheme="slate"] body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background-image:
+        linear-gradient(to right, rgba(97, 175, 239, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(97, 175, 239, 0.08) 1px, transparent 1px);
+    background-size: 56px 56px;
+    -webkit-mask-image: radial-gradient(ellipse at center, black 30%, transparent 78%);
+    mask-image: radial-gradient(ellipse at center, black 30%, transparent 78%);
+}
+
+[data-md-color-scheme="slate"] body { background-color: transparent; }
+
+/* The white + green mark belongs on the dark header.
+   !important is load-bearing: Material sets `display: block` on the logo
+   image from `.md-header__button.md-logo img` (0,2,1) and, in the mobile
+   drawer, `.md-nav__title .md-nav__button.md-logo img` (0,3,1) — both
+   outrank a plain scheme-scoped class selector (0,2,0), so without this the
+   two colourways stack on top of each other. */
+[data-md-color-scheme="slate"] .am-logo--on-light { display: none !important; }
+
+/* Header + tabs — deep navy with the brand blue -> green wash.
+   The wash is anchored at the two ends and fully transparent across the
+   middle 45-72%, so the blue and the green never meet and muddy into teal. */
+[data-md-color-scheme="slate"] .md-header,
+[data-md-color-scheme="slate"] .md-tabs {
+    background-color: #0b1524;
+    background-image:
+        linear-gradient(90deg, rgba(12, 83, 164, 0.32) 0%, rgba(12, 83, 164, 0) 45%, rgba(0, 137, 63, 0) 72%, rgba(0, 137, 63, 0.24) 100%),
+        linear-gradient(180deg, #102034 0%, #0a1220 100%);
+}
+
+/* Hairline highlight along the top of the header, the way a raised surface
+   catches light — keeps the bar from reading as a flat block. */
+[data-md-color-scheme="slate"] .md-header {
+    box-shadow: inset 0 1px 0 0 rgba(97, 175, 239, 0.10);
+}
+
+[data-md-color-scheme="slate"] .md-tabs {
+    box-shadow: 0 1px 4px 0 rgb(0 0 0 / 37%);
+    border-bottom: 1px solid rgba(97, 175, 239, 0.18);
+}
+
+[data-md-color-scheme="slate"] .md-header[data-md-state=shadow],
+[data-md-color-scheme="slate"] .md-header--shadow { border-bottom: 1px solid rgba(97, 175, 239, 0.18); }
+[data-md-color-scheme="slate"] .md-footer { background-color: #0a1018; }
+[data-md-color-scheme="slate"] .md-nav--primary .md-nav__title,
+[data-md-color-scheme="slate"] .md-nav--primary .md-nav__title[for=__drawer] { background-color: #0c1626; }
+
+/* Brand navy table surface (was #1a1a1ac4). */
+[data-md-color-scheme="slate"] .md-typeset table { background-color: #141c29 !important; }
+
+[data-md-color-scheme="slate"] .md-typeset a { color: #61AFEF !important }
+[data-md-color-scheme="slate"] .md-typeset a:hover { color: #8cc6ff !important }
+
+/* Page title — brand bar over a blue hairline. */
+[data-md-color-scheme="slate"] article.md-typeset h1 {
+    color: #eef4fb;
+    background-image:
+        linear-gradient(90deg, #61AFEF 0%, #2FB36A 100%),
+        linear-gradient(rgba(97, 175, 239, 0.22), rgba(97, 175, 239, 0.22));
+}
+[data-md-color-scheme="slate"] .md-typeset .am-crumbs,
+[data-md-color-scheme="slate"] .md-typeset a.am-crumbs__item { color: #9fb3cc !important; }
+[data-md-color-scheme="slate"] .md-typeset a.am-crumbs__item:hover { color: #61AFEF !important; }
+
+[data-md-color-scheme="slate"] .md-tabs__item:not(.md-tabs__item--active) > .md-tabs__link:is(:hover, :focus-visible) {
+    background-color: rgba(97, 175, 239, 0.10);
+    border-color: rgba(97, 175, 239, 0.20);
+}
+
+[data-md-color-scheme="slate"] table tr th:not(.filename) { background-color: #1b2636; }
+[data-md-color-scheme="slate"] table tr th:not(.filename),
+[data-md-color-scheme="slate"] table tr td { border: 1px solid rgba(97, 175, 239, 0.18); }
+
+[data-md-color-scheme="slate"] .md-nav__link { color: #c6cfdd; }
+[data-md-color-scheme="slate"] .md-nav__link:is(:focus, :hover) { color: #61AFEF; }
+[data-md-color-scheme="slate"] .md-nav__link--passed { color: #6d8099; }
+[data-md-color-scheme="slate"] .md-nav__item .md-nav__link--active { color: #61AFEF; }
+[data-md-color-scheme="slate"] .md-nav__item--section > label { color: #61AFEF; }
+[data-md-color-scheme="slate"] .md-clipboard:is(:focus, :hover) { color: #61AFEF; }
+
+[data-md-color-scheme="slate"] table,
+[data-md-color-scheme="slate"] code {
+    box-shadow: rgba(0, 0, 0, 0.12) 0px 2px 4px 0px, rgba(0, 0, 0, 0.32) 0px 2px 16px 0px !important;
+}
+
+[data-md-color-scheme="slate"] h2 { color: #61AFEF !important; }
+
+
+/* =====================================================================
+   3. LIGHT — [data-md-color-scheme="default"]
+   Brand parity with the dark theme: same layout, same blue -> green wash,
+   re-mixed at low opacity over a cool off-white canvas.
+   ===================================================================== */
+
+[data-md-color-scheme="default"] {
+    --md-primary-fg-color: #0C53A4;
+    --md-primary-fg-color--light: #3D8BE0;
+    --md-primary-fg-color--dark: #0a4585;
+    --md-accent-fg-color: #0C53A4;
+    --md-accent-fg-color--transparent: rgba(12, 83, 164, 0.10);
+    --md-default-bg-color: #eef2f7;
+    --md-code-bg-color: #f3f7fc;
+    --md-typeset-a-color: #0C53A4;
+    --md-typeset-table-color: rgba(12, 83, 164, 0.18);
+    --md-footer-bg-color: #0a1018;
+    --md-footer-bg-color--dark: #080c12;
+
+    /* Material paints everything sitting on the primary colour with
+       --md-primary-bg-color, assuming that surface is dark. The light header
+       inverts that assumption, so this becomes navy instead of white. It
+       drives the header title, the tab labels, the drawer title and the
+       search icon/placeholder in one go. Safe to flip globally here: the two
+       other consumers, .md-typeset .md-button--primary and .md-progress,
+       are unused in this site. */
+    --md-primary-bg-color: #0a2540;
+    --md-primary-bg-color--light: rgba(10, 37, 64, 0.62);
+
+    /* Sidebar cards and rows (section 1). */
+    --am-card-border: rgba(12, 83, 164, 0.22);
+    --am-card-bg: rgba(255, 255, 255, 0.55);
+    --am-card-glow: linear-gradient(180deg, rgba(12, 83, 164, 0.10) 0, rgba(12, 83, 164, 0.03) 2.4rem, rgba(12, 83, 164, 0) 4.4rem);
+    --am-nav-fg: #46586e;
+    --am-nav-fg-hover: #0C53A4;
+    --am-nav-fg-passed: #7b8a9c;
+    --am-nav-section-fg: #0a2540;
+    --am-nav-hover-bg: rgba(12, 83, 164, 0.07);
+    --am-nav-active-fg: #0a4585;
+    --am-nav-active-bg: rgba(12, 83, 164, 0.10);
+    --am-nav-active-ring: rgba(12, 83, 164, 0.26);
+    --am-nav-line: #bccfe4;
+    --am-nav-line-active: #3a74b6;
+    --am-band-bg: #eaf1f9;
+    --am-band-wash: linear-gradient(90deg, rgba(12, 83, 164, 0.13) 0%, rgba(12, 83, 164, 0.04) 60%, rgba(0, 137, 63, 0.08) 85%, rgba(0, 137, 63, 0.08) 100%);
+    --am-band-line: rgba(12, 83, 164, 0.18);
+    --am-band-fg: #0a2540;
+    --am-band-shadow: 0 6px 10px -9px rgba(12, 83, 164, 0.25);
+    --am-code-border: rgba(12, 83, 164, 0.18);
+    --am-code-line: rgba(12, 83, 164, 0.12);
+
+    background-color: #eef2f7;
+    background-image:
+        repeating-linear-gradient(135deg, transparent 0 140px, rgba(12, 83, 164, 0.03) 140px 141px, transparent 141px 320px),
+        radial-gradient(120% 110% at 100% 100%, rgba(0, 137, 63, 0.10) 0%, rgba(0, 137, 63, 0) 55%),
+        radial-gradient(120% 110% at 0% 0%, rgba(12, 83, 164, 0.12) 0%, rgba(12, 83, 164, 0) 55%),
+        linear-gradient(135deg, #eef3f9 0%, #f4f6f9 45%, #eef5f0 100%);
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    background-size: cover;
+}
+
+/* Same square-box grid as dark, dialled down for a light canvas. */
+[data-md-color-scheme="default"] body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background-image:
+        linear-gradient(to right, rgba(12, 83, 164, 0.07) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(12, 83, 164, 0.07) 1px, transparent 1px);
+    background-size: 56px 56px;
+    -webkit-mask-image: radial-gradient(ellipse at center, black 30%, transparent 78%);
+    mask-image: radial-gradient(ellipse at center, black 30%, transparent 78%);
+}
+
+[data-md-color-scheme="default"] body { background-color: transparent; }
+
+/* The blue + green mark belongs on the light header. See the slate rule
+   above for why this needs !important. */
+[data-md-color-scheme="default"] .am-logo--on-dark { display: none !important; }
+
+/* Header + tabs — a pale blue-tinted surface carrying the same blue -> green
+   wash as the dark header, at roughly a third of the opacity. As in dark
+   mode the wash is transparent across the middle so the two brand colours
+   never blend into teal. */
+[data-md-color-scheme="default"] .md-header,
+[data-md-color-scheme="default"] .md-tabs {
+    background-color: #f2f7fc;
+    background-image:
+        linear-gradient(90deg, rgba(12, 83, 164, 0.11) 0%, rgba(12, 83, 164, 0) 45%, rgba(0, 137, 63, 0) 72%, rgba(0, 137, 63, 0.11) 100%),
+        linear-gradient(180deg, #f8fbfe 0%, #e9f1f9 100%);
+}
+
+[data-md-color-scheme="default"] .md-header {
+    box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.9);
+}
+
+/* The page canvas (#eef2f7) is close in tone to the header, so the divider
+   does the separating here rather than a tonal step. */
+[data-md-color-scheme="default"] .md-tabs {
+    box-shadow: 0 1px 4px 0 rgba(12, 83, 164, 0.13);
+    border-bottom: 1px solid rgba(12, 83, 164, 0.20);
+}
+
+[data-md-color-scheme="default"] .md-header[data-md-state=shadow],
+[data-md-color-scheme="default"] .md-header--shadow { border-bottom: 1px solid rgba(12, 83, 164, 0.20); }
+
+/* Search field. Material's desktop rules paint the pill with #00000042 and
+   hover it with #ffffff1f — both tuned for a dark header, and on a light one
+   they read as a dirty grey box and an invisible hover. Re-tinted in brand
+   blue, inside the same breakpoint Material uses so the mobile full-screen
+   search (which is already light) is untouched. */
+@media screen and (min-width: 60em) {
+    [data-md-color-scheme="default"] .md-search__form {
+        background-color: rgba(12, 83, 164, 0.08);
+        border: 1px solid rgba(12, 83, 164, 0.14);
+    }
+    [data-md-color-scheme="default"] .md-search__form:hover {
+        background-color: rgba(12, 83, 164, 0.14);
+    }
+}
+[data-md-color-scheme="default"] .md-nav--primary .md-nav__title,
+[data-md-color-scheme="default"] .md-nav--primary .md-nav__title[for=__drawer] { background-color: #e3ebf5; }
+
+[data-md-color-scheme="default"] .md-typeset table { background-color: #ffffff !important; }
+
+[data-md-color-scheme="default"] .md-typeset a { color: #0C53A4 !important }
+[data-md-color-scheme="default"] .md-typeset a:hover { color: #0a4585 !important }
+
+[data-md-color-scheme="default"] article.md-typeset h1 {
+    color: #0a2540;
+    background-image:
+        linear-gradient(90deg, #0C53A4 0%, #00893F 100%),
+        linear-gradient(rgba(12, 83, 164, 0.18), rgba(12, 83, 164, 0.18));
+}
+[data-md-color-scheme="default"] .md-typeset .am-crumbs,
+[data-md-color-scheme="default"] .md-typeset a.am-crumbs__item { color: #55697f !important; }
+[data-md-color-scheme="default"] .md-typeset a.am-crumbs__item:hover { color: #0C53A4 !important; }
+
+[data-md-color-scheme="default"] .md-tabs__item:not(.md-tabs__item--active) > .md-tabs__link:is(:hover, :focus-visible) {
+    background-color: rgba(12, 83, 164, 0.07);
+    border-color: rgba(12, 83, 164, 0.16);
+}
+
+[data-md-color-scheme="default"] table tr th:not(.filename) { background-color: #eef3fa; }
+[data-md-color-scheme="default"] table tr th:not(.filename),
+[data-md-color-scheme="default"] table tr td { border: 1px solid rgba(12, 83, 164, 0.18); }
+
+[data-md-color-scheme="default"] .md-nav__link { color: #46586e; }
+[data-md-color-scheme="default"] .md-nav__link:is(:focus, :hover) { color: #0C53A4; }
+[data-md-color-scheme="default"] .md-nav__link--passed { color: #7b8a9c; }
+[data-md-color-scheme="default"] .md-nav__item .md-nav__link--active { color: #0C53A4; }
+[data-md-color-scheme="default"] .md-nav__item--section > label { color: #0C53A4; }
+[data-md-color-scheme="default"] .md-clipboard:is(:focus, :hover) { color: #0C53A4; }
+
+/* Much softer than the dark shadow — heavy black on an off-white canvas
+   reads as dirt rather than depth. */
+[data-md-color-scheme="default"] table,
+[data-md-color-scheme="default"] code {
+    box-shadow: rgba(12, 83, 164, 0.06) 0px 2px 4px 0px, rgba(12, 83, 164, 0.10) 0px 2px 12px 0px !important;
+}
+
+[data-md-color-scheme="default"] h2 { color: #0C53A4 !important; }
+
+/* Active tab. The shared pill is a near-black navy tuned for the dark
+   header; on the pale header that reads as a harsh blob, so light mode gets
+   a solid brand blue -> green pill instead. White label comes from the
+   shared rule. */
+[data-md-color-scheme="default"] li.md-tabs__item--active a.md-tabs__link {
+    background-color: #0C53A4;
+    background-image: linear-gradient(135deg, #0C53A4 0%, #0a6a5f 65%, #00893F 100%);
+}

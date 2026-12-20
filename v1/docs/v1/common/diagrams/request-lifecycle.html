@@ -1,0 +1,89 @@
+<div class="am-diagram">
+<svg viewBox="0 0 760 262" role="img" aria-label="The life of a request in API Maker : the app calls through Caddy, API Maker checks the token and the groups, runs the pre hooks, the API itself against the database or the cache, the post hooks, and replies in JSON, XML or YAML.">
+<title>The life of a request : app → Caddy → token and groups → pre hooks → the API → post hooks → reply</title>
+<defs>
+    <marker id="rl-arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0.5 L8 4 L0 7.5 Z" class="am-d__arrow am-d__arrow--req"/></marker>
+    <marker id="rl-arr-ok" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0.5 L8 4 L0 7.5 Z" class="am-d__arrow am-d__arrow--ok"/></marker>
+    <marker id="rl-arr-w" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0.5 L8 4 L0 7.5 Z" class="am-d__arrow"/></marker>
+</defs>
+
+<!-- your app -->
+<rect x="14" y="88" width="96" height="62" rx="10" class="am-d__node am-d__node--req"/>
+<text x="62" y="112" text-anchor="middle" class="am-d__t">Your app</text>
+<text x="62" y="128" text-anchor="middle" class="am-d__s">web · mobile · server</text>
+<text x="62" y="141" text-anchor="middle" class="am-d__x">or an AI agent</text>
+
+<!-- caddy -->
+<rect x="138" y="88" width="86" height="62" rx="10" class="am-d__node"/>
+<text x="181" y="112" text-anchor="middle" class="am-d__t">Caddy</text>
+<text x="181" y="128" text-anchor="middle" class="am-d__s">HTTPS ends here</text>
+<text x="181" y="141" text-anchor="middle" class="am-d__x">:443 → :38246</text>
+
+<!-- API Maker frame -->
+<rect x="250" y="18" width="496" height="230" rx="14" class="am-d__node am-d__node--am"/>
+<text x="266" y="38" class="am-d__tag am-d__c--blue">API Maker</text>
+<text x="730" y="38" text-anchor="end" class="am-d__x">one process, or a cluster behind Caddy</text>
+
+<!-- stages -->
+<g>
+    <rect x="266" y="60" width="86" height="56" rx="9" class="am-d__node am-d__node--raised"/>
+    <text x="309" y="80" text-anchor="middle" class="am-d__t">Token &amp; groups</text>
+    <text x="309" y="95" text-anchor="middle" class="am-d__s">API gate · row gate</text>
+    <text x="309" y="108" text-anchor="middle" class="am-d__x">401 · 403 if not</text>
+</g>
+<g>
+    <rect x="364" y="60" width="86" height="56" rx="9" class="am-d__node am-d__node--your am-d__fill--your"/>
+    <text x="407" y="80" text-anchor="middle" class="am-d__t">Pre hooks</text>
+    <text x="407" y="95" text-anchor="middle" class="am-d__s am-d__c--purple">your code</text>
+    <text x="407" y="108" text-anchor="middle" class="am-d__x">check · change · stop</text>
+</g>
+<g>
+    <rect x="462" y="60" width="86" height="56" rx="9" class="am-d__node am-d__node--raised am-d__fill--req"/>
+    <text x="505" y="80" text-anchor="middle" class="am-d__t">The API</text>
+    <text x="505" y="95" text-anchor="middle" class="am-d__s">generated · custom</text>
+    <text x="505" y="108" text-anchor="middle" class="am-d__x">system · third party</text>
+</g>
+<g>
+    <rect x="560" y="60" width="86" height="56" rx="9" class="am-d__node am-d__node--your am-d__fill--your"/>
+    <text x="603" y="80" text-anchor="middle" class="am-d__t">Post hooks</text>
+    <text x="603" y="95" text-anchor="middle" class="am-d__s am-d__c--purple">your code</text>
+    <text x="603" y="108" text-anchor="middle" class="am-d__x">reshape · notify</text>
+</g>
+<g>
+    <rect x="658" y="60" width="74" height="56" rx="9" class="am-d__node am-d__node--ok am-d__fill--ok"/>
+    <text x="695" y="80" text-anchor="middle" class="am-d__t">Reply</text>
+    <text x="695" y="95" text-anchor="middle" class="am-d__s">JSON · XML</text>
+    <text x="695" y="108" text-anchor="middle" class="am-d__x">YAML · text · file</text>
+</g>
+
+<!-- stage arrows -->
+<path d="M352 88 H362" class="am-d__wire am-d__wire--req am-d__flow" marker-end="url(#rl-arr)"/>
+<path d="M450 88 H460" class="am-d__wire am-d__wire--req am-d__flow" marker-end="url(#rl-arr)"/>
+<path d="M548 88 H558" class="am-d__wire am-d__wire--req am-d__flow" marker-end="url(#rl-arr)"/>
+<path d="M646 88 H656" class="am-d__wire am-d__wire--req am-d__flow" marker-end="url(#rl-arr)"/>
+
+<!-- data tier inside the frame -->
+<rect x="392" y="160" width="108" height="50" rx="9" class="am-d__node"/>
+<text x="446" y="180" text-anchor="middle" class="am-d__t">Redis cache</text>
+<text x="446" y="196" text-anchor="middle" class="am-d__s">answers again in µs</text>
+<rect x="520" y="160" width="128" height="50" rx="9" class="am-d__node am-d__node--ok"/>
+<text x="584" y="180" text-anchor="middle" class="am-d__t">Your databases</text>
+<text x="584" y="196" text-anchor="middle" class="am-d__s">MongoDB · SQL · Oracle</text>
+<path d="M486 116 V148 Q486 158 476 158 H500" class="am-d__wire am-d__flow--slow am-d__flow" marker-end="url(#rl-arr-w)"/>
+<path d="M524 116 V150 Q524 158 534 158 H540" class="am-d__wire am-d__wire--ok am-d__flow am-d__flow--slow" marker-end="url(#rl-arr-ok)"/>
+<text x="266" y="176" class="am-d__x">The API asks the cache</text>
+<text x="266" y="188" class="am-d__x">first when caching is on,</text>
+<text x="266" y="200" class="am-d__x">then the database.</text>
+<text x="266" y="236" class="am-d__x">Sandboxed : your code runs in Docker containers, apart from API Maker.</text>
+
+<!-- request wires -->
+<path d="M110 112 H136" class="am-d__wire am-d__wire--req am-d__flow" marker-end="url(#rl-arr)"/>
+<path d="M224 112 H250" class="am-d__wire am-d__wire--req am-d__flow" marker-end="url(#rl-arr)"/>
+<path d="M250 100 H264" class="am-d__wire am-d__wire--req" />
+<text x="124" y="80" text-anchor="middle" class="am-d__x">x-am-authorization</text>
+
+<!-- reply back to the app -->
+<path d="M695 116 V232 Q695 244 683 244 H74 Q62 244 62 232 V152" class="am-d__wire am-d__wire--ok am-d__flow" marker-end="url(#rl-arr-ok)"/>
+<text x="120" y="258" class="am-d__x am-d__c--green">200 · 201 with data, or 400 · 401 · 403 · 404 with every error at once</text>
+</svg>
+</div>

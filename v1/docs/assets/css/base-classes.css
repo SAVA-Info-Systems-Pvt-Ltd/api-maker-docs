@@ -1,0 +1,57 @@
+::-webkit-scrollbar { width: 7px; height: 7px; }
+
+/* Track */
+::-webkit-scrollbar-track {
+    background: transparent; border-radius: 8px;
+}
+
+/* Handle — muted brand blue -> green gradient (matches the app), was flat grey #5b5b5b */
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #1b3a5c 0%, #18424a 55%, #1a4d33 100%);
+    border-radius: 10px;
+}
+
+/* Handle on hover — slightly brighter brand gradient */
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, #245f9f 0%, #1d6a5a 55%, #1d6d44 100%);
+}
+
+/* Light scheme — same brand gradient, lightened so the thumb reads as a
+   tint on the off-white canvas instead of a dark bar. */
+[data-md-color-scheme="default"] ::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #b6cbe2 0%, #b2cfd4 55%, #b4d6c2 100%);
+}
+
+[data-md-color-scheme="default"] ::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, #7fa8d0 0%, #79b3b0 55%, #7fbf9b 100%);
+}
+
+/* The sidebars and the code blocks use the page scrollbar above. Material
+   gives them a thin grey one (brand blue on hover) with scrollbar-color and
+   scrollbar-width, and Chrome draws those in place of any ::-webkit-scrollbar
+   style once either is set, so both go back to auto here. Material's own
+   4px ::-webkit-scrollbar size for them is reset to the page's. Their
+   tracks stop short of the 8px box corners, which cut the ends of the
+   thumb off. */
+.md-sidebar__scrollwrap,
+.md-sidebar__scrollwrap:is(:hover, :focus-within),
+.md-typeset pre > code,
+.md-typeset pre > code:hover { scrollbar-color: auto; scrollbar-width: auto; }
+
+.md-sidebar__scrollwrap::-webkit-scrollbar,
+.md-typeset pre > code::-webkit-scrollbar { width: 7px; height: 7px; }
+.md-sidebar__scrollwrap::-webkit-scrollbar-track { margin: 6px 0; }
+.md-typeset pre > code::-webkit-scrollbar-track { margin: 0 6px; }
+
+.text-center { text-align: center; }
+
+#idOverlayDiv {
+    width: 100vw;
+    height: 100vh;
+    position: absolute;
+    z-index: 99999;
+    /* Brand canvas (was flat grey #282828) so the loading overlay matches the page. */
+    background-color: #080c12;
+}
+
+[data-md-color-scheme="default"] #idOverlayDiv { background-color: #eef2f7; }

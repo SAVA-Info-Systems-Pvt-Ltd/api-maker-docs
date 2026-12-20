@@ -64,7 +64,7 @@ nav:
           - Docs for AI assistants: v4/docs/ai/llms.md
           - Items as files, for AI agents: v4/docs/ai/items-as-files.md
           - Skills for AI agents: v4/docs/ai/skills.md
-          # The docs of API Maker v1 to v3 : project api_maker_docs, served at /v1/ of this host.
+          # The docs of API Maker v1 to v3 : the folder v1/ of this repository (its own mkdocs.yml), served at /v1/ of this host.
           - Docs of v1 to v3: /v1/index.html
     # A Supabase app on API Maker : the move, the APIs, the project. Its pages keep their addresses (v4/docs/supabase/).
     - Supabase:

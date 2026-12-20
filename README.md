@@ -208,12 +208,22 @@ npm run build                    # the sitemap, llms.txt, the Markdown copies an
 > [!IMPORTANT]
 > Run both, in this order. `site/` is then the whole site, as it is served at docs.apimaker.dev.
 
+The docs of API Maker v1 to v3 are a second site in the folder `v1/` (see [Repository layout](#repository-layout)). It is
+built the same way, from the root of the repository, into `v1/site/`:
+
+```sh
+.venv/bin/mkdocs build -f v1/mkdocs.yml
+npm run build-v1
+```
+
 ## Scripts
 
 | Command | What it does |
 |---|---|
 | `npm run build` | Finishes a site built by `mkdocs build` (see `build/Build.ts`). |
 | `npm run build-test` | The same, with the address of a test site. |
+| `npm run build-v1` | Finishes the site of the docs of v1 to v3, built by `mkdocs build -f v1/mkdocs.yml` (see `v1/build/Build.ts`). |
+| `npm run build-v1-test` | The same, with the address of a test site. |
 | `npm run tsc-watch` | Compiles `docs/assets/ts/utils.ts` (the behaviour of the pages) on every change. |
 | `npm run tsc-analytics` | Compiles `docs/assets/ts/analytics.ts`. |
 | `npm run test-skills` | Tests the pack of skills (`build/SkillsPack.ts`). |
@@ -237,6 +247,7 @@ npm run build                    # the sitemap, llms.txt, the Markdown copies an
 | `skills/` | The skill for AI agents that call the APIs of an API Maker backend. |
 | `build/` | The hooks of MkDocs and the steps after the build. |
 | `mkdocs.yml` | The navigation, the redirects of old addresses, the theme and the Markdown extensions. |
+| `v1/` | The docs of API Maker v1 to v3, a second MkDocs project (`v1/mkdocs.yml`, `v1/docs/`, `v1/build/`, `v1/theme_overrides/`) served at `docs.apimaker.dev/v1/`. It shares `node_modules/` with the root. Its pages live in `v1/docs/v1/`. `v1/build/lastmod-before-move.json` keeps the sitemap date of each page from before these docs moved into this repository (a page which is changed gets its date from `git log` again). |
 
 > [!IMPORTANT]
 > Page URLs never change: every page keeps its file path (`use_directory_urls: false`, so

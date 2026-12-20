@@ -48,7 +48,7 @@ and their spaces : the first paint waits for them, and theme-overrides.css was m
 rules). The files of the repository keep them.
 
 The rest is in theme_overrides/main.html : the fonts come from this site, and the Google tag, web-vitals and the search
-index wait until the page is ready. The docs of v4 (project api_maker_docs_rust) and of v1 to v3 (api_maker_docs) have
+index wait until the page is ready. The docs of v4 (theme_overrides/ here) and of v1 to v3 (v1/theme_overrides/) have
 this same file : change both.
 """
 import html

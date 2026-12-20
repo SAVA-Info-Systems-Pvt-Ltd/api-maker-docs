@@ -1,0 +1,94 @@
+<div class="am-diagram">
+<svg viewBox="0 0 876 372" role="img" aria-label="What the installer sets up on one Ubuntu server : Caddy on ports 80 and 443 in front, API Maker run by systemd as the service api_maker_be, its admin panel served by Caddy from its files, MongoDB and Redis in Docker for the internal data of API Maker, sandbox containers for your code, and your own databases anywhere.">
+<title>One server after the install script : Caddy → systemd (API Maker backend, WebSocket) and the files of the admin panel → Docker (MongoDB, Redis, sandboxes) → your databases</title>
+<defs>
+    <marker id="it-arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0.5 L8 4 L0 7.5 Z" class="am-d__arrow am-d__arrow--req"/></marker>
+    <marker id="it-arr-w" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0.5 L8 4 L0 7.5 Z" class="am-d__arrow"/></marker>
+    <marker id="it-arr-your" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0.5 L8 4 L0 7.5 Z" class="am-d__arrow am-d__arrow--your"/></marker>
+    <marker id="it-arr-ok" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0.5 L8 4 L0 7.5 Z" class="am-d__arrow am-d__arrow--ok"/></marker>
+</defs>
+
+<!-- Layout : every label sits inside its own box. The wire to your databases runs in the lane above
+     the Docker group (y 58), the backend reaches MongoDB, Redis and the sandboxes through one bus in
+     the gap between the systemd and Docker groups (x 445). Caddy serves the admin panel from its files : it sits
+     under the systemd group, reached from the bottom of Caddy. -->
+
+<!-- internet -->
+<circle cx="54" cy="176" r="32" class="am-d__node am-d__node--req"/>
+<text x="54" y="173" text-anchor="middle" class="am-d__t">Internet</text>
+<text x="54" y="188" text-anchor="middle" class="am-d__x">apps · users</text>
+
+<!-- server frame -->
+<rect x="108" y="14" width="562" height="344" rx="14" class="am-d__node am-d__node--am"/>
+<text x="124" y="38" class="am-d__tag am-d__c--blue">Your Ubuntu server</text>
+<text x="652" y="38" text-anchor="end" class="am-d__x">1 vCPU · 1 GB RAM is enough to start</text>
+
+<!-- caddy -->
+<rect x="124" y="130" width="108" height="92" rx="10" class="am-d__node am-d__node--raised"/>
+<text x="178" y="156" text-anchor="middle" class="am-d__t">Caddy</text>
+<text x="178" y="174" text-anchor="middle" class="am-d__s">:80 · :443 (SSL)</text>
+<text x="178" y="193" text-anchor="middle" class="am-d__x">reverse proxy</text>
+<text x="178" y="207" text-anchor="middle" class="am-d__x">automatic HTTPS</text>
+
+<!-- systemd group : it runs API Maker, starts it at boot and again if it stops -->
+<rect x="250" y="72" width="184" height="132" rx="10" class="am-d__node"/>
+<text x="342" y="92" text-anchor="middle" class="am-d__tag">systemd · Node.js 22</text>
+<rect x="262" y="104" width="160" height="88" rx="8" class="am-d__node am-d__node--raised am-d__fill--req"/>
+<text x="342" y="127" text-anchor="middle" class="am-d__t">API Maker backend</text>
+<text x="342" y="145" text-anchor="middle" class="am-d__x">:38246 HTTP API</text>
+<text x="342" y="159" text-anchor="middle" class="am-d__x">:38245 WebSocket</text>
+<text x="342" y="178" text-anchor="middle" class="am-d__s"><tspan class="am-d__code">api_maker_be.service</tspan></text>
+
+<!-- admin panel : files, served by Caddy -->
+<rect x="250" y="216" width="184" height="64" rx="10" class="am-d__node am-d__node--raised"/>
+<text x="342" y="243" text-anchor="middle" class="am-d__t">Admin panel</text>
+<text x="342" y="262" text-anchor="middle" class="am-d__x">static files · served by Caddy</text>
+
+<!-- docker group -->
+<rect x="456" y="72" width="196" height="208" rx="10" class="am-d__node"/>
+<text x="554" y="92" text-anchor="middle" class="am-d__tag">Docker</text>
+<rect x="468" y="102" width="172" height="48" rx="8" class="am-d__node am-d__node--raised am-d__fill--ok"/>
+<text x="554" y="122" text-anchor="middle" class="am-d__t">MongoDB</text>
+<text x="554" y="139" text-anchor="middle" class="am-d__x">API Maker's own data · :38248</text>
+<rect x="468" y="158" width="172" height="48" rx="8" class="am-d__node am-d__node--raised"/>
+<text x="554" y="178" text-anchor="middle" class="am-d__t">Redis</text>
+<text x="554" y="195" text-anchor="middle" class="am-d__x">cache · counters · :7479</text>
+<rect x="468" y="214" width="172" height="56" rx="8" class="am-d__node am-d__node--your am-d__fill--your"/>
+<text x="554" y="234" text-anchor="middle" class="am-d__t">Sandboxes</text>
+<text x="554" y="250" text-anchor="middle" class="am-d__x am-d__c--purple">your custom code runs here</text>
+<text x="554" y="263" text-anchor="middle" class="am-d__x">one container per admin</text>
+
+<!-- files -->
+<rect x="124" y="296" width="528" height="48" rx="8" class="am-d__node am-d__node--raised"/>
+<text x="140" y="324" class="am-d__tag">Files</text>
+<text x="196" y="315" class="am-d__s"><tspan class="am-d__code">/root/config/.env</tspan> · <tspan class="am-d__code">/root/config/Caddyfile</tspan></text>
+<text x="196" y="333" class="am-d__s"><tspan class="am-d__code">/root/projects/sava_api_maker</tspan> · <tspan class="am-d__code">/root/logs</tspan> · <tspan class="am-d__code">/root/docker-data</tspan></text>
+
+<!-- your databases -->
+<rect x="694" y="96" width="164" height="166" rx="10" class="am-d__node am-d__node--ok"/>
+<text x="776" y="124" text-anchor="middle" class="am-d__t">Your databases</text>
+<text x="776" y="148" text-anchor="middle" class="am-d__x">MongoDB · MySQL · MariaDB</text>
+<text x="776" y="163" text-anchor="middle" class="am-d__x">PostgreSQL · SQL Server</text>
+<text x="776" y="178" text-anchor="middle" class="am-d__x">Oracle · TiDB · Percona</text>
+<path d="M712 196 H840" class="am-d__wire am-d__wire--faint"/>
+<text x="776" y="216" text-anchor="middle" class="am-d__x am-d__c--green">on this server, or anywhere</text>
+<text x="776" y="233" text-anchor="middle" class="am-d__x">reached through the connection</text>
+<text x="776" y="246" text-anchor="middle" class="am-d__x">strings of your secret</text>
+
+<!-- wires : requests -->
+<path d="M86 176 H122" class="am-d__wire am-d__wire--req am-d__flow" marker-end="url(#it-arr)"/>
+<path d="M232 150 H260" class="am-d__wire am-d__wire--req am-d__flow" marker-end="url(#it-arr)"/>
+<path d="M178 222 V240 Q178 248 186 248 H248" class="am-d__wire am-d__wire--faint am-d__flow am-d__flow--slow" marker-end="url(#it-arr-w)"/>
+
+<!-- wires : backend → MongoDB, Redis, sandboxes (one bus) -->
+<path d="M422 140 H445" class="am-d__wire am-d__flow am-d__flow--slow"/>
+<path d="M445 126 V242" class="am-d__wire"/>
+<path d="M445 126 H466" class="am-d__wire am-d__flow am-d__flow--slow" marker-end="url(#it-arr-w)"/>
+<path d="M445 182 H466" class="am-d__wire am-d__flow am-d__flow--slow" marker-end="url(#it-arr-w)"/>
+<path d="M445 242 H466" class="am-d__wire am-d__wire--your am-d__flow am-d__flow--slow" marker-end="url(#it-arr-your)"/>
+
+<!-- wires : to your databases -->
+<path d="M410 104 V66 Q410 58 418 58 H768 Q776 58 776 66 V94" class="am-d__wire am-d__wire--ok am-d__flow am-d__flow--slow" marker-end="url(#it-arr-ok)"/>
+<path d="M640 242 H692" class="am-d__wire am-d__wire--ok am-d__flow am-d__flow--slow" marker-end="url(#it-arr-ok)"/>
+</svg>
+</div>

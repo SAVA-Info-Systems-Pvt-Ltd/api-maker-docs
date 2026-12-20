@@ -21,7 +21,10 @@
         "tsc-analytics": "tsc docs/assets/ts/analytics.ts --target es2017 --lib es2017,dom,dom.iterable --strict --alwaysStrict false",
         "build": "ts-node -T --prefer-ts-exts --skip-ignore build/Build.ts PROD",
         "build-test": "ts-node -T --prefer-ts-exts --skip-ignore build/Build.ts TEST",
-        "test-skills": "ts-node -T --prefer-ts-exts --skip-ignore build/SkillsPack.test.ts"
+        "test-skills": "ts-node -T --prefer-ts-exts --skip-ignore build/SkillsPack.test.ts",
+        "tsc-watch-v1": "tsc -w v1/docs/assets/ts/utils.ts",
+        "build-v1": "ts-node -T --prefer-ts-exts --skip-ignore v1/build/Build.ts PROD",
+        "build-v1-test": "ts-node -T --prefer-ts-exts --skip-ignore v1/build/Build.ts TEST"
     },
     "devDependencies": {
         "@types/node": "18.11.9",

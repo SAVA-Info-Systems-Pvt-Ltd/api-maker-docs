@@ -1,0 +1,56 @@
+<div class="am-diagram">
+<svg viewBox="0 0 760 232" role="img" aria-label="Two identities on every request : the API user token from the token API in x-am-authorization tells which application calls, and the token of a person from a token generator in x-am-user-authorization tells who the person is. Groups of the API user decide which APIs, tables and fields may be called ; pre hooks decide which rows belong to the person.">
+<title>Two tokens, two gates : the API user (which application) and the person (which rows)</title>
+<defs>
+    <marker id="tf-arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0.5 L8 4 L0 7.5 Z" class="am-d__arrow am-d__arrow--req"/></marker>
+    <marker id="tf-arr-ok" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0.5 L8 4 L0 7.5 Z" class="am-d__arrow am-d__arrow--ok"/></marker>
+    <marker id="tf-arr-your" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0.5 L8 4 L0 7.5 Z" class="am-d__arrow am-d__arrow--your"/></marker>
+</defs>
+
+<!-- step 1 : tokens -->
+<text x="14" y="26" class="am-d__tag am-d__c--blue">1 · get the tokens</text>
+<rect x="14" y="36" width="188" height="66" rx="10" class="am-d__node am-d__node--req"/>
+<text x="26" y="56" class="am-d__t">POST …/system-api/admin/token</text>
+<text x="26" y="72" class="am-d__code">{ "u": "shop_app", "p": "…" }</text>
+<text x="26" y="90" class="am-d__x">an API user of API Maker → <tspan class="am-d__c--blue" font-weight="700">x-am-authorization</tspan></text>
+
+<rect x="14" y="112" width="188" height="66" rx="10" class="am-d__node am-d__node--your"/>
+<text x="26" y="132" class="am-d__t">POST …/system-api/admin/token</text>
+<text x="26" y="148" class="am-d__code">{ "name": "users_tg", "u": "alice", "p": "…" }</text>
+<text x="26" y="166" class="am-d__x">a row of your users table → <tspan class="am-d__c--purple" font-weight="700">x-am-user-authorization</tspan></text>
+<text x="14" y="200" class="am-d__x">Google, Azure AD, AWS Cognito and custom providers</text>
+<text x="14" y="212" class="am-d__x">give the person token too : x-google-authorization…</text>
+
+<!-- step 2 : the request -->
+<text x="240" y="26" class="am-d__tag am-d__c--blue">2 · call an API with both</text>
+<rect x="240" y="36" width="210" height="142" rx="10" class="am-d__node am-d__node--raised"/>
+<text x="252" y="56" class="am-d__code">GET /api/schema/admin/shop/main/orders</text>
+<text x="252" y="76" class="am-d__code am-d__c--blue">x-am-authorization: eyJ…</text>
+<text x="252" y="92" class="am-d__code am-d__c--purple">x-am-user-authorization: eyJ…</text>
+<text x="252" y="118" class="am-d__x">Public APIs (IS_PUBLIC) need no token.</text>
+<text x="252" y="131" class="am-d__x">Token access needs the API user, and</text>
+<text x="252" y="144" class="am-d__x">the person only when the settings name</text>
+<text x="252" y="157" class="am-d__x">an auth provider.</text>
+
+<!-- step 3 : gates -->
+<text x="488" y="26" class="am-d__tag am-d__c--blue">3 · two gates in API Maker</text>
+<rect x="488" y="36" width="258" height="66" rx="10" class="am-d__node am-d__node--req am-d__fill--req"/>
+<text x="500" y="56" class="am-d__t">API gate · the groups of the API user</text>
+<text x="500" y="72" class="am-d__s">may this application call this API of this table ?</text>
+<text x="500" y="88" class="am-d__x">which fields it may read and write · 403 when no group grants it</text>
+
+<rect x="488" y="112" width="258" height="66" rx="10" class="am-d__node am-d__node--your am-d__fill--your"/>
+<text x="500" y="132" class="am-d__t">Row gate · your pre hook</text>
+<text x="500" y="148" class="am-d__s">of the rows this API reaches, which are this person's ?</text>
+<text x="500" y="164" class="am-d__x">g.req.auth.authAMDB → find = { owner: person.id }</text>
+
+<!-- wires -->
+<path d="M202 69 H238" class="am-d__wire am-d__wire--req am-d__flow" marker-end="url(#tf-arr)"/>
+<path d="M202 145 H238" class="am-d__wire am-d__wire--your am-d__flow" marker-end="url(#tf-arr-your)"/>
+<path d="M450 69 H486" class="am-d__wire am-d__wire--req am-d__flow" marker-end="url(#tf-arr)"/>
+<path d="M450 145 H486" class="am-d__wire am-d__wire--your am-d__flow" marker-end="url(#tf-arr-your)"/>
+<path d="M617 178 V196" class="am-d__wire am-d__wire--ok am-d__flow" marker-end="url(#tf-arr-ok)"/>
+<text x="617" y="214" text-anchor="middle" class="am-d__s am-d__c--green">only the rows of Alice, only the fields her app may see</text>
+<text x="330" y="200" text-anchor="middle" class="am-d__x">401 : token missing or expired · 403 : no group grants the API</text>
+</svg>
+</div>

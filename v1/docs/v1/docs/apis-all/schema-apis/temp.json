@@ -1,0 +1,34 @@
+[
+    {
+        "Key": "find",
+        "Value": "?find={first_name:'Bob'}"
+    },
+    {
+        "Key": "skip",
+        "Value": "2"
+    },
+    {
+        "Key": "limit",
+        "Value": "2"
+    },
+    {
+        "Key": "sort",
+        "Value": "-1"
+    },
+    {
+        "Key": "select",
+        "Value": "first_name, customer_id"
+    },
+    {
+        "Key": "deep",
+        "Value": "?deep=[{s_key:'customer_id,t_col: 'products',t_key:'owner_id'}]"
+    },
+    {
+        "Key": "getTotalCount",
+        "Value": "true"
+    },
+    {
+        "Key": "All table fields",
+        "Value": "You can use any column name as query params."
+    }
+]

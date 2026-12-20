@@ -1,5 +1,6 @@
-# Built site (mkdocs build, then npm run build)
+# Built site (mkdocs build, then npm run build) ; the same for the docs of v1 to v3, in v1/
 /site/
+/v1/site/
 /material/
 docs_bak
 

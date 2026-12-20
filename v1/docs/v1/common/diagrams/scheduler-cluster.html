@@ -1,0 +1,64 @@
+<div class="am-diagram">
+<svg viewBox="0 0 760 206" role="img" aria-label="Schedulers on a cluster of three API Maker servers : each scheduler has intervals with a time zone ; at each tick exactly one server of the cluster runs it, the schedulers are spread over the servers, and when a server goes down another one picks its schedulers up.">
+<title>Schedulers on a cluster : every interval runs once, on one server, spread over the servers, with failover</title>
+<defs>
+    <marker id="sc-arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0.5 L8 4 L0 7.5 Z" class="am-d__arrow am-d__arrow--req"/></marker>
+</defs>
+
+<!-- schedulers list -->
+<text x="14" y="24" class="am-d__tag am-d__c--blue">schedulers of the account</text>
+<g>
+    <rect x="14" y="34" width="186" height="38" rx="8" class="am-d__node am-d__node--your am-d__fill--your"/>
+    <text x="24" y="50" class="am-d__t">nightly-report</text>
+    <text x="24" y="64" class="am-d__code">0 0 2 * * *  · Asia/Kolkata</text>
+    <rect x="14" y="80" width="186" height="38" rx="8" class="am-d__node am-d__node--your am-d__fill--your"/>
+    <text x="24" y="96" class="am-d__t">sync-stock</text>
+    <text x="24" y="110" class="am-d__code">every 5 minutes · UTC</text>
+    <rect x="14" y="126" width="186" height="38" rx="8" class="am-d__node am-d__node--your am-d__fill--your"/>
+    <text x="24" y="142" class="am-d__t">send-reminders</text>
+    <text x="24" y="156" class="am-d__code">Mon-Fri 11:30 · Europe/Paris</text>
+</g>
+
+<!-- redis coordinator -->
+<rect x="250" y="70" width="110" height="60" rx="10" class="am-d__node"/>
+<text x="305" y="92" text-anchor="middle" class="am-d__t">Redis</text>
+<text x="305" y="107" text-anchor="middle" class="am-d__x">knows which server runs</text>
+<text x="305" y="120" text-anchor="middle" class="am-d__x">each scheduler</text>
+<path d="M200 53 Q225 53 225 96 Q225 100 232 100 H248" class="am-d__wire am-d__flow am-d__flow--slow" marker-end="url(#sc-arr)"/>
+<path d="M200 99 H248" class="am-d__wire am-d__flow am-d__flow--slow" marker-end="url(#sc-arr)"/>
+<path d="M200 145 Q225 145 225 104 Q225 100 232 100" class="am-d__wire am-d__flow am-d__flow--slow"/>
+
+<!-- servers -->
+<text x="410" y="24" class="am-d__tag am-d__c--blue">API Maker servers</text>
+<g>
+    <rect x="410" y="34" width="150" height="46" rx="9" class="am-d__node am-d__node--ok am-d__fill--ok"/>
+    <text x="420" y="52" class="am-d__t">server 1</text>
+    <text x="420" y="68" class="am-d__x">runs nightly-report</text>
+    <circle cx="546" cy="46" r="4" class="am-d__dot am-d__dot--ok am-d__pulse"/>
+    <rect x="410" y="90" width="150" height="46" rx="9" class="am-d__node am-d__node--ok am-d__fill--ok"/>
+    <text x="420" y="108" class="am-d__t">server 2</text>
+    <text x="420" y="124" class="am-d__x">runs sync-stock</text>
+    <circle cx="546" cy="102" r="4" class="am-d__dot am-d__dot--ok am-d__pulse am-d__pulse--2"/>
+    <rect x="410" y="146" width="150" height="46" rx="9" class="am-d__node am-d__node--bad"/>
+    <text x="420" y="164" class="am-d__t">server 3</text>
+    <text x="420" y="180" class="am-d__x am-d__c--red">down · send-reminders moves</text>
+    <circle cx="546" cy="158" r="4" class="am-d__dot am-d__dot--bad am-d__blink"/>
+</g>
+<path d="M360 96 Q385 96 385 57 H408" class="am-d__wire am-d__wire--ok am-d__flow" marker-end="url(#sc-arr)"/>
+<path d="M360 100 Q385 100 385 113 H408" class="am-d__wire am-d__wire--ok am-d__flow" marker-end="url(#sc-arr)"/>
+<path d="M560 169 Q600 169 600 140 Q600 132 592 132 H575 Q560 132 560 120 V118" class="am-d__wire am-d__wire--ok am-d__flow am-d__flow--slow" marker-end="url(#sc-arr)"/>
+
+<!-- notes -->
+<rect x="612" y="34" width="134" height="158" rx="9" class="am-d__node"/>
+<text x="679" y="54" text-anchor="middle" class="am-d__t">Rules</text>
+<text x="622" y="74" class="am-d__x">• each tick runs once,</text>
+<text x="622" y="86" class="am-d__x">  never on every server</text>
+<text x="622" y="102" class="am-d__x">• spread over the servers</text>
+<text x="622" y="118" class="am-d__x">• a server which goes down</text>
+<text x="622" y="130" class="am-d__x">  hands its jobs over</text>
+<text x="622" y="146" class="am-d__x">• a deploy never breaks a</text>
+<text x="622" y="158" class="am-d__x">  run in progress</text>
+<text x="622" y="174" class="am-d__x">• start, stop, run now</text>
+<text x="622" y="186" class="am-d__x">  from the admin panel</text>
+</svg>
+</div>

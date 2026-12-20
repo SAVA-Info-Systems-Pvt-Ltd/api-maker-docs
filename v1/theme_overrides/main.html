@@ -1,0 +1,353 @@
+{% extends "base.html" %}
+
+{#-
+  Page level SEO and AI affordances.
+
+  - Open Graph / Twitter cards from page.meta.title / page.meta.description.
+  - A markdown twin of every page : build/Build.ts writes <page>.md next to <page>.html after the
+    mkdocs build (snippets resolved, front matter removed), so an AI agent or a person can read the
+    plain text at the same URL with .md instead of .html. The <link rel="alternate"> below points to it.
+  - JSON-LD (TechArticle + BreadcrumbList, and WebSite with a SearchAction on the home page).
+  - The small tool bar at the top of the content (copy as Markdown, open in ChatGPT / Claude) lives
+    in the content block ; its behaviour is in docs/assets/ts/utils.ts.
+-#}
+
+{% set am_page_title = page.meta.title if (page and page.meta and page.meta.title) else (page.title if (page and page.title) else '') %}
+{% if not am_page_title %}
+{% set am_title = 'API Maker — The framework for AI era' %}
+{% elif 'API Maker' in am_page_title %}
+{% set am_title = am_page_title %}
+{% else %}
+{% set am_title = am_page_title ~ ' – API Maker Docs' %}
+{% endif %}
+{% set am_description = page.meta.description if (page and page.meta and page.meta.description) else config.site_description %}
+{% set am_page_url = config.site_url ~ page.url if (page and page.url is defined) else config.site_url %}
+{% set am_md_url = (config.site_url ~ page.url) | replace('.html', '.md') if (page and page.url is defined and page.url) else '' %}
+{#- The View / Copy buttons use the twin on the server showing the page (local preview included) ; AI links need the public URL. -#}
+{% set am_md_href = (page.url | replace('.html', '.md')) | url if am_md_url else '' %}
+{% set am_is_home = page and page.url is defined and (page.url == 'index.html' or page.url == '' or page.url == '.') %}
+
+{% block site_meta %}
+{{ super() }}
+<!-- Open Graph / Facebook : the title and description of the page, the site ones when it has none -->
+<meta property="og:site_name" content="API Maker Documentation">
+<meta property="og:title" content="{{ am_title | e }}">
+<meta property="og:description" content="{{ am_description | e }}">
+<meta property="og:url" content="{{ am_page_url }}">
+{#- New file name, so WhatsApp, LinkedIn and Facebook fetch it fresh instead of the old picture they keep -#}
+<meta property="og:image" content="{{ config.site_url }}assets/images/og-image.png">
+<meta property="og:image:secure_url" content="{{ config.site_url }}assets/images/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="API Maker documentation — The backend engine for the AI era">
+<meta property="og:locale" content="en_US">
+<meta property="og:type" content="{{ 'website' if am_is_home else 'article' }}" />
+
+<meta name="twitter:title" content="{{ am_title | e }}">
+<meta name="twitter:description" content="{{ am_description | e }}">
+<meta name="twitter:image" content="{{ config.site_url }}assets/images/og-image.png">
+<meta name="twitter:image:alt" content="API Maker documentation — The backend engine for the AI era">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@api_maker">
+<meta name="twitter:creator" content="@api_maker">
+{% if page and page.meta and page.meta.keywords %}
+<meta name="keywords" content="{{ page.meta.keywords | e }}">
+{% endif %}
+<meta name="robots" content="index, follow, max-image-preview:large">
+{% if am_md_url %}
+<link rel="alternate" type="text/markdown" href="{{ am_md_url }}" title="{{ am_title | e }} (Markdown)">
+{% endif %}
+<link rel="alternate" type="text/plain" href="{{ config.site_url }}llms.txt" title="API Maker documentation for AI assistants (llms.txt)">
+{% endblock %}
+
+
+{% block htmltitle %}
+{% if am_page_title and 'API Maker' in am_page_title %}
+<title>{{ am_page_title | striptags }}</title>
+{% else %}
+<title>{{ am_page_title | striptags }} – API Maker Docs</title>
+{% endif %}
+{% endblock %}
+
+
+{#- Fonts : Roboto from this site (assets/fonts : Fontsource 5.3.0, licence OFL-1.1), not from Google Fonts, which Cloudflare
+    turned into 8 files the first paint waited for. Two files : the Latin letters of weights 400 and 700, the two weights the
+    pages always showed (500 shows as 400, 600 and 800 as 700, italic is drawn from the upright). They are preloaded and say
+    font-display: optional : a file which is not there for the first paint leaves the font of the system on that page, so
+    nothing moves when it comes. Code is in the monospace font of the system (theme.font is false in mkdocs.yml).
+    The files are files/roboto-latin-<weight>-normal.woff2 of @fontsource/roboto 5.3.0 without the features of fractions
+    (frac, dnom, numr) : fonttools, `pyftsubset <file> --unicodes="<the unicode-range below>" --flavor=woff2
+    --layout-features='kern,liga,ccmp,locl,mark,mkmk,tnum,lnum,pnum' --output-file=<file>` (22 KB down to 17 KB each). -#}
+{% block fonts %}
+<link rel="preload" href="{{ 'assets/fonts/roboto-latin-400-normal.woff2' | url }}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ 'assets/fonts/roboto-latin-700-normal.woff2' | url }}" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Roboto";font-style:normal;font-weight:400;font-display:optional;src:url("{{ 'assets/fonts/roboto-latin-400-normal.woff2' | url }}") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Roboto";font-style:normal;font-weight:700;font-display:optional;src:url("{{ 'assets/fonts/roboto-latin-700-normal.woff2' | url }}") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+:root{--md-text-font:"Roboto"}
+</style>
+{% endblock %}
+
+
+{% block extrahead %}
+{{ super() }}
+<script>
+    /* Page speed (Lighthouse 100, see build/page_speed.py) : what the page does not need to show itself waits.
+       - window.amLater(fn) : fn runs once the page has loaded and the reader acts on it (a key, a click, a touch, the
+         wheel, the mouse, a scroll of the page : not of a panel, which Material scrolls by itself to the open page), or
+         3.5 seconds after the load. Material's bundle (build/page_speed.py) and the Google tag (below) load this way :
+         they never take the network or the main thread from the page while it shows itself. The commands of the Google
+         tag wait in dataLayer until then. amLater.first : what woke the page.
+       - Material fetches the search index (search/search_index.json : 1 MB, parsed on the main thread) on every page. It
+         is fetched when the reader goes to the search : the field or its button (pointed at, touched, focused), the keys
+         of the search (/, s, f), or ?q= / ?h= in the address (a search from Google, the words of a result to highlight). */
+    (function () {
+        var queue = [], ready = false, acts = ['keydown', 'pointerdown', 'pointermove', 'touchstart', 'wheel'];
+        function run(event) {
+            if (ready) return;
+            ready = true;
+            // What woke the page (build/page_speed.py opens the search for a key of the search)
+            if (event && event.type) window.amLater.first = { type: event.type, key: event.key, target: event.target };
+            for (var i = 0; i < acts.length; i++) removeEventListener(acts[i], run, true);
+            removeEventListener('scroll', run);
+            var waiting = queue;
+            queue = [];
+            for (var j = 0; j < waiting.length; j++) {
+                try { waiting[j](); } catch (e) { console.error(e); }
+            }
+        }
+        window.amLater = function (fn) {
+            if (ready) fn();
+            else queue.push(fn);
+        };
+        function arm() {
+            for (var i = 0; i < acts.length; i++) addEventListener(acts[i], run, { capture: true, passive: true });
+            addEventListener('scroll', run, { passive: true });
+            setTimeout(function () { run(); }, 3500);
+        }
+        if (document.readyState === 'complete') arm();
+        else addEventListener('load', arm, { once: true });
+    })();
+    (function () {
+        /* Cloudflare Web Analytics : Cloudflare adds its beacon (a module script of static.cloudflareinsights.com) at the
+           end of the page. When its answer came before the end of the HTML, the browser ran it in the same task as the
+           parse of the page, and Lighthouse then counted the connection to its host in the first paint (1.7 s in place of
+           1.2 s on a phone, PageSpeed Insights). The tag is set aside as the parser adds it, before the browser runs it,
+           and the same tag is added half a second after the load : after the paints, and still in what Lighthouse
+           records, so that it sees the page did not need it. A browser that ran the first tag all the same (its load
+           event) does not get the second one : the visit is counted once. */
+        function setAside(node) {
+            var ran = false;
+            node.addEventListener('load', function () { ran = true; });
+            node.type = 'text/plain';
+            function add() {
+                if (ran) return;
+                var beacon = document.createElement('script');
+                for (var k = 0; k < node.attributes.length; k++) {
+                    if (node.attributes[k].name !== 'type') beacon.setAttribute(node.attributes[k].name, node.attributes[k].value);
+                }
+                beacon.type = 'module';
+                if (node.parentNode) node.parentNode.removeChild(node);
+                document.body.appendChild(beacon);
+            }
+            function later() { setTimeout(add, 500); }
+            if (document.readyState === 'complete') later();
+            else addEventListener('load', later, { once: true });
+        }
+        var watcher = new MutationObserver(function (records) {
+            for (var i = 0; i < records.length; i++) {
+                for (var j = 0; j < records[i].addedNodes.length; j++) {
+                    var node = records[i].addedNodes[j];
+                    if (node === document.body) watcher.observe(node, { childList: true });
+                    else if (node.tagName === 'SCRIPT' && /^https:\/\/static\.cloudflareinsights\.com\/beacon/.test(node.getAttribute('src') || '')) {
+                        watcher.disconnect();
+                        setAside(node);
+                    }
+                }
+            }
+        });
+        watcher.observe(document.documentElement, { childList: true });
+        addEventListener('DOMContentLoaded', function () { watcher.disconnect(); });
+    })();
+    (function () {
+        var open = XMLHttpRequest.prototype.open, send = XMLHttpRequest.prototype.send, held = [];
+        var wanted = /[?&][qh]=/.test(location.search);
+        XMLHttpRequest.prototype.open = function (method, url) {
+            this.amSearchIndex = /(^|\/)search\/search_index\.json([?#]|$)/.test(String(url));
+            return open.apply(this, arguments);
+        };
+        XMLHttpRequest.prototype.send = function () {
+            if (this.amSearchIndex && !wanted) {
+                held.push([this, arguments]);
+                return;
+            }
+            return send.apply(this, arguments);
+        };
+        function want() {
+            if (wanted) return;
+            wanted = true;
+            for (var i = 0; i < held.length; i++) send.apply(held[i][0], held[i][1]);
+            held = [];
+        }
+        function nearSearch(event) {
+            var target = event.target;
+            if (target && (target.id === '__search' || (target.closest && target.closest('.md-search, label[for="__search"]')))) want();
+        }
+        var near = ['pointerover', 'pointerdown', 'focusin', 'change'];
+        for (var i = 0; i < near.length; i++) document.addEventListener(near[i], nearSearch, { capture: true, passive: true });
+        document.addEventListener('keydown', function (event) {
+            if (/^[/sSfF]$/.test(event.key)) want();
+        }, true);
+    })();
+</script>
+{#- Google Analytics : extra.analytics of mkdocs.yml (the property of the docs of v4). Material's own snippet loaded the tag
+    at once, and waited for its bundle at DOMContentLoaded, which now runs after the first paint (build/page_speed.py). The
+    same commands and the same search event here, the tag loaded with window.amLater (above). Sent from docs.apimaker.dev
+    only, as the docs of v4 do : a local preview sends nothing. -#}
+{% set am_ga_id = config.extra.analytics.property if config.extra.analytics else '' %}
+{% if am_ga_id %}
+<!-- Google tag (gtag.js) : its commands wait in dataLayer, the tag loads with window.amLater -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  if (location.hostname !== 'docs.apimaker.dev') window['ga-disable-{{ am_ga_id }}'] = true;
+  gtag('js', new Date());
+
+  gtag('config', '{{ am_ga_id }}');
+
+  amLater(function () {
+      var tag = document.createElement('script');
+      tag.async = true;
+      tag.src = 'https://www.googletagmanager.com/gtag/js?id={{ am_ga_id }}';
+      document.head.appendChild(tag);
+  });
+  /* What the reader looked for : the event search of Material's snippet */
+  document.addEventListener('DOMContentLoaded', function () {
+      var form = document.forms.search;
+      if (form && form.query) form.query.addEventListener('blur', function () {
+          if (this.value) gtag('event', 'search', { search_term: this.value });
+      });
+  });
+</script>
+{% endif %}
+<script>
+    /* Before the first paint : side panels hidden with Cmd/Ctrl + \ stay hidden on the next page (utils.ts, initPanelToggle),
+       and the shortcut hint of the page tool bar says ⌘ on a Mac.
+       The class js, which Material's bundle puts in place of no-js when it starts, and the marks of its focus-visible
+       polyfill : the bundle runs after the first paint (build/page_speed.py), and each change on <html> made the browser
+       work out the style of the whole page again then. The search field is there from the first paint. */
+    (function () {
+        var root = document.documentElement;
+        root.classList.remove('no-js');
+        root.classList.add('js', 'js-focus-visible');
+        root.setAttribute('data-js-focus-visible', '');
+        if (/Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent)) root.classList.add('am-mac');
+        try { if (localStorage.getItem('am.panels') === 'hidden') root.classList.add('am-panels-hidden'); } catch (e) {}
+    })();
+</script>
+{% if page and page.url is defined %}
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@graph": [
+        {
+            "@type": "Organization",
+            "@id": "https://apimaker.dev/#organization",
+            "name": "API Maker",
+            "legalName": "SAVA Info Systems Private Limited",
+            "url": "https://apimaker.dev",
+            "logo": "https://apimaker.dev/assets/images/logo.svg",
+            "sameAs": [
+                "https://twitter.com/api_maker",
+                "https://www.linkedin.com/company/api-maker",
+                "https://www.youtube.com/@api_maker",
+                "https://github.com/SAVA-Info-Systems-Pvt-Ltd"
+            ]
+        },
+        {
+            "@type": "WebSite",
+            "@id": "{{ config.site_url }}#website",
+            "url": "{{ config.site_url }}",
+            "name": "API Maker Documentation",
+            "description": {{ config.site_description | tojson }},
+            "publisher": { "@id": "https://apimaker.dev/#organization" },
+            "potentialAction": {
+                "@type": "SearchAction",
+                "target": { "@type": "EntryPoint", "urlTemplate": "{{ config.site_url }}?q={search_term_string}" },
+                "query-input": "required name=search_term_string"
+            }
+        },
+        {
+            "@type": "TechArticle",
+            "@id": "{{ am_page_url }}#article",
+            "headline": {{ (am_page_title | striptags) | tojson }},
+            "description": {{ am_description | tojson }},
+            "url": "{{ am_page_url }}",
+            "inLanguage": "en",
+            "isPartOf": { "@id": "{{ config.site_url }}#website" },
+            "publisher": { "@id": "https://apimaker.dev/#organization" },
+            "author": { "@id": "https://apimaker.dev/#organization" },
+            "image": "{{ config.site_url }}assets/images/og-image.png",
+            "about": { "@type": "SoftwareApplication", "name": "API Maker", "applicationCategory": "DeveloperApplication", "operatingSystem": "Linux, macOS, Windows", "url": "https://apimaker.dev" }
+            {%- if am_md_url %},
+            "encoding": [{ "@type": "MediaObject", "encodingFormat": "text/markdown", "contentUrl": "{{ am_md_url }}" }]
+            {%- endif %}
+        },
+        {
+            "@type": "BreadcrumbList",
+            "@id": "{{ am_page_url }}#breadcrumb",
+            "itemListElement": [
+                { "@type": "ListItem", "position": 1, "name": "API Maker Docs", "item": "{{ config.site_url }}" }
+                {%- set ns = namespace(pos=1) -%}
+                {%- if page.ancestors -%}
+                    {%- for a in page.ancestors | reverse -%}
+                        {%- if a.title and a.children -%}
+                            {%- set ns.pos = ns.pos + 1 -%}
+                            {%- set first = a.children[0] -%}
+                            ,{ "@type": "ListItem", "position": {{ ns.pos }}, "name": {{ a.title | tojson }}{% if first.is_page and first.url %}, "item": "{{ config.site_url }}{{ first.url }}"{% endif %} }
+                        {%- endif -%}
+                    {%- endfor -%}
+                {%- endif -%}
+                {%- if not am_is_home -%}
+                ,{ "@type": "ListItem", "position": {{ ns.pos + 1 }}, "name": {{ (am_page_title | striptags) | tojson }}, "item": "{{ am_page_url }}" }
+                {%- endif %}
+            ]
+        }
+    ]
+}
+</script>
+{% endif %}
+{% endblock %}
+
+
+{# Google Analytics is written in extrahead (above). Material's own snippet, from extra.analytics, would load the tag at once
+   and count each page view twice. #}
+{% block analytics %}{% endblock %}
+
+
+{% block content %}
+{% if page and page.url is defined and am_md_url and not page.is_homepage %}
+<div class="am-page-tools" data-md-url="{{ am_md_href }}" data-page-url="{{ am_page_url }}">
+    <span class="am-page-tools__label">This page</span>
+    <button type="button" class="am-page-tools__btn" data-am-tool="copy" title="Copy this page as Markdown, ready to paste into an AI chat">
+        <span class="am-page-tools__icon" aria-hidden="true">⧉</span>Copy as Markdown
+    </button>
+    <a class="am-page-tools__btn" href="{{ am_md_href }}" data-am-tool="view" title="The plain Markdown of this page">
+        <span class="am-page-tools__icon" aria-hidden="true">M↓</span>View Markdown
+    </a>
+    <a class="am-page-tools__btn" data-am-tool="chatgpt" href="https://chatgpt.com/?q={{ ('Read ' ~ am_md_url ~ ' and help me use API Maker with it.') | urlencode }}" target="_blank" rel="noopener" title="Ask ChatGPT about this page">
+        <span class="am-page-tools__icon" aria-hidden="true">✦</span>Open in ChatGPT
+    </a>
+    <a class="am-page-tools__btn" data-am-tool="claude" href="https://claude.ai/new?q={{ ('Read ' ~ am_md_url ~ ' and help me use API Maker with it.') | urlencode }}" target="_blank" rel="noopener" title="Ask Claude about this page">
+        <span class="am-page-tools__icon" aria-hidden="true">✧</span>Open in Claude
+    </a>
+    <button type="button" class="am-page-tools__btn am-page-tools__panels" data-am-tool="panels" aria-pressed="false" title="Hide or show the navigation and the table of contents (Ctrl + \, ⌘ + \ on a Mac)">
+        <svg class="am-page-tools__icon" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M5.5 2.5v11M10.5 2.5v11" stroke="currentColor" stroke-width="1.4"/></svg>
+        <span class="am-panels-hide">Hide panels</span><span class="am-panels-show">Show panels</span>
+        <kbd class="am-page-tools__kbd"><span class="am-kbd-mac">⌘</span><span class="am-kbd-other">Ctrl</span> \</kbd>
+    </button>
+</div>
+{% endif %}
+{{ super() }}
+{% endblock %}

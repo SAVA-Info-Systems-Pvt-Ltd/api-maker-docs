@@ -1,0 +1,61 @@
+<div class="am-diagram">
+<svg viewBox="0 0 760 214" role="img" aria-label="Events in API Maker : an event is emitted by your code with emitEvent, by the emit-event system API, or automatically after an API it is attached to ; its listeners, your TypeScript functions, run in the sandbox ; a listener can emit another event, and a chain which comes back to an event already running is stopped.">
+<title>Events : emitted by code, by the system API or after an API hit, with N listeners, and no infinite loops</title>
+<defs>
+    <marker id="ev-arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0.5 L8 4 L0 7.5 Z" class="am-d__arrow am-d__arrow--req"/></marker>
+    <marker id="ev-arr-your" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0.5 L8 4 L0 7.5 Z" class="am-d__arrow am-d__arrow--your"/></marker>
+    <marker id="ev-arr-bad" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0.5 L8 4 L0 7.5 Z" class="am-d__arrow am-d__arrow--bad"/></marker>
+</defs>
+
+<!-- sources -->
+<text x="14" y="24" class="am-d__tag am-d__c--blue">who emits</text>
+<rect x="14" y="34" width="150" height="40" rx="9" class="am-d__node am-d__node--req"/>
+<text x="89" y="51" text-anchor="middle" class="am-d__t">An API hit</text>
+<text x="89" y="65" text-anchor="middle" class="am-d__x">automatic trigger, after the API</text>
+<rect x="14" y="86" width="150" height="40" rx="9" class="am-d__node am-d__node--your"/>
+<text x="89" y="103" text-anchor="middle" class="am-d__t am-d__c--purple">Your code</text>
+<text x="89" y="117" text-anchor="middle" class="am-d__code">g.sys.system.emitEvent(…)</text>
+<rect x="14" y="138" width="150" height="40" rx="9" class="am-d__node"/>
+<text x="89" y="155" text-anchor="middle" class="am-d__t">System API</text>
+<text x="89" y="169" text-anchor="middle" class="am-d__code">POST …/emit-event</text>
+
+<!-- the event -->
+<rect x="236" y="70" width="140" height="74" rx="12" class="am-d__node am-d__node--am am-d__fill--req"/>
+<text x="306" y="96" text-anchor="middle" class="am-d__t">Event</text>
+<text x="306" y="112" text-anchor="middle" class="am-d__code">order-placed</text>
+<text x="306" y="128" text-anchor="middle" class="am-d__x">eventData travels with it</text>
+<path d="M164 54 Q200 54 200 100 Q200 107 210 107 H234" class="am-d__wire am-d__wire--req am-d__flow" marker-end="url(#ev-arr)"/>
+<path d="M164 106 H234" class="am-d__wire am-d__wire--your am-d__flow" marker-end="url(#ev-arr-your)"/>
+<path d="M164 158 Q200 158 200 114 Q200 107 210 107" class="am-d__wire am-d__flow"/>
+
+<!-- listeners -->
+<text x="448" y="24" class="am-d__tag am-d__c--purple">listeners · your functions</text>
+<g>
+    <rect x="448" y="34" width="150" height="38" rx="9" class="am-d__node am-d__node--your am-d__fill--your"/>
+    <text x="523" y="50" text-anchor="middle" class="am-d__t">send-invoice</text>
+    <text x="523" y="64" text-anchor="middle" class="am-d__x">g.req.eventData · timeout in minutes</text>
+    <rect x="448" y="88" width="150" height="38" rx="9" class="am-d__node am-d__node--your am-d__fill--your"/>
+    <text x="523" y="104" text-anchor="middle" class="am-d__t">update-stock</text>
+    <text x="523" y="118" text-anchor="middle" class="am-d__x">runs in the sandbox</text>
+    <rect x="448" y="142" width="150" height="38" rx="9" class="am-d__node am-d__node--your am-d__fill--your"/>
+    <text x="523" y="158" text-anchor="middle" class="am-d__t">notify-warehouse</text>
+    <text x="523" y="172" text-anchor="middle" class="am-d__x">emits another event</text>
+</g>
+<path d="M376 100 Q412 100 412 53 H446" class="am-d__wire am-d__wire--your am-d__flow" marker-end="url(#ev-arr-your)"/>
+<path d="M376 107 H446" class="am-d__wire am-d__wire--your am-d__flow" marker-end="url(#ev-arr-your)"/>
+<path d="M376 114 Q412 114 412 161 H446" class="am-d__wire am-d__wire--your am-d__flow" marker-end="url(#ev-arr-your)"/>
+
+<!-- chain and loop guard -->
+<rect x="636" y="120" width="110" height="60" rx="9" class="am-d__node am-d__node--req"/>
+<text x="691" y="140" text-anchor="middle" class="am-d__t">warehouse-sync</text>
+<text x="691" y="154" text-anchor="middle" class="am-d__x">another event,</text>
+<text x="691" y="167" text-anchor="middle" class="am-d__x">its own listeners</text>
+<path d="M598 161 H634" class="am-d__wire am-d__wire--req am-d__flow" marker-end="url(#ev-arr)"/>
+<path d="M691 120 V60 Q691 50 681 50 H620 Q600 50 600 70" class="am-d__wire am-d__wire--bad am-d__wire--faint am-d__flow am-d__flow--slow" marker-end="url(#ev-arr-bad)"/>
+<text x="612" y="40" class="am-d__x am-d__c--red">back to an event already running :</text>
+<text x="612" y="52" class="am-d__x am-d__c--red">stopped, no infinite loop</text>
+<text x="236" y="170" class="am-d__x">The emitter gets the output of every</text>
+<text x="236" y="182" class="am-d__x">listener back : { listenerName, output }</text>
+<text x="14" y="206" class="am-d__x">Listeners run one after the other, with the log profile recording each run.</text>
+</svg>
+</div>

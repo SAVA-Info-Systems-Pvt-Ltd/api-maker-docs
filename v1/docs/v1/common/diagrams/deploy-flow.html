@@ -1,0 +1,187 @@
+<div class="am-diagram">
+<svg viewBox="0 0 900 422" role="img" aria-label="How Deploy API Maker upgrades a cluster : the admin panel sends the chosen npm version or an uploaded bundle through Caddy to API Maker, which downloads it from npm if needed and sends it through Redis to one process of every server. Each server writes and extracts the bundle, clears the old install while keeping .env, local.env and license.txt, copies the new files, runs npm install and writes the environment into the admin panel, and reports every stage live over the WebSocket. When every server is done the page restarts all processes : each one exits and API Maker starts it again on the new files, then the page waits until they answer on the new version and reloads. An error or no answer within 20 minutes restarts nothing.">
+<title>Deploy API Maker : admin panel → Caddy → API Maker → Redis → every server (5 stages, live progress) → restart, wait for the new version, reload</title>
+<defs>
+    <marker id="da-arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0.5 L8 4 L0 7.5 Z" class="am-d__arrow am-d__arrow--req"/></marker>
+    <marker id="da-arr-w" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0.5 L8 4 L0 7.5 Z" class="am-d__arrow"/></marker>
+    <marker id="da-arr-ok" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0.5 L8 4 L0 7.5 Z" class="am-d__arrow am-d__arrow--ok"/></marker>
+    <marker id="da-arr-bad" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0.5 L8 4 L0 7.5 Z" class="am-d__arrow am-d__arrow--bad"/></marker>
+</defs>
+
+<!-- Layout : the request runs left to right on y 160, the live progress comes back on y 250 (through Caddy,
+     as WSS), Redis fans the bundle out to the servers through one bus (x 580). The servers share one set of
+     stage columns (x 618, 668, 718, 768, 818). Under the browser, what the page does once every server is done ;
+     under the servers, what happens when one is not. -->
+
+<!-- admin panel -->
+<rect x="14" y="60" width="150" height="224" rx="12" class="am-d__node am-d__node--req"/>
+<text x="28" y="80" class="am-d__tag am-d__c--blue">Admin panel</text>
+<text x="28" y="98" class="am-d__t">Deploy API Maker</text>
+<rect x="26" y="110" width="126" height="40" rx="8" class="am-d__node am-d__node--raised am-d__fill--req"/>
+<text x="89" y="127" text-anchor="middle" class="am-d__t">Deploy from NPM</text>
+<text x="89" y="141" text-anchor="middle" class="am-d__x">choose a version</text>
+<text x="89" y="164" text-anchor="middle" class="am-d__x">or</text>
+<rect x="26" y="172" width="126" height="40" rx="8" class="am-d__node am-d__node--raised"/>
+<text x="89" y="189" text-anchor="middle" class="am-d__t">Upload a bundle</text>
+<text x="89" y="203" text-anchor="middle" class="am-d__x">.tgz · .tar.gz · ≤ 100 MB</text>
+<rect x="26" y="226" width="126" height="46" rx="8" class="am-d__node am-d__node--raised"/>
+<text x="34" y="240" class="am-d__x">A card per server · live log</text>
+<rect x="34" y="247" width="110" height="4" rx="2" class="am-d__seg"/>
+<rect x="34" y="247" width="110" height="4" rx="2" class="am-d__seg am-d__seg--done"/>
+<rect x="34" y="255" width="110" height="4" rx="2" class="am-d__seg"/>
+<rect x="34" y="255" width="80" height="4" rx="2" class="am-d__seg am-d__seg--now am-d__grow"/>
+<rect x="34" y="263" width="110" height="4" rx="2" class="am-d__seg"/>
+<rect x="34" y="263" width="50" height="4" rx="2" class="am-d__seg am-d__seg--now am-d__grow am-d__grow--2"/>
+
+<!-- caddy -->
+<rect x="190" y="110" width="84" height="160" rx="10" class="am-d__node"/>
+<text x="232" y="180" text-anchor="middle" class="am-d__t">Caddy</text>
+<text x="232" y="196" text-anchor="middle" class="am-d__s">HTTPS · WSS</text>
+<text x="232" y="211" text-anchor="middle" class="am-d__x">reverse proxy</text>
+<text x="232" y="224" text-anchor="middle" class="am-d__x">:443</text>
+
+<!-- npm registry -->
+<rect x="316" y="18" width="118" height="46" rx="10" class="am-d__node am-d__node--raised"/>
+<text x="375" y="38" text-anchor="middle" class="am-d__t">npm registry</text>
+<text x="375" y="53" text-anchor="middle" class="am-d__x">registry.npmjs.org</text>
+<text x="384" y="84" class="am-d__x">downloads the version</text>
+<text x="384" y="95" class="am-d__x">you chose (NPM only)</text>
+
+<!-- API Maker : the server that took the request -->
+<rect x="300" y="104" width="150" height="124" rx="12" class="am-d__node am-d__node--am"/>
+<text x="312" y="122" class="am-d__tag am-d__c--blue">API Maker</text>
+<text x="375" y="146" text-anchor="middle" class="am-d__t">Gets the bundle</text>
+<text x="375" y="160" text-anchor="middle" class="am-d__x">npm download or your upload</text>
+<path d="M316 172 H434" class="am-d__wire am-d__wire--faint"/>
+<text x="375" y="192" text-anchor="middle" class="am-d__t">Sends it out</text>
+<text x="375" y="206" text-anchor="middle" class="am-d__x">to one process</text>
+<text x="375" y="218" text-anchor="middle" class="am-d__x">of every server</text>
+
+<!-- redis -->
+<rect x="472" y="122" width="90" height="76" rx="10" class="am-d__node"/>
+<text x="517" y="146" text-anchor="middle" class="am-d__t">Redis</text>
+<text x="517" y="164" text-anchor="middle" class="am-d__x">one message</text>
+<text x="517" y="177" text-anchor="middle" class="am-d__x">to every server</text>
+
+<!-- servers -->
+<rect x="594" y="14" width="292" height="320" rx="14" class="am-d__node"/>
+<text x="608" y="34" class="am-d__tag">Every server</text>
+<text x="874" y="34" text-anchor="end" class="am-d__x">API Maker runs under systemd</text>
+
+<!-- stage columns -->
+<g>
+    <circle cx="640" cy="54" r="8" class="am-d__node am-d__node--raised"/>
+    <text x="640" y="58" text-anchor="middle" class="am-d__s">1</text>
+    <text x="640" y="78" text-anchor="middle" class="am-d__x">Write &amp;</text>
+    <text x="640" y="89" text-anchor="middle" class="am-d__x">extract</text>
+</g>
+<g>
+    <circle cx="690" cy="54" r="8" class="am-d__node am-d__node--raised"/>
+    <text x="690" y="58" text-anchor="middle" class="am-d__s">2</text>
+    <text x="690" y="78" text-anchor="middle" class="am-d__x">Clear old</text>
+    <text x="690" y="89" text-anchor="middle" class="am-d__x">install</text>
+</g>
+<g>
+    <circle cx="740" cy="54" r="8" class="am-d__node am-d__node--raised"/>
+    <text x="740" y="58" text-anchor="middle" class="am-d__s">3</text>
+    <text x="740" y="78" text-anchor="middle" class="am-d__x">Copy new</text>
+    <text x="740" y="89" text-anchor="middle" class="am-d__x">files</text>
+</g>
+<g>
+    <circle cx="790" cy="54" r="8" class="am-d__node am-d__node--raised"/>
+    <text x="790" y="58" text-anchor="middle" class="am-d__s">4</text>
+    <text x="790" y="78" text-anchor="middle" class="am-d__x">npm</text>
+    <text x="790" y="89" text-anchor="middle" class="am-d__x">install</text>
+</g>
+<g>
+    <circle cx="840" cy="54" r="8" class="am-d__node am-d__node--raised"/>
+    <text x="840" y="58" text-anchor="middle" class="am-d__s">5</text>
+    <text x="840" y="78" text-anchor="middle" class="am-d__x">Env into</text>
+    <text x="840" y="89" text-anchor="middle" class="am-d__x">admin panel</text>
+</g>
+
+<!-- server 1 : done -->
+<rect x="606" y="98" width="268" height="56" rx="9" class="am-d__node am-d__node--raised am-d__node--ok"/>
+<text x="618" y="118" class="am-d__t">Server 1</text>
+<text x="862" y="118" text-anchor="end" class="am-d__s am-d__c--green">✓ installed</text>
+<rect x="618" y="129" width="44" height="10" rx="3" class="am-d__seg am-d__seg--done"/>
+<rect x="668" y="129" width="44" height="10" rx="3" class="am-d__seg am-d__seg--done"/>
+<rect x="718" y="129" width="44" height="10" rx="3" class="am-d__seg am-d__seg--done"/>
+<rect x="768" y="129" width="44" height="10" rx="3" class="am-d__seg am-d__seg--done"/>
+<rect x="818" y="129" width="44" height="10" rx="3" class="am-d__seg am-d__seg--done"/>
+
+<!-- server 2 : installing dependencies -->
+<rect x="606" y="164" width="268" height="56" rx="9" class="am-d__node am-d__node--raised"/>
+<text x="618" y="184" class="am-d__t">Server 2</text>
+<text x="862" y="184" text-anchor="end" class="am-d__s am-d__c--blue am-d__blink">npm install…</text>
+<rect x="618" y="195" width="44" height="10" rx="3" class="am-d__seg am-d__seg--done"/>
+<rect x="668" y="195" width="44" height="10" rx="3" class="am-d__seg am-d__seg--done"/>
+<rect x="718" y="195" width="44" height="10" rx="3" class="am-d__seg am-d__seg--done"/>
+<rect x="768" y="195" width="44" height="10" rx="3" class="am-d__seg"/>
+<rect x="768" y="195" width="44" height="10" rx="3" class="am-d__seg am-d__seg--now am-d__grow"/>
+<rect x="818" y="195" width="44" height="10" rx="3" class="am-d__seg"/>
+
+<!-- server 3 … N : copying -->
+<rect x="606" y="230" width="268" height="56" rx="9" class="am-d__node am-d__node--raised"/>
+<text x="618" y="250" class="am-d__t">Server 3 … N</text>
+<text x="862" y="250" text-anchor="end" class="am-d__s am-d__c--blue am-d__blink">copying files…</text>
+<rect x="618" y="261" width="44" height="10" rx="3" class="am-d__seg am-d__seg--done"/>
+<rect x="668" y="261" width="44" height="10" rx="3" class="am-d__seg am-d__seg--done"/>
+<rect x="718" y="261" width="44" height="10" rx="3" class="am-d__seg"/>
+<rect x="718" y="261" width="44" height="10" rx="3" class="am-d__seg am-d__seg--now am-d__grow am-d__grow--2"/>
+<rect x="768" y="261" width="44" height="10" rx="3" class="am-d__seg"/>
+<rect x="818" y="261" width="44" height="10" rx="3" class="am-d__seg"/>
+
+<text x="618" y="306" class="am-d__x">Stage 2 keeps <tspan class="am-d__code">.env</tspan> · <tspan class="am-d__code">local.env</tspan> · <tspan class="am-d__code">license.txt</tspan></text>
+<text x="618" y="321" class="am-d__x">Each server at its own pace · 20 minutes at most</text>
+
+<!-- wires : the request -->
+<path d="M164 160 H188" class="am-d__wire am-d__wire--req am-d__flow" marker-end="url(#da-arr)"/>
+<path d="M274 160 H298" class="am-d__wire am-d__wire--req am-d__flow" marker-end="url(#da-arr)"/>
+<path d="M375 64 V102" class="am-d__wire am-d__wire--ok am-d__flow am-d__flow--slow" marker-end="url(#da-arr-ok)"/>
+<path d="M450 160 H470" class="am-d__wire am-d__wire--req am-d__flow" marker-end="url(#da-arr)"/>
+
+<!-- wires : redis → every server (one bus) -->
+<path d="M562 160 H580" class="am-d__wire am-d__flow am-d__flow--slow"/>
+<path d="M580 126 V258" class="am-d__wire"/>
+<path d="M580 126 H604" class="am-d__wire am-d__flow am-d__flow--slow" marker-end="url(#da-arr-w)"/>
+<path d="M580 192 H604" class="am-d__wire am-d__flow am-d__flow--slow" marker-end="url(#da-arr-w)"/>
+<path d="M580 258 H604" class="am-d__wire am-d__flow am-d__flow--slow" marker-end="url(#da-arr-w)"/>
+
+<!-- wires : live progress back to the page -->
+<path d="M517 198 V242 Q517 250 509 250 H276" class="am-d__wire am-d__wire--ok am-d__flow" marker-end="url(#da-arr-ok)"/>
+<path d="M190 250 H166" class="am-d__wire am-d__wire--ok am-d__flow" marker-end="url(#da-arr-ok)"/>
+<text x="375" y="244" text-anchor="middle" class="am-d__x am-d__c--green">live progress of every stage</text>
+<text x="375" y="264" text-anchor="middle" class="am-d__x">WebSocket · WSS through Caddy</text>
+
+<!-- then : every server is done -->
+<path d="M99 284 V348" class="am-d__wire am-d__wire--ok am-d__flow am-d__flow--slow" marker-end="url(#da-arr-ok)"/>
+<text x="108" y="312" class="am-d__x am-d__c--green">every server done</text>
+<text x="108" y="324" class="am-d__x">the page takes over</text>
+
+<rect x="14" y="350" width="170" height="58" rx="10" class="am-d__node am-d__node--raised"/>
+<text x="99" y="372" text-anchor="middle" class="am-d__t">Restart all processes</text>
+<text x="99" y="387" text-anchor="middle" class="am-d__x">each one exits and API Maker</text>
+<text x="99" y="400" text-anchor="middle" class="am-d__x">starts it on the new files</text>
+
+<rect x="208" y="350" width="170" height="58" rx="10" class="am-d__node am-d__node--raised"/>
+<text x="293" y="372" text-anchor="middle" class="am-d__t">Wait for the version</text>
+<text x="293" y="387" text-anchor="middle" class="am-d__x">the page asks until every process</text>
+<text x="293" y="400" text-anchor="middle" class="am-d__x">answers on the new version</text>
+
+<rect x="402" y="350" width="170" height="58" rx="10" class="am-d__node am-d__node--ok am-d__fill--ok"/>
+<text x="487" y="372" text-anchor="middle" class="am-d__t">Reload the page</text>
+<text x="487" y="387" text-anchor="middle" class="am-d__x">the admin panel opens</text>
+<text x="487" y="400" text-anchor="middle" class="am-d__x">on the new version</text>
+
+<path d="M184 379 H206" class="am-d__wire am-d__flow am-d__flow--slow" marker-end="url(#da-arr-w)"/>
+<path d="M378 379 H400" class="am-d__wire am-d__flow am-d__flow--slow" marker-end="url(#da-arr-w)"/>
+
+<!-- or : a server fails -->
+<path d="M740 334 V348" class="am-d__wire am-d__wire--bad" marker-end="url(#da-arr-bad)"/>
+<rect x="606" y="350" width="268" height="58" rx="10" class="am-d__node am-d__node--bad am-d__fill--bad"/>
+<text x="740" y="372" text-anchor="middle" class="am-d__t">A server fails or stays silent</text>
+<text x="740" y="387" text-anchor="middle" class="am-d__x">an error, or no answer within 20 minutes :</text>
+<text x="740" y="400" text-anchor="middle" class="am-d__x">nothing restarts · the page says why</text>
+</svg>
+</div>

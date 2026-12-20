@@ -105,9 +105,9 @@
     /* Page speed (Lighthouse 100, see build/page_speed.py) : what the page does not need to show itself waits.
        - window.amLater(fn) : fn runs once the page has loaded and the reader acts on it (a key, a click, a touch, the
          wheel, the mouse, a scroll of the page : not of a panel, which Material scrolls by itself to the open page), or
-         3.5 seconds after the load. Material's bundle (build/page_speed.py), the Google tag (below) and web-vitals
-         (analytics.ts) load this way : they never take the network or the main thread from the page while it shows
-         itself. The commands of the Google tag wait in dataLayer until then. amLater.first : what woke the page.
+         3.5 seconds after the load. Material's bundle (build/page_speed.py) and web-vitals (analytics.ts) load this way : they
+         never take the network or the main thread from the page while it shows itself. The Google tag (below) waits for
+         an act only, never the timer (amLater.first tells which woke the page). The commands of the Google tag wait in dataLayer until then. amLater.first : what woke the page.
        - Material fetches the search index (search/search_index.json : 1 MB, parsed on the main thread) on every page. It
          is fetched when the reader goes to the search : the field or its button (pointed at, touched, focused), the keys
          of the search (/, s, f), or ?q= / ?h= in the address (a search from Google, the words of a result to highlight). */
@@ -294,8 +294,10 @@
         if (internal && !debug) config.traffic_type = 'internal';
         if (live && debug) config.debug_mode = true;
         if (live && framed) config.cookie_flags = 'samesite=none;secure;partitioned';
-        if (!live) window['ga-disable-' + id] = true;
-        window.amGa = { live: live, debug: debug, notFound: {{ 'false' if page else 'true' }}, config: config };
+        // A browser driven by a program (navigator.webdriver) or headless : not a reader. A debug tab is let through : it is a test.
+        var bot = live && !debug && (navigator.webdriver === true || /HeadlessChrome/i.test(navigator.userAgent));
+        if (!live || bot) window['ga-disable-' + id] = true;
+        window.amGa = { live: live, debug: debug, bot: bot, notFound: {{ 'false' if page else 'true' }}, config: config };
     })();
 </script>
 <!-- Google tag (gtag.js) : its commands wait in dataLayer, the tag loads with window.amLater (above) -->
@@ -306,11 +308,25 @@
 
   gtag('config', '{{ am_ga_id }}', window.amGa.config);
 
-  amLater(function () {
+  // The tag loads at the first act of the reader only (a key, a click, a touch, the wheel, the mouse, a scroll of the page),
+  // never on the 3.5 second timer of amLater : a bot that loads the page and waits (28 days to 19 Dec 2026 : 5,996 views of
+  // "/" from 174 users, 7 s each ; Singapore 841 users, 1 engaged) is never counted. A visit with no act at all is
+  // not counted in Google Analytics either : Search Console and Cloudflare Web Analytics still show it.
+  function loadTag() {
       var tag = document.createElement('script');
       tag.async = true;
       tag.src = 'https://www.googletagmanager.com/gtag/js?id={{ am_ga_id }}';
       document.head.appendChild(tag);
+  }
+  amLater(function () {
+      if (window.amGa.bot) return;
+      if (amLater.first) return loadTag();
+      var acts = ['keydown', 'pointerdown', 'pointermove', 'touchstart', 'wheel', 'scroll'];
+      function act() {
+          for (var i = 0; i < acts.length; i++) removeEventListener(acts[i], act, true);
+          loadTag();
+      }
+      for (var i = 0; i < acts.length; i++) addEventListener(acts[i], act, { capture: true, passive: true });
   });
 </script>
 {% endif %}

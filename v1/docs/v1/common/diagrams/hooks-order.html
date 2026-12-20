@@ -1,0 +1,81 @@
+<div class="am-diagram">
+<svg viewBox="0 0 760 214" role="img" aria-label="Order of the hooks around a database API : the pre hooks of the instance, then of the database, then of the table, then of the API run before it ; the API runs ; the post hooks run in the opposite order, API, table, database, instance. A pre hook which returns a value answers the caller and stops everything after it.">
+<title>Hooks around an API : pre hooks from the instance down to the API, the API, then post hooks from the API up to the instance</title>
+<defs>
+    <marker id="ho-arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0.5 L8 4 L0 7.5 Z" class="am-d__arrow am-d__arrow--req"/></marker>
+    <marker id="ho-arr-ok" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0.5 L8 4 L0 7.5 Z" class="am-d__arrow am-d__arrow--ok"/></marker>
+    <marker id="ho-arr-bad" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0.5 L8 4 L0 7.5 Z" class="am-d__arrow am-d__arrow--bad"/></marker>
+</defs>
+
+<text x="14" y="24" class="am-d__tag am-d__c--blue">request</text>
+<rect x="14" y="34" width="70" height="44" rx="9" class="am-d__node am-d__node--req am-d__fill--req"/>
+<text x="49" y="53" text-anchor="middle" class="am-d__t">Caller</text>
+<text x="49" y="67" text-anchor="middle" class="am-d__x">with tokens</text>
+
+<!-- pre hooks row -->
+<text x="112" y="24" class="am-d__tag am-d__c--purple">pre hooks · top to bottom</text>
+<g>
+    <rect x="112" y="34" width="84" height="44" rx="9" class="am-d__node am-d__node--your am-d__fill--your"/>
+    <text x="154" y="53" text-anchor="middle" class="am-d__t">Instance</text>
+    <text x="154" y="67" text-anchor="middle" class="am-d__x">every table of it</text>
+    <rect x="206" y="34" width="84" height="44" rx="9" class="am-d__node am-d__node--your am-d__fill--your"/>
+    <text x="248" y="53" text-anchor="middle" class="am-d__t">Database</text>
+    <text x="248" y="67" text-anchor="middle" class="am-d__x">every table of it</text>
+    <rect x="300" y="34" width="84" height="44" rx="9" class="am-d__node am-d__node--your am-d__fill--your"/>
+    <text x="342" y="53" text-anchor="middle" class="am-d__t">Table</text>
+    <text x="342" y="67" text-anchor="middle" class="am-d__x">every API of it</text>
+    <rect x="394" y="34" width="84" height="44" rx="9" class="am-d__node am-d__node--your am-d__fill--your"/>
+    <text x="436" y="53" text-anchor="middle" class="am-d__t">This API</text>
+    <text x="436" y="67" text-anchor="middle" class="am-d__x">get all only…</text>
+</g>
+<path d="M84 56 H110" class="am-d__wire am-d__wire--req am-d__flow" marker-end="url(#ho-arr)"/>
+<path d="M196 56 H204" class="am-d__wire am-d__wire--your am-d__flow" marker-end="url(#ho-arr)"/>
+<path d="M290 56 H298" class="am-d__wire am-d__wire--your am-d__flow" marker-end="url(#ho-arr)"/>
+<path d="M384 56 H392" class="am-d__wire am-d__wire--your am-d__flow" marker-end="url(#ho-arr)"/>
+
+<!-- the api -->
+<rect x="508" y="34" width="110" height="44" rx="9" class="am-d__node am-d__node--am am-d__fill--req"/>
+<text x="563" y="53" text-anchor="middle" class="am-d__t">The API</text>
+<text x="563" y="67" text-anchor="middle" class="am-d__x">database · cache</text>
+<path d="M478 56 H506" class="am-d__wire am-d__wire--req am-d__flow" marker-end="url(#ho-arr)"/>
+
+<!-- post hooks row -->
+<text x="112" y="130" class="am-d__tag am-d__c--purple">post hooks · bottom to top</text>
+<g>
+    <rect x="394" y="140" width="84" height="44" rx="9" class="am-d__node am-d__node--your am-d__fill--your"/>
+    <text x="436" y="159" text-anchor="middle" class="am-d__t">This API</text>
+    <text x="436" y="173" text-anchor="middle" class="am-d__x">g.res.output</text>
+    <rect x="300" y="140" width="84" height="44" rx="9" class="am-d__node am-d__node--your am-d__fill--your"/>
+    <text x="342" y="159" text-anchor="middle" class="am-d__t">Table</text>
+    <rect x="206" y="140" width="84" height="44" rx="9" class="am-d__node am-d__node--your am-d__fill--your"/>
+    <text x="248" y="159" text-anchor="middle" class="am-d__t">Database</text>
+    <rect x="112" y="140" width="84" height="44" rx="9" class="am-d__node am-d__node--your am-d__fill--your"/>
+    <text x="154" y="159" text-anchor="middle" class="am-d__t">Instance</text>
+</g>
+<path d="M563 78 V162 H480" class="am-d__wire am-d__wire--ok am-d__flow" marker-end="url(#ho-arr-ok)"/>
+<path d="M394 162 H386" class="am-d__wire am-d__wire--your am-d__flow" marker-end="url(#ho-arr)"/>
+<path d="M300 162 H292" class="am-d__wire am-d__wire--your am-d__flow" marker-end="url(#ho-arr)"/>
+<path d="M206 162 H198" class="am-d__wire am-d__wire--your am-d__flow" marker-end="url(#ho-arr)"/>
+<path d="M112 162 H86" class="am-d__wire am-d__wire--ok am-d__flow" marker-end="url(#ho-arr-ok)"/>
+<rect x="14" y="140" width="70" height="44" rx="9" class="am-d__node am-d__node--ok am-d__fill--ok"/>
+<text x="49" y="159" text-anchor="middle" class="am-d__t">Reply</text>
+<text x="49" y="173" text-anchor="middle" class="am-d__x">to the caller</text>
+
+<!-- short circuit -->
+<path d="M342 78 V100 Q342 108 334 108 H60 Q49 108 49 118 V138" class="am-d__wire am-d__wire--bad am-d__flow am-d__flow--slow" marker-end="url(#ho-arr-bad)"/>
+<text x="120" y="102" class="am-d__x am-d__c--red">a pre hook which returns a value, or throws, answers here : nothing after it runs</text>
+
+<!-- side notes -->
+<rect x="636" y="34" width="110" height="150" rx="9" class="am-d__node"/>
+<text x="691" y="54" text-anchor="middle" class="am-d__t">Also hooked</text>
+<text x="646" y="74" class="am-d__x">Custom APIs</text>
+<text x="646" y="88" class="am-d__x">System APIs</text>
+<text x="646" y="102" class="am-d__x">Third party APIs</text>
+<text x="646" y="122" class="am-d__x">A hook with groups</text>
+<text x="646" y="134" class="am-d__x">runs only for API</text>
+<text x="646" y="146" class="am-d__x">users of those groups</text>
+<text x="646" y="166" class="am-d__x">Cached answers</text>
+<text x="646" y="178" class="am-d__x">run no hook</text>
+<text x="14" y="206" class="am-d__x">Calls from your own code (g.sys.db…) skip the hooks unless you pass skipHookRunning: false.</text>
+</svg>
+</div>

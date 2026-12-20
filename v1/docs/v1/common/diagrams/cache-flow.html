@@ -1,0 +1,60 @@
+<div class="am-diagram">
+<svg viewBox="0 0 760 232" role="img" aria-label="Automatic caching : a read of a table with caching on is answered from Redis when the same request was answered before ; otherwise the database answers and the answer is stored. Any write to the table through API Maker drops its cached answers. A custom API with caching does the same, and resetCacheOnModificationOf ties it to the tables it reads.">
+<title>Automatic caching : reads served from Redis, writes drop the cached answers</title>
+<defs>
+    <marker id="cf-arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0.5 L8 4 L0 7.5 Z" class="am-d__arrow am-d__arrow--req"/></marker>
+    <marker id="cf-arr-ok" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0.5 L8 4 L0 7.5 Z" class="am-d__arrow am-d__arrow--ok"/></marker>
+    <marker id="cf-arr-bad" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0.5 L8 4 L0 7.5 Z" class="am-d__arrow am-d__arrow--bad"/></marker>
+</defs>
+
+<text x="14" y="24" class="am-d__tag am-d__c--blue">a read · enableCaching: true</text>
+<rect x="14" y="34" width="86" height="44" rx="9" class="am-d__node am-d__node--req am-d__fill--req"/>
+<text x="57" y="53" text-anchor="middle" class="am-d__t">GET all</text>
+<text x="57" y="67" text-anchor="middle" class="am-d__x">products</text>
+
+<rect x="150" y="34" width="120" height="44" rx="9" class="am-d__node am-d__node--am am-d__fill--req"/>
+<text x="210" y="53" text-anchor="middle" class="am-d__t">API Maker</text>
+<text x="210" y="67" text-anchor="middle" class="am-d__x">key = URL · query · tokens</text>
+<path d="M100 56 H148" class="am-d__wire am-d__wire--req am-d__flow" marker-end="url(#cf-arr)"/>
+
+<rect x="330" y="34" width="110" height="44" rx="9" class="am-d__node am-d__node--ok am-d__fill--ok"/>
+<text x="385" y="53" text-anchor="middle" class="am-d__t">Redis</text>
+<text x="385" y="67" text-anchor="middle" class="am-d__x">cached answer · TTL</text>
+<path d="M270 50 H328" class="am-d__wire am-d__wire--ok am-d__flow" marker-end="url(#cf-arr-ok)"/>
+<text x="276" y="44" class="am-d__x am-d__c--green">hit : answered here</text>
+
+<rect x="500" y="34" width="110" height="44" rx="9" class="am-d__node am-d__fill--your"/>
+<text x="555" y="53" text-anchor="middle" class="am-d__t">Database</text>
+<text x="555" y="67" text-anchor="middle" class="am-d__x">first time only</text>
+<path d="M440 62 H498" class="am-d__wire am-d__wire--req am-d__flow am-d__flow--slow" marker-end="url(#cf-arr)"/>
+<text x="446" y="90" class="am-d__x">miss : the database answers, the answer is stored</text>
+
+<!-- write row -->
+<text x="14" y="130" class="am-d__tag am-d__c--red">a write · any API of the table</text>
+<rect x="14" y="140" width="86" height="44" rx="9" class="am-d__node am-d__node--req am-d__fill--req"/>
+<text x="57" y="159" text-anchor="middle" class="am-d__t">PUT / POST</text>
+<text x="57" y="173" text-anchor="middle" class="am-d__x">products</text>
+<rect x="150" y="140" width="120" height="44" rx="9" class="am-d__node am-d__node--am am-d__fill--req"/>
+<text x="210" y="159" text-anchor="middle" class="am-d__t">API Maker</text>
+<text x="210" y="173" text-anchor="middle" class="am-d__x">writes, then resets</text>
+<path d="M100 162 H148" class="am-d__wire am-d__wire--req am-d__flow" marker-end="url(#cf-arr)"/>
+<path d="M270 162 H498" class="am-d__wire am-d__wire--req am-d__flow" marker-end="url(#cf-arr)"/>
+<rect x="500" y="140" width="110" height="44" rx="9" class="am-d__node am-d__fill--your"/>
+<text x="555" y="159" text-anchor="middle" class="am-d__t">Database</text>
+<path d="M330 162 Q330 130 385 82" class="am-d__wire am-d__wire--bad am-d__flow am-d__flow--slow" marker-end="url(#cf-arr-bad)"/>
+<text x="286" y="128" class="am-d__x am-d__c--red">drops the cached answers of products</text>
+
+<!-- side note -->
+<rect x="636" y="34" width="110" height="150" rx="9" class="am-d__node"/>
+<text x="691" y="54" text-anchor="middle" class="am-d__t">Also cached</text>
+<text x="646" y="74" class="am-d__x">Custom APIs</text>
+<text x="646" y="88" class="am-d__x">System APIs</text>
+<text x="646" y="108" class="am-d__x">resetCacheOn</text>
+<text x="646" y="120" class="am-d__x">ModificationOf ties</text>
+<text x="646" y="132" class="am-d__x">a custom API to</text>
+<text x="646" y="144" class="am-d__x">the tables it reads</text>
+<text x="646" y="164" class="am-d__x">x-am-cache-control</text>
+<text x="646" y="176" class="am-d__x">per request</text>
+<text x="14" y="212" class="am-d__x">Keys expire after redisValueExpireInSeconds (7200 by default). Answers above maxCharsResToCache are not cached. Cached answers run no hook.</text>
+</svg>
+</div>

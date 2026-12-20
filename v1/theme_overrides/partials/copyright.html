@@ -1,0 +1,24 @@
+<div class="md-copyright">
+    {% if config.copyright %}
+    <div class="md-copyright__highlight">
+        {{ config.copyright }}
+    </div>
+    {% endif %}
+    {% if not config.extra.generator == false %}
+    <span class="am-footer-links">
+        <a href="https://apimaker.dev" target="_blank" rel="noopener">API Maker Website</a>
+        <span class="am-footer-links__sep" aria-hidden="true">·</span>
+        <a href="{{ 'llms.txt' | url }}" title="The documentation index for AI assistants">llms.txt</a>
+        <span class="am-footer-links__sep" aria-hidden="true">·</span>
+        <a href="{{ 'llms-full.txt' | url }}" title="Every page of the documentation in one text file">llms-full.txt</a>
+        <span class="am-footer-links__sep" aria-hidden="true">·</span>
+        <a href="{{ 'docs/ai/llms.html' | url }}">Docs for AI assistants</a>
+        <span class="am-footer-links__sep" aria-hidden="true">·</span>
+        <a href="https://docs.apimaker.dev/" title="The documentation of the current version of API Maker">Docs of API Maker v4</a>
+    </span>
+    {% endif %}
+</div>
+<script>
+    /* Below code is required to run typescript generated code in browser. */
+    var exports = {};
+</script>
