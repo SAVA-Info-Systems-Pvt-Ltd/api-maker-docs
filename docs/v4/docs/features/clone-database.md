@@ -1,5 +1,5 @@
 ---
-title: Clone a Database
+title: "Clone a Database, With Masked Data"
 description: Clone a database under a new name on the same server in API Maker - MongoDB, PostgreSQL, MySQL, MariaDB, SQL Server or Oracle, with indexes and triggers.
 keywords: clone database, copy database, duplicate database, new database from existing database, CREATE DATABASE TEMPLATE, BACKUP DATABASE COPY_ONLY, RESTORE WITH MOVE, AS COPY OF, Data Pump, REMAP_SCHEMA, $merge, INSERT SELECT, SHOW CREATE TABLE, pg_dump pg_restore, mysqldump, mongodump mongorestore, SqlPackage, bacpac, masked database names, API Maker
 ---

@@ -1,5 +1,5 @@
 ---
-title: Update Many API
+title: "Update Many API: Bulk Updates over REST"
 description: Change every row matching a filter in one statement with the update many API of API Maker - find and updateData in the body, and the count of changed rows.
 keywords: update many, bulk update, PUT, find updateData, updatedRowsCount, returnData, API Maker, schema API, generated API
 ---

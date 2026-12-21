@@ -1,5 +1,5 @@
 ---
-title: Count API
+title: "Count API: Count Table Rows over REST"
 description: Count the rows matching a filter with the count API of API Maker - a find in the body, a number in the answer, on every database.
 keywords: count API, count rows, POST count, find, API Maker, schema API, generated API
 ---

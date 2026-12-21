@@ -1,5 +1,5 @@
 ---
-title: Get Token API
+title: "Get Token API: Sign In and Get a JWT"
 description: Get the token of an API user or a person from API Maker with the token API - username and password or a token generator, refresh tokens and tenant tokens.
 keywords: token API, get token, x-am-authorization, x-am-user-authorization, refresh token, token generator, JWT, API Maker
 ---

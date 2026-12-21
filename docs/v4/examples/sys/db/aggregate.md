@@ -1,8 +1,10 @@
 ---
-title: Aggregate
+title: "g.sys.db.aggregate: Aggregate from Code"
 description: Perform aggregation operations like count, sum, average, etc., on data within a collection using API Maker.
 keywords: aggregate, g.sys.db.aggregate, aggregate from code, code example, API Maker
 ---
+
+# Aggregate from code
 
 <!-- --8<-- [start:body] -->
 

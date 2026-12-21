@@ -1,8 +1,10 @@
 ---
-title: Remove by ID
+title: "g.sys.db.removeById: Delete a Row"
 description: Delete a single record from a collection based on its unique identifier using API Maker's g.sys.db.removeById method.
 keywords: remove, g.sys.db.removeById, remove by id from code, code example, API Maker
 ---
+
+# Remove a row by id from code
 
 <!-- --8<-- [start:body] -->
 

@@ -1,5 +1,5 @@
 ---
-title: select Parameter
+title: "select Parameter: Choose the Fields Returned"
 description: Pick the fields of an answer with the select parameter of API Maker - columns to keep, or to leave out with a minus sign, on reads and writes.
 keywords: select, projection, fields, exclude fields, $slice, $elemMatch, leaner response, API Maker query params
 ---

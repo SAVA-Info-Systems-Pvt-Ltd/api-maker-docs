@@ -1,5 +1,5 @@
 ---
-title: Get All API
+title: "Get All API: List Rows of a Table over REST"
 description: Read the rows of a table with the get all API of API Maker - filter, page with skip and limit, sort, select, deep populate, the total count and the cache.
 keywords: get all API, list rows, find, skip, limit, sort, select, deep populate, getTotalCount, REST API Maker, schema API, generated API
 ---

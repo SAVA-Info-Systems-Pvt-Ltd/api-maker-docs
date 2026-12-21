@@ -1,5 +1,5 @@
 ---
-title: Query for Get Data by Stream
+title: "g.sys.db.queryByStream: Stream a Query"
 description: Fetch data from a collection in a streaming manner with complex queries for efficient data retrieval.
 keywords: query, for, get, data, stream, g.sys.db.queryByStream, query for get data by stream from code, code example, API Maker
 ---

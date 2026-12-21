@@ -1,5 +1,5 @@
 ---
-title: Encrypt Data API
+title: "Encrypt Data API: Encrypt on the Server"
 description: Encrypt any value with the encrypt data system API of API Maker, with the transfer key of your secret or your own key, into a string a client can decrypt.
 keywords: encrypt data, encryption API, AES, RC4, TripleDES, secretFETransfer, API Maker system API
 ---

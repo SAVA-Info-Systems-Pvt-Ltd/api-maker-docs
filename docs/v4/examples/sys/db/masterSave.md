@@ -1,8 +1,10 @@
 ---
-title: Master Save/Update
+title: "g.sys.db.masterSave: Nested Save from Code"
 description: Perform save or update operations on single or multiple records with master-level control using API Maker.
 keywords: master, save, update, g.sys.db.masterSave, master save from code, code example, API Maker
 ---
+
+# Master save from code
 
 <!-- --8<-- [start:body] -->
 

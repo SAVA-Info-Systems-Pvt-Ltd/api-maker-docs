@@ -1,5 +1,5 @@
 ---
-title: Get Secret API
+title: "Get Secret API: Read a Secret by Name"
 description: Read keys of a secret by path with the get secret system API of API Maker - connection strings, API keys of other services and your own, from any secret.
 keywords: get secret, secret keys, read secret value, getSecret, API Maker system API
 ---

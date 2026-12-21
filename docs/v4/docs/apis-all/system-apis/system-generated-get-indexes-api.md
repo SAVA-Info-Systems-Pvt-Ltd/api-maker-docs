@@ -1,5 +1,5 @@
 ---
-title: Get Indexes API
+title: "Get Indexes API: List Table Indexes"
 description: List the indexes of a table on any database in one common format with the get indexes system API of API Maker - name, key fields and order, unique or not.
 keywords: get indexes, list indexes, index API, Index Maker, API Maker system API
 ---

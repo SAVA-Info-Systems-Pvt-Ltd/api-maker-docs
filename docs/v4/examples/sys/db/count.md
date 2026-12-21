@@ -1,8 +1,10 @@
 ---
-title: Count
+title: "g.sys.db.count: Count Rows from Code"
 description: Get the total number of records in a collection or matching a specific query using API Maker's g.sys.db.count method.
 keywords: count, g.sys.db.count, count from code, code example, API Maker
 ---
+
+# Count rows from code
 
 <!-- --8<-- [start:body] -->
 

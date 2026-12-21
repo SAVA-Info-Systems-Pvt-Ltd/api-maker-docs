@@ -1,5 +1,5 @@
 ---
-title: Schedulers
+title: "Schedulers: Cron Jobs Written in Code"
 description: Schedulers in API Maker run your TypeScript code - every second to every year or a cron expression, a time zone each, one run per cluster with failover.
 keywords: scheduler, cron job, interval, time zone, run once per cluster, run on every server, parallel scheduler, distributed lock, failover, background job, API Maker
 ---

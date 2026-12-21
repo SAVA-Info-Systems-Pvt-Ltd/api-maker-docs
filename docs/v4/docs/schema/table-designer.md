@@ -1,5 +1,5 @@
 ---
-title: Table Designer
+title: "Table Designer: Create Tables in the Panel"
 description: Make and change tables on every database in the API Maker admin panel - the statements shown first, the schema kept in step, changes recorded as migrations.
 keywords: table designer, create table, alter table, schema sync, migration script, MongoDB validator, MySQL, PostgreSQL, SQL Server, Oracle, MariaDB, API Maker
 ---

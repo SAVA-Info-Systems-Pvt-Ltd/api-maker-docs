@@ -1,8 +1,10 @@
 ---
-title: Update Many
+title: "g.sys.db.updateMany: Update Many Rows"
 description: Update multiple records in a collection based on specified criteria using API Maker's g.sys.db.updateMany method.
 keywords: update, many, g.sys.db.updateMany, update many from code, code example, API Maker
 ---
+
+# Update many rows from code
 
 <!-- --8<-- [start:body] -->
 

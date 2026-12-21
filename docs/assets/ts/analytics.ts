@@ -9,6 +9,7 @@
  * - launchpad_download : a file of API Maker Launchpad, its .dmg and .deb too (GA4 does not know these two)
  * - install_command_copy, content_copy : the copy buttons of the code blocks, and copies by hand. The kind of the text
  *   only, its code tab (TypeScript, Python…) and the heading it is under : never its words.
+ * - repo_click : a link to GitHub, Docker Hub or npm
  * - page_tool_click : Copy as Markdown, View Markdown, Open in ChatGPT, Open in Claude, Hide panels
  * - search, search_result_click : what readers look for. search_results 0 : a subject the docs do not answer.
  * - docs_feedback : "Was this page helpful?" under each page (extra.analytics.feedback of mkdocs.yml)
@@ -182,7 +183,16 @@ interface Window {
             return;
         }
         const file = launchpadFile(url);
-        if (file) track('launchpad_download', { ...file, cta_text: textOf(link), cta_location: placeOf(link) });
+        if (file) {
+            track('launchpad_download', { ...file, cta_text: textOf(link), cta_location: placeOf(link) });
+            return;
+        }
+        // The code and the packages, as repo_click of apimaker.dev
+        const host = url.hostname.replace(/^www\./, '');
+        const site = host === 'github.com' ? 'github' : host === 'hub.docker.com' ? 'docker_hub' : host === 'npmjs.com' ? 'npm' : '';
+        if (site && !/\/(releases\/download|raw)\//.test(url.pathname)) {
+            track('repo_click', { repo_site: site, link_url: link.href, cta_text: textOf(link), cta_location: placeOf(link) });
+        }
     }
 
     document.addEventListener('click', onClick, true);

@@ -1,8 +1,10 @@
 ---
-title: Remove by Query
+title: "g.sys.db.removeByQuery: Delete by Filter"
 description: Delete records from a collection based on specified criteria using API Maker's g.sys.db.removeByQuery method.
 keywords: remove, query, g.sys.db.removeByQuery, remove by query from code, code example, API Maker
 ---
+
+# Remove rows by query from code
 
 <!-- --8<-- [start:body] -->
 

@@ -1,5 +1,5 @@
 ---
-title: Hash Data API
+title: "Hash Data API: Hash Passwords and Values"
 description: Hash a value with the hash data system API of API Maker - HMAC SHA-256, the same hash a schema's hashing conversion stores, to look up a hashed column.
 keywords: hash data, SHA256, HMAC, hashing conversion, look up hashed field, API Maker system API
 ---

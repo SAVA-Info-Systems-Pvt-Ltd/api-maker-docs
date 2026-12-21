@@ -1,5 +1,5 @@
 ---
-title: Drop Indexes API
+title: "Drop Indexes API: Remove Table Indexes"
 description: Drop indexes by name on any database of the account with one system API of API Maker - a missing index is reported, not an error, so the call can run again.
 keywords: drop indexes, remove index, index API, Index Maker, API Maker system API
 ---

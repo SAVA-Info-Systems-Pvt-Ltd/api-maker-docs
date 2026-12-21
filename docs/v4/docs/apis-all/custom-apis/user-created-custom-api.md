@@ -1,5 +1,5 @@
 ---
-title: Custom APIs
+title: "Custom APIs: Your Own Endpoints in Code"
 description: Custom APIs in API Maker - write a function in TypeScript or JavaScript and it is a live API with caching, access rules and validation. Examples to copy.
 keywords: custom API, TypeScript API, Python API, Go API, Rust API, Java API, Kotlin API, serverless function, write your own endpoint, file upload, download, reqBodySchema, runOnNativeProcess, API Maker
 ---

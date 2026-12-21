@@ -1,5 +1,5 @@
 ---
-title: Remove by ID API
+title: "Remove by ID API: Delete a Row over REST"
 description: Delete one row by its primary key or any column with the remove by id API of API Maker, and get the removed row back, with select and deep.
 keywords: remove by id, delete row, DELETE, primary key, throwErrorIfRecordNotFound, API Maker, schema API, generated API
 ---

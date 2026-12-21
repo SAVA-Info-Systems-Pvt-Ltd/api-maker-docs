@@ -1,8 +1,10 @@
 ---
-title: Get All by Stream
+title: "g.sys.db.getAllByStream: Stream Rows"
 description: Fetch all records from a collection in a streaming manner, useful for handling large datasets efficiently.
 keywords: get, all, stream, g.sys.db.getAllByStream, get all by stream from code, code example, API Maker
 ---
+
+# Stream all rows from code
 
 <!-- --8<-- [start:body] -->
 

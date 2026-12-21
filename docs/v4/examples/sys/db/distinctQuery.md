@@ -1,8 +1,10 @@
 ---
-title: Distinct with Query
+title: "Distinct with a Query from Code"
 description: Fetch distinct values for a field based on a query filter using API Maker's g.sys.db.distinctWithQuery method.
 keywords: distinct, with, query, g.sys.db.distinctQuery, distinct with query from code, code example, API Maker
 ---
+
+# Distinct with a query from code
 
 <!-- --8<-- [start:body] -->
 

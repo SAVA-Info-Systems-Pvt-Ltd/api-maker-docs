@@ -1,5 +1,5 @@
 ---
-title: Table Schema
+title: "Table Schema: Columns, Types and Relations"
 description: The schema of a table in API Maker, written in TypeScript - types, conversions, validations, defaults, keys, relations, virtual fields, encryption and hashing.
 keywords: table schema, collection schema, schema examples, ISchemaType, ISchemaProperty, EType, validations, conversions, defaults, enum, relations, virtual field, isPrimaryKey, isAutoIncrementByAM, isAutoGenerateByAM, isConcurrencyControlField, encryption, hashing, API Maker
 ---

@@ -1,5 +1,5 @@
 ---
-title: Query for Get Data
+title: "g.sys.db.query: Filtered Reads from Code"
 description: Perform complex queries to retrieve data from a collection with filtering, sorting, and pagination using API Maker.
 keywords: query, for, get, data, g.sys.db.query, query for get data from code, code example, API Maker
 ---

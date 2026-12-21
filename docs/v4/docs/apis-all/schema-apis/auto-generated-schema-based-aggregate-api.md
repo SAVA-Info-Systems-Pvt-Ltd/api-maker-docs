@@ -1,5 +1,5 @@
 ---
-title: Aggregate API
+title: "Aggregate API: Group and Sum over REST"
 description: Run a MongoDB aggregation pipeline with the aggregate API of API Maker - $match, $group, $lookup and the other stages, with the permissions of the caller.
 keywords: aggregate API, MongoDB aggregation pipeline, $group, $match, $bucket, $facet, $lookup, API Maker, schema API, generated API
 ---

@@ -1,5 +1,5 @@
 ---
-title: Decrypt Data API
+title: "Decrypt Data API: Decrypt on the Server"
 description: Decrypt a string made by the encrypt data API, or by a client with the transfer key of your secret, with the decrypt data system API of API Maker.
 keywords: decrypt data, decryption API, secretFETransfer, API Maker system API
 ---

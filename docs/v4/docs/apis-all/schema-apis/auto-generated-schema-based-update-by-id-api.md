@@ -1,5 +1,5 @@
 ---
-title: Update by ID API
+title: "Update by ID API: Change One Row over REST"
 description: Change some fields of one row with the update by id API of API Maker - by primary key or any column, with upsert, returnDocument and a version check.
 keywords: update by id, PUT, partial update, upsert, returnDocument, primaryKey, optimistic concurrency, API Maker, schema API, generated API
 ---

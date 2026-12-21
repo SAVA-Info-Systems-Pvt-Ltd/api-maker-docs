@@ -1,5 +1,5 @@
 ---
-title: Debugging
+title: "Debugging Backend Code with Breakpoints"
 description: Debug your custom APIs, hooks, schedulers and utility classes with breakpoints in every language, from the admin panel, in sandboxes and on the native process.
 keywords: debugger, debugging, breakpoints, step into, logpoint, conditional breakpoint, watch, call stack, debug console, debugpy, Xdebug, Delve, netcoredbg, lldb-dap, JDWP, Node.js inspector, Bun, API Maker
 ---

@@ -1,5 +1,5 @@
 ---
-title: Pre Hooks
+title: "Pre Hooks: Run Code Before Every API"
 description: Pre hooks run your TypeScript code before any API of API Maker - check, change, narrow or answer a request, per instance, database, table, API or group.
 keywords: pre hook, before API, middleware, row level security, validate request, change request, hooks order, groups, API Maker
 ---

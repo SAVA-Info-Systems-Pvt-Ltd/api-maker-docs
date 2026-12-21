@@ -1,8 +1,10 @@
 ---
-title: Save Single/Multiple
+title: "g.sys.db.save: Insert Rows from Code"
 description: Insert one or more records into a collection using API Maker's g.sys.db.save method.
 keywords: save, single, multiple, g.sys.db.saveSingleOrMultiple, save single or multiple from code, code example, API Maker
 ---
+
+# Save one or many rows from code
 
 <!-- --8<-- [start:body] -->
 

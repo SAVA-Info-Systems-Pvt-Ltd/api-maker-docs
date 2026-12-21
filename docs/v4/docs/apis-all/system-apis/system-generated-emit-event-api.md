@@ -1,5 +1,5 @@
 ---
-title: Emit Event API
+title: "Emit Event API: Trigger Your Events"
 description: Emit one or several events of API Maker over HTTP with the emit event system API - the event data reaches the listeners, and their outputs come back.
 keywords: emit event, trigger event, event listeners, emitEvent, API Maker system API
 ---

@@ -1,5 +1,5 @@
 ---
-title: Auto Increment
+title: "Auto Increment: Numbered IDs in Any Database"
 description: Auto increment on every database, MongoDB included - isAutoIncrementByAM in the schema, start and step, the Auto Increments page, and what goes to Git.
 keywords: auto increment, isAutoIncrementByAM, sequence, MongoDB auto increment, order number, counter, API Maker
 ---

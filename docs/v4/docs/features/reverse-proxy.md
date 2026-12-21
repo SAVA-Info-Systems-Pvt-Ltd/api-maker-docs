@@ -1,5 +1,5 @@
 ---
-title: Reverse Proxy
+title: "Reverse Proxy: Domains and HTTPS"
 description: "Set up every Caddyfile rule in API Maker's built-in web server: conditions, redirects, rewrites, headers, error pages, compression."
 keywords: reverse proxy, Caddyfile, Caddy, import Caddyfile, redirects, rewrites, headers, matchers, error pages, compression, gzip, zstd, brotli, basic auth, static sites, HTTPS, certificates, API Maker
 ---

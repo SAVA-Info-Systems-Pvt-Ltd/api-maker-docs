@@ -1,8 +1,10 @@
 ---
-title: Get All
+title: "g.sys.db.getAll: Get Rows from Code"
 description: Retrieve all records from a specified collection in your database using API Maker's `g.sys.db.getAll` method.
 keywords: get, all, g.sys.db.getAll, get all from code, code example, API Maker
 ---
+
+# Get all rows from code
 
 <!-- --8<-- [start:body] -->
 

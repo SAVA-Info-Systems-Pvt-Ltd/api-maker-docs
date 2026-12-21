@@ -1,5 +1,5 @@
 ---
-title: Post Hooks
+title: "Post Hooks: Change the Answer of Any API"
 description: Post hooks run your code in 8 languages after any API Maker API - reshape the answer in g.res.output, notify, log or replace it, per instance, table or API.
 keywords: post hook, after API, transform response, g.res.output, notify, audit, hooks order, API Maker
 ---

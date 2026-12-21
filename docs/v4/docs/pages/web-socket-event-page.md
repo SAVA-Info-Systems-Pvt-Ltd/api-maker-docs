@@ -1,5 +1,5 @@
 ---
-title: WebSocket Events
+title: "WebSocket Events: Live Data to Your Clients"
 description: Push live updates to web and mobile apps with API Maker WebSockets - subscribe to table, custom and system API answers or your events, emit with emitEventWS.
 keywords: WebSocket, real-time, notifications, subscribe, REGISTER, NOTIFICATION, emitEventWS, custom WebSocket events, condition criteria, API Maker
 ---

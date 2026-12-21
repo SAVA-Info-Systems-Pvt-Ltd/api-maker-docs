@@ -1,5 +1,5 @@
 ---
-title: find Parameter
+title: "find Parameter: Filter Rows of Any Database"
 description: Filter rows with the find parameter of API Maker - MongoDB query operators, translated to SQL for every SQL database, and filters on related tables.
 keywords: find, filter, $in, $gt, $like, $regex, $or, $and, $nor, $not, $exists, $mod, $expr, $elemMatch, $isNull, MongoDB operators, SQL, find and join, nested find, JSON5, API Maker
 ---

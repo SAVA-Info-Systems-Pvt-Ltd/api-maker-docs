@@ -1,8 +1,10 @@
 ---
-title: Distinct
+title: "g.sys.db.distinct: Distinct Values"
 description: Retrieve distinct values for a specified field in a collection using API Maker's g.sys.db.distinct method.
 keywords: distinct, g.sys.db.distinct, distinct from code, code example, API Maker
 ---
+
+# Distinct values from code
 
 <!-- --8<-- [start:body] -->
 

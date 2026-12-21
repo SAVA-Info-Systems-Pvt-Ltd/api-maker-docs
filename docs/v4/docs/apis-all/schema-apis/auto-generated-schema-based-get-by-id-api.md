@@ -1,5 +1,5 @@
 ---
-title: Get by ID API
+title: "Get by ID API: Read One Row over REST"
 description: Read one row by its primary key or another column with the get by id API of API Maker - select, deep, and a pre hook to keep callers to their own rows.
 keywords: get by id, read one row, primary key, primaryKey param, select, deep, API Maker, schema API, generated API
 ---

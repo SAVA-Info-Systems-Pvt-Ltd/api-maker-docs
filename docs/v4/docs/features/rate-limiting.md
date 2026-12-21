@@ -1,5 +1,5 @@
 ---
-title: Rate limiting
+title: "API Rate Limiting: Limits per User and API"
 description: "Rate limits in API Maker per end user, API user, tenant, header or IP, kept in your own database and counted in memory on each server."
 keywords: rate limit, rate limiting, throttling, api quota, usage plan, 429 too many requests, retry-after, ratelimit headers, sliding window, fixed window, token bucket, gcra, burst, per user rate limit, per tenant, per ip, ip block, cloudflare, cf-connecting-ip, origin lock, redis rate limiter, distributed rate limit, API Maker
 ---

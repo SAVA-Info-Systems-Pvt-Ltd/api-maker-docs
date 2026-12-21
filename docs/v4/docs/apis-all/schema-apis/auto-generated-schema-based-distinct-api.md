@@ -1,5 +1,5 @@
 ---
-title: Distinct API
+title: "Distinct API: Unique Values over REST"
 description: List the distinct values of one or several columns with the distinct API of API Maker - fields in the path, an optional find filter, on every database.
 keywords: distinct API, distinct values, unique values, GET distinct, order asc desc, API Maker, schema API, generated API
 ---
