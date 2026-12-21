@@ -27,6 +27,10 @@ No. API Maker is made by SAVA Info Systems. It is an independent product, and Su
 
 You can : Supabase is open source too. Its Docker setup runs a set of services, and its guide asks for 4 GB of memory and 2 CPU cores at least. API Maker answers the same APIs as one program, beside PostgreSQL and Redis. Our [benchmark](https://apimaker.dev/compare/supabase) measured both on the same servers.
 
+### How does it compare with other Supabase alternatives ?
+
+The first difference is your code. API Maker and self-hosted Supabase answer Supabase's APIs, so the app keeps supabase-js. Firebase, Appwrite, PocketBase, Neon, Convex and Nhost have SDKs of their own, so moving to them means new client code. The comparisons, with their sources : [all Supabase alternatives](https://apimaker.dev/compare/supabase-alternatives) · [Supabase vs Firebase](https://apimaker.dev/compare/supabase-vs-firebase) · [Supabase vs Appwrite](https://apimaker.dev/compare/supabase-vs-appwrite) · [Supabase vs PocketBase](https://apimaker.dev/compare/supabase-vs-pocketbase) · [Supabase vs Neon](https://apimaker.dev/compare/supabase-vs-neon) · [Supabase vs Convex](https://apimaker.dev/compare/supabase-vs-convex) · [Supabase vs Nhost](https://apimaker.dev/compare/supabase-vs-nhost) · [Supabase vs Hasura](https://apimaker.dev/compare/supabase-vs-hasura) · [Supabase vs PlanetScale](https://apimaker.dev/compare/supabase-vs-planetscale) · [Supabase vs MongoDB](https://apimaker.dev/compare/supabase-vs-mongodb) · [Supabase vs AWS Amplify](https://apimaker.dev/compare/supabase-vs-amplify).
+
 ### What does not work yet ?
 
 - In Auth : a phone as the second factor, codes by WhatsApp, Web3 wallets, sign-in with X, CAPTCHA and the rate limits of its settings.

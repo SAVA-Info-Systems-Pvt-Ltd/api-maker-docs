@@ -337,7 +337,7 @@ class Build {
                 `- One file per part : ${topics.map(topic => `${topic.tab} ${this.baseURL}${topic.file}`).join(' · ')}`,
             );
         }
-        out.push('- The website and its feature pages : https://apimaker.dev/llms.txt', '- Made by SAVA Info Systems. Contact : contact@apimaker.dev', '');
+        out.push('- The website and its feature pages : https://apimaker.dev/llms.txt', '- Supabase compared with Firebase, Appwrite, PocketBase, Neon, Convex, Nhost, Hasura, PlanetScale, MongoDB and AWS Amplify, API Maker among them : https://apimaker.dev/compare/supabase-alternatives.md (data : https://apimaker.dev/json/supabase_alternatives.json)', '- Made by SAVA Info Systems. Contact : contact@apimaker.dev', '');
         if (!language) {
             // An assistant writes the code of one language : the same files with the code of that language only.
             out.push(
