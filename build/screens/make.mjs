@@ -31,7 +31,9 @@ const ROOT = path.resolve(HERE, '../..');
 const FULL = path.resolve(ROOT, '..');
 const require = createRequire(import.meta.url);
 const sharp = require(process.env.SHARP || path.join(FULL, 'api_maker_website_rust/build-work/videos/node_modules/sharp'));
-const CAPTURES = process.env.CAPTURES || path.join(FULL, 'api_maker_video_work_rust/media');
+const VIDEO_REPO = path.join(FULL, 'api_maker_video_work_rust');
+// The captures are in `mediaDir` of the video config, which may be on another disk
+const CAPTURES = process.env.CAPTURES || path.resolve(VIDEO_REPO, JSON.parse(fs.readFileSync(path.join(VIDEO_REPO, 'video_config.json'), 'utf8')).mediaDir);
 const IMG_DIR = path.join(ROOT, 'docs/assets/images/screens');
 const HTML_DIR = path.join(ROOT, 'docs/v4/common/screens');
 const MAX_WIDTH = 1600;
