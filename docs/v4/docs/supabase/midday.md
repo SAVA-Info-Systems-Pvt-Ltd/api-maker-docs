@@ -14,6 +14,8 @@ keywords: midday self host, self-host midday, midday supabase, midday-ai, supaba
     - One line of Midday changed : its dashboard named a supabase.co address for resumable uploads.
     - Midday's own tests, the end-to-end tests of its API, and the calls it makes to Supabase passed on API Maker.
 
+<!-- am-video: midday-on-api-maker -->
+
 ## What Midday uses of Supabase { #uses }
 
 Midday reads and writes most of its data with Drizzle, straight from PostgreSQL. What it asks of Supabase is the rest :
