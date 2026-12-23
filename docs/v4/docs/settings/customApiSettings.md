@@ -60,7 +60,7 @@ module.exports = customApi;
 | `path`, `requestMethod` | Where it answers : `GET`, `POST`, `PUT`, `PATCH` or `DELETE`. A part `:name` of the path takes a value (`/users/:id`, read as `g.req.params.id`) ; a path written in full is found first. See [Paths with values](/v4/docs/apis-all/custom-apis/user-created-custom-api.html#paths-with-values). |
 | `apiAccessType` | `TOKEN_ACCESS` (default), `IS_PUBLIC`, or `NO_ACCESS` for an API only your code calls. |
 | `authProviders` | The person tokens the call must carry. Absent : `common.authProviders` of the secret ; `[]` : the API user token alone. |
-| `enableCaching` | Cache the answer in Redis per body, query and person. |
+| `enableCaching` | Cache the answer in Redis per body, query and person : see [automatic caching](/v4/docs/features/automatic-caching.html#custom-apis). |
 | `resetCacheOnModificationOf` | `DB:instance:database:table`, `CA:custom API name` : what drops the cached answers. Otherwise [reset custom API cache](/v4/docs/apis-all/system-apis/system-generated-reset-redis-cache-custom-api.html). |
 | `acceptOnlyEncryptedData` | Refuse plain payloads : [encrypted payloads](/v4/docs/features/security-features.html#encrypted-request-payloads). |
 | `rateLimit` | Rate limits of this API : `skip: true` (no limit at all : a health check, the webhook of a partner), `cost` (what one call counts for in every plan limit), `rules` (limits of this API alone, besides the plans). See [rate limiting](/v4/docs/features/rate-limiting.html#the-settings-of-an-api). |
@@ -71,7 +71,7 @@ module.exports = customApi;
 | `fileUpload` | `enable`, `allowFileUploadFields` (`files`…), and per field `validations` : `minFileSizeBytes`, `maxFileSizeBytes`, `allowedExtensionsArr`. See [files](/v4/docs/apis-all/custom-apis/user-created-custom-api.html#files). |
 | `swaggerDocs` | `tag` and `parameters` for the Swagger docs of the API users. `parameters` are written as in OpenAPI 3, or the way of Swagger 2 : `{ in: 'formData', name: 'files', type: 'file' }` becomes a field of a form. |
 | `separateSandboxSettings` | Sandboxes of their own for this API : see [below](#separate-sandbox). |
-| `ownAuthorizationHeader` | The `Authorization` header is the caller's own : a value which is no token of the admin panel goes to the code (`g.req.headers.authorization`) instead of `401`. For APIs which check tokens of their own. |
+| `ownAuthorizationHeader` | The `Authorization` header is the caller's own : a value which is no token of the admin panel goes to the code (`g.req.headers.authorization`) instead of `401`. For APIs which check tokens of their own. Up to 4.8.0, leave `enableCaching` off for such an API : its callers would share cached answers. |
 | `keepRawBody` | The body as it came, byte for byte, in Base64 : `g.req.rawBody`. For webhooks which sign their body. See [the body of a webhook](/v4/docs/apis-all/custom-apis/user-created-custom-api.html#the-body-of-a-webhook). |
 
 The language of the code of the API is chosen in the title bar of its editor, not here : see [languages](/v4/docs/languages/index.html).

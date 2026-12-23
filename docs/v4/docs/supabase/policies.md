@@ -35,6 +35,8 @@ The project's account has a group per role (`anon`, `authenticated`, `service_ro
 
 The code reads the caller's claims in `g.req.auth.authSupabase` (`role`, `sub`, `email`, `app_metadata`…). The instance of the project's database runs each request as that role (`rowLevelSecurity : { enabled: true }` in its YAML), so the policies of PostgreSQL decide the rows on these APIs too.
 
+These APIs can keep their answers in Redis ([automatic caching](../features/automatic-caching.md)). Each user gets answers of their own, and a write drops the kept answers of the table, over `/rest/v1` too. This needs an API Maker newer than 4.8.0 : up to 4.8.0, leave caching off in such a project.
+
 ## On PostgreSQL
 
 A project moved from Supabase keeps its database : PostgreSQL, with Supabase's schemas. Its tables, policies and functions stay there, and only PostgreSQL runs them : Supabase's APIs work on PostgreSQL alone.

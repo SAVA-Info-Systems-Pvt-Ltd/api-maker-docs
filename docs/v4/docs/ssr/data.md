@@ -120,6 +120,8 @@ await ctx.cache.set('banner', 'Free delivery today', 3600);
 await ctx.cache.remove('banner');
 ```
 
+A value which was being made while its key was set or removed is given to who asked, not kept : what `getOrSet` keeps is never older than the last `set` or `remove`. While Redis is away `get` gives `null`, and `getOrSet` makes the value.
+
 For whole pages, see [caching](caching.md).
 
 ## JSON files

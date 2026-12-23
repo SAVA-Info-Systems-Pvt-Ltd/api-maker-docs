@@ -14,6 +14,8 @@ keywords: supabase alternative, drop-in replacement for supabase, self-hosted su
     - `npx api-maker supabase restore` brings the project back to Supabase. `API_MAKER=off` switches the client back, with one variable.
     - API Maker is open source, under the Apache License 2.0. You host it, so there is no plan and no meter.
 
+<!-- am-video: atomic-crm-on-api-maker -->
+
 ## Where do you start? { #start }
 
 | Your app | Read |
@@ -21,7 +23,7 @@ keywords: supabase alternative, drop-in replacement for supabase, self-hosted su
 | Runs on your computer with the Supabase CLI | [Move a project, and go back](migrate.md) : one command |
 | Is hosted on supabase.com | [Move a project of supabase.com](hosted.md) : its schema, its rows, its files |
 | Was made with Lovable, Bolt, v0 or Cursor | [Lovable, Bolt, v0 and Cursor apps](lovable.md) |
-| You want to see a real app moved first | [Midday, a real app moved](midday.md) : its project, its settings, its tests |
+| You want to see a real app moved first | [Atomic CRM](atomic-crm.md), with 2 import lines changed, or [Midday](midday.md), with 1 line changed : their projects, settings and tests |
 | Is ready for real users | [On your own server](production.md) : keys, HTTPS, start at boot, backups |
 | You want to look first | [Compatibility](compatibility.md) and [Questions](questions.md) |
 
@@ -73,7 +75,7 @@ A project moved with `npx api-maker supabase import` (or Launchpad) goes back to
 
 ## The pages of this section
 
-- **Move** : [a project of your computer](migrate.md), [a project of supabase.com](hosted.md), [on your own server](production.md), [Lovable, Bolt, v0 and Cursor apps](lovable.md), [a real app : Midday](midday.md).
+- **Move** : [a project of your computer](migrate.md), [a project of supabase.com](hosted.md), [on your own server](production.md), [Lovable, Bolt, v0 and Cursor apps](lovable.md), real apps : [Atomic CRM](atomic-crm.md) and [Midday](midday.md).
 - **The APIs** : [Database REST](rest.md), [Auth](auth.md), [Row Level Security](policies.md), [Storage](storage.md), [Realtime](realtime.md), [Edge Functions](functions.md), [GraphQL](graphql.md), [Queues](queues.md), [Mail and SMS](mail.md).
 - **At hand** : the [supabase-js cheat sheet](supabase-js-cheat-sheet.md), the [error codes](error-codes.md) and how to fix them, [recipes of `g` for your app](/v4/examples/app/g.html).
 - **Your project** : [the api_maker folder](project-mode.md), [the command line](cli.md), [the import report](import-report.md), [the client package](client.md), [`g` in your app](g.md), [other languages](languages.md), [the panel](panel.md).

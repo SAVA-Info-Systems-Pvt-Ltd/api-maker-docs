@@ -33,8 +33,11 @@ export const config: PageConfig = {
 | `'none'` (default) | Nobody | |
 
 - `cache` of a layout applies to the pages inside it ; `cache` of `site.config.ts` to every page which says nothing.
-- A page is kept under its website, the version of the website, its path, the parts of its query (`query`, all of them by default, in their order), and the visitor for `'user'`. **A save of the website drops every kept page** : a new version is a new key.
+- A page is kept under its website, the version of the website, its path, the parts of its query (`query`, all of them by default), and the visitor for `'user'`. **A save of the website drops every kept page** : a new version is a new key.
+- Name every part of the query your page reads in `query`, or leave `query` out. The server does not see that a page reads a part it does not name.
+- The visitor of `'user'` is the user of a provider, with its groups. Two users with the same id at two providers have a page each. A visitor nothing tells from the others (no id) has no kept page.
 - The answer says what happened in `x-am-cache` : `MISS` (made and kept), `HIT` (sent as kept), `BYPASS` (not kept, see below).
+- When a kept page can not be made anew (the database is away), the page of before is sent while `staleWhileRevalidate` lasts.
 - The preview of the panel never keeps pages.
 - What is kept has a size in all (`ssr.cacheMb` of the server, 64 MiB by default) : past it, the pages used longest ago go. A page larger than a quarter of it is not kept.
 
@@ -48,7 +51,9 @@ export async function POST(ctx: PageContext) {
 }
 ```
 
-`ctx.revalidate(...tags)` drops the pages of these tags in this server. A pull of git and a save in the panel drop every page of the website on every server.
+`ctx.revalidate(...tags)` drops the pages of these tags, on every server. A page which is being made at that moment is sent, not kept. A pull of git and a save in the panel drop every page of the website on every server.
+
+**A kept page does not follow your tables.** A write drops the [cached answers of APIs](../features/automatic-caching.md) by itself, not the pages which show the row : call `ctx.revalidate` after the write, or keep the page for a short time.
 
 ## What is never kept for everyone
 
@@ -57,6 +62,7 @@ A page kept for everyone shows nothing of its visitor. The server keeps none whi
 - was made for a request with messages of `ctx.flash` ;
 - set cookies, or keeps a message for the next page ;
 - **read what differs from one visitor to the next** : `ctx.cookies`, `ctx.headers`, `ctx.ip`, `ctx.locale` or `ctx.csrf`. Such a page is sent (`x-am-cache: BYPASS`), not kept ;
+- signed a visitor in or out ;
 - did not answer `200`.
 
 What a loader writes into a page is up to it : never put a value of `ctx.user` into a page with `scope: 'public'` — a signed-in visitor never gets a public page, but keep the rule anyway.
@@ -67,9 +73,19 @@ What a loader writes into a page is up to it : never put a value of `ctx.user` i
 ## What browsers keep
 
 - A page kept for everyone is sent with `cache-control: no-cache` : browsers ask again (the page holds the CSRF token of its visitor), the server answers from its cache.
-- A page per visitor : `private, max-age=…`. A page of a signed-in visitor otherwise : `private, no-store`.
+- A page per visitor : `private, max-age=…`, for the cookies it was asked with (`vary: cookie`). After a sign-in, a message of `ctx.flash`, or a `ctx.revalidate` of the visitor's own action, the browser asks again. A page of a signed-in visitor otherwise : `private, no-store`.
+- `age` says how long ago a kept page was made : a browser keeps it for the rest of `maxAge`, not longer. `ctx.revalidate` does not reach what the browsers of other visitors keep.
 - A JSON endpoint with `scope: 'public'` which read nothing of its visitor : `public, max-age=…, stale-while-revalidate=…` — a CDN may keep it.
 - Public files with the hash of their content (`asset('/app.css')`) : `immutable`, a year. Without it : an `ETag`, and `304` when nothing changed.
+
+## Two things to know
+
+- A kept page is sent without running its code : `_middleware.ts` and `access.check` do not run for it. `access` with groups and providers is checked each time.
+- A page with `scope: 'user'` which shows a cookie or the language of the browser is not made anew when only these change. Give it a short `maxAge`, or leave it out.
+
+!!! note "Up to 4.8.0"
+    - `ctx.revalidate` drops the pages of the server it runs on only. With several servers, keep pages for a short time.
+    - Leave `scope: 'user'` out when the website has more than one sign-in provider, or users without an id : two visitors can share a page. On a computer two people use, the browser can show the page of the first one until `maxAge` is over.
 
 ## The settings of the server
 

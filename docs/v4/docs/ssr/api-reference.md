@@ -69,7 +69,7 @@ One per request : never keep it in a variable of a module.
 | `sys` | `g.sys`, when `data.allowSys` turns it on. |
 | `cache` | `get`, `set(key, value, seconds)`, `remove`, `getOrSet(key, seconds, make)` : Redis, the keys of the website. |
 | `fetch(address, { method, headers, body, timeout })` | To the hosts `data.fetch` lists : `{ status, headers, body, json }`. |
-| `revalidate(...tags)` | Drops the kept pages of these tags. |
+| `revalidate(...tags)` | Drops the kept pages of these tags, on every server. |
 | `flashes`, `flash(type, text)` | The messages kept for this page ; a message for the next one. |
 | `status(code)`, `setHeader(name, value)` | The status and the headers of the answer. |
 | `redirect`, `notFound`, `forbidden`, `unauthorized`, `error` | As the functions of `am-ssr`. |

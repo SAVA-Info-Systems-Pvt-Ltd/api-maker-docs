@@ -65,7 +65,7 @@ The functions read, the later over the earlier :
 
 | From | Set with |
 |---|---|
-| Supabase's own names : `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `SUPABASE_PUBLISHABLE_KEYS`, `SUPABASE_SECRET_KEYS`, `SUPABASE_DB_URL`, `SUPABASE_JWKS` | the engine |
+| Supabase's own names : `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `SUPABASE_PUBLISHABLE_KEYS`, `SUPABASE_SECRET_KEYS`, `SUPABASE_DB_URL`, `SUPABASE_JWKS`, `SB_JWT_ISSUER`, `SUPABASE_FUNCTION_SLUG`, `SB_EXECUTION_ID` | the engine |
 | The environment of the project | the names `[secrets] env` of `config.toml` allows (with `*`) : the process, `.env`, `.env.local`, `supabase/.env`, `api_maker/.env.secrets` |
 | `supabase/functions/.env` | as on Supabase |
 | `api_maker/edge_functions/.env` | `npx api-maker supabase secrets set NAME=VALUE`, or `--env-file` : its owner's only, never committed |

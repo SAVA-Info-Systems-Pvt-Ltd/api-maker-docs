@@ -31,6 +31,7 @@ keywords: supabase auth self hosted, supabase auth alternative, gotrue, auth v1,
 | `passkeys` : register, sign in, list, rename, remove ; `admin/users/{id}/passkeys` | Yes |
 | `admin/users` (list, create, read, update, delete, ban), `admin/generate_link`, `invite` | Yes |
 | `settings`, `health`, `.well-known/jwks.json` | Yes |
+| `oauth/clients/register`, `oauth/authorize`, `oauth/token`, `oauth/userinfo`, `admin/oauth/clients` : [your project as an OAuth 2.1 server](#oauth-server) | Yes |
 | [The hooks](#hooks) : `pg-functions://` and `https://` | Yes, all seven |
 | Your email templates, from the settings of `supabase/` | Yes |
 
@@ -141,7 +142,24 @@ On supabase.com, the two `…_verification_attempt` hooks need the Team or the E
 | CAPTCHA (`[auth.captcha]`) | A limit in the web server in front, or a [hook](#hooks) `before_user_created` |
 | The rate limits of `[auth.rate_limit]` | `max_frequency` of the mails and SMS is applied. For the rest, [a limit in the web server in front](production.md#limit) |
 | `[auth.sessions]` (`timebox`, `inactivity_timeout`), `password_requirements`, `secure_password_change`, `require_current_password`, `jwt_issuer` | Not read. `minimum_password_length` and `jwt_expiry` are |
-| Auth as an OAuth server for other apps | None |
+
+## Your project as an OAuth server { #oauth-server }
+
+Other programs can sign the users of your project in, with OAuth 2.1 : an AI assistant which calls your MCP server, or an app of a partner. Turn it on in the settings of `supabase/`, as on Supabase :
+
+```toml
+[auth.oauth_server]
+enabled = true
+authorization_url_path = "/oauth/consent"   # the page of your app which asks the user
+allow_dynamic_registration = true           # a program registers itself, as MCP clients do
+```
+
+1. The program reads `/auth/v1/.well-known/oauth-authorization-server`, and registers itself at `oauth/clients/register`. Without `allow_dynamic_registration`, you register it with `supabase.auth.admin.oauth`.
+2. It sends the browser to `oauth/authorize`, with PKCE. API Maker opens the page of your app.
+3. Your page shows who asks, and answers with `supabase.auth.oauth.approveAuthorization()` or `denyAuthorization()`.
+4. The program takes its tokens at `oauth/token`. They hold `client_id` and `scope`, so a policy of the database can tell them apart.
+
+Such a token reads and writes the data of that user, through your policies. It can not change the user's account. The user sees the programs they said yes to with `supabase.auth.oauth.listGrants()`, and takes one back with `revokeGrant()`.
 
 ## Tokens of another sign-in service { #third-party }
 

@@ -39,7 +39,7 @@ module.exports = systemApi;
 |---|---|---|
 | `apiAccessType` | `NO_ACCESS` (default), `TOKEN_ACCESS`, `IS_PUBLIC` | Who may call it over HTTP : nobody, an API user whose group grants the system API, anybody. |
 | `authProviders` | names of [auth providers](/v4/docs/authorization/AMDB.html) | The person tokens the call must carry. Absent : `common.authProviders` of the secret. `[]` : the API user token alone. |
-| `enableCaching` | `true` / `false` | Cache the answers in Redis. Reset them with [reset system API cache](/v4/docs/apis-all/system-apis/system-generated-reset-redis-cache-system-api.html). |
+| `enableCaching` | `true` / `false` | Cache the answers in Redis : see [which APIs](/v4/docs/features/automatic-caching.html#system-apis). Reset them with [reset system API cache](/v4/docs/apis-all/system-apis/system-generated-reset-redis-cache-system-api.html). |
 | `acceptOnlyEncryptedData` | `true` / `false` | Refuse plain bodies : [encrypted payloads](/v4/docs/features/security-features.html#encrypted-request-payloads). |
 | `rateLimit` | `{ skip, cost, rules }` | Rate limits of this system API : `skip: true` (no limit at all), `cost` (what one call counts for in every plan limit), `rules` (limits of this API alone, besides the plans). See [rate limiting](/v4/docs/features/rate-limiting.html#the-settings-of-an-api). |
 

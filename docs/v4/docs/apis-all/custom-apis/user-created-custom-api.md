@@ -163,7 +163,7 @@ Pick the language above the editor, and the editor offers its template. The list
 | `name`, `path`, `requestMethod` | Identity and URL. `requestMethod` : `GET`, `POST`, `PUT`, `PATCH` or `DELETE`. A part of `path` which starts with `:` takes a value : see [Paths with values](#paths-with-values). |
 | `apiAccessType` | `TOKEN_ACCESS` : the API user token, plus the person token when `authProviders` names one. `IS_PUBLIC` : no token. `NO_ACCESS` : not reachable over HTTP, only from other code and the testing page. |
 | `authProviders` | Names of the [auth providers](/v4/docs/authorization/AMDB.html) whose token the person must send. Absent : the providers of the default secret. `[]` : the API user token only. |
-| `enableCaching` | Cache the answer in Redis, per URL, body and headers that matter, until `resetCacheOnModificationOf` says otherwise or the [reset custom API cache](/v4/docs/apis-all/system-apis/system-generated-reset-redis-cache-custom-api.html) system API runs. |
+| `enableCaching` | [Cache the answer](/v4/docs/features/automatic-caching.html#custom-apis) in Redis, per URL, body and person, until `resetCacheOnModificationOf` says otherwise or the [reset custom API cache](/v4/docs/apis-all/system-apis/system-generated-reset-redis-cache-custom-api.html) system API runs. |
 | `resetCacheOnModificationOf` | What resets the cache : `'DB:instance:database:table'` when that table is written through API Maker, `'CA:name'` when that custom API is called. |
 | `acceptOnlyEncryptedData` | Refuse plain bodies : the body must be an [encrypted payload](/v4/docs/features/security-features.html#encrypted-request-payloads). |
 | `reqBodySchema`, `reqQueryParametersSchema` | A [schema](/v4/docs/schema/schema.html) for the body and for the query params : converted and validated before the code runs, every error at once with `400`. |
@@ -173,7 +173,7 @@ Pick the language above the editor, and the editor offers its template. The list
 | `separateSandboxSettings` | A sandbox of its own for this API, with its own runtime, version, packages and count : [separate sandbox](/v4/docs/settings/customApiSettings.html#separate-sandbox). |
 | `fileUpload` | `enable`, `allowFileUploadFields`, and per field `minFileSizeBytes`, `maxFileSizeBytes`, `allowedExtensionsArr`. |
 | `swaggerDocs` | What the Swagger document of the API users shows for this API (Enterprise). |
-| `ownAuthorizationHeader` | The `Authorization` header is the caller's own : a value which is no token of the admin panel goes to the code (`g.req.headers.authorization`) instead of being refused with `401`. For APIs which check tokens of their own. |
+| `ownAuthorizationHeader` | The `Authorization` header is the caller's own : a value which is no token of the admin panel goes to the code (`g.req.headers.authorization`) instead of being refused with `401`. For APIs which check tokens of their own. Up to 4.8.0, leave `enableCaching` off for such an API : its callers would share cached answers. |
 | `keepRawBody` | The code gets the body as it came, byte for byte, in Base64 : `g.req.rawBody`. For webhooks which sign their body (Stripe, GitHub, Shopify…). A form of several parts has none. |
 
 See [Custom API settings](/v4/docs/settings/customApiSettings.html) for every key with its example.

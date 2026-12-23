@@ -143,6 +143,7 @@ export const config: PageConfig = {
 ```
 
 - `access` of a **layout** applies to every page inside it : `pages/admin/_layout.tsx` with `{ groups: ['admin'] }` closes the whole folder.
+- `check` is code : it does not run for a page the server [kept](caching.md). The groups and the providers are checked each time.
 - A page which says nothing gets `defaultAccess` of `site.config.ts` (`'public'` unless it says otherwise). `defaultAccess: 'authenticated'` closes the whole website but the pages which say `'public'` (the sign-in page).
 - A visitor who is not signed in goes to `auth.loginPath?next=<the page>` for a page ; an endpoint answers `401`. A signed-in visitor who may not gets the page of the error `403`.
 - Endpoints say it the same way.

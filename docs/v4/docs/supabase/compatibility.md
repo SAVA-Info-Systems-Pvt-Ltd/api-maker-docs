@@ -63,7 +63,7 @@ What of Supabase API Maker answers today, how it is checked, and what is not don
 | Part | What is not there |
 |---|---|
 | Database REST | `.explain()`, `.geojson()`, the OpenAPI document at `/rest/v1/` |
-| Auth | A phone as the second factor, codes by WhatsApp, Web3 wallets, sign-in with X (Twitter), CAPTCHA, Auth as an OAuth server for other apps. Encrypted SAML assertions (signed ones are read) |
+| Auth | A phone as the second factor, codes by WhatsApp, Web3 wallets, sign-in with X (Twitter), CAPTCHA. Encrypted SAML assertions (signed ones are read) |
 | Settings of Auth | `[auth.rate_limit]`, `[auth.sessions]`, `[auth.captcha]`, `password_requirements`, `secure_password_change`, `require_current_password` and `jwt_issuer` are not read. [What to do](auth.md#not-there) |
 | Mails of Auth | The small mail server supabase.com has for tests. [Your own provider](mail.md#production) sends every mail |
 | Storage | `listV2()`, analytics buckets, vector buckets |

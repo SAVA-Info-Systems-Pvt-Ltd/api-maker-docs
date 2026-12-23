@@ -23,7 +23,7 @@ Runs a MongoDB aggregation pipeline on a collection. The body is the list of sta
 | Query params | none |
 | Answer | `data` : the documents the pipeline makes |
 | Databases | MongoDB only |
-| Cached | yes, when `enableCaching` is on for the collection or the database |
+| Cached | yes, when `enableCaching` is on for the collection or the database. Never when it writes (`$out`, `$merge`) |
 | From code | [`g.sys.db.aggregate`](/v4/examples/sys/db/aggregate.html) |
 | API id | `SCHEMA_POST_AGGREGATE` |
 | Without a schema | `/api/gen/admin/mongodb/inventory/customers/aggregate` : [below](#without-a-schema) |
@@ -80,7 +80,7 @@ Every stage of your version of MongoDB works. The ones used most :
 
 - **Permissions.** The groups decide who may call this API. But the column permissions of a group do not apply to what a pipeline answers : a `$project` or a `$lookup` can show any field. Give this API only to groups that may read every field.
 - **SQL.** For a report on an SQL database, run SQL with [executeQuery](/v4/examples/sys/system/executeQuery.html) from a custom API.
-- **Cache.** With caching on, a pipeline answers from Redis until the collection changes.
+- **Cache.** With caching on, a pipeline answers from Redis until a collection it reads changes : its own, or one of a `$lookup`, `$graphLookup` or `$unionWith`. One which writes (`$out`, `$merge`) runs at each call. Up to 4.8.0 [this is different](/v4/docs/features/automatic-caching.html#system-apis).
 
 ## From your code
 

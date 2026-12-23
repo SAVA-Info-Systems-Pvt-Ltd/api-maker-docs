@@ -74,6 +74,7 @@ nav:
                 - A project of supabase.com: v4/docs/supabase/hosted.md
                 - On your own server: v4/docs/supabase/production.md
                 - Lovable, Bolt, v0 and Cursor apps: v4/docs/supabase/lovable.md
+                - A real app, Atomic CRM: v4/docs/supabase/atomic-crm.md
                 - A real app, Midday: v4/docs/supabase/midday.md
                 - Compatibility: v4/docs/supabase/compatibility.md
                 - Questions: v4/docs/supabase/questions.md
