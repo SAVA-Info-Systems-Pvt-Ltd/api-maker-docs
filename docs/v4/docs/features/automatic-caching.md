@@ -89,6 +89,7 @@ resetCacheOnModificationOf: [ 'DB:mongodb:shop:products', 'DB:mongodb:shop:categ
 
 - `enableCaching: true` in the settings of the system API ; reset with [reset system API cache](/v4/docs/apis-all/system-apis/system-generated-reset-redis-cache-system-api.html).
 - Kept : encrypt, decrypt and hash data, call external API, get secret, get table meta data, get indexes, the three checks of data and of a connection string, and execute plain query when its statement only reads. An answer made of tables goes with a write of these tables.
+- Code which changes the database, the role or the settings of its statements ([`USE`, `SET search_path`](/v4/docs/apis-all/system-apis/system-generated-execute-plain-query-api.html#where-a-statement-runs)) reads what others do not. What it reads there is neither answered from the cache nor kept.
 - Never kept : whatever does something (an event, an index, a statement which writes, a reset), tokens, and the values of your keys in Redis.
 
 !!! note "Up to 4.8.0"

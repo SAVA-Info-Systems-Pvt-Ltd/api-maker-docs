@@ -70,7 +70,8 @@ export default function Login({ data, actionData }: PageProps<typeof loader, { e
 
 - a cookie of the website, sealed with AES-256-GCM (a key of the installation and of the website) : nothing in it can be read or changed by the browser ;
 - `HttpOnly`, `SameSite=Lax`, `Secure` over HTTPS, for the path of the website ;
-- it ends after `sessionDays`, and a token which stands for nobody any more (expired, user removed) leaves it at the next request.
+- it ends after `sessionDays`, and a token which stands for nobody any more (expired, user removed) leaves it at the next request ;
+- it stays when the server can not look the visitor up for a moment ([below](#when-a-visitor-can-not-be-looked-up)).
 
 A wrong name or password is a `401` : say the same words for both, so the page does not tell which emails exist.
 
@@ -147,6 +148,19 @@ export const config: PageConfig = {
 - A page which says nothing gets `defaultAccess` of `site.config.ts` (`'public'` unless it says otherwise). `defaultAccess: 'authenticated'` closes the whole website but the pages which say `'public'` (the sign-in page).
 - A visitor who is not signed in goes to `auth.loginPath?next=<the page>` for a page ; an endpoint answers `401`. A signed-in visitor who may not gets the page of the error `403`.
 - Endpoints say it the same way.
+
+## When a visitor can not be looked up
+
+The server looks up the user of a session at each request. The database of the users can be away for a moment, and so can the keys of Google, Azure AD or AWS. Nobody is signed out then :
+
+- A page for everyone is shown, as to a visitor who is not signed in.
+- A page or an endpoint which is not for everyone answers `503`. It does not send the visitor to the sign-in page.
+- The session stays. Once the database is back, the visitor is signed in as before.
+
+The code of a [custom provider](../authorization/AMDB.md#custom-providers) says the same with `throw [{ code: 503, message: '…' }]`.
+
+!!! note "Up to 4.8.0"
+    A visitor whose user could not be looked up for a moment was signed out.
 
 ## The rows of each visitor
 

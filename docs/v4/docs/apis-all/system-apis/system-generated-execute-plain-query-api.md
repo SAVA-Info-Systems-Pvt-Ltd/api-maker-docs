@@ -58,8 +58,31 @@ Runs what the generated APIs can not : a SQL statement as text on a SQL instance
 | Oracle | `SELECT * FROM "INVENTORY"."employees"` : no semicolon at the end, backticks around the statement in code |
 | MongoDB | `{ "listIndexes": "orders" }`, `{ "createIndexes": "orders", "indexes": [ … ] }`, `{ "dbStats": 1 }` |
 
-- Several statements in one call work on the SQL databases whose connection string allows it (`multipleStatements=true` on MySQL).
+- Several statements in one call work on SQL Server, and on PostgreSQL without `values`. MySQL, MariaDB, TiDB, Percona and Oracle take one statement per call.
 - The [code example](/v4/examples/sys/system/executeQuery.html) shows DDL, DML, joins, stored procedures and MongoDB indexes.
+
+## Where a statement runs { #where-a-statement-runs }
+
+A statement runs in the database of the connection string (PostgreSQL : in `database`), with the user of the connection string. These statements change that :
+
+| Database | Statement | What changes |
+|---|---|---|
+| MySQL, MariaDB, TiDB, Percona, SQL Server | `USE inventory` | The database |
+| Oracle | `ALTER SESSION SET CURRENT_SCHEMA = "INVENTORY"` | The schema |
+| PostgreSQL | `SET search_path`, `SET ROLE`, `SET app.tenant = '7'`, `set_config(…)` | The schema, the role, the settings your policies read |
+
+- **In code**, it holds for the rest of the request, and for no other request : your next `executeQuery` on this instance runs there. The hooks of the request do too, and the code of the APIs and events it calls.
+- **On PostgreSQL**, it also holds for the generated APIs your code calls with `g.sys.db` : with `SET app.tenant = '7'`, your row level security policies give them the rows of this tenant. On the other databases these APIs always read the database you name in the call.
+- **Over HTTP**, do not count on it : your next call can run on another connection, which is where it began. Write the whole name (`inventory.orders`), or put both in one call where several statements work : `USE inventory; exec dbo.procedureName;`.
+- An answer which is read after such a statement is not kept by [automatic caching](/v4/docs/features/automatic-caching.html).
+
+```typescript title="In code"
+await g.sys.system.executeQuery({ instance: 'mysql8', query: 'USE inventory' });
+const orders = await g.sys.system.executeQuery({ instance: 'mysql8', query: 'SELECT * FROM orders' });
+```
+
+!!! note "Up to 4.8.0"
+    Such a statement stayed on its connection. A later request could run in that database or with that role, and the next `executeQuery` of the same code could run elsewhere. Write whole names there. On PostgreSQL, send all of it in one call : `BEGIN; SET LOCAL ROLE reader; SELECT …; COMMIT`.
 
 ## Good to know
 

@@ -86,6 +86,7 @@ module.exports = settings;
 ## Custom providers
 
 - A **Custom** provider is your own logic : a **token generator** function which answers the token API for `{ "name": "<provider>", … }` with whatever it returns, and a **token validator** function which receives `g.req.body.token` and returns a truthy value (or an object) when the token is valid. Calls send that token in `x-custom-authorization` and your code reads the result in `g.req.auth.authCustom`. [Example](/v4/examples/req/auth/authCustom.html).
+- Whatever the validator throws refuses the token. When it can not check a token right now (its own database is away), let it `throw [{ code: 503, message: '…' }]` : the call answers `503`, and an [SSR website](/v4/docs/ssr/authentication.html#when-a-visitor-can-not-be-looked-up) keeps its visitor signed in.
 
 ## Related
 
