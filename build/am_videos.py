@@ -70,7 +70,7 @@ def _figure(slug, video, small):
         f'<figure class="{kind}" data-am-video="{e(video["youtubeId"])}" data-am-slug="{e(slug)}" '
         f'data-am-seconds="{int(round(video["seconds"]))}" data-am-title="{e(title)}">'
         f'<button type="button" class="am-video__play" aria-label="{e(label)}">'
-        f'<img src="{thumb_small if small else thumb}" srcset="{thumb_small} 640w, {thumb} 1280w" sizes="{sizes}" alt="" '
+        f'<img src="{thumb_small if small else thumb}" srcset="{thumb_small} 640w, {thumb} 1280w" sizes="{sizes}" alt="{e(title)}" '
         f'width="1280" height="720" loading="lazy" decoding="async">'
         f'<span class="am-video__cta" aria-hidden="true"><span class="am-video__icon"></span>'
         f'<span class="am-video__watch">Watch</span><span class="am-video__time">{length}</span></span>'

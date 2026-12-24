@@ -13,14 +13,14 @@
   This partial is included by both header.html and nav.html (the mobile
   drawer title); both surfaces track the scheme, so one rule covers each.
 
-  alt is intentionally empty: the wrapping <a> already carries
-  aria-label="{{ config.site_name }}", so alt text here would be announced
-  twice by screen readers.
+  alt names the logo for search engines (Bing Webmaster Tools reports an empty
+  one on every page). Screen readers do not say it twice: the aria-label of the
+  wrapping <a> replaces what is inside the link.
 
   loading="lazy" (page speed) : the colourway the scheme hides (display: none)
   is never downloaded, the other one loads once the header is laid out.
   width and height (the viewBox of both files) keep its room meanwhile, so
   the site name next to it never moves.
 -#}
-<img src="{{ 'assets/logo-on-dark.svg' | url }}" alt="" class="am-logo am-logo--on-dark" width="212" height="145" loading="lazy">
-<img src="{{ 'assets/logo-on-light.svg' | url }}" alt="" class="am-logo am-logo--on-light" width="212" height="145" loading="lazy">
+<img src="{{ 'assets/logo-on-dark.svg' | url }}" alt="API Maker" class="am-logo am-logo--on-dark" width="212" height="145" loading="lazy">
+<img src="{{ 'assets/logo-on-light.svg' | url }}" alt="API Maker" class="am-logo am-logo--on-light" width="212" height="145" loading="lazy">
