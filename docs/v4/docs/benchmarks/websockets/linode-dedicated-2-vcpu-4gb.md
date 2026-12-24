@@ -1,5 +1,5 @@
 ---
-title: "API Maker WebSocket benchmark : 2 vCPU, 4 GB RAM (Linode dedicated CPU)"
+title: "API Maker WebSocket benchmark : 2 vCPU, 4 GB (Linode dedicated CPU)"
 description: "API Maker WebSockets on 2 dedicated vCPUs, 4 GB (Linode) : 338,006 clients connected at once, 8 KB each, 3,464 new clients a second, with memory and outputs."
 keywords: API Maker WebSocket benchmark, WebSocket connections, concurrent connections, 2 vCPU, 4 GB RAM, Linode dedicated CPU, memory per connection, notifications per second, can user connect code, emitEventWS, autocannon, real-time, Rust WebSocket server
 ---

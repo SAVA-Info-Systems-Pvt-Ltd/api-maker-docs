@@ -1,5 +1,5 @@
 ---
-title: "API Maker WebSocket benchmarks : all results, every server side by side"
+title: "API Maker WebSocket benchmarks : all results, server by server"
 description: "Every WebSocket result of API Maker on 7 Linode servers side by side - clients connected, memory per client, new clients a second and delivery times."
 keywords: API Maker WebSocket benchmark results, WebSocket connections, memory per connection, notifications per second, delivery latency, can user connect code, shared CPU, dedicated CPU, Linode, API Maker
 ---
