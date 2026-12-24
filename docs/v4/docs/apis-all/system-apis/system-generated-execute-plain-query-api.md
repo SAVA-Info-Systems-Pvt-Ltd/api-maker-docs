@@ -74,6 +74,7 @@ A statement runs in the database of the connection string (PostgreSQL : in `data
 - **In code**, it holds for the rest of the request, and for no other request : your next `executeQuery` on this instance runs there. The hooks of the request do too, and the code of the APIs and events it calls.
 - **On PostgreSQL**, it also holds for the generated APIs your code calls with `g.sys.db` : with `SET app.tenant = '7'`, your row level security policies give them the rows of this tenant. On the other databases these APIs always read the database you name in the call.
 - **Over HTTP**, do not count on it : your next call can run on another connection, which is where it began. Write the whole name (`inventory.orders`), or put both in one call where several statements work : `USE inventory; exec dbo.procedureName;`.
+- **A function or a procedure of your database** which does this counts the same : after `SELECT set_tenant(7)` the setting it makes is there for the rest of the request.
 - An answer which is read after such a statement is not kept by [automatic caching](/v4/docs/features/automatic-caching.html).
 
 ```typescript title="In code"
@@ -81,8 +82,55 @@ await g.sys.system.executeQuery({ instance: 'mysql8', query: 'USE inventory' });
 const orders = await g.sys.system.executeQuery({ instance: 'mysql8', query: 'SELECT * FROM orders' });
 ```
 
+## Transactions, and what a session keeps { #transactions }
+
+Code can leave more on its connection than a place : an open transaction, a temporary table, a lock, a context. The next statements of the same request find it. No other request does. When the request is over, it is gone.
+
+| Database | What stays for the rest of the request |
+|---|---|
+| PostgreSQL | An open transaction, temporary tables, `PREPARE`, cursors `WITH HOLD`, `LISTEN`, advisory locks |
+| SQL Server | `sp_set_session_context`, `CONTEXT_INFO`, locks of `sp_getapplock` with the owner `Session`, global cursors |
+| Oracle | The context a procedure sets, `ALTER SESSION SET …`, the identifier of the client, rows of temporary tables, variables of packages |
+| MySQL, MariaDB, TiDB, Percona | Only the database `USE` went to. Each call begins in a clean session. |
+
+### Several statements, all or nothing
+
+| Database | How |
+|---|---|
+| PostgreSQL | In one call : `BEGIN; …; COMMIT`. In code also over several calls, as below. |
+| SQL Server | In one call : `SET XACT_ABORT ON; BEGIN TRANSACTION; …; COMMIT` |
+| Oracle | In one call : a block, `BEGIN … END;` |
+| MySQL, MariaDB, TiDB, Percona | A stored procedure which has the transaction |
+
+```typescript title="In code, on PostgreSQL : both rows, or none"
+const run = (query) => g.sys.system.executeQuery({ instance: 'postgres', database: 'shop', query });
+
+await run('BEGIN');
+try {
+    await run({ text: 'UPDATE accounts SET total = total - $1 WHERE id = $2', values: [50, 1] });
+    await run({ text: 'UPDATE accounts SET total = total + $1 WHERE id = $2', values: [50, 2] });
+    await run('COMMIT');
+} catch (error) {
+    await run('ROLLBACK');
+    throw error;
+}
+```
+
+- The generated APIs your code calls with `g.sys.db` on this instance and `database` are in the transaction too. Name the `database` the same way in all these calls.
+- Send `BEGIN` and `COMMIT` from the same code. A transaction which is still open when the request ends is rolled back.
+- Keep it short : while it is open, its connection serves nobody else.
+- On SQL Server, `SET XACT_ABORT ON` takes everything back when a statement fails. Without it, the other statements are committed.
+- **Over HTTP**, send the whole transaction in one call. A call which writes and does not end its transaction gets an error, and nothing of it is kept.
+- On an instance with row level security, each call of a signed-in caller is a transaction of its own.
+
+### A context your policies read
+
+A hook before an API can set who is calling : `EXEC sp_set_session_context 'tenant', 7` on SQL Server, a procedure of yours with `DBMS_SESSION.SET_CONTEXT` on Oracle, `SET app.tenant = '7'` on PostgreSQL. The API reads and writes its table with it, and so do the generated APIs your code calls.
+
+On Oracle, set all the values of a context in one call, in every request which needs them.
+
 !!! note "Up to 4.8.0"
-    Such a statement stayed on its connection. A later request could run in that database or with that role, and the next `executeQuery` of the same code could run elsewhere. Write whole names there. On PostgreSQL, send all of it in one call : `BEGIN; SET LOCAL ROLE reader; SELECT …; COMMIT`.
+    What a statement left stayed on its connection. A later request could run in that database, with that role or that context, and what it wrote could be part of a transaction another one had left open. The next `executeQuery` of the same code could run elsewhere. Write whole names there, and send all of it in one call : on PostgreSQL `BEGIN; SET LOCAL ROLE reader; SELECT …; COMMIT`.
 
 ## Good to know
 
