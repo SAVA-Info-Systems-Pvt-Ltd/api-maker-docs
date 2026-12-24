@@ -72,9 +72,50 @@ module.exports = customApi;
 | `swaggerDocs` | `tag` and `parameters` for the Swagger docs of the API users. `parameters` are written as in OpenAPI 3, or the way of Swagger 2 : `{ in: 'formData', name: 'files', type: 'file' }` becomes a field of a form. |
 | `separateSandboxSettings` | Sandboxes of their own for this API : see [below](#separate-sandbox). |
 | `ownAuthorizationHeader` | The `Authorization` header is the caller's own : a value which is no token of the admin panel goes to the code (`g.req.headers.authorization`) instead of `401`. For APIs which check tokens of their own. Up to 4.8.0, leave `enableCaching` off for such an API : its callers would share cached answers. |
+| `publicAccess` | For an API without a token (`IS_PUBLIC`) : how it knows who calls it, and why they send no token. See [below](#public-access). |
+| `label` | A name for people, next to `name`. It is kept in this object only. |
 | `keepRawBody` | The body as it came, byte for byte, in Base64 : `g.req.rawBody`. For webhooks which sign their body. See [the body of a webhook](/v4/docs/apis-all/custom-apis/user-created-custom-api.html#the-body-of-a-webhook). |
 
 The language of the code of the API is chosen in the title bar of its editor, not here : see [languages](/v4/docs/languages/index.html).
+
+## An API without a token { #public-access }
+
+!!! note "In the versions after 4.8.0"
+    `publicAccess`, `label` and `g.sys.system.verifySignature` came after 4.8.0.
+
+A webhook, a link in a mail, a health check : some APIs can not ask for a token. Say who calls them, and how the code knows it :
+
+```typescript title="Basic Info of a webhook" linenums="1"
+let customApi: T.ICustomApiSettingsTypes = {
+    name: 'Payment webhook',
+    requestMethod: T.ERequestMethod.POST,
+    path: '/payments/webhook',
+    apiAccessType: T.EAPIAccessType.IS_PUBLIC,
+    keepRawBody: true,
+    publicAccess: { check: 'SIGNATURE', reason: 'Called by the payment provider' },
+};
+```
+
+```typescript title="Its code" linenums="1"
+async function main(g: T.IAMGlobal) {
+    const signed = await g.sys.system.verifySignature({
+        secret: await g.sys.system.getSecret('payments.webhookSecret'),
+        payload: g.req.rawBody, payloadEncoding: 'base64',
+        signature: g.req.headers['x-signature'],
+    });
+    if (!signed) { g.res.statusCode = T.EStatusCode.UNAUTHORIZED; throw new Error('Wrong signature.'); }
+    // ... from here on the caller is known
+}
+module.exports = main;
+```
+
+| `check` | The caller | The code |
+|---|---|---|
+| `SIGNATURE` | signs what it sends with a secret you share | calls `verifySignature` with the body as it came |
+| `SHARED_KEY` | sends a key only you two know | calls `verifySignature` without a `payload`, or compares it with a secret |
+| `NONE` | anybody | nothing it gives or changes matters |
+
+The [security report](/v4/docs/apis-security/api-security-report.html) reads the code for the check you name. A webhook which names one and does not make it is a finding.
 
 ## Separate sandbox { #separate-sandbox }
 

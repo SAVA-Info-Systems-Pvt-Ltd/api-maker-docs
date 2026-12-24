@@ -1821,7 +1821,7 @@ The tests of a custom API or of a utility class, run by `npm run test` and the T
 
 ```yaml title="src/test_cases/Shipping_cost/Shipping_cost.yaml"
 name: Shipping cost
-testCaseType: CUSTOM_APIS       # UTILITY_CLASS with utilityClassName for a utility class
+testCaseType: CUSTOM_APIS       # UTILITY_CLASS with utilityClassName for a utility class (cloud/AccessUtils names its folder too)
 customApiName: shippingCost     # the custom API it tests
 mocks: []                       # the mocks of the Mocks tab ; the code adds its own
 ```

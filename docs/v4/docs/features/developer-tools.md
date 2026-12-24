@@ -56,7 +56,7 @@ In Python, PHP, C#, Go, Rust, Java and Kotlin (Enterprise) the code editor offer
 - `localClient.js` in your Git repository syncs your files with API Maker both ways.
 - Generate a sync token in your user profile and set it in `local-client.config.js`.
 - `npm install` once : the packages your code uses and the declarations of Node.js (`@types/node`), which `tsconfig.json` names for VS Code and WebStorm.
-- `npm run start` keeps the folder in sync, `npm run test` runs the test cases of the account from the terminal and writes their code coverage to `coverage/lcov.info` for VS Code and WebStorm. Learn more [Test cases](/v4/docs/test-cases/test-cases.html).
+- `npm run start` keeps the folder in sync, [`npm run security`](/v4/docs/apis-security/api-security-report.html#from-the-terminal) scans the account and lists what is open, `npm run check` checks the types of your code, `npm run test` runs the test cases of the account from the terminal and writes their code coverage to `coverage/lcov.info` for VS Code and WebStorm. Learn more [Test cases](/v4/docs/test-cases/test-cases.html).
 - A file you save is sent at once, a tenth of a second after your editor wrote it, and what the panel or another developer saves is written to your disk as soon as the server saved it. The files the local client writes are not sent back ; a change you type right after them is sent like any other.
 - While it is connected, API Maker also scans the account on its own, and writes a changed report to `src/api_security_report/` on your disk. So an AI assistant working in the folder reads a fresh report. API Maker commits nothing : you commit when you want. Learn more [APIs Security Report & Actions](/v4/docs/apis-security/api-security-report.html).
 - An AI agent (Codex, Claude Code, Cursor, Copilot) working in the folder reads `AGENTS.md` at its root : every commit writes the guide of API Maker into it. Learn more [AGENTS.md in your repository](/v4/docs/ai/llms.html#agents-md).
@@ -71,6 +71,13 @@ module.exports = () => {
     };
 };
 ```
+
+### When the server refuses a file { #refused }
+
+- The terminal says why : `✗ Not applied on server : <errors>`. The file stays as you wrote it, and the server keeps what it had.
+- `.local-client/errors.md` (after 4.8.0) lists every item the server refuses now, with its errors. It is written again after each save, and is gone when nothing is refused. So nobody has to scroll the terminal, and an AI assistant reads one file.
+- It also names the settings nobody reads : a timeout written into the YAML of a custom API, when its `.config.ts` is the one which counts.
+- Run one local client in a folder. A second one says which one runs there, and ends. `npm run start -- --force` starts it all the same.
 
 ### Several developers, one sync token { #several-developers }
 

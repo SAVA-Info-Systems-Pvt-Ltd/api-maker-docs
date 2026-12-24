@@ -6,7 +6,7 @@ keywords: API Maker security, locked by default, API gate, row gate, row level s
 
 # Security overview
 
-Every API of API Maker is locked until you open it, and two gates decide who reaches what : groups decide **which APIs**, a pre hook decides **which rows**. The [security report](/v4/docs/apis-security/api-security-report.html) reads your settings and your code, and says where the second gate is missing.
+Every API of API Maker is locked until you open it, and two gates decide who reaches what : groups decide **which APIs**, the settings of a table (or a pre hook) decide **which rows**. The [security report](/v4/docs/apis-security/api-security-report.html) reads your settings and your code, and says where the second gate is missing.
 
 !!! abstract "In short"
     - Every API is locked until you open it.
@@ -30,7 +30,7 @@ A new account starts open for its first steps : an API user `default`, whose pas
 ![The API gate and the row gate](../../../assets/images/role-based-permissions/rbac-two-gates.svg)
 
 - **The API gate : who may call which API.** The application sends the token of its API user (`x-am-authorization`) ; its [groups](/v4/docs/apis-security/api-group-permission.html) grant APIs, tables and fields. A person sends a token of their own (`x-am-user-authorization`), made by an [auth provider](/v4/docs/authorization/AMDB.html) ; their groups must grant the API too.
-- **The row gate : which rows that person reaches.** Groups can not know that order 1042 belongs to Ada : that is a fact of the data. A [pre hook](/v4/docs/apis-all/hooks/preHook-api.html#narrow-a-request-to-the-rows-of-the-caller) adds the owner to every filter and stamps it on every write. The security report installs it in one click.
+- **The row gate : which rows that person reaches.** Groups can not know that order 1042 belongs to Ada : that is a fact of the data. The [settings of the table](/v4/docs/settings/collectionSettings.html#row-access) say whose the rows are, or a [pre hook](/v4/docs/apis-all/hooks/preHook-api.html#narrow-a-request-to-the-rows-of-the-caller) does : the owner goes into every filter, and onto every write. The security report writes either in one click.
 
 --8<-- "docs/v4/common/diagrams/row-scope.html"
 
@@ -43,7 +43,7 @@ A new account starts open for its first steps : an API user `default`, whose pas
 | Is the caller an application we know ? | The token of an API user | [API users](/v4/docs/apis-security/api-user-permission.html) |
 | Which person is it ? | The token of an auth provider | [Auth providers](/v4/docs/authorization/AMDB.html) |
 | May they call this API, read this field ? | Groups | [Groups](/v4/docs/apis-security/api-group-permission.html) |
-| Is this row theirs ? | A pre hook | [Pre hooks](/v4/docs/apis-all/hooks/preHook-api.html) |
+| Is this row theirs ? | The settings of the table, or a pre hook | [Each person their own rows](/v4/docs/settings/collectionSettings.html#row-access) · [Pre hooks](/v4/docs/apis-all/hooks/preHook-api.html) |
 | Is this data valid ? | The schema of the table | [Schema](/v4/docs/schema/schema.html) |
 | Where is a leak ? | The security report | [Security report](/v4/docs/apis-security/api-security-report.html) |
 | From which web sites ? | Allowed origins | [Security features](/v4/docs/features/security-features.html#allowed-origins) |

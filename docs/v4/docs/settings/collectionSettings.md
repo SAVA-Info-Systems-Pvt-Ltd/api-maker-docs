@@ -1,7 +1,7 @@
 ---
 title: Collection Settings
-description: Settings of one table or collection in API Maker - access type, auth providers, caching, encrypted payloads - over its database, under its APIs.
-keywords: collection settings, table settings, apiAccessType, authProviders, enableCaching, acceptOnlyEncryptedData, API Maker
+description: Settings of one table or collection in API Maker - access type, whose the rows are, auth providers, caching, encrypted payloads.
+keywords: collection settings, table settings, apiAccessType, rowAccess, rowOwner, row level security, authProviders, enableCaching, acceptOnlyEncryptedData, API Maker
 ---
 
 # Collection settings
@@ -28,6 +28,8 @@ let instanceColSetting: T.IInstanceApiSettingsTypes = {
     acceptOnlyEncryptedData: false,
     apiAccessType: T.EAPIAccessType.TOKEN_ACCESS,
     authProviders: ['users_tg'],         // every API of the table needs a person of users_tg
+    rowAccess: 'owner',                  // each person reaches their own rows only
+    rowOwner: { column: 'customer_id', identity: 'authAMDB._id' },
 };
 module.exports = instanceColSetting;
 ```
@@ -44,7 +46,65 @@ module.exports = instanceColSetting;
 | `enableCaching` | `true` / `false` | Cache the answers of the reads in Redis until a write changes what they show : see [automatic caching](/v4/docs/features/automatic-caching.html). Table and database level only. |
 | `rateLimit` | `{ skip, cost, rules }` | Rate limits of these APIs : `skip: true` (no limit at all), `cost` (what one call counts for in every plan limit), `rules` (limits of these APIs alone, besides the plans). The closest level which has it wins. See [rate limiting](/v4/docs/features/rate-limiting.html#the-settings-of-an-api). |
 
+| `rowAccess`, `rowOwner` | `'owner'`, `'shared'` | Whose the rows are : see [each person their own rows](#row-access). Table level only. |
+| `personsMayWrite` | names of columns | Columns persons decide themselves, though their name looks like one the system decides (a harmless `status`). The [security report](/v4/docs/apis-security/api-security-report.html) asks about them no more. Table level only. |
+
 - A setting is used when it is present : leave a key out to inherit it. The order is **API settings → table settings → database settings → secret → default**.
+
+## Each person their own rows { #row-access }
+
+!!! note "In the versions after 4.8.0"
+    `rowAccess`, `rowOwner` and `personsMayWrite` came after 4.8.0. Before, a [pre-hook](/v4/docs/apis-all/hooks/preHook-api.html) does the same in code.
+
+The groups say which APIs an application calls. They do not say which rows are whose : without more, every person who may call *get all* of `orders` reads the orders of everybody. Two lines of the settings change that :
+
+```typescript title="Orders belong to their customer" linenums="1"
+let instanceColSetting: T.IInstanceApiSettingsTypes = {
+    authProviders: ['users_tg'],
+    rowAccess: 'owner',
+    rowOwner: { column: 'customer_id', identity: 'authAMDB._id' },
+};
+```
+
+- `column` is the column which holds the person. `identity` is the field of the token which is the person : `authAMDB._id`, `authGoogle.sub`.
+- **Diya asks for all orders** and gets hers. Whatever filter she sends, `{ customer_id: <Diya> }` is added to it.
+- **She saves an order for Kabir** : it is saved as hers. The owner comes from her token, never from the body.
+- **She asks for an order of Kabir by its id** : for her it is not there.
+- Every API of the table does it, its generated twin (`/api/gen/…`), `deep`, `find-join` and master save included. An aggregation starts from her rows, and one which reads another collection is refused.
+- Your own code (`g.sys.db` in a custom API, a scheduler) sees every row : code decides itself.
+- A name which is not right (a column which was renamed) closes the table : its APIs answer nobody, with a message which says why. The security report shows it too.
+
+### Rows which hang on rows of another table
+
+The items of an order do not say whose they are. The order does :
+
+```typescript title="Settings of order_items" linenums="1"
+rowAccess: 'owner',
+rowOwner: {
+    through: { column: 'order_id', table: 'orders', ownerColumn: 'customer_id' },
+    identity: 'authAMDB._id',
+},
+```
+
+- `through` can be a list of tables, the closest first. The last one has the `ownerColumn`.
+- `key` names the column of the other table when it is not its primary key. `instance` and `database` name another place.
+- `authorColumn` : a column which says who wrote a row (the messages of a ticket). The person is written into it on every save.
+
+### Persons who see every row
+
+```typescript linenums="1"
+rowOwner: {
+    column: 'customer_id',
+    identity: 'authAMDB._id',
+    everybody: { field: 'authAMDB.role', values: ['SUPPORT', 'ADMIN'] },
+},
+```
+
+The token alone decides it. Take a field persons can not change themselves : the security report checks that, and lists who sees all rows.
+
+### A list everybody may read
+
+`rowAccess: 'shared'` says that the rows are for everybody : countries, products. Nothing is filtered. It tells the security report, and the next developer, that this is meant.
 
 ## Related
 

@@ -1,6 +1,6 @@
 ---
 title: APIs Security Report & Actions
-description: Scan an API Maker account for data leaks - unscoped tables, wide groups, weak auth, public APIs, risky code - and fix each with one click or skip it.
+description: Scan an API Maker account for data leaks - tables open to every person, wide groups, weak auth, public APIs, risky code - and fix each with one click.
 keywords: API security report, security score, security actions, row scoping pre-hook, code scan, SQL injection, hardcoded secret, automatic scan, git security report, API Maker
 ---
 
@@ -37,9 +37,9 @@ Every request carries two identities, and the report checks both :
 | Gate | Header | Question | What the report checks |
 |---|---|---|---|
 | API gate | `x-am-authorization` | May this application call this API ? | Groups with broad flags (`allInstances`, `allCollections`, `allSystemApis` ...), sensitive system APIs, bulk update / delete grants, unused groups |
-| Row gate | `x-am-user-authorization`, `x-aws-authorization`, `x-google-authorization`, `x-azure-authorization`, `x-custom-authorization` | Of the rows this API reaches, which ones belong to *this person* ? | For every collection the groups reach : whether an **active pre-hook** reads the person (`g.req.auth.authAMDB` ...) and limits **every family of APIs** (`query.find` for get-all and the *-by-id APIs, `body.find` for query, count, update-many, remove-by-query ...) to their rows, merges with `$and`, stamps the owner on writes and refuses aggregate / distinct |
+| Row gate | `x-am-user-authorization`, `x-aws-authorization`, `x-google-authorization`, `x-azure-authorization`, `x-custom-authorization` | Of the rows this API reaches, which ones belong to *this person* ? | For every collection the groups reach : whether the [settings of the table](/v4/docs/settings/collectionSettings.html#row-access) say whose the rows are (`rowAccess: 'owner'`), or an **active pre-hook** reads the person (`g.req.auth.authAMDB` ...) and limits **every family of APIs** (`query.find` for get-all and the *-by-id APIs, `body.find` for query, count, update-many, remove-by-query ...) to their rows, merges with `$and`, stamps the owner on writes and refuses aggregate / distinct |
 
-The row gate is the point of the feature. The generated APIs are powerful : with `find`, `deep`, `find-join`, `query`, `update-many` and `remove-by-query` a caller who is allowed on a collection reaches every row of it unless a pre-hook narrows the request. The report reads the code of your pre-hooks (instance, database, collection and API level) and decides, per collection and per API, whether that narrowing happens.
+The row gate is the point of the feature. The generated APIs are powerful : with `find`, `deep`, `find-join`, `query`, `update-many` and `remove-by-query` a caller who is allowed on a collection reaches every row of it unless the settings of the table or a pre-hook narrow the request. The report reads those settings and the code of your pre-hooks (instance, database, collection and API level) and decides, per collection and per API, whether that narrowing happens.
 
 It also reviews the **auth providers** (unhashed passwords, tokens of Google or Azure taken whatever application they were made for, no groups column, long lived tokens) and the **public APIs** (instance APIs, custom APIs and system APIs with `IS_PUBLIC`).
 
@@ -47,8 +47,8 @@ It also reviews the **auth providers** (unhashed passwords, tokens of Google or 
 
 Diya and Kabir are customers of a shop. Its app calls `GET /api/schema/shop/mysql/sales/orders` with the token of the app (`x-am-authorization`) and the token of the person who signed in (`x-am-user-authorization`).
 
-- **Without a row scoping hook**, Diya gets every order of the table : hers, Kabir's, everybody's. The groups say the app may call the API ; nothing says which rows are hers. The report finds this : *"orders" is not scoped to the rows of the caller* (critical).
-- **With the row scoping hook**, API Maker adds her id to every filter before the query runs : `{ $and: [ <the filter she sent>, { customer_id: 2 } ] }`. Diya gets her two orders, and nothing she sends can widen that.
+- **Without more**, Diya gets every order of the table : hers, Kabir's, everybody's. The groups say the app may call the API ; nothing says which rows are hers. The report finds this : *"orders" is not scoped to the rows of the caller* (critical).
+- **With `rowAccess: 'owner'` in the settings of `orders`** (or a row scoping hook), API Maker adds her id to every filter before the query runs : `{ $and: [ <the filter she sent>, { customer_id: 2 } ] }`. Diya gets her two orders, and nothing she sends can widen that.
 
 ### Related tables : deep and virtual fields
 
@@ -56,11 +56,11 @@ Diya and Kabir are customers of a shop. Its app calls `GET /api/schema/shop/mysq
 - The rows of a virtual field, which save, update, replace and master save write with their parent, go through the get by id, insert and update APIs of their table, as the caller too.
 - So Diya needs those APIs of `order_items` to read the items of her orders with `deep`, or to save them with an order. Granted, she can call them directly as well. The table needs its own scoping.
 - Nothing of an item says whose it is : the order does. The report follows the relations of the schemas (`order_items.order_id` → `orders`, or the virtual field `orders.items`) to the table persons own, and reports *"order_items" is not scoped, and its rows belong to persons through "orders"* (`ROW_SCOPE_THROUGH_PARENT`).
-- Its fix is one click : **Add a pre-hook which scopes through "orders"**. The hook is written in the language of your hooks, and works like this :
+- Its fix is one click. **Limit persons to their own rows** writes it into the settings of the table (`rowOwner.through`), without code. **Add a pre-hook which scopes through "orders"** writes a hook, in the language of your hooks. Both work like this :
     - It reads the ids of Diya's orders with `g.sys.db.query`, without the hooks of `orders`.
     - It adds `{ order_id: { $in: <those ids> } }` to every filter, with `$and`. Diya gets the items of her orders only.
     - A write which names an order must name one of hers. Its id is written as `orders` holds it. Another order is refused (403).
-    - Aggregate and distinct are refused, as in the other row scoping hook.
+    - The hook refuses aggregate and distinct. The settings let them work on her rows.
 - Two or three tables away works too : the notes of an item read Diya's orders, then the items of those orders.
 - The hook reads the ids of the person's rows on every request. For a person with very many of them, a column of the table itself which names the person is faster : stamp it on every write, and scope the table like `orders`.
 - A virtual field is no column of its table : it is never taken for the owner column.
@@ -85,9 +85,31 @@ The page has two views, **Overview** and **Findings**, side by side in its heade
 
 A severity, a question or a finding of the overview opens the findings on it. A link to a finding opens the findings view on that finding.
 
+### What to fix first
+
+One mistake often gives many findings : a group with one flag too many opens forty tables. The report puts them together.
+
+- A finding which **closes** others names how many, on its line and in its detail. Fix that one, and they are gone.
+- A finding which **goes with** another one is listed under it. Click the number to unfold them.
+- The overview names the fewest fixes which bring the next grade, and what was done so far : *41 of 99 fixed · 26 → 9 critical*.
+
+### Who sees all rows
+
+A support team may read every order. The overview lists each table where some persons are let past the limit : the table, who they are, and what says so (a hook, or the settings). So a review does not read every hook.
+
+### Databases, and what they are for
+
+The overview lists the databases, with how many of their tables the groups open. Say what each one is for :
+
+- **Production** : its findings come first and count in full.
+- **Test** : its findings weigh one step less.
+- **Unused** : one finding for the whole database, as long as a group still opens it.
+
+A table which two databases have, `shop` and `shop_dev`, is one finding which names both. Its fix is made in each of them.
+
 ## The score
 
-Every open finding takes points off 100 (critical 20, high 10, medium 4, low 1). Skipped and fixed findings take nothing. The grade (A to F) and the trend over the last scans are shown on the overview and printed in the report.
+Open findings take points off 100, the worse the more, and the first ones the most : each fix shows, from the first one on. Skipped and fixed findings take nothing. The grade (A to F) and the trend over the last scans are shown on the overview and printed in the report.
 
 ## Actions
 
@@ -95,6 +117,13 @@ Each finding offers what fixes it : an action when the fix can be automated, oth
 
 | Action | What it does |
 |---|---|
+| Limit persons to their own rows | Writes `rowAccess: 'owner'` into the [settings of the table](/v4/docs/settings/collectionSettings.html#row-access), with the owner column and the field of the token you pick. Every API of the table then keeps each person to their own rows. There is no code to keep, so it is recommended before a hook. |
+| Everybody may read these rows | Writes `rowAccess: 'shared'`, for a list like countries or products. |
+| Persons may write them / Only read these columns | Two answers to a column which looks like one the system decides (a balance, a role). The first notes in the settings that persons do decide it (`personsMayWrite`). The second lets the group read it and no more. |
+| Say who calls it | Writes [`publicAccess`](/v4/docs/settings/customApiSettings.html#public-access) into the Basic Info of a public custom API : a signature, a shared key, or nobody has to be known, and why it sends no token. |
+| Limit its calls | Writes a [rate limit](/v4/docs/features/rate-limiting.html#the-settings-of-an-api) into the Basic Info of a public custom API : so many calls a minute from one address. |
+| Move it to a secret | Keeps a value written in the code once in the default secret, and changes every place which holds it to read it from there. Change the value itself afterwards : it has been in the code, and in git. |
+| Delete the group | Deletes a group no API user and no person has. It is refused when somebody got it since the scan. |
 | Add a row scoping pre-hook | Installs a collection (or database) level pre-hook which merges `{ ownerColumn: personId }` into `query.find` / `body.find` with `$and`, stamps the owner on every write and refuses aggregate / distinct. The dialog has two tabs. On **Settings** you pick the owner column and the field of the token, name the hook, choose its level and can limit it to some groups of API users (the groups which reach the collection are listed first, with their API users). On **Code** you pick the language (see [Every language](/v4/docs/apis-security/api-security-report-reference.html#every-language)) and can edit the code before it is saved : what the report reads in it is shown as you type, and on the tab itself. The help of each field is behind its help icon. |
 | Rewrite the hook as a row scoping hook | Replaces the code of a hook of the collection which scopes only part of the APIs, lets the owner be overridden or bypasses the scoping, by the row scoping hook, in the language of the hook. The hook keeps its name, its groups and its place. The owner column, the field of the token and the three behaviours sit on one band above the code. You see its code now and after, side by side, and can change the new code before it is saved. |
 | Let the internal calls through | Adds the guard of the internal calls (`if (!g.req.isApiRequestFromUser) return;` in TypeScript, the same in the language of the hook) at the top of its `main` : custom APIs, schedulers and events which call `g.sys.db` are not scoped to a person they do not have. Nothing else of the code changes. |
@@ -127,6 +156,36 @@ While a **local client** is connected to the account, API Maker scans it on its 
 
 The panel **Automatic scans** (on the overview, and in the summary above the findings) shows whether a local client is connected, what the last cycle did and when the next one is due at the earliest. A switch, saved with the report, turns the automatic scans off ; the play button runs one cycle right away.
 
+## From the terminal { #from-the-terminal }
+
+!!! note "In the versions after 4.8.0"
+    `npm run security`, the line of the local client and the folder `findings/` came after 4.8.0.
+
+In the folder of the local client, one command scans the account now and lists what is open :
+
+```text
+$ npm run security
+
+HIGH     "orders" is not scoped to the rows of the caller  (closes 2 more)
+         src/api_security_report/findings/ROW_SCOPE_MISSING/mongodb_shop_orders.md
+LOW      The answer of "Profile" holds the tokens of the caller
+         src/api_security_report/findings/CODE_TOKEN_ECHOED/Profile.md
+
+Score 81 / 100, grade B : 4 open (1 high, 2 medium, 1 low), 0 skipped · scanned in 410 ms
+```
+
+| Command | Does |
+|---|---|
+| `npm run security` | Sends the changes of the folder, scans, writes `src/api_security_report/` again and lists the open findings. |
+| `npm run security -- --fail-on medium` | Exit code `1` when a medium finding or a worse one is open. `high` when nothing is said, `none` never fails. |
+| `npm run security -- --json scan.json` | Writes what was found as data. |
+| `npm run security -- --no-sync` | Scans what the server has, without sending the folder. |
+| `npm run security -- --push` | The folder wins where it differs from the server : for a CI job. |
+
+- The exit code is `0` when nothing that bad is open, `1` when something is, `2` when the scan did not run.
+- So a pipeline stops before a leak is deployed : run it next to `npm run test`.
+- While `npm run start` runs, a scan which changed the report prints one line : `🔒 Security : [10:35:12] : scanned, 9 open (score 93, A)`.
+
 ## In the repository
 
 The report goes to the repository with the rest of the project, when you commit from the Git page, as the folder `src/api_security_report/` :
@@ -134,11 +193,13 @@ The report goes to the repository with the rest of the project, when you commit 
 | File | Content |
 |---|---|
 | `README.md` | What the folder is, for people and AI assistants : read only, work on the findings, rescan |
-| `report.md` | The full report : summary, scope, every finding with its evidence, the request which exploits it, what to do, and how to fix it : every fix of the page written as the change of the repository it makes |
+| `report.md` | The report in one small file : the score, what brings the next grade, and one line per finding with a link to it, what closes others first |
+| `findings/<type>/` | One file per open finding : its evidence, the request which exploits it, what to do, and how to fix it : every fix of the page written as the change of the repository it makes |
+| `templates/` | The code several findings share, once |
 | `report.yaml` | The same, machine readable |
 | `actions.yaml` | The skipped findings with their reasons, and the log of the actions taken from the page |
 
-API Maker only ever **writes** these files. The one thing it reads back is the `skipped` section of `actions.yaml`, on a git pull, so the decisions of the team follow the project. An AI assistant working on the repository can read `report.md`, fix the hooks, groups, settings and providers in their own folders, commit, and the automatic scan (or you, from the admin panel) rescans.
+API Maker only ever **writes** these files. The one thing it reads back is the `skipped` section of `actions.yaml`, on a git pull, so the decisions of the team follow the project. An AI assistant working on the repository can read `report.md`, open the findings it works on, fix the settings, groups, hooks and providers in their own folders, and run `npm run security` to see them closed.
 
 ### How to fix it, in the files
 

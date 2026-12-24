@@ -65,6 +65,7 @@ module.exports = { schema };
 | `EType.boolean` | `true` / `false` | |
 | `EType.date` | dates | `min`, `max` ; sent and received as ISO strings |
 | `EType.objectId` | MongoDB ObjectId | strings in JSON |
+| `EType.json` | an object or a list, whatever is in it | free data, after 4.8.0 : see [below](#free-data) |
 | `EType.file`, `EType.files` | uploaded files | the request schema of a custom API, not a table |
 
 ```typescript title="One field per type" linenums="1"
@@ -76,13 +77,27 @@ department_id: <ISchemaProperty>{ __type: EType.objectId, validations: { require
 ```
 
 - MongoDB documents nest : `address: { city: EType.string }` is an embedded object, `tags: [EType.string]` an array of strings, `lines: [{ sku: EType.string, qty: EType.number }]` an array of objects. SQL tables are flat.
-- Columns of SQL which hold more than one value : a vector is `[EType.number]`, an array of PostgreSQL `[EType.string]`, and a JSON column `EType.string` which takes objects and lists. [Data types](/v4/docs/schema/data-types.html) has every type of every database.
+- Columns of SQL which hold more than one value : a vector is `[EType.number]`, an array of PostgreSQL `[EType.string]`, and a JSON column `EType.json` (or `EType.string`), which takes objects and lists. [Data types](/v4/docs/schema/data-types.html) has every type of every database.
 
 ```typescript title="Nested documents and arrays (MongoDB)" linenums="1"
 address: { city: EType.string, zip: EType.string },
 tags: [EType.string],
 lines: [{ sku: EType.string, qty: EType.number }],
 ```
+
+### Free data { #free-data }
+
+Settings of a user, the answer of another service, the fields of a form somebody else designs : data whose shape you do not know. `EType.json` takes an object or a list, whatever is in it.
+
+```typescript linenums="1"
+settings: EType.json,
+answer: <ISchemaProperty>{ __type: EType.json, validations: { required: true } },
+```
+
+- Save an object, a list, or the JSON text of one (as a form sends it). A plain text or a number is refused : `'settings' holds free data : an object or a list.`
+- Every read answers the object or the list, on every database, whatever type the column has : `json`, `jsonb`, or a text column which holds JSON (SQL Server, Oracle, MariaDB).
+- The Table Designer makes the right column for each database.
+- MongoDB can ask for what is in it : `{ "settings.theme": "dark" }`. The SQL databases can not : a request which tries gets `400`, with the reason.
 
 <a id="conversions"></a><a id="defaultfun"></a>
 

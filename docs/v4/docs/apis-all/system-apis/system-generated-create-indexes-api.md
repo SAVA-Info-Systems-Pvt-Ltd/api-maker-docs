@@ -43,6 +43,7 @@ Creates one or more indexes with the same request on every database. An index wh
 | `indexes[].fields` | yes | `[{ name, order?, nullsFirst? }]`. `order` : `ASC` (default), `DESC`, `HASHED` (MongoDB), `TEXT` (MongoDB). `nullsFirst` : PostgreSQL. |
 | `indexes[].name` | no | Index name. Missing : `am_ix_<table>_<fields>_<hash>` (`am_ixu_` when unique), cut to the limit of the database. |
 | `indexes[].unique` | no | A unique index. |
+| `indexes[].where` | no | The rows the index holds, as a `find` : see [an index of some rows](#some-rows). |
 | `indexes[].type` | no | MySQL : `FULLTEXT`, `SPATIAL` ; SQL Server : `CLUSTERED`, `XML`, `SPATIAL` ; PostgreSQL : `hash`, `gin`, `gist`, `spgist`, `brin`. |
 | `indexes[].method` | no | MySQL : `BTREE`, `HASH`, `RTREE`. |
 | `ifNotExists` | no, `true` | An index with the same name, or with the very same fields under another name, is `EXISTS` : nothing is created twice. |
@@ -68,6 +69,27 @@ Creates one or more indexes with the same request on every database. An index wh
 | `EXISTS` | An index with this name, or with the same fields, is there already. |
 | `SKIPPED` | A field can not go in a plain index of this database ; `message` says which and why. |
 | `FAILED` | The database refused ; `message` is its error. |
+
+## An index of some rows { #some-rows }
+
+!!! note "In the versions after 4.8.0"
+    `where` came after 4.8.0.
+
+One open order per customer, and as many closed ones as they like : a unique index of the open orders only.
+
+```json title="A definition"
+{
+    "instance": "mongodb", "database": "shop", "collection": "orders",
+    "fields": [ { "name": "customer_id" } ],
+    "unique": true,
+    "where": { "status": "OPEN" }
+}
+```
+
+- `where` takes columns with a value, and `$eq`, `$ne`, `$gt`, `$gte`, `$lt`, `$lte`, `$in`, `$exists` and `$and`. MongoDB keeps no index with `$ne`.
+- MongoDB, PostgreSQL and SQL Server hold those rows only : the index is smaller, and serves the queries which ask for them.
+- MySQL, MariaDB and Oracle have no index of some rows. API Maker makes the unique ones another way there, and answers `SKIPPED` for the others.
+- MariaDB, TiDB and MySQL before 8.0.13 need a column for it, `am_if_…`, which API Maker adds and removes with the index.
 
 ## Good to know
 

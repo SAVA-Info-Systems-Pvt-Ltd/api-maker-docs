@@ -21,7 +21,7 @@ Every column type of the six databases goes through API Maker as plain JSON. The
 | JSON | `JSON` of MySQL, SQL Server 2025 and Oracle 21c+, `json` and `jsonb` of PostgreSQL : objects, lists and plain values. |
 | Bytes | `{ "type": "Buffer", "data": [1, 2, 3] }` both ways, or its JSON text. |
 | Shapes | GeoJSON in, the form of the driver out. |
-| Schemas | A vector column is `[EType.number]`, a JSON column `EType.string` that takes objects and lists. |
+| Schemas | A vector column is `[EType.number]`, a JSON column `EType.json` (or `EType.string`, as before) : both take objects and lists. |
 
 </div>
 
@@ -115,7 +115,7 @@ Numbers in a vector are floats of 4 bytes in most databases : `0.1` comes back a
 | Column | Field | Takes |
 |---|---|---|
 | Vector | `embedding: [EType.number]` | a list of numbers |
-| JSON | `details: EType.string` | objects and lists too : they are stored as their JSON, and read back as JSON |
+| JSON | `details: EType.json` | objects and lists : they are stored as their JSON, and read back as JSON. `EType.string` works too, and also takes a plain text |
 | Bytes | `photo: EType.string` | a `Buffer` object |
 | Shape, interval | `place: EType.string` | GeoJSON, an interval object, or their texts |
 | PostgreSQL array | `tags: [EType.string]` | a list |

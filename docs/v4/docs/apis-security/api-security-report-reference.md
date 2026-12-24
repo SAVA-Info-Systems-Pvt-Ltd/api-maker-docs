@@ -8,6 +8,10 @@ keywords: API security report, findings, code scan rules, row scoping hook, CODE
 
 Every check of the [APIs Security Report](/v4/docs/apis-security/api-security-report.html), with what it looks for and how to fix it.
 
+## Settings before hooks
+
+The settings of a table can say whose its rows are : [`rowAccess` and `rowOwner`](/v4/docs/settings/collectionSettings.html#row-access). They cover every API of the table, so the report has nothing to read. It checks that the column and the field of the token are there. A hook is for what the settings can not say : the rows of a team, of a period, of a state.
+
 ## How a hook is read
 
 The report reads the code of a hook, it never runs it, and it judges what the code does, not its name or its comments. A hook scopes rows when the **person behind the request reaches the filter** :
@@ -42,7 +46,11 @@ Besides the code (see [The code scan](#the-code-scan)), these are the findings o
 | Finding | Severity | What it means |
 |---|---|---|
 | **Row gate** | | |
-| A collection not scoped to the caller (`ROW_SCOPE_MISSING`) | critical when its owner column is sure, high or medium otherwise | No active pre-hook puts the person into the filter : every person reads every row |
+| A collection not scoped to the caller (`ROW_SCOPE_MISSING`) | critical when its owner column is sure, high or medium otherwise | Neither the settings nor an active pre-hook limit a person to their rows : every person reads every row |
+| Persons write what the system decides (`ROW_WRITE_TRUSTED_COLUMN`) | high for money and rights, medium for a state or a date | The rows are the person's own, and so is the column `balance` or `role` in them : a person gives themselves credit, or a right. Fix : let the group read the column and not write it, or note in the settings that persons do decide it (`personsMayWrite`) |
+| A list for everybody which persons change (`SHARED_TABLE_WRITABLE`) | high | The settings say everybody may read the table (`rowAccess: 'shared'`), and the groups may write it too |
+| Settings which name nobody (`ROW_OWNER_NOT_READY`) | medium | `rowOwner` names a column or a field of the token which is not there : the table answers nobody |
+| Persons can let themselves see all rows (`ROW_SCOPE_EXCEPTION_WRITABLE`) | critical | Some persons see every row by a column of theirs (`role`), and persons can write that column |
 | Rows owned through another collection, not scoped (`ROW_SCOPE_THROUGH_PARENT`) | critical when persons may write it, high otherwise | No column of its own names the person, but each row hangs on a row a person owns (`order_items.order_id` → `orders`, or the virtual field `orders.items`). No pre-hook keeps a person to those rows : every person reads, or changes, the rows of every other person. `deep` into it and the rows of virtual fields which the writes save go through its APIs too, so granting them to persons for that opens them to direct calls. Fix : **Add a pre-hook which scopes through** the parent. It reads the keys of the person's rows of the parent (`g.sys.db.query`, without the hooks of the parent), adds `{ <link column>: { $in: <keys> } }` to every filter with `$and`, refuses a write which names a row of another person, and refuses aggregate and distinct. Up to three tables away |
 | The users table reachable (`USERS_TABLE_EXPOSED`) | critical | The users table of an auth provider is reachable by the groups and not limited to the row of each person : every account can be listed |
 | A person can change their own account (`USERS_TABLE_WRITABLE`) | high, medium without a groups column | The users table is limited to the row of each person, but the groups may write it : a person changes their own groups (`"*"` is every group) or password |
@@ -59,11 +67,14 @@ Besides the code (see [The code scan](#the-code-scan)), these are the findings o
 | **Public access** | | |
 | A public collection or API (`INSTANCE_API_PUBLIC`) | critical | `IS_PUBLIC` : anyone on the internet reads, writes and deletes the rows |
 | A public system API (`SYSTEM_API_PUBLIC`) | critical for the sensitive ones, lower for the others | `IS_PUBLIC` in the settings of a system API : anyone runs a query, reads the secrets, makes the server call an address ... (the API which gives tokens is public by design and not reported) |
-| A public custom API (`CUSTOM_API_PUBLIC`) | medium when it reads the databases, low otherwise | The custom API answers without a token |
+| A public custom API (`CUSTOM_API_PUBLIC`) | medium when it reads the databases, low otherwise | The custom API answers without a token, and nothing says how it knows its callers ([`publicAccess`](/v4/docs/settings/customApiSettings.html#public-access)) |
+| A check which is not made (`PUBLIC_CHECK_MISSING`) | high | The settings say that callers sign what they send, or share a key, and the code does not check it |
 | **API gate** | | |
 | Broad flags (`GROUP_ALL_INSTANCES`, `GROUP_ALL_DATABASES`, `GROUP_ALL_COLLECTIONS`, `GROUP_ALL_INSTANCE_APIS`, `GROUP_ALL_SYSTEM_APIS`, `GROUP_ALL_CUSTOM_APIS`, `GROUP_ALL_WEB_SOCKET_EVENTS`, `GROUP_ALL_FIELDS`) | critical to low | A group reaches everything of a kind, including what is added later |
 | Sensitive system APIs granted (`GROUP_DANGEROUS_SYSTEM_API`) | high | Execute plain query, Get secret keys, the cache APIs, the indexes, Call external API, Is valid connection string |
 | Bulk update / delete granted (`GROUP_BULK_WRITE_APIS`) | medium | update-many and remove-by-query, which change every row a filter matches |
+| Tables of the rate limits writable (`RATE_LIMIT_TABLE_WRITABLE`) | high | A group writes a table the plans of the [rate limits](/v4/docs/features/rate-limiting.html) are read from : a caller gives itself a bigger plan |
+| An unused database still open (`DATABASE_UNUSED_REACHABLE`) | medium | Its settings say that nobody needs it (`databasePurpose: 'unused'`), and groups still open its tables |
 | **Auth providers** | | |
 | Passwords stored in clear (`PROVIDER_PASSWORD_NOT_HASHED`) | critical | The schema of the users table neither hashes nor encrypts the password column |
 | Tokens of any application taken (`SSO_AUDIENCE_NOT_CHECKED`) | high | Google without `clientId`, Azure with an empty `audience` : a token made for another application (which any site can get from its own users) is taken as a login |
@@ -84,6 +95,12 @@ The fixes write code in the right language too. An API runs the code of one lang
 - when no hook runs for the collection yet, the language most of the code of the account is written in is proposed, and any of the eight can be chosen ;
 - a hook which is rewritten, or given the guard of the internal calls, stays in its own language.
 
+## Columns a person may not read
+
+A group can hide columns of a table from its users. A question about a hidden column would tell its value all the same, one letter at a time : `{ "secret_note": { "$regex": "^a" } }` gives rows, or none. So a filter, a sort or a group by a column the group hides is refused with `403`, and the error names the column when the caller may know it. The versions up to 4.8.0 left hidden columns out of the rows, and answered such questions.
+
+A condition asks for the right to read a column, nothing more. What a request writes asks for the right to write it : each column of a save, of an update by id or of many rows, and what an array operation sets or adds to a list.
+
 ## The code scan
 
 Settings tell who may call what. The code decides what an API then does, and it can leak data on its own : a custom API which returns the password column, a hook which takes the owner from the body, a query put together from what the caller sends. The scan of the code reads every piece of code of the account, in every language :
@@ -94,11 +111,22 @@ Settings tell who may call what. The code decides what an API then does, and it 
 - the schedulers, the listeners of the events, the WebSocket events, the utility classes, the process initializers and the database migrations,
 - the functions of the auth providers.
 
+Code calls code : a custom API hands the body to `AccessUtils.save(...)`, and the class writes it. The scan follows the value into the methods of the utility classes, through imports and base classes, and tells the finding where the request comes in. A call it can not follow is listed in the scope of the report.
+
+The rules about SQL, commands, files and addresses ask whether the text the caller writes gets there. So a finding closes when the code keeps that text out :
+
+| Instead of | Write |
+|---|---|
+| `LIMIT ${g.req.query.limit}` | `LIMIT ${Number(g.req.query.limit)}` : a number holds no text |
+| `ORDER BY ${sort}` | `if (!SORTS.includes(sort)) throw …` before it : one of the values of the code |
+| `path.join('uploads', name)` | `path.join('uploads', path.basename(name))` : no way out of the folder |
+| `fetch(g.req.body.url)` | ``fetch(`https://api.partner.com/orders/${id}`)`` : the host stands in the code |
+
 Its findings are in the category **Code**. Each one names the piece of code, the line and the language, shows the lines, says why it matters and what to do, and links to the page where the code is edited. A custom API which answers without a token makes most findings one level more severe : anyone on the internet can call it.
 
 | Finding | Severity | What it means | One click fix |
 |---|---|---|---|
-| A secret in the code (`CODE_HARDCODED_SECRET`) | high ; critical for a private key, an AWS access key, a live key of Stripe ; medium for a test key | A key, a password or a token is written in the code, so in git and every copy of it (the report shows it masked) | the finding shows the code which reads it from Secret Management, in the language of the code |
+| A secret in the code (`CODE_HARDCODED_SECRET`) | high ; critical for a private key, an AWS access key, a live key of Stripe ; medium for a test key | A key, a password or a token is written in the code, so in git and every copy of it (the report shows it masked) | moves the value to the default secret, and every place which holds it reads it from there |
 | A secret returned (`CODE_SECRET_RETURNED`) | critical | What `getSecret` gave is part of the answer | |
 | Tokens returned (`CODE_TOKEN_ECHOED`) | low | `g.req.auth` or the headers are part of the answer | |
 | Sensitive values in the logs (`CODE_SENSITIVE_LOGGED`) | medium | A token, a password or a secret is printed to the logs | |
@@ -107,6 +135,7 @@ Its findings are in the category **Code**. Each one names the piece of code, the
 | Rows of persons read unscoped (`CODE_OWNED_ROWS_UNSCOPED`) | high | A table whose rows belong to persons is read with no filter on its owner column | |
 | A row by an id the caller sends (`CODE_ID_FROM_REQUEST`) | high for writes, medium for reads | The id comes from the request and the code never reads who the caller is | |
 | The body written as it is (`CODE_MASS_ASSIGNMENT`) | medium | Every column the caller sends is written : the owner, a role, a price | |
+| The owner the caller names (`CODE_OWNER_FROM_REQUEST`) | high for writes, medium for reads | The code takes whose rows it reads or writes from the request (`user_id: g.req.body.user_id`), not from the token : a caller sends the id of somebody else | |
 | Error stacks returned (`CODE_ERROR_DETAILS_RETURNED`) | low | A stack trace is part of the answer | |
 | SQL put together from the request (`CODE_SQL_INJECTION`) | critical | A value of the request is pasted into the text of a statement | |
 | Commands run (`CODE_COMMAND_EXECUTION`) | critical with a value of the request, medium otherwise | `exec`, `system`, `subprocess`, `Runtime.exec` ... | |

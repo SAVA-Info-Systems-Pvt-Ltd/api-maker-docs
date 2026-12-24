@@ -10,7 +10,7 @@ A new installation is set up for its first steps, not for real users. Go through
 
 !!! abstract "In short"
     - Change the default passwords, and replace the API user `default` and the group `Default`.
-    - Add a row scoping pre hook to every table people reach, and run the security report.
+    - Say whose the rows are on every table people reach, and run the security report.
     - HTTPS only, private databases, backups you have restored once.
 
 ## Accounts and passwords
@@ -22,8 +22,8 @@ A new installation is set up for its first steps, not for real users. Go through
 ## Who reaches what
 
 - [ ] **Replace the group `Default`.** It grants everything. Make small [groups](/v4/docs/apis-security/api-group-permission.html), one per screen or per job, with the tables, APIs and fields each needs, and no `allCollections` or `allSystemApis`.
-- [ ] **Close the row gate.** Every table people reach through the generated APIs needs a [row scoping pre hook](/v4/docs/apis-all/hooks/preHook-api.html#narrow-a-request-to-the-rows-of-the-caller) : the owner in every filter, stamped on every write.
-- [ ] **Run the [security report](/v4/docs/apis-security/api-security-report.html)** and fix or skip, with a reason, every finding. Aim for grade A.
+- [ ] **Close the row gate.** Every table people reach through the generated APIs needs its owner : [in the settings of the table](/v4/docs/settings/collectionSettings.html#row-access), or in a [row scoping pre hook](/v4/docs/apis-all/hooks/preHook-api.html#narrow-a-request-to-the-rows-of-the-caller). The owner is then in every filter, and on every write.
+- [ ] **Run the [security report](/v4/docs/apis-security/api-security-report.html)** and fix or skip, with a reason, every finding. Aim for grade A. In a pipeline : [`npm run security`](/v4/docs/apis-security/api-security-report.html#from-the-terminal).
 - [ ] **Review what is public.** The APIs marked `IS_PUBLIC`, and the [system APIs](/v4/docs/settings/systemApiSettings.html) opened over HTTP : each one has a reason.
 - [ ] **List the [allowed origins](/v4/docs/features/security-features.html#allowed-origins)** of your web apps, so browsers on other sites are refused.
 

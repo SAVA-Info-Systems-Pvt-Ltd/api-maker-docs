@@ -17,8 +17,8 @@ Tokens and groups decide who can call which API, table and column. The features 
 
 ## APIs Security Report & Actions
 
-- **Security › APIs Security Report & Actions** scans the account and shows where a person could read or change rows that are not theirs: collections no pre-hook limits to the caller, groups that reach too far, weak auth providers and public APIs.
-- A leak comes with the request that proves it, and many findings come with an action that fixes them in one click, such as a row scoping pre-hook. Findings you accept are skipped with a reason.
+- **Security › APIs Security Report & Actions** scans the account and shows where a person could read or change rows that are not theirs: tables which do not limit persons to their own rows, groups that reach too far, weak auth providers and public APIs.
+- A leak comes with the request that proves it, and many findings come with an action that fixes them in one click, such as `rowAccess: 'owner'` in the settings of a table. Findings you accept are skipped with a reason.
 - The report gets a score out of 100. It goes to the repository as `src/api_security_report/` when you commit, where an AI assistant working on the project can read it.
 - Learn more [APIs Security Report & Actions](/v4/docs/apis-security/api-security-report.html).
 

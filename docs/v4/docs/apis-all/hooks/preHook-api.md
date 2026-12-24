@@ -187,7 +187,7 @@ What the return value does :
 
 ## Narrow a request to the rows of the caller
 
-A person must reach only their own rows. This is the hook the [APIs Security Report](/v4/docs/apis-security/api-security-report.html) installs with **Add a row scoping pre-hook**, here on `orders`, whose owner is in `customer_id` :
+A person must reach only their own rows. The settings of a table can say it without code : [each person their own rows](/v4/docs/settings/collectionSettings.html#row-access), after 4.8.0. A hook is for what they can not say (the rows of a team, of a period), and for the versions up to 4.8.0. This is the hook the [APIs Security Report](/v4/docs/apis-security/api-security-report.html) installs with **Add a row scoping pre-hook**, here on `orders`, whose owner is in `customer_id` :
 
 - every read, update and delete gets the owner added to its filter, with `$and`, so a caller can not widen it ;
 - every write gets the owner stamped into its rows, so a caller can not hand a row to someone else ;
