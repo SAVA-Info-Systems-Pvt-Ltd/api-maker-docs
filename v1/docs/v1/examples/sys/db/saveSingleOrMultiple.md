@@ -2,6 +2,7 @@
 title: Save Single/Multiple
 description: Insert one or more records into a collection using API Maker's g.sys.db.save method.
 keywords: save, single, multiple, g.sys.db.saveSingleOrMultiple, save single or multiple from code, code example, API Maker
+canonical: https://docs.apimaker.dev/v4/examples/sys/db/saveSingleOrMultiple.html
 ---
 
 <!-- --8<-- [start:body] -->

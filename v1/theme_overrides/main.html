@@ -6,8 +6,8 @@
   - Open Graph / Twitter cards from page.meta.title / page.meta.description.
   - A markdown twin of every page : build/Build.ts writes <page>.md next to <page>.html after the
     mkdocs build (snippets resolved, front matter removed), so an AI agent or a person can read the
-    plain text at the same URL with .md instead of .html. The <link rel="alternate"> below points to it.
-  - JSON-LD (TechArticle + BreadcrumbList, and WebSite with a SearchAction on the home page).
+    plain text at the same URL with .md instead of .html. No page links it (see site_meta below).
+  - JSON-LD (TechArticle + BreadcrumbList, and WebSite).
   - The small tool bar at the top of the content (copy as Markdown, open in ChatGPT / Claude) lives
     in the content block ; its behaviour is in docs/assets/ts/utils.ts.
 -#}
@@ -55,10 +55,10 @@
 <meta name="keywords" content="{{ page.meta.keywords | e }}">
 {% endif %}
 <meta name="robots" content="index, follow, max-image-preview:large">
-{% if am_md_url %}
-<link rel="alternate" type="text/markdown" href="{{ am_md_url }}" title="{{ am_title | e }} (Markdown)">
-{% endif %}
-<link rel="alternate" type="text/plain" href="{{ config.site_url }}llms.txt" title="API Maker documentation for AI assistants (llms.txt)">
+{#- No link to the Markdown twin of the page, nor to llms.txt (<link rel="alternate">, JSON-LD, an <a>) : Google found
+    about 150 twins of these docs through them and counted each one as a page it does not index (Search Console, 24 Dec
+    2026). AI tools find them through /v1/llms.txt. The WebSite below has no SearchAction : Google took its pattern
+    (?q={search_term_string}) for an address, and dropped that search box in 2024. -#}
 {% endblock %}
 
 
@@ -271,12 +271,7 @@
             "url": "{{ config.site_url }}",
             "name": "API Maker Documentation",
             "description": {{ config.site_description | tojson }},
-            "publisher": { "@id": "https://apimaker.dev/#organization" },
-            "potentialAction": {
-                "@type": "SearchAction",
-                "target": { "@type": "EntryPoint", "urlTemplate": "{{ config.site_url }}?q={search_term_string}" },
-                "query-input": "required name=search_term_string"
-            }
+            "publisher": { "@id": "https://apimaker.dev/#organization" }
         },
         {
             "@type": "TechArticle",
@@ -290,9 +285,6 @@
             "author": { "@id": "https://apimaker.dev/#organization" },
             "image": "{{ config.site_url }}assets/images/og-image.png",
             "about": { "@type": "SoftwareApplication", "name": "API Maker", "applicationCategory": "DeveloperApplication", "operatingSystem": "Linux, macOS, Windows", "url": "https://apimaker.dev" }
-            {%- if am_md_url %},
-            "encoding": [{ "@type": "MediaObject", "encodingFormat": "text/markdown", "contentUrl": "{{ am_md_url }}" }]
-            {%- endif %}
         },
         {
             "@type": "BreadcrumbList",
@@ -333,9 +325,9 @@
     <button type="button" class="am-page-tools__btn" data-am-tool="copy" title="Copy this page as Markdown, ready to paste into an AI chat">
         <span class="am-page-tools__icon" aria-hidden="true">⧉</span>Copy as Markdown
     </button>
-    <a class="am-page-tools__btn" href="{{ am_md_href }}" data-am-tool="view" title="The plain Markdown of this page">
+    <button type="button" class="am-page-tools__btn" data-am-tool="view" title="The plain Markdown of this page">
         <span class="am-page-tools__icon" aria-hidden="true">M↓</span>View Markdown
-    </a>
+    </button>
     <a class="am-page-tools__btn" data-am-tool="chatgpt" href="https://chatgpt.com/?q={{ ('Read ' ~ am_md_url ~ ' and help me use API Maker with it.') | urlencode }}" target="_blank" rel="noopener" title="Ask ChatGPT about this page">
         <span class="am-page-tools__icon" aria-hidden="true">✦</span>Open in ChatGPT
     </a>

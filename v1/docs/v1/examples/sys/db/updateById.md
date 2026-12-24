@@ -2,6 +2,7 @@
 title: Update by ID
 description: Update a single record in a collection based on its unique identifier using API Maker's g.sys.db.updateById method.
 keywords: update, g.sys.db.updateById, update by id from code, code example, API Maker
+canonical: https://docs.apimaker.dev/v4/examples/sys/db/updateById.html
 ---
 
 <!-- --8<-- [start:body] -->

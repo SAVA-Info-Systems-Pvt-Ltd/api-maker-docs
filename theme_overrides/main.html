@@ -66,8 +66,10 @@
 {#- The 404 page (no page) : never in the index of a search engine, even served with status 200 -#}
 <meta name="robots" content="{{ 'index, follow, max-image-preview:large' if page else 'noindex, follow' }}">
 {#- No link to the Markdown twin of the page (<link rel="alternate">, JSON-LD, an <a>) : Google found the twins through them and
-    counted each one as a page it does not index (Search Console, 10 Dec 2026). AI tools find them through llms.txt. -#}
-<link rel="alternate" type="text/plain" href="{{ config.site_url }}llms.txt" title="API Maker documentation for AI assistants (llms.txt)">
+    counted each one as a page it does not index (Search Console, 10 Dec 2026). AI tools find them through llms.txt. No
+    <link rel="alternate"> to llms.txt either : Google listed llms-full.txt as a page (24 Dec 2026). AI tools look for
+    /llms.txt at the root of the site by themselves, and robots.txt names it. The WebSite below has no SearchAction :
+    Google took its pattern (?q={search_term_string}) for an address, and dropped that search box in 2024. -#}
 {% endblock %}
 
 
@@ -101,6 +103,9 @@
 
 {% block extrahead %}
 {{ super() }}
+{# Says to Bing Webmaster Tools who owns docs.apimaker.dev : Bing reads it on the home page only, and checks it again from time to
+   time, so it stays. DuckDuckGo takes most of its results from Bing. It is no secret. #}
+{% if page and page.file.src_uri == 'index.md' %}<meta name="msvalidate.01" content="4F1362A3AF533A3FBBAD65E5D7F9CEEC">{% endif %}
 <script>
     /* Page speed (Lighthouse 100, see build/page_speed.py) : what the page does not need to show itself waits.
        - window.amLater(fn) : fn runs once the page has loaded and the reader acts on it (a key, a click, a touch, the
@@ -515,12 +520,7 @@ function amAttribute(config, live, fromPanel) {
             "url": "{{ config.site_url }}",
             "name": "API Maker Documentation",
             "description": {{ config.site_description | tojson }},
-            "publisher": { "@id": "https://apimaker.dev/#organization" },
-            "potentialAction": {
-                "@type": "SearchAction",
-                "target": { "@type": "EntryPoint", "urlTemplate": "{{ config.site_url }}?q={search_term_string}" },
-                "query-input": "required name=search_term_string"
-            }
+            "publisher": { "@id": "https://apimaker.dev/#organization" }
         },
         {
             "@type": "TechArticle",

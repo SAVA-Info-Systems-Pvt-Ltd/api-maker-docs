@@ -609,9 +609,9 @@ extra:
         v1/docs/performance/digital-ocean/server.html: v4/docs/benchmarks/index.html
         v1/docs/blog/install-api-maker.html: v4/docs/getting-started/install-on-server.html
         v1/docs/blog/How-to-do-local-setup-of-API-Maker-in-readme.html: v4/docs/getting-started/local-run.html
-        v1/docs/blog/install-nodejs-18-on-ubuntu-using-nvm.html: v4/docs/getting-started/install-on-server.html#release
-        v1/docs/blog/install-docker-on-ubuntu-for-api-maker-v1.html: v4/docs/getting-started/install-on-server.html#docker
-        v1/docs/blog/install-redis-7-using-docker-compose.html: v4/docs/getting-started/install-on-server.html#redis
+        v1/docs/blog/install-nodejs-18-on-ubuntu-using-nvm.html: v4/docs/getting-started/install-on-server.html#what-you-need
+        v1/docs/blog/install-docker-on-ubuntu-for-api-maker-v1.html: v4/docs/getting-started/install-on-server.html#what-launchpad-sets-up
+        v1/docs/blog/install-redis-7-using-docker-compose.html: v4/docs/getting-started/install-on-server.html#what-launchpad-sets-up
         v1/docs/blog/install-d2.html: v4/docs/logs/logs-and-dashboards.html#er-diagram
         v1/docs/blog/General-Blogs/API-Maker-intro.html: v4/docs/getting-started/how-it-works.html
         v1/docs/blog/General-Blogs/GET-API-in-API-Maker.html: v4/docs/apis-all/schema-apis/auto-generated-schema-based-get-all-api.html

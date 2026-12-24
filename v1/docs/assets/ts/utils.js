@@ -371,6 +371,11 @@ function initPageTools() {
             copyBtn.classList.remove('is-done');
         }, 2200);
     };
+    // View Markdown is a button which opens the twin : a link to a .md file let Google find it, and Google counted each
+    // twin as a page it does not index (Search Console, 24 Dec 2026).
+    const view = bar.querySelector('[data-am-tool="view"]');
+    if (view)
+        view.addEventListener('click', () => window.open(mdUrl, '_blank', 'noopener'));
     copyBtn.addEventListener('click', async () => {
         try {
             const res = await fetch(mdUrl, { cache: 'no-cache' });

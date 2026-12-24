@@ -2,6 +2,7 @@
 title: Distinct with Query
 description: Fetch distinct values for a field based on a query filter using API Maker's g.sys.db.distinctWithQuery method.
 keywords: distinct, with, query, g.sys.db.distinctQuery, distinct with query from code, code example, API Maker
+canonical: https://docs.apimaker.dev/v4/examples/sys/db/distinctQuery.html
 ---
 
 <!-- --8<-- [start:body] -->

@@ -2,6 +2,7 @@
 title: Replace by ID
 description: Replace a record in a collection with a new document based on its unique identifier using API Maker's g.sys.db.replaceById method.
 keywords: replace, g.sys.db.replaceById, replace by id from code, code example, API Maker
+canonical: https://docs.apimaker.dev/v4/examples/sys/db/replaceById.html
 ---
 
 <!-- --8<-- [start:body] -->

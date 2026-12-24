@@ -2,6 +2,7 @@
 title: Remove by Query
 description: Delete records from a collection based on specified criteria using API Maker's g.sys.db.removeByQuery method.
 keywords: remove, query, g.sys.db.removeByQuery, remove by query from code, code example, API Maker
+canonical: https://docs.apimaker.dev/v4/examples/sys/db/removeByQuery.html
 ---
 
 <!-- --8<-- [start:body] -->

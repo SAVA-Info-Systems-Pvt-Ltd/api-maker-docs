@@ -1,7 +1,7 @@
 ---
 title: "Supabase Error Codes: PGRST116, 42501, 23505"
-description: "What each Supabase error means and how to fix it: PostgREST (PGRST116, PGRST205), RLS 42501, Auth, Storage, Edge Functions, API keys."
-keywords: supabase error codes, error sending confirmation email, email rate limit exceeded, PGRST116, PGRST123, PGRST205, PGRST204, PGRST200, PGRST201, PGRST202, PGRST301, 42501, new row violates row-level security policy, 23505, invalid login credentials, otp_expired, no api key found in request, supabase storage error, WORKER_ERROR, BOOT_ERROR, api maker
+description: "What each Supabase error means and how to fix it: PostgREST (PGRST116, PGRST125, PGRST205), RLS 42501, InvalidJWT, Auth, Storage, Edge Functions."
+keywords: supabase error codes, error sending confirmation email, email rate limit exceeded, PGRST116, PGRST123, PGRST125, invalid path specified in request url, InvalidJWT, exp claim timestamp check failed, jwt expired, PGRST205, PGRST204, PGRST200, PGRST201, PGRST202, PGRST301, 42501, new row violates row-level security policy, 23505, invalid login credentials, otp_expired, no api key found in request, supabase storage error, WORKER_ERROR, BOOT_ERROR, api maker
 ---
 
 # Supabase error codes
@@ -76,6 +76,28 @@ Status `401`, from the gateway. The header `apikey` is missing, or its key is an
 
 Auth, status `400`, `invalid_credentials`. No such user, or a wrong password : Auth does not say which, on purpose. A user who signed up with Google has no password : let them sign in with Google, or set one with a recovery mail.
 
+### "exp" claim timestamp check failed (InvalidJWT) { #invalid-jwt }
+
+Storage, HTTP status `400`. The token is past the time in its `exp` claim. Which token, `error` says :
+
+```json
+{ "statusCode": "400", "error": "InvalidJWT", "message": "\"exp\" claim timestamp check failed" }
+```
+
+- **`InvalidJWT`** : a signed URL is too old. Make a new one with `createSignedUrl(path, seconds)`, and give it more seconds. Do not store a signed URL in a table : store the path, and sign it when somebody asks.
+- **`Unauthorized`** : the session of the user ended. `supabase.auth.refreshSession()`, or sign in again. On a server, make one client for each request, so an old session is never kept.
+- **Every token is refused at once** : the clock of the server is wrong. `date -u` must show the right time.
+
+The REST API says the same thing in other words : `JWT expired`, code `PGRST303`, status `401`.
+
+### PGRST125 : Invalid path specified in request URL { #pgrst125 }
+
+Status `404`. The address has more after `/rest/v1/` than the name of a table.
+
+- **`createClient` got the wrong URL.** Give it the address of the project alone, `https://<project>.supabase.co`. With `/rest/v1` at its end, every call goes to `/rest/v1/rest/v1/<table>`.
+- A row by its id is a filter, not a path : `/rest/v1/tasks?id=eq.7`, never `/rest/v1/tasks/7`.
+- A function is at `/rest/v1/rpc/<name>`. A table of another schema keeps its short name, and the schema goes in the header `Accept-Profile`, or `Content-Profile` for a write.
+
 ## Database REST : PGRST… { #rest }
 
 | Code | Status | It says | What to do |
@@ -92,7 +114,7 @@ Auth, status `400`, `invalid_credentials`. No such user, or a wrong password : A
 | `PGRST119` | 400 | `A spread operation on '…' is not possible` | `...table(…)` works toward one row, not toward a list |
 | `PGRST123` | 400 | Use of aggregate functions is not allowed | `sum()`, `avg()` and the others are off : [turn them on](rest.md#aggregates) |
 | `PGRST124` | 400 | Query result exceeds max-affected preference constraint | Your `maxAffected()` stopped a write on too many rows : look at the filter |
-| `PGRST125` | 404 | Invalid path specified in request URL | The address is `/rest/v1/<table>`, with nothing after it |
+| `PGRST125` | 404 | Invalid path specified in request URL | [Above](#pgrst125) |
 | `PGRST127` | 400 | Feature not implemented | An aggregate inside `...table(…)` of a list. Leave the `...` out |
 | `PGRST200` | 400 | `Could not find a relationship between 'a' and 'b'` | There is no foreign key between the two tables : add one, then `notify pgrst, 'reload schema';` |
 | `PGRST201` | 300 | More than one relationship was found | Name the foreign key : `profiles!tasks_assignee_id_fkey(username)`. `hint` lists them |
@@ -170,7 +192,7 @@ Storage answers the status `400` for most errors, with the real one in `statusCo
 | `EntityTooLarge` | 413 | The object exceeded the maximum allowed size | The limit of the bucket, or the one of the project |
 | `InvalidMimeType` | 415 | `mime type … is not supported` | `allowedMimeTypes` of the bucket, and `contentType` of the upload |
 | `InvalidKey` | 400 | The object name is invalid | A name such as `../x`. On Supabase, also one with an emoji or a `#` |
-| `InvalidJWT` | 400 | `"exp" claim timestamp check failed` | The signed URL is too old : make a new one |
+| `InvalidJWT` | 400 | `"exp" claim timestamp check failed` | The signed URL is too old : [above](#invalid-jwt) |
 
 ```sql
 -- A policy which lets each user write into a folder of their own

@@ -74,7 +74,7 @@ mongosh "mongodb+srv://cluster0.abcde.mongodb.net/" --username app
 mongodb://app:password@10.0.0.5:27017/?authSource=admin
 ```
 
-## Special characters in the password
+## Percent-encode special characters in the password { #special-characters-in-the-password }
 
 - **In API Maker** write the password as it is, even with `@` or `:` in it : API Maker encodes it before it connects. Do not encode it yourself.
 - **In `mongosh` and the drivers of MongoDB**, percent-encode the characters which have a meaning in a URL. The MongoDB manual lists `$ : / ? # [ ] @` : `$` is written `%24`.

@@ -69,7 +69,7 @@ sql app/password@//10.0.0.5:1521/ORCLPDB1
 jdbc:oracle:thin:@//10.0.0.5:1521/ORCLPDB1
 ```
 
-## Special characters in the password
+## Percent-encode special characters in the password { #special-characters-in-the-password }
 
 The username and the password are keys of the secret of their own, not parts of the connect string : write the password as it is.
 

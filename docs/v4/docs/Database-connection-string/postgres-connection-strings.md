@@ -105,7 +105,7 @@ The facts about Supabase come from [its docs](https://supabase.com/docs/guides/d
 !!! tip "Supabase's APIs on a PostgreSQL of your own"
     API Maker is a free, open source drop-in replacement for the backend of a Supabase app : the same supabase-js code, on your own server. [Run a Supabase app on API Maker](/v4/docs/supabase/index.html).
 
-## Special characters in the password
+## Percent-encode special characters in the password { #special-characters-in-the-password }
 
 - **In API Maker** write the password as it is, even with `@` or `:` in it : API Maker encodes it before it connects. Do not encode it yourself.
 - **In `psql` and other tools which read a connection URL**, percent-encode the characters which have a meaning in a URL.

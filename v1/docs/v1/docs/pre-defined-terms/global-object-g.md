@@ -2,6 +2,7 @@
 title: The Global Object g
 description: Everything your code gets in API Maker through g - the request (headers, params, query, body, auth, event data), the response (status, content type, output, headers, errors), g.sys for the database, system and cache APIs, the logger and the shared space.
 keywords: global object g, IAMGlobal, g.req, g.res, g.sys.db, g.sys.system, g.sys.cache, g.logger, g.shared, g.req.auth, custom API code, API Maker
+canonical: https://docs.apimaker.dev/v4/docs/pre-defined-terms/global-object-g.html
 ---
 
 # The global object `g`

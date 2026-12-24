@@ -2,6 +2,7 @@
 title: Auth of an API User
 description: The first gate of every call - the token of an API user in x-am-authorization, how to get and refresh it, and what g.req.auth.authAMUser gives your code.
 keywords: x-am-authorization, API user token, authAMUser, refresh token, expiresInSeconds, API Maker
+canonical: https://docs.apimaker.dev/v4/docs/authorization/AMApiUser.html
 ---
 
 # Auth of an API user

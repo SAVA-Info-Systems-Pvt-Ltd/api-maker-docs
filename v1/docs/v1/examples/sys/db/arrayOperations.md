@@ -2,6 +2,7 @@
 title: Array Operations
 description: Manipulate array fields within documents using operations like push, pull, and pop in API Maker.
 keywords: array, operations, g.sys.db.arrayOperations, array operations from code, code example, API Maker
+canonical: https://docs.apimaker.dev/v4/examples/sys/db/arrayOperations.html
 ---
 
 <!-- --8<-- [start:body] -->

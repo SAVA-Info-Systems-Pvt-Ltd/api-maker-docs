@@ -2,6 +2,7 @@
 title: Master Save/Update
 description: Perform save or update operations on single or multiple records with master-level control using API Maker.
 keywords: master, save, update, g.sys.db.masterSave, master save from code, code example, API Maker
+canonical: https://docs.apimaker.dev/v4/examples/sys/db/masterSave.html
 ---
 
 <!-- --8<-- [start:body] -->

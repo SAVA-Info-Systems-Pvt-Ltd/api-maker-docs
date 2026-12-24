@@ -2,6 +2,7 @@
 title: Get All by Stream
 description: Fetch all records from a collection in a streaming manner, useful for handling large datasets efficiently.
 keywords: get, all, stream, g.sys.db.getAllByStream, get all by stream from code, code example, API Maker
+canonical: https://docs.apimaker.dev/v4/examples/sys/db/getAllByStream.html
 ---
 
 <!-- --8<-- [start:body] -->

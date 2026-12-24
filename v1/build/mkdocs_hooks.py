@@ -98,7 +98,20 @@ def on_page_markdown(markdown, page, config, files):
     moved_to = (page.meta or {}).get('moved_to')
     if moved_to:
         _moved[page.file.dest_uri] = str(moved_to)
-    return markdown
+    canonical = (page.meta or {}).get('canonical')
+    return in_v4(markdown, page, str(canonical)) if canonical else markdown
+
+
+def in_v4(markdown, page, canonical):
+    """A page whose front matter says `canonical` : nearly the same text as its page of the v4 docs (80 to 90 %). Google kept
+    one of the two and left the other out, mostly the one of v4 (Search Console, 24 Dec 2026 : 14 of its 15 code
+    examples which were not indexed had such a copy here). The page stays for the readers of v1 to v3, its canonical
+    names the page of v4, build/Build.ts leaves it out of the sitemap, and its first line leads to that page."""
+    page.canonical_url = canonical
+    note = f'!!! info "This page is about API Maker v1 to v3"\n\n    [The same page for the current version of API Maker]({canonical})\n'
+    heading = re.match(r'\s*# [^\n]*\n', markdown)
+    at = heading.end() if heading else 0
+    return markdown[:at] + '\n' + note + '\n' + markdown[at:]
 
 
 def on_config(config):

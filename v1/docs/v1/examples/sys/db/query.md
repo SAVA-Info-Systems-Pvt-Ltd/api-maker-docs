@@ -2,6 +2,7 @@
 title: Query for Get Data
 description: Perform complex queries to retrieve data from a collection with filtering, sorting, and pagination using API Maker.
 keywords: query, for, get, data, g.sys.db.query, query for get data from code, code example, API Maker
+canonical: https://docs.apimaker.dev/v4/examples/sys/db/query.html
 ---
 
 ## Simple query

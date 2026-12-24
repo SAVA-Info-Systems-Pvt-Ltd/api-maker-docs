@@ -2,6 +2,7 @@
 title: Call External API Example
 description: Demonstrates calling and integrating external APIs via API Maker with an example.
 keywords: call, external, api, example, g.sys.system.callExternalApi, call external API from code, code example, API Maker
+canonical: https://docs.apimaker.dev/v4/examples/sys/system/callExternalApi.html
 ---
 
 <!-- --8<-- [start:body] -->

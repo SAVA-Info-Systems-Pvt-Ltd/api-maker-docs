@@ -2,6 +2,7 @@
 title: Count
 description: Get the total number of records in a collection or matching a specific query using API Maker's g.sys.db.count method.
 keywords: count, g.sys.db.count, count from code, code example, API Maker
+canonical: https://docs.apimaker.dev/v4/examples/sys/db/count.html
 ---
 
 <!-- --8<-- [start:body] -->

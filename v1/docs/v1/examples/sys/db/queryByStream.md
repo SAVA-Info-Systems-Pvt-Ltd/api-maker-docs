@@ -2,6 +2,7 @@
 title: Query for Get Data by Stream
 description: Fetch data from a collection in a streaming manner with complex queries for efficient data retrieval.
 keywords: query, for, get, data, stream, g.sys.db.queryByStream, query for get data by stream from code, code example, API Maker
+canonical: https://docs.apimaker.dev/v4/examples/sys/db/queryByStream.html
 ---
 
 ## Simple query by stream

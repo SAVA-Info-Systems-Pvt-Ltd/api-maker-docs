@@ -67,7 +67,7 @@ jdbc:sqlserver://10.0.0.5:1433;databaseName=inventory;user=app;password=password
 sqlcmd -S 10.0.0.5,1433 -d inventory -U app -P password -C
 ```
 
-## Special characters in the password
+## Percent-encode special characters in the password { #special-characters-in-the-password }
 
 A password with `;` in it goes between quotes or braces, so the `;` is not read as the end of the value :
 

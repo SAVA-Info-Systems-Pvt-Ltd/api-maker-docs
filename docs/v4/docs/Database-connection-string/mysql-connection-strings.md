@@ -65,7 +65,7 @@ jdbc:mysql://10.0.0.5:3306/inventory?user=app&password=password
 Server=10.0.0.5;Port=3306;Database=inventory;User ID=app;Password=password;
 ```
 
-## Special characters in the password
+## Percent-encode special characters in the password { #special-characters-in-the-password }
 
 - **In API Maker** write the password as it is, even with `@` or `:` in it : API Maker encodes it before it connects. Do not encode it yourself.
 - **In MySQL Shell and other tools which read a URL-like string**, percent-encode the characters which have a meaning in a URL.

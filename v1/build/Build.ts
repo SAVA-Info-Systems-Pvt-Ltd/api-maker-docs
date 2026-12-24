@@ -12,6 +12,7 @@ const { parseStringPromise, Builder } = require('xml2js');
  *
  *   1. sitemap.xml (and sitemap.xml.gz) : the lastmod of every page from git. A page with `moved_to` in its
  *      front matter is left out : Caddy answers its URL with a 301 to that address, and a sitemap lists no redirects.
+ *      A page with `canonical` is left out too : it is nearly the same page as the one of the v4 docs it names.
  *      These docs came from their own repository (api_maker_docs) and git here has no history of before the move :
  *      build/lastmod-before-move.json holds the date and the SHA-1 of each page as it was then. A page which is still
  *      the same file keeps that date (dateBeforeMove) ; a page changed since gets its date from git.
@@ -83,6 +84,12 @@ class Build {
         const urlArr: ISitemapItem[] = obj.urlset.url;
         const kept: ISitemapItem[] = [];
         for (const urlItem of urlArr) {
+            // MkDocs lists the canonical address of a page : the one of the v4 docs for a page with `canonical` in its front
+            // matter (in_v4 of build/mkdocs_hooks.py). The v4 sitemap has it.
+            if (!urlItem.loc.startsWith(this.baseURL + this.siteFolder)) {
+                console.log(`[sitemap] ${urlItem.loc} left out : a page of the v4 docs`);
+                continue;
+            }
             // https://docs.apimaker.dev/v1/docs/x.html is docs/v1/docs/x.md, https://docs.apimaker.dev/v1/index.html is docs/index.md
             const htmlUrl = urlItem.loc.replace(this.baseURL, '').replace('.html', '.md');
             const inDocs = fs.existsSync(path.join(this.docsDir, htmlUrl)) ? htmlUrl : htmlUrl.slice(this.siteFolder.length);

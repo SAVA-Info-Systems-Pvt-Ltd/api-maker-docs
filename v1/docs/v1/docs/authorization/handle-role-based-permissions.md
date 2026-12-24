@@ -2,6 +2,7 @@
 title: Handle Role Based Permissions
 description: Model every checkbox of your role screen as one small API Maker group, store group names in your own users table, and scope rows with a database level pre-hook.
 keywords: role based permissions, RBAC, row level security, field level permission, groups column, pre hook scoping, two gates, API Maker
+canonical: https://docs.apimaker.dev/v4/docs/authorization/handle-role-based-permissions.html
 ---
 
 # Handle role based permissions

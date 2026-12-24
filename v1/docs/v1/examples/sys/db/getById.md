@@ -2,6 +2,7 @@
 title: Get by ID
 description: Retrieve a single record from a collection based on its unique identifier using API Maker's g.sys.db.getById method.
 keywords: get, g.sys.db.getById, get by id from code, code example, API Maker
+canonical: https://docs.apimaker.dev/v4/examples/sys/db/getById.html
 ---
 
 <!-- --8<-- [start:body] -->
