@@ -1,19 +1,19 @@
 ---
 title: CI/CD Deployment
-description: "Build Git repositories and deploy them from API Maker: npm, yarn, pnpm or Bun builds, copies, SSH, Docker, webhooks, schedules and secrets."
-keywords: ci/cd, cicd, pipeline, deployment pipeline, continuous deployment, build, deploy, npm build, yarn, pnpm, bun, node.js script, deployment hook, webhook, github webhook, gitlab webhook, bitbucket webhook, gitea webhook, slack notification, health check, docker restart, ssh deploy, secrets in scripts, API Maker
+description: "Build Git repositories and deploy them from API Maker: npm, yarn, pnpm, Bun or Deno builds, copies, SSH, Docker, webhooks, schedules and secrets."
+keywords: ci/cd, cicd, pipeline, deployment pipeline, continuous deployment, build, deploy, npm build, yarn, pnpm, bun, deno, node.js script, deployment hook, webhook, github webhook, gitlab webhook, bitbucket webhook, gitea webhook, slack notification, health check, docker restart, ssh deploy, secrets in scripts, API Maker
 ---
 {% raw %}
 # CI/CD Deployment
 
-Build the Git repositories you attached to API Maker, and deploy what they make. A **pipeline** fetches the last commit of a branch, then runs its **stages** in their order : a build of a JavaScript project, copies of what it made into a folder of any server, a call of a URL, an email, a restart of a container, the pull of this API Maker project, or a script you write in bash, Node.js or Bun.
+Build the Git repositories you attached to API Maker, and deploy what they make. A **pipeline** fetches the last commit of a branch, then runs its **stages** in their order : a build of a JavaScript project, copies of what it made into a folder of any server, a call of a URL, an email, a restart of a container, the pull of this API Maker project, or a script you write in bash, Node.js, Bun or Deno.
 
 !!! info "Part of API Maker Enterprise"
     This page is about [API Maker Enterprise](/v4/docs/enterprise/index.html), which you get on AWS, Google Cloud and Azure Marketplace.
 
 !!! abstract "In short"
-    - Most stages need **nothing written** : **Build** (npm, yarn, pnpm, Bun), **Copy files**, **Call a URL**, **Email**, **Container** (restart, stop, start), **Pull project**. You fill a few fields, API Maker does the rest.
-    - A **Script** stage runs what you write in **bash**, **Node.js** or **Bun** : on the server, in a new container of a Docker image, in a running container, or on an SSH server.
+    - Most stages need **nothing written** : **Build** (npm, yarn, pnpm, Bun, Deno), **Copy files**, **Call a URL**, **Email**, **Container** (restart, stop, start), **Pull project**. You fill a few fields, API Maker does the rest.
+    - A **Script** stage runs what you write in **bash**, **Node.js**, **Bun** or **Deno** : on the server, in a new container of a Docker image, in a running container, or on an SSH server.
     - Write `${{ secrets.Default.dbPassword }}` where a value of a secret goes : the value takes its place when the stage runs, and the log shows `***`.
     - It starts from its **Run** button, a **push on your Git host** (GitHub, GitLab, Bitbucket, Gitea, Forgejo, Gogs, Azure DevOps, any caller), a **new commit** of its branch, a **schedule**, the **AI Assistant** and **MCP**. Each start is turned on or off for each pipeline.
     - The deployment hooks moved here from the Git page. A hook pulls this project, as before, or runs a pipeline.
@@ -25,7 +25,7 @@ Build the Git repositories you attached to API Maker, and deploy what they make.
 | Where | `Dashboard → Deployment → CI/CD Deployment`. Tabs **Pipelines**, **Runs**, **Deployment hooks**, **SSH servers**. |
 | Who | Admins. A developer does not see the page. Whoever changes a script can print a secret, so only admins change pipelines. |
 | Source | A Git repository attached to the account on the Git page or in the IDE : any host of git over HTTPS. Each run fetches the last commit into a folder of its own. The files you change in the IDE are never touched. |
-| Needs | Docker for stages in Docker and for Container stages. bash, Node.js or Bun on the server for scripts and builds on the server. The `ssh` program of OpenSSH for SSH servers. [Outgoing Email](/v4/docs/features/outgoing-email.html) for emails. The page says when something is missing. |
+| Needs | Docker for stages in Docker and for Container stages. bash, Node.js, Bun or Deno on the server for scripts and builds on the server. The `ssh` program of OpenSSH for SSH servers. [Outgoing Email](/v4/docs/features/outgoing-email.html) for emails. The page says when something is missing. |
 | Kept | The runs and their logs, 90 days and 200 a pipeline. Nothing of CI/CD is part of the Git of the project : servers, folders and machines belong to one installation. |
 
 </div>
@@ -68,7 +68,7 @@ Turn **Waits for an approval** on for production : the run stops before the stag
 | [Email](#email) | Sends an email through Outgoing Email of your account. | No |
 | [Container](#container) | Restarts, stops or starts a container of Docker. | No |
 | [Pull project](#pull-project) | Pulls the branch of this API Maker project into the installation. | No |
-| [Script](#script) | Runs what you write : bash, Node.js or Bun. | Yes |
+| [Script](#script) | Runs what you write : bash, Node.js, Bun or Deno. | Yes |
 
 ### Build
 
@@ -80,8 +80,9 @@ Builds a JavaScript project of the workspace. Choose the tool, where it builds, 
 | yarn | `yarn install --frozen-lockfile` with `yarn.lock`, else `yarn install` | `yarn run <script>` |
 | pnpm | `pnpm install --frozen-lockfile` with `pnpm-lock.yaml`, else `pnpm install` | `pnpm run <script>` |
 | Bun | `bun install --frozen-lockfile` with `bun.lock`, else `bun install` | `bun run <script>` |
+| Deno | `deno install --frozen` with `deno.lock`, else `deno install` | `deno task <script>` : a task of `deno.json`, or a script of `package.json` |
 
-- **Builds in** : a **Docker image** (`node:22` for npm, yarn and pnpm, `oven/bun:1` for Bun : nothing to install on the server), or **this server** with its own Node.js or Bun.
+- **Builds in** : a **Docker image** (`node:22` for npm, yarn and pnpm, `oven/bun:1` for Bun, `denoland/deno:debian` for Deno : nothing to install on the server), or **this server** with its own Node.js, Bun or Deno.
 - **Folder** : where `package.json` is, in the workspace. Empty for its root, `web` for a folder `web` of the repository.
 - **Install the packages first** : on by default. The packages are kept in the cache of the pipeline, so the next run downloads only what changed.
 - **Scripts** : scripts of `package.json`, in order, separated by commas : `lint, test, build`. Each one must pass.
@@ -200,15 +201,16 @@ A script you write, in the language you choose :
 | Bash | Commands of bash, in order. The script stops at the first command which fails, and the stage fails : `set -e`, and a pipe fails when a command of it fails. |
 | Node.js | JavaScript run by Node.js as a module : `import`, and `await` at its top. An error thrown, or `process.exit(1)`, fails the stage. |
 | Bun | TypeScript or JavaScript run by Bun. `Bun.$` runs commands, `Bun.env` holds the variables. |
+| Deno | TypeScript or JavaScript run by Deno, which may do everything the stage may. `Deno.Command` runs commands, `Deno.env` holds the variables. |
 
-The file of a Node.js or Bun script sits in the folder the stage starts in while it runs, so its imports find the packages of the workspace. It is removed after, however the script ends.
+The file of a Node.js, Bun or Deno script sits in the folder the stage starts in while it runs, so its imports find the packages of the workspace. It is removed after, however the script ends.
 
 | Runs on | |
 |---|---|
-| This server | On the server of the run, in the workspace : the files of the commit. Its bash, Node.js or Bun. The script gets no variable of the server itself. |
-| Docker image | A new container of the image (`node:22`, `oven/bun:1`, `python:3.13`, `rust:1`…), pulled the first time. The workspace is at `/workspace`, the cache of the pipeline at `/cache`. The container is removed after. |
+| This server | On the server of the run, in the workspace : the files of the commit. Its bash, Node.js, Bun or Deno. The script gets no variable of the server itself. |
+| Docker image | A new container of the image (`node:22`, `oven/bun:1`, `denoland/deno:debian`, `python:3.13`, `rust:1`…), pulled the first time. The workspace is at `/workspace`, the cache of the pipeline at `/cache`. The container is removed after. |
 | Running container | A container which runs already on the server of the run, as `docker exec` does : restart a service, run its migrations. |
-| SSH server | An SSH server of the account : the script runs there, with its bash, Node.js or Bun. |
+| SSH server | An SSH server of the account : the script runs there, with its bash, Node.js, Bun or Deno. |
 
 === "Bash"
 
@@ -245,7 +247,18 @@ The file of a Node.js or Bun script sits in the folder the stage starts in while
     await Bun.$`ls -la dist`;
     ```
 
-Node.js or Bun on the server : install them there, or run the stage in a Docker image (`node:22`, `oven/bun:1`). The page says when the server lacks them.
+=== "Deno"
+
+    ```typescript
+    // TypeScript, run as it is. Deno.Command runs programs.
+    const files = [...Deno.readDirSync('dist')].filter((file) => file.isFile);
+    const kilobytes = files.reduce((sum, file) => sum + Deno.statSync(`dist/${file.name}`).size, 0) / 1024;
+    console.log(`${files.length} files, ${kilobytes.toFixed(0)} KB of ${Deno.env.get('AM_PIPELINE')}`);
+    if (kilobytes > 5000) Deno.exit(1);   // a failure : the stage fails
+    await new Deno.Command('ls', { args: ['-la', 'dist'], stdout: 'inherit' }).output();
+    ```
+
+Node.js, Bun or Deno on the server : install them there, or run the stage in a Docker image (`node:22`, `oven/bun:1`, `denoland/deno:debian`). The page says when the server lacks them.
 
 ## Variables
 
@@ -277,7 +290,7 @@ psql "postgresql://app:${{ secrets.Default.db.password }}@db.internal/app" -c 's
 
 `secrets.<secret name>.<path of the value>` : a secret of [Secret Management](/v4/docs/secrets/secrets.html), and a value in its keys (`db.password`, `servers.0.host`). The editor lists the secrets and their values by their names : pick one, then **Insert** it into a script, or **Copy** it and paste it into a field.
 
-- The value is written where the placeholder is, as it is. In Node.js and Bun, give the secret to a variable of the pipeline and read `process.env.NAME` : safe for any value, quotes and new lines included.
+- The value is written where the placeholder is, as it is. In Node.js, Bun and Deno, give the secret to a variable of the pipeline and read `process.env.NAME` : safe for any value, quotes and new lines included.
 - The value goes into the script the stage runs, never on a command line and never into the environment of a container.
 - Every value is replaced by `***` in the log : the value, each of its lines, its Base64 and its form in an address.
 - The page never sees a value. Neither do the AI Assistant and MCP.

@@ -14,8 +14,8 @@ What of Supabase API Maker answers today, how it is checked, and what is not don
     - OAuth, ID tokens, SAML, passkeys, image transformations, resumable uploads and the S3 protocol are done.
     - The files of Storage are kept in a folder or in your own S3 bucket.
     - PostgreSQL only : the tables stay in the project's PostgreSQL.
-    - Edge Functions run in real Deno. Mails and SMS go out with your own provider, through Supabase's own hooks.
-    - Not there : a phone as the second factor, CAPTCHA, `Supabase.ai`, branching, the Management API. [The whole list](#not-yet).
+    - Edge Functions run in real Deno, in a sandbox of the project. Mails and SMS go out with your own provider, through Supabase's own hooks.
+    - Not there : a phone as the second factor, CAPTCHA, branching, the Management API. [The whole list](#not-yet).
 
 ## What works { #works }
 
@@ -42,7 +42,8 @@ What of Supabase API Maker answers today, how it is checked, and what is not don
 | Image transformations, resumable uploads (TUS), S3 protocol | `/render/image`, `/upload/resumable`, `/storage/v1/s3` | Done |
 | Realtime database changes | Logical replication, with Supabase Realtime's own SQL ; WebSocket events of the account too | Done |
 | Broadcast, presence, private channels | `/realtime/v1`, across the processes of an installation | Done |
-| Edge Functions | Deno, a process for each function ([Edge Functions](functions.md)) : streaming, WebSockets, background tasks, npm and jsr packages | Done |
+| Edge Functions | Deno in a sandbox of the project, a process for each function ([Edge Functions](functions.md)) : streaming, WebSockets, background tasks, npm and jsr packages, private ones too | Done |
+| Models in Edge Functions | `Supabase.ai.Session` : the embeddings of `gte-small`, and other models through [Ollama or a server which answers as OpenAI](functions.md#ai) | Done |
 | Function secrets | `npx api-maker supabase secrets set`, read by the functions and `getSecret` | Done |
 | Cron (pg_cron) | Stays in PostgreSQL | Done |
 | Database webhooks (pg_net) | Delivered by the engine as WebSocket events, or triggers in PostgreSQL | Done |
@@ -68,7 +69,7 @@ What of Supabase API Maker answers today, how it is checked, and what is not don
 | Mails of Auth | The small mail server supabase.com has for tests. [Your own provider](mail.md#production) sends every mail |
 | Storage | `listV2()`, analytics buckets, vector buckets |
 | Realtime | The replay of old broadcasts |
-| Edge Functions | `Supabase.ai`, `Deno.openKv`, `Deno.cron`, starting other programs. [The import report](import-report.md) names the functions which use them |
+| Edge Functions | `Deno.openKv` and `Deno.cron`. [The import report](import-report.md) names the functions which use them |
 | Platform | Branching, the Management API, the services of supabase.com around the project |
 
 ## How it is checked { #checked }

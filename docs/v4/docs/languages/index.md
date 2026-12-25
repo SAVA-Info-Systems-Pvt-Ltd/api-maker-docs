@@ -1,15 +1,15 @@
 ---
 title: Languages and Runtimes
-description: Write API Maker custom APIs, hooks and schedulers in TypeScript or JavaScript, on Node.js or Bun. API Maker Enterprise adds Python, PHP, C#, Go and more.
-keywords: languages, runtimes, typescript, javascript, node.js, bun, python, php, c#, dotnet, go, golang, rust, java, kotlin, jvm, sandbox, packages, API Maker
+description: Write API Maker custom APIs, hooks and schedulers in TypeScript or JavaScript, on Node.js, Bun or Deno. API Maker Enterprise adds Python, PHP, C#, Go and more.
+keywords: languages, runtimes, typescript, javascript, node.js, bun, deno, python, php, c#, dotnet, go, golang, rust, java, kotlin, jvm, sandbox, packages, API Maker
 ---
 
 # Languages and runtimes
 
-The code of an account (custom APIs, pre and post hooks, schedulers and event listeners) is TypeScript or JavaScript, on Node.js or Bun. [API Maker Enterprise](/v4/docs/enterprise/index.html) also runs Python, PHP, C#, Go, Rust, Java and Kotlin : pick the language at the top of the code editor ; the code of each item keeps its own. An API is [one language](#one-language) : its code and all its hooks are written in the same language and run on the same runtime.
+The code of an account (custom APIs, pre and post hooks, schedulers and event listeners) is TypeScript or JavaScript, on Node.js, Bun or Deno. [API Maker Enterprise](/v4/docs/enterprise/index.html) also runs Python, PHP, C#, Go, Rust, Java and Kotlin : pick the language at the top of the code editor ; the code of each item keeps its own. An API is [one language](#one-language) : its code and all its hooks are written in the same language and run on the same runtime.
 
 !!! abstract "In short"
-    - API Maker : TypeScript and JavaScript, on Node.js or Bun.
+    - API Maker : TypeScript and JavaScript, on Node.js, Bun or Deno.
     - API Maker Enterprise : also Python, PHP, C#, Go, Rust, Java and Kotlin. Each piece of code picks its own, above the code editor.
     - Every language gets the same `g` : the request, the answer, and every API of API Maker.
     - An API and its hooks share one language.
@@ -18,7 +18,7 @@ The code of an account (custom APIs, pre and post hooks, schedulers and event li
 
 | Language | Runtimes | Image (default version) | Packages from | `main` |
 |---|---|---|---|---|
-| [TypeScript / JavaScript](/v4/docs/languages/typescript.html) | Node.js, Bun | `node:24-slim`, `oven/bun:1-slim` | npm | `async function main(g)` |
+| [TypeScript / JavaScript](/v4/docs/languages/typescript.html) | Node.js, Bun, Deno | `node:24-slim`, `oven/bun:1-slim`, `denoland/deno:debian-2.9.9` | npm (Deno : JSR too) | `async function main(g)` |
 | [Python](/v4/docs/languages/python.html) | Python | `python:3.13-slim` | PyPI | `def main(g)` or `async def main(g)` |
 | [PHP](/v4/docs/languages/php.html) | PHP 8.3+ | `php:8.4-cli` | Packagist (Composer) | `function main($g)` |
 | [C#](/v4/docs/languages/csharp.html) | .NET | `mcr.microsoft.com/dotnet/sdk:10.0` | NuGet | `public static async Task<object?> Main(G g)` |
@@ -158,8 +158,8 @@ flowchart LR
 
 - **One sandbox per account and language.** A sandbox is a Docker container of the image of the language (its runtime, its version, the packages you added and your [Dockerfile](/v4/docs/settings/sandboxSettings.html#dockerfile)). The code of an account never shares a process with another account.
 - **The server answers the request, the sandbox runs your code.**{ #where-code-runs } A request for a custom API, or for an API with hooks, is answered by the server like every other request. Your code goes to the sandbox of its language once, with the request as `g.req`, and what it left comes back once : the parts of the request it changed, and `g.res`. The hooks before the API, the API and the hooks after it each take their turn this way.
-- **A `g.sys…` call is answered inside the sandbox.**{ #g-sys-in-the-sandbox } Every sandbox loads API Maker itself, through the native package of its language (Node-API for Node.js and Bun ; PyO3 for Python ; JNI for Java and Kotlin ; functions of C for C#, Go, Rust and PHP). `g.sys.db.getAll(…)` in your code is a function call into it : the sandbox reads the database itself, with the tokens of the request, and the server takes no part in the call. This holds for every language ; nothing has to be set, and no setting turns it off. Code on the [native process](/v4/docs/apis-all/custom-apis/user-created-custom-api.html#native-process) (`runOnNativeProcess: true`) works the same way : the runner of its language on the machine of the server loads API Maker too, one for every account, and answers what the code of each account asks with that account's data. The server answers such a call only where the sandbox can not : in a sandbox for [debugging](/v4/docs/features/developer-tools.html#debugger), for a run of [test cases](/v4/docs/test-cases/test-cases.html) (their mocks and their code coverage are with the server), and for a database the sandbox does not reach (a client library or a certificate which is on the machine of the server).
-- **TypeScript which needs no sandbox runs inside API Maker.**{ #in-the-server } A hook or a custom API in TypeScript which only works on what it is handed (it reads `g.req`, changes it, returns a value, reads through `g.sys.db`, `g.sys.system.getSecret` or `g.sys.cache.getKey`) is run by the server itself, with the JavaScript engine it carries (QuickJS) : no sandbox is asked, none has to start. Code which uses anything else (an npm package, a utility class, `try` / `catch`, dates, timers, `g.shared`, a call which writes) runs in its sandbox of Node.js or Bun, as code in every other language runs in the sandbox of its language. You do not choose : API Maker reads the code when it is saved, and the answer is the same either way. `sandbox.codeInServer: false` in the [settings of the installation](/v4/docs/am-resources/api-maker-configurations.html#sandboxes) sends all code to its sandbox.
+- **A `g.sys…` call is answered inside the sandbox.**{ #g-sys-in-the-sandbox } Every sandbox loads API Maker itself, through the native package of its language (Node-API for Node.js, Bun and Deno ; PyO3 for Python ; JNI for Java and Kotlin ; functions of C for C#, Go, Rust and PHP). `g.sys.db.getAll(…)` in your code is a function call into it : the sandbox reads the database itself, with the tokens of the request, and the server takes no part in the call. This holds for every language ; nothing has to be set, and no setting turns it off. Code on the [native process](/v4/docs/apis-all/custom-apis/user-created-custom-api.html#native-process) (`runOnNativeProcess: true`) works the same way : the runner of its language on the machine of the server loads API Maker too, one for every account, and answers what the code of each account asks with that account's data. The server answers such a call only where the sandbox can not : in a sandbox for [debugging](/v4/docs/features/developer-tools.html#debugger), for a run of [test cases](/v4/docs/test-cases/test-cases.html) (their mocks and their code coverage are with the server), and for a database the sandbox does not reach (a client library or a certificate which is on the machine of the server).
+- **TypeScript which needs no sandbox runs inside API Maker.**{ #in-the-server } A hook or a custom API in TypeScript which only works on what it is handed (it reads `g.req`, changes it, returns a value, reads through `g.sys.db`, `g.sys.system.getSecret` or `g.sys.cache.getKey`) is run by the server itself, with the JavaScript engine it carries (QuickJS) : no sandbox is asked, none has to start. Code which uses anything else (an npm package, a utility class, `try` / `catch`, dates, timers, `g.shared`, a call which writes) runs in its sandbox of Node.js, Bun or Deno, as code in every other language runs in the sandbox of its language. You do not choose : API Maker reads the code when it is saved, and the answer is the same either way. `sandbox.codeInServer: false` in the [settings of the installation](/v4/docs/am-resources/api-maker-configurations.html#sandboxes) sends all code to its sandbox.
 - **No network between the server and its sandboxes.** On Linux, where the server runs on the machine of its containers (what Launchpad sets up), the server reaches each sandbox through a Unix socket in a folder of its own ; everywhere else through the address or the port of the container. Nothing has to be set.
 - **Many requests at once.** Every runner serves many requests at the same time : coroutines in Python, fibers in PHP, tasks in C#, goroutines in Go, threads in Rust, Java and Kotlin, the event loop in JavaScript. While all runners of a sandbox are busy, the sandbox opens another one, and while all sandboxes are busy a new sandbox starts, up to the [sandbox count](/v4/docs/settings/sandboxSettings.html#sandbox-count).
 - **Compiled once.** TypeScript is compiled to JavaScript when you save. Go, Rust, C#, Java and Kotlin code is compiled the first time it runs; since saving starts that compilation in the background, the first request does not wait for the compiler, and code which does not compile is reported in the console of the account a few seconds after the save. Python and PHP code is ready at once.
@@ -186,12 +186,12 @@ One custom API which reads the ten rows of a table (`g.sys.db.getAll`), written 
 
 </div>
 
-The numbers of your machine differ ; what holds is that the language is a small part of what a request costs. Most of it is API Maker and the database, which every language shares.
+(Deno came after this measure : it is not in the table.) The numbers of your machine differ ; what holds is that the language is a small part of what a request costs. Most of it is API Maker and the database, which every language shares.
 
 ## Choosing the language and the runtime of a piece of code { #choosing }
 
 1. Open the custom API, hook, scheduler, event listener, WebSocket event, migration script, process initializer, token generator (its functions), utility class or test case. [Settings](#basic-info) have no language to pick : they are TypeScript.
-2. Pick the **language** in the title bar of the editor. A language with several runtimes (TypeScript : Node.js, Bun) shows a second list : pick the **runtime**, or leave **Default** to run on the one [Sandbox settings](/v4/docs/settings/sandboxSettings.html#runtime) names for the language.
+2. Pick the **language** in the title bar of the editor. A language with several runtimes (TypeScript : Node.js, Bun, Deno) shows a second list : pick the **runtime**, or leave **Default** to run on the one [Sandbox settings](/v4/docs/settings/sandboxSettings.html#runtime) names for the language.
 3. Untouched code becomes the template of the new language. Code you wrote is kept unless you ask for the template : rewrite it in the new language.
 4. Save. The code is saved as it is written : `codeLanguage` remembers the language and `codeRuntime` the runtime (absent for the default one), and its versions keep them too.
 
@@ -200,8 +200,8 @@ The numbers of your machine differ ; what holds is that the language is a small 
     - The form of a hook shows the language of its API, with a lock : there is nothing to choose. The first hook of an API which has no code of its own (an API of a table, a system API) chooses, and the next ones follow it.
     - A custom API which has hooks keeps its language : rewrite or remove the hooks first. The admin panel says which hooks stand in the way.
     - A save which would mix two languages is refused in words, wherever it comes from (the admin panel, a pull of git, the local client).
-- **Logos.** The lists show the language of every piece of code with its logo, and the runtime too where a language has several (TypeScript on Node.js or Bun) : the grid and the tree of the custom APIs, the hooks of an API, schedulers, event listeners, process initializers, migration scripts, token generators, test cases, and the Code tab of API Testing.
-- **Two runtimes side by side.** One custom API on Node.js and another on Bun run in the same account, each in the image of its runtime with the packages of JavaScript.
+- **Logos.** The lists show the language of every piece of code with its logo, and the runtime too where a language has several (TypeScript on Node.js, Bun or Deno) : the grid and the tree of the custom APIs, the hooks of an API, schedulers, event listeners, process initializers, migration scripts, token generators, test cases, and the Code tab of API Testing.
+- **Runtimes side by side.** One custom API on Node.js, another on Bun and a third on Deno run in the same account, each in the image of its runtime with the packages of JavaScript.
 - **Settings are always TypeScript**{ #basic-info } : code which describes something, and runs once when you save it, is written in TypeScript, whatever language the code next to it is written in. API Maker [runs it itself](#settings-run) at that moment, in no sandbox and on no runtime : what settings export is JSON for the database.
     - What is settings : the Basic Info of a custom API (its [settings](/v4/docs/settings/customApiSettings.html)) and of a token generator, the settings of the APIs of a [table](/v4/docs/settings/apiSettings.html), of a [database](/v4/docs/settings/databaseSettings.html) and of a [system API](/v4/docs/settings/systemApiSettings.html), a [schema](/v4/docs/schema/schema.html), the texts of [internationalization](/v4/docs/i18/i18.html) and a [secret](/v4/docs/secrets/secrets.html).
     - Their editors have no language to pick. The Basic Info tab, which stands next to code of any language, shows TypeScript with a lock : there is nothing to choose, and no runtime.
@@ -328,7 +328,7 @@ A [test case](/v4/docs/test-cases/test-cases.html#other-languages) is written in
 
 ## Versions { #versions }
 
-API Maker runs the versions of a runtime released after January 2023. Where the runner of a language needs a newer one, that one is the oldest : Go 1.21 and Rust 1.88.
+API Maker runs the versions of a runtime released after January 2023. Where the runner of a language needs a newer one, that one is the oldest : Go 1.21, Rust 1.88 and Deno 2.6.8.
 
 <div class="am-facts" markdown>
 
@@ -336,6 +336,7 @@ API Maker runs the versions of a runtime released after January 2023. Where the 
 |---|---|---|
 | Node.js | `24` | `20` |
 | Bun | `1` | `1.0` |
+| Deno | `2.9.9` | `2.6.8` |
 | Python | `3.13` | `3.12` |
 | PHP | `8.4` | `8.3` |
 | .NET (C#) | `10.0` | `8.0` |
@@ -356,6 +357,7 @@ Each language installs its packages from its own registry, in its own image : no
 | Language | Add in settings | In the code |
 |---|---|---|
 | TypeScript | `dayjs` `1.11.13` | `import * as dayjs from 'dayjs';` |
+| TypeScript on Deno | the same, and packages of JSR : `jsr:@std/encoding` `^1` | `import { encodeHex } from 'jsr:@std/encoding/hex';` |
 | Python | `requests` `2.32.3`, with extras `uvicorn[standard]` | `import requests` |
 | PHP | `guzzlehttp/guzzle` `^7.9` | `use GuzzleHttp\Client;` |
 | C# | `Humanizer.Core` `2.14.1` | `using Humanizer;` |
@@ -365,7 +367,7 @@ Each language installs its packages from its own registry, in its own image : no
 | Kotlin | `com.google.code.gson:gson` `2.11.0` | `import com.google.gson.Gson` |
 
 - A version is optional : the latest one is installed when the image is built.
-- While code runs nothing is downloaded : Bun's automatic install and Go's module proxy are switched off. A package which is not installed is said in the error : `the package 'github.com/google/uuid' is not installed : add it to the packages of Go in the settings of the sandbox`.
+- While code runs nothing is downloaded : Bun's automatic install and Go's module proxy are switched off, and Deno runs with what its image has. A package which is not installed is said in the error : `the package 'github.com/google/uuid' is not installed : add it to the packages of Go in the settings of the sandbox`.
 
 ## Errors in every language
 

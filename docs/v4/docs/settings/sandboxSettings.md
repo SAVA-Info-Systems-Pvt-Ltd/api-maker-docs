@@ -1,12 +1,12 @@
 ---
 title: Sandbox Settings
-description: Where the code of an API Maker account runs - Node.js or Bun and their versions, npm packages, your own Dockerfile, and how many sandboxes run per server.
-keywords: sandbox settings, native languages, runOnNativeProcess, install node.js on server, runtime, node.js, bun, python, php, c#, go, rust, java, kotlin, jdk, maven, packages, dockerfile, sandbox count, sandboxes per server, automatic sandbox count, cpu cores, idle sandboxes, removeSandboxInactiveSinceMinutes, docker image, allowed origins, API Maker
+description: Where the code of an API Maker account runs - Node.js, Bun or Deno and their versions, npm packages, permissions, your own Dockerfile, and how many sandboxes run per server.
+keywords: sandbox settings, native languages, runOnNativeProcess, install node.js on server, runtime, node.js, bun, deno, deno permissions, edge functions sandbox, python, php, c#, go, rust, java, kotlin, jdk, maven, packages, dockerfile, sandbox count, sandboxes per server, automatic sandbox count, cpu cores, idle sandboxes, removeSandboxInactiveSinceMinutes, docker image, allowed origins, API Maker
 ---
 
 # Sandbox settings
 
-The code of an account runs in sandboxes : Docker containers of the account, one kind per [language](/v4/docs/languages/index.html). This page says what each one is made of. Page : `Deployment → Sandbox Settings`, in four [tabs](#tabs) : **Languages**, **Images and sandboxes**, **Import & Export Tools** and **Allowed Origins**.
+The code of an account runs in sandboxes : Docker containers of the account, one kind per [language](/v4/docs/languages/index.html). This page says what each one is made of. Page : `Deployment → Sandbox Settings`, in four [tabs](#tabs) : **Languages**, **Images and sandboxes**, **Import & Export Tools** and **Allowed Origins**. The account of a [Supabase app](/v4/docs/supabase/index.html) has a fifth one : **Edge Functions**.
 
 !!! abstract "In short"
     - Your code runs in **sandboxes** : Docker containers, one kind per language.
@@ -41,14 +41,15 @@ The code of an account runs in sandboxes : Docker containers of the account, one
 
 | Tab | What it holds | Saved |
 |---|---|---|
-| **Languages** | the list of the languages ; for the one chosen, its [runtime and version](#runtime), its [native languages](#native-languages), its [packages](#packages) and its [Dockerfile](#dockerfile) | with **Save** |
+| **Languages** | the list of the languages ; for the one chosen, its [runtime and version](#runtime), its [native languages](#native-languages), its [permissions](#permissions) (Deno), its [packages](#packages) and its [Dockerfile](#dockerfile) | with **Save** |
+| **Edge Functions** | what the [Edge Functions](#edge-functions) of your Supabase app run in, and what they may do. Only for an account whose Supabase app the server runs | with **Save** |
 | **Images and sandboxes** | the [images and sandboxes](#images-and-sandboxes) of every language on each server, then [the sandboxes on the servers](#sandboxes-on-the-servers) : how many, when an idle one goes, the restart | with **Save** |
 | **Import & Export Tools** | [the programs](#import-export-tools) Import & Export and Automatic Backup run, with the version each one runs now on this server | as soon as they change |
 | **Allowed Origins** | [the web origins](#allowed-origins) allowed to call the APIs from a browser | as soon as they change |
 
-- **Save** saves the two first tabs at once. A tab which holds changes not saved yet has a ✎ beside its name, and the bar says *Unsaved changes* : nothing is lost while another tab is shown.
+- **Save** saves the tabs marked so at once. A tab which holds changes not saved yet has a ✎ beside its name, and the bar says *Unsaved changes* : nothing is lost while another tab is shown.
 - **Images and sandboxes** has a red dot while a build failed on a server, an amber one while an image is being built. **Allowed Origins** says how many origins are allowed : with one, every other origin is refused.
-- The address names the tab shown (`?am_sandbox_tab=images`, `tools` or `origins` ; nothing for the languages) : a reload, or a link sent to someone, opens it. The documentation icon of the bar opens the part of this page about the tab shown.
+- The address names the tab shown (`?am_sandbox_tab=functions`, `images`, `tools` or `origins` ; nothing for the languages) : a reload, or a link sent to someone, opens it. The documentation icon of the bar opens the part of this page about the tab shown.
 
 ## Languages
 
@@ -58,16 +59,41 @@ What no language owns is in the other tabs : [the images and sandboxes](#images-
 
 ### Runtime and version { #runtime }
 
-- **TypeScript / JavaScript** runs on **Node.js** or **Bun**. The code does not change with the runtime.
+- **TypeScript / JavaScript** runs on **Node.js**, **Bun** or **Deno**. The code does not change with the runtime. On Deno you also say [what it may do](#permissions).
 - **Each runtime has its own settings** : click a runtime to edit its version and its Dockerfile. The packages are the ones of the language, shared by its runtimes.
-- **Use by default** : the runtime marked with a star runs every piece of code which names no runtime. Code can [name its runtime itself](/v4/docs/languages/index.html#choosing), so one API runs on Node.js and another on Bun in the same account ; each runtime in use gets an image of its own.
+- **Use by default** : the runtime marked with a star runs every piece of code which names no runtime. Code can [name its runtime itself](/v4/docs/languages/index.html#choosing), so one API runs on Node.js, another on Bun and a third on Deno in the same account ; each runtime in use gets an image of its own.
 - **Settings use no sandbox** : the Basic Info of a custom API, the settings of APIs, schemas, the texts of internationalization and secrets are TypeScript which [API Maker runs itself](/v4/docs/languages/index.html#settings-run) when you save them. They need no runtime, no image and no packages : an account which runs its code on Bun has no image of Node.js for them.
 - A runtime no code names and you never opened uses its default version : nothing has to be set for it.
 - The **version** is picked from a list : the released versions of the official image which API Maker runs, newest first (`24` or `22.20.0` for Node.js, `3.13` for Python, `8.4` for PHP). The list is read from Docker Hub (C# : from the registry of Microsoft) and has a search field when it is long. Clear the choice for the default version.
 - API Maker runs the versions released after January 2023 : see [the oldest version of each runtime](/v4/docs/languages/index.html#versions). An older version is not in the list, and is refused when the settings are saved : `Python 3.10 is too old : API Maker runs Python 3.12 and later.` A version saved before, which is not offered any more, is shown as *not offered* until you pick another one.
 - **PHP** : only its released versions are offered (`8.4`, `8.4.12`, no release candidate). The runner of PHP loads API Maker with the FFI extension, which the official images are built without : the image of the sandboxes gets it when it is built, and the build fails rather than give a sandbox without it.
 - **Java and Kotlin** : the version is the one of the JDK (`25`, `21`). Kotlin runs on the JDK too, in an image of its own which gets [the compiler of Kotlin](/v4/docs/languages/kotlin.html#the-compiler) when it is built.
-- The image the version gives is shown next to it. Without a version : `node:24-slim`, `oven/bun:1-slim`, `python:3.13-slim`, `php:8.4-cli`, `mcr.microsoft.com/dotnet/sdk:10.0`, `golang:1.27`, `rust:1-slim`, `eclipse-temurin:25-jdk` (Java and Kotlin).
+- The image the version gives is shown next to it. Without a version : `node:24-slim`, `oven/bun:1-slim`, `denoland/deno:debian-2.9.9`, `python:3.13-slim`, `php:8.4-cli`, `mcr.microsoft.com/dotnet/sdk:10.0`, `golang:1.27`, `rust:1-slim`, `eclipse-temurin:25-jdk` (Java and Kotlin).
+
+### Permissions of Deno { #permissions }
+
+Deno asks before code reaches out of itself : the network, files, other programs. The card **Permissions** answers for your code. It is there while **Deno** is the runtime shown.
+
+Without a word there, the code may do everything **inside its sandbox**, as on Node.js and Bun. Each permission is one of :
+
+- **All** : everything of its kind.
+- **Only** : what you list, separated by commas. `api.stripe.com, 10.0.0.5:8080`
+- **None** : nothing.
+
+| Permission | Deno's option | A list holds |
+|---|---|---|
+| Network | `--allow-net` | hosts, with a port or without : `api.stripe.com`, `*.example.com` |
+| Read files, Write files | `--allow-read`, `--allow-write` | files and folders : `/opt/am/work/uploads` |
+| Environment variables | `--allow-env` | their names : `STRIPE_KEY`, `AWS_*` |
+| Run other programs | `--allow-run` | their names : `ffmpeg`. The [Dockerfile](#dockerfile) installs them |
+| Native libraries | `--allow-ffi` | files : `/usr/lib/libvips.so` |
+| Details of the machine | `--allow-sys` | `hostname`, `cpus` |
+| Import code by its address | `--allow-import` | hosts : `esm.sh`. Packages of npm and JSR need none |
+
+- What you hold back holds for the packages of the code too. Code which does what it may not gets an error of Deno : `NotCapable: Requires net access to "example.com:443"`.
+- `g.sys` needs none of them : API Maker itself reads your databases, Redis and mails.
+- What API Maker needs to run the code is always there. You do not list it.
+- A [separate sandbox](/v4/docs/settings/customApiSettings.html#separate-sandbox) has permissions of its own, over these.
 
 ### Packages
 
@@ -76,6 +102,7 @@ Nothing is installed unless you add it. Search the registry of the language, pic
 | Language | Registry | Name | Version |
 |---|---|---|---|
 | TypeScript | npm | `lodash`, `@types/node` | `4.17.21`, `^4.17.0`, `latest` |
+| TypeScript on Deno | npm, and [JSR](https://jsr.io) | `lodash`, `jsr:@std/encoding` | `4.17.21`, `^1` |
 | Python | PyPI | `requests`, `uvicorn[standard]` | `2.32.3`, `>=2,<3`, `~=2.32` |
 | PHP | Packagist | `guzzlehttp/guzzle` | `7.9.2`, `^7.9` |
 | C# | NuGet | `Newtonsoft.Json` | `13.0.3`, `13.*`, `[1.0,2.0)` |
@@ -88,7 +115,7 @@ Nothing is installed unless you add it. Search the registry of the language, pic
 - Maven Central is searched by words (`gson`), or by the whole name of a package (`com.google.code.gson:gson`). Java and Kotlin each have a list of their own.
 - A name or a version which can not be one is refused when you save, in words : `'requests; rm' is no name of a package of the Python Package Index…`.
 - While code runs nothing is downloaded : a package which is not in the list is not there.
-- **Code on the native process** (`runOnNativeProcess`) finds the packages too, in every language : the first time it runs, they are installed on the machine of the server, in a folder of their own, with the tool of the registry (`npm`, `bun`, `pip`, Composer, `go`, cargo, NuGet, Maven) and the versions the images get. Every account with the same packages shares that folder and its runner. The tool has to be on the machine (Composer for PHP ; Maven is fetched from Maven Central by the JDK). A package the registry does not have is said in the answer : `the packages of Node.js could not be installed on this server : npm install : …`. The code of JavaScript still finds the packages of the folder API Maker runs in.
+- **Code on the native process** (`runOnNativeProcess`) finds the packages too, in every language : the first time it runs, they are installed on the machine of the server, in a folder of their own, with the tool of the registry (`npm`, `bun`, `deno`, `pip`, Composer, `go`, cargo, NuGet, Maven) and the versions the images get. Every account with the same packages shares that folder and its runner. The tool has to be on the machine (Composer for PHP ; Maven is fetched from Maven Central by the JDK). A package the registry does not have is said in the answer : `the packages of Node.js could not be installed on this server : npm install : …`. The code of JavaScript still finds the packages of the folder API Maker runs in.
 
 ### Dockerfile
 
@@ -138,6 +165,7 @@ Code marked **Run on native process** (`runOnNativeProcess`, on [custom APIs](/v
 |---|---|---|---|
 | Node.js | nodejs.org | SHA-256 of `SHASUMS256.txt` | npm comes with it |
 | Bun | github.com/oven-sh/bun | SHA-256 GitHub gives | the build for processors without AVX2 on such a server |
+| Deno | github.com/denoland/deno | SHA-256 GitHub gives | on Linux it needs glibc (Debian, Ubuntu, Red Hat…) |
 | Python | python-build-standalone (the builds uv installs) | SHA-256 GitHub gives | pip comes with it |
 | PHP | static-php-cli (macOS, Linux), windows.php.net (Windows) | SHA-256 of php.net (Windows) ; HTTPS only for the static builds | [Composer](https://getcomposer.org) is installed with it, checked with its SHA-256. The static builds have no FFI : the `g.sys` calls of the code are answered by the server instead of in its runner, which is slower. PHP for Windows needs the Visual C++ runtime of Microsoft |
 | .NET | dotnet.microsoft.com | SHA-512 of the release metadata | the SDK, telemetry off |
@@ -149,13 +177,31 @@ Code marked **Run on native process** (`runOnNativeProcess`, on [custom APIs](/v
 !!! info "Where the versions are"
     In `__native_languages_installed`, one folder per build (`node/24.11.1-linux-x64`), next to the program of API Maker : the folder of the installation when it keeps its versions side by side (next to `releases/` and `current`, so every version of API Maker finds them after an update), the folder API Maker runs in for the package of npm, the folder of the program otherwise. `AM_NATIVE_LANGUAGES_FOLDER` in the [environment of the process](/v4/docs/am-resources/api-maker-configurations.html#process-environment) names another folder. The lists of releases are kept 6 hours (the ones of GitHub are asked with `GITHUB_TOKEN` when the server has one).
 
-- **Windows** : the runner of Go, Rust, .NET, Java and Kotlin is a script of `sh` : [Git for Windows](https://gitforwindows.org) has to be installed on the server (the page says when a server has it). Node.js, Bun, Python and PHP need nothing else.
+- **Windows** : the runner of Go, Rust, .NET, Java and Kotlin is a script of `sh` : [Git for Windows](https://gitforwindows.org) has to be installed on the server (the page says when a server has it). Node.js, Bun, Deno, Python and PHP need nothing else.
 - What a request is answered when the version chosen is not there : `Node.js 24.11.1 is being installed on this server (42 %) : try again in a moment`, or what its install said when it failed.
 - The choices are saved with the admin user (`settings.nativeLanguages`, in `src/admin_user/data.yaml` of the repository), with a history, and travel with the project through [git](/v4/docs/Git/git.html) : once a pull is over, every server installs the versions the branch names and lets go of the ones no admin wants any more. A branch committed before the versions were chosen names none.
 
+## Edge Functions { #edge-functions }
+
+The tab **Edge Functions** is there for the account of a [Supabase app](/v4/docs/supabase/index.html) which the server runs. It says what the [Edge Functions](/v4/docs/supabase/functions.html) of the app run in. The first line says where they run now, and why they have no sandbox when they have none.
+
+| Setting | What it says |
+|---|---|
+| Run in | **Automatic** : a sandbox where Docker answers, else processes of the server. **Sandbox** : a sandbox and nowhere else. **Process** : processes of the server |
+| Memory of a function | The most memory the code of one function takes, in MB. One which needs more ends, and starts again at its next call. **As on Supabase** sets 256. Empty : no limit of its own |
+| End an idle function after | Minutes without a call : 5 when empty. **Never** (`0`) keeps it |
+| Memory, processors of the sandbox | The most all functions together take of the server. Empty : no limit |
+| Permissions | [The permissions of Deno](#permissions), for every function. Without a word a function may do what it may on Supabase : any host, its own files and secrets, `/tmp`, no other program |
+
+- The functions have one sandbox of their own on each server, each function a process in it. The code of the account never runs there.
+- The **version of Deno and its Dockerfile** are the ones of the tab Languages : TypeScript / JavaScript, Deno. Install there what a function runs (`ffmpeg`), then allow it here.
+- The packages of the tab Languages are for the code of the account. A function names its own : `npm:`, `jsr:`, `https:`.
+- `run_in` below `[edge_runtime]` of the `config.toml` of the app wins over **Run in** : the page then says so.
+- What you save holds within seconds, and the sandboxes of your code run on. Another memory of the sandbox, or other processors, make a new sandbox : the functions move there once it is ready.
+
 ## Images and sandboxes { #images-and-sandboxes }
 
-The tab **Images and sandboxes** : a table with a row for every language on each server, whichever language the tab Languages shows, and for each other runtime the code uses (Bun beside Node.js) ; the rows of the language chosen there are marked on their left edge. It shows the server the page asked at first. Below it, the card [Sandboxes](#sandboxes-on-the-servers).
+The tab **Images and sandboxes** : a table with a row for every language on each server, whichever language the tab Languages shows, and for each other runtime the code uses (Bun or Deno beside Node.js). The [Edge Functions](#edge-functions) of a Supabase app have a row of their own ; the rows of the language chosen there are marked on their left edge. It shows the server the page asked at first. Below it, the card [Sandboxes](#sandboxes-on-the-servers).
 
 | Column | What it says |
 |---|---|

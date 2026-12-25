@@ -24,7 +24,7 @@ To run a command of the Supabase CLI on API Maker, **put `npx api-maker` in fron
 | `npx api-maker stop` | Stops it. |
 | `npx api-maker status` | URLs, keys, the process and the socket, with API Maker's names. `-o env` or `-o json`. |
 | `npx api-maker logs` | The end of the engine's log. `--lines=200`. |
-| `npx api-maker doctor` | The folder, the database (`wal_level`), Redis, the ports, Deno for the functions, how mails and SMS go out. |
+| `npx api-maker doctor` | The folder, the database (`wal_level`), Redis, the ports, what the functions run in (Docker or Deno), how mails and SMS go out. |
 | `npx api-maker hook new send-email` | Writes the Edge Function which sends the mails of Auth with your own provider, and turns its hook on. `--provider=resend`, `sendgrid`, `postmark`, `smtp` or `http`. See [Mail and SMS](mail.md#production). |
 | `npx api-maker hook new send-sms` | The same for SMS. `--provider=twilio`, `messagebird`, `vonage`, `textlocal` or `http`. |
 | `npx api-maker hook list` | The [hooks of Auth](auth.md#hooks) which are on, and why one can not be called. |
@@ -62,6 +62,7 @@ To run a command of the Supabase CLI on API Maker, **put `npx api-maker` in fron
 | The database does not answer | `[db] url` of `config.toml`, or `SUPABASE_DB_URL` |
 | `wal_level` is not `logical` | `ALTER SYSTEM SET wal_level = logical`, then restart PostgreSQL : Realtime reads the changes of the database |
 | A port is taken by another program | Stop it (`supabase stop`), or change the port in `config.toml` |
+| The functions run in a sandbox of Docker, which does not answer | `run_in = "sandbox"` of `config.toml` wants Docker : start it, or say `"automatic"`. See [the sandbox of the functions](functions.md#sandbox) |
 | Deno can not be used | `AM_DENO_PATH` names no Deno : set it to the program of a Deno 2, or unset it. The engine then [brings its own](functions.md#deno-program) |
 | The mails, or the SMS, go nowhere | The project is on the Internet, and has no provider : `npx api-maker hook new send-email` ([Mail and SMS](mail.md#production)) |
 | A hook of Auth can not be called | Its secret is not on this machine : `npx api-maker hook new send-email` makes it. Or its address is wrong |

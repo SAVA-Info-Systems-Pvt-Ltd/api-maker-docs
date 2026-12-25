@@ -213,7 +213,7 @@ The schema itself is [settings](/v4/docs/languages/index.html#settings-run) : AP
 
 | The request is answered by | Its functions run in |
 |---|---|
-| The server, or code in TypeScript : a schema API called directly, a custom API or a hook in TypeScript | the sandbox of TypeScript of the account (Node.js or Bun), with the npm packages of its [settings](/v4/docs/settings/sandboxSettings.html#packages) |
+| The server, or code in TypeScript : a schema API called directly, a custom API or a hook in TypeScript | the sandbox of TypeScript of the account (Node.js, Bun or Deno), with the npm packages of its [settings](/v4/docs/settings/sandboxSettings.html#packages) |
 | Code in another [language](/v4/docs/languages/index.html) : a custom API or a hook in Python, PHP, C#, Go, Rust, Java or Kotlin which saves through a schema | the sandbox of that language, in the JavaScript engine API Maker has there (QuickJS) |
 
 - A function answers the same in both : the values, the row it changes, the dates, the ids and what it throws.

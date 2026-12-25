@@ -149,7 +149,8 @@ let customApi: T.ICustomApiSettingsTypes = {
 | Key | Meaning |
 |---|---|
 | `enableSeparateSandboxForThis` | The name of the group. Empty : the sandboxes of the language, and the keys below say nothing. |
-| `runtime`, `version` | A runtime of the language of the code (`node` or `bun` for TypeScript) and a tag of its image. The runtime wins over the one the code names. Absent : the ones of the Sandbox Settings, with the version and Dockerfile they keep for that very runtime (a group on Bun never takes the version of Node.js). |
+| `runtime`, `version` | A runtime of the language of the code (`node`, `bun` or `deno` for TypeScript) and a tag of its image. The runtime wins over the one the code names. Absent : the ones of the Sandbox Settings, with the version and Dockerfile they keep for that very runtime (a group on Bun never takes the version of Node.js). |
+| `permissions` | For a group on Deno : [what its code may do](/v4/docs/settings/sandboxSettings.html#permissions). Each is `true` (all of it), `false` (nothing) or a list : `{ net: ['api.stripe.com'], run: false }`. One which is left out is the one of the Sandbox Settings. |
 | `sandboxCount` | The most sandboxes of the group at a time, on each server : 1 to 50. |
 | `packages.sandboxPackages` | The packages of the group, from the registry of its language. |
 | `packages.allowAllPackagesOfAdmin` | `true` : the packages of the Sandbox Settings too. A package named in both is installed once, in the version of the group. |

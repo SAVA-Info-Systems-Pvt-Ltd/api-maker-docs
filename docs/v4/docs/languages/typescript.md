@@ -1,16 +1,16 @@
 ---
 title: TypeScript and JavaScript
-description: Write custom APIs, hooks, schedulers and event listeners of API Maker in TypeScript (Node.js or Bun) - async function main(g), npm packages and many examples.
-keywords: typescript, javascript, node.js, bun, custom api, async function main, g.sys.db.getAll, npm packages, API Maker
+description: Write custom APIs, hooks, schedulers and event listeners of API Maker in TypeScript (Node.js, Bun or Deno) - async function main(g), npm packages and many examples.
+keywords: typescript, javascript, node.js, bun, deno, custom api, async function main, g.sys.db.getAll, npm packages, API Maker
 ---
 
 # TypeScript and JavaScript
 
-Code in TypeScript is compiled to JavaScript when you save it, and runs on the runtime you choose in [Sandbox Settings](/v4/docs/settings/sandboxSettings.html) : **Node.js** (the default) or **Bun**, in the version you pick there, with only the npm packages you add.
+Code in TypeScript is compiled to JavaScript when you save it, and runs on the runtime you choose in [Sandbox Settings](/v4/docs/settings/sandboxSettings.html) : **Node.js** (the default), **Bun** or **Deno**, in the version you pick there, with only the npm packages you add.
 
 !!! abstract "In short"
     - Write `async function main(g)` and export it : `module.exports = main`.
-    - It runs on Node.js (24) or Bun (1), as [Sandbox Settings](/v4/docs/settings/sandboxSettings.html) say.
+    - It runs on Node.js (24), Bun (1) or Deno (2.9.9), as [Sandbox Settings](/v4/docs/settings/sandboxSettings.html) say.
     - Refuse a request with `throw [{ code: 400, message }]`.
 
 <!-- am:example -->
@@ -25,17 +25,20 @@ module.exports = main;
 
 <div class="am-facts" markdown>
 
-| | Node.js | Bun |
-|---|---|---|
-| Image | `node:<version>-slim` (24) | `oven/bun:<version>-slim` (1) |
-| Oldest version | 20 | 1.0 |
-| Packages | `npm install` | `bun add` |
-| Code coverage of test cases | yes | no : Bun has no V8 profiler |
-| Downloads while code runs | none | none (automatic install off) |
+| | Node.js | Bun | Deno |
+|---|---|---|---|
+| Image | `node:<version>-slim` (24) | `oven/bun:<version>-slim` (1) | `denoland/deno:debian-<version>` (2.9.9) |
+| Oldest version | 20 | 1.0 | 2.6.8 |
+| Packages | `npm install` | `bun add` | `deno install` : npm, and JSR (`jsr:@std/encoding`) |
+| What the code may do | everything in its sandbox | everything in its sandbox | what its [permissions](/v4/docs/settings/sandboxSettings.html#permissions) say : everything unless you hold something back |
+| Code coverage of test cases | yes | no : Bun has no V8 profiler | yes |
+| Downloads while code runs | none | none (automatic install off) | none for its packages |
 
 </div>
 
-The code, the [global object `g`](/v4/docs/pre-defined-terms/global-object-g.html), utility classes, `types` and the [examples of `g.sys`](/v4/examples/index.html) are the same on both : switching the runtime needs no change of code, unless the code uses something only one runtime has (`Bun.file`).
+The code, the [global object `g`](/v4/docs/pre-defined-terms/global-object-g.html), utility classes, `types` and the [examples of `g.sys`](/v4/examples/index.html) are the same on all of them : switching the runtime needs no change of code, unless the code uses something only one runtime has (`Bun.file`, `Deno.env`).
+
+On Deno, code names a package as it is installed (`require('zod')`, `import { z } from 'zod'`) or with its registry (`npm:zod`, `jsr:@std/encoding/hex`), as Edge Functions do. Either way it is one of the [packages](/v4/docs/settings/sandboxSettings.html#packages) you added.
 
 ## The request and the answer
 
@@ -211,7 +214,7 @@ module.exports = main;
 
 ## Utility classes
 
-Code in TypeScript imports the [utility classes](/v4/docs/utility-class/utility-class.html) written in TypeScript on both runtimes (`import { Tax } from 'utils/Tax';`), and they import each other and your packages. A class written in [another language](/v4/docs/languages/index.html#utility-classes) is for the code of that language.
+Code in TypeScript imports the [utility classes](/v4/docs/utility-class/utility-class.html) written in TypeScript on every runtime (`import { Tax } from 'utils/Tax';`), and they import each other and your packages. A class written in [another language](/v4/docs/languages/index.html#utility-classes) is for the code of that language.
 
 ## How it runs
 
@@ -221,7 +224,7 @@ Code in TypeScript imports the [utility classes](/v4/docs/utility-class/utility-
 
 ## Debugging { #debugging }
 
-- Turn debugging on in the debug settings, set a breakpoint in the margin of the editor and send the request : the code stops on the line of your TypeScript, on Node.js and on Bun alike (its source map is applied for you), and the **Debug** tab of the API testing page shows its variables and its console.
+- Turn debugging on in the debug settings, set a breakpoint in the margin of the editor and send the request : the code stops on the line of your TypeScript, on Node.js, on Bun and on Deno alike (its source map is applied for you), and the **Debug** tab of the API testing page shows its variables and its console.
 - Learn more [Debugging](/v4/docs/features/debugging.html).
 
 ## Related

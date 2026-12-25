@@ -24,7 +24,7 @@ A custom API is your own function behind a path and a method. Write it in any of
 | Method | the `requestMethod` of the settings : `GET`, `POST`, `PUT` or `DELETE` |
 | Body, query, params, headers, files | `g.req.body`, `g.req.query`, `g.req.params`, `g.req.headers`, `g.req.body.files` |
 | Answer | what `main` returns, in `data` of the [envelope](/v4/docs/apis-all/response-format.html), or a file, or any content type |
-| Language | TypeScript on Node.js or Bun, Python, PHP, C#, Go, Rust, Java or Kotlin : picked above the editor, `codeLanguage` of the API |
+| Language | TypeScript on Node.js, Bun or Deno, Python, PHP, C#, Go, Rust, Java or Kotlin : picked above the editor, `codeLanguage` of the API |
 | Runs in | the sandbox of the account for its language ; the machine of the server with `runOnNativeProcess: true` |
 | Access | `apiAccessType` : `TOKEN_ACCESS` (default), `IS_PUBLIC`, `NO_ACCESS` (only from other code) |
 | From code | `g.sys.system.callExternalApi` over HTTP, or [`g.sys.test.runCustomApi`](/v4/docs/test-cases/test-cases.html) in a test |

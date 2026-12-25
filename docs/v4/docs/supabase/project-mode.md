@@ -83,6 +83,7 @@ mode = "events"                # the engine delivers the database webhooks ; "da
 | `[webhooks] mode` | `events` : the engine delivers the database webhooks from the changes of their tables, and tells each as a WebSocket event (the default of an import which finds them). `database` : they stay triggers, pg_net calls their URL. |
 | `[functions.<name>] verify_jwt`, `entrypoint`, `import_map`, `static_files`, `enabled` | As in the settings of Supabase. |
 | `[edge_runtime] timeout` | How long an Edge Function may take to answer. Default `"150s"`. |
+| `[edge_runtime] run_in` | What the Edge Functions run in : `"automatic"`, `"sandbox"` or `"process"`. It wins over the [Sandbox Settings](/v4/docs/settings/sandboxSettings.html#edge-functions). See [the sandbox of the functions](functions.md#sandbox). |
 | `[secrets] env` | The names (with `*`) the Edge Functions, and the code of the account, may read from the environment. |
 
 `env(NAME)` takes a value from the environment, as in Supabase's config. A name which is not set is as if the line were not there. A port or a `true` may come from there too : `port = "env(API_PORT)"`. The values come from these places, each one winning over the ones after it : the process, `supabase/.env.local`, `supabase/.env`, `.env.local`, `.env`, `api_maker/.env.secrets`.

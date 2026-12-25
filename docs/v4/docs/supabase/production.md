@@ -130,7 +130,7 @@ npx api-maker project start       # in the background ; its log : npx api-maker 
 npx api-maker supabase doctor     # the database, Redis, the ports, Deno, mails and SMS, Storage
 ```
 
-The first start downloads PostgreSQL and Redis. It makes Supabase's schemas, runs your migrations, then `supabase/seed.sql`, as `supabase start` does the first time. For Edge Functions it also downloads Deno (about 40 MB) : the first calls wait for it.
+The first start downloads PostgreSQL and Redis. It makes Supabase's schemas, runs your migrations, then `supabase/seed.sql`, as `supabase start` does the first time. For Edge Functions it also makes [their sandbox](functions.md#sandbox) (the image of Deno, about 190 MB) : the first calls wait for it.
 
 `doctor` says that the mails of Auth go nowhere. [Step 8](#mail) gives them your provider.
 

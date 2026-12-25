@@ -20,7 +20,7 @@ AI assistants as a FAQPage (theme_overrides/main.html).
 The docs are about the open source API Maker. A page about a feature of API Maker Enterprise says so in a note under its
 title (ENTERPRISE_NOTE below). On every other page, this marks by itself what Enterprise adds : a small "Enterprise"
 after the first link to each of those pages, one line above the first tabs of code in other languages than TypeScript and
-JavaScript, and one line at the end of a page which names SQL Server or Oracle. The pages of the benchmarks say that their
+JavaScript (not on the pages about an app's own code, CLIENT_DIRS), and one line at the end of a page which names SQL Server or Oracle. The pages of the benchmarks say that their
 numbers were measured on API Maker Enterprise (the tools which write those pages do not). build/Build.ts writes the same in
 the Markdown twins.
 
@@ -130,6 +130,8 @@ def questions_of(markdown, config):
     return faqs
 
 
+# The pages about the code of an app, with the client of its language : in every language with the open source API Maker
+CLIENT_DIRS = ('v4/docs/supabase/', 'v4/examples/app/')
 # The first group of tabs of a page which shows the code of other languages than TypeScript and JavaScript
 CODE_TABS_RE = re.compile(r'<div class="tabbed-set[^"]*"[^>]*>(?:(?!<div class="tabbed-content").)*?<label[^>]*>(?:Python|PHP|C#|Go|Rust|Java|Kotlin)</label>', re.S)
 ENTERPRISE_LINK = '<a href="/v4/docs/enterprise/index.html">API Maker Enterprise</a>'
@@ -158,7 +160,7 @@ def mark_enterprise(html_text, page_url):
         return m.group(0) + ENTERPRISE_MARK
 
     html_text = PLAIN_LINK_RE.sub(mark, html_text)
-    first = CODE_TABS_RE.search(html_text)
+    first = None if page_url.startswith(CLIENT_DIRS) else CODE_TABS_RE.search(html_text)
     if first:
         html_text = html_text[:first.start()] + LANGUAGES_LINE + html_text[first.start():]
     if page_url.startswith(BENCHMARKS_DIR):

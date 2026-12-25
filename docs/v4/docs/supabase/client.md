@@ -33,7 +33,10 @@ npm install {{ am.client_js }}
 pnpm add {{ am.client_js }}
 yarn add {{ am.client_js }}
 bun add {{ am.client_js }}
+deno add npm:{{ am.client_js }}
 ```
+
+On **Deno**, give your app three permissions for the engine : `deno run --allow-ffi --allow-read --allow-env app.ts`, and the ones it needs itself, as `--allow-net`. The engine runs [inside your app's process](in-process.md) as a library, so Deno's permissions hold your code, not the engine.
 
 The client brings two packages with it, also from npm :
 
@@ -48,7 +51,7 @@ The client is `{{ am.client_name }}` in every language, from the registry of tha
 
 | Language | Registry | Package | Install |
 |---|---|---|---|
-| JavaScript, TypeScript | [npm](https://www.npmjs.com) (npm, pnpm, yarn, bun) | `{{ am.client_js }}` | `npm install {{ am.client_js }}` |
+| JavaScript, TypeScript | [npm](https://www.npmjs.com) (npm, pnpm, yarn, bun, deno) | `{{ am.client_js }}` | `npm install {{ am.client_js }}` |
 | Python | [PyPI](https://pypi.org) (pip, uv, poetry) | `{{ am.client_python }}` | `pip install {{ am.client_python }}` |
 | Go | [Go modules](https://pkg.go.dev) | `{{ am.client_go }}` | `go get {{ am.client_go }}` |
 | Rust | [crates.io](https://crates.io) (cargo) | `{{ am.client_rust }}` | `cargo add {{ am.client_rust }}` |

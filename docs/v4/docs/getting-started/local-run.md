@@ -102,7 +102,7 @@ The **Local Client** page keeps a folder of your computer in sync with API Maker
 
 Your code runs in sandboxes, which bring their own language. Code marked **Run on native process** runs on your computer instead, with a language installed there ([native process](/v4/docs/apis-all/custom-apis/user-created-custom-api.html#native-process)). A new project uses no native language until you choose some on its **Languages** page :
 
-- **Use them** takes the Node.js and the Bun your computer has already : Launchpad looks on the PATH, in Homebrew, nvm and the like.
+- **Use them** takes the Node.js, the Bun and the Deno your computer has already : Launchpad looks on the PATH, in Homebrew, nvm and the like.
 - **Or pick a version**, and Launchpad downloads it from its publisher, checks it, and keeps it in `~/.api-maker-launchpad/languages`. Nothing is installed in your system.
 - Only API Maker sees them : nothing changes in your shell.
 
@@ -112,6 +112,7 @@ Your code runs in sandboxes, which bring their own language. Code marked **Run o
 |---|---|
 | Node.js | The program `node` |
 | Bun | The program `bun` |
+| Deno | The program `deno` |
 
 </div>
 

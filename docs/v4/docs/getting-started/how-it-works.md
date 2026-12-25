@@ -73,7 +73,7 @@ Some APIs need no token at all : set their access to public (`IS_PUBLIC`) in the
 
 - **In a sandbox, by default.** A sandbox is a Docker container, apart from API Maker. API Maker starts more of them when many calls come. A call has a time limit : 13 seconds unless you set another. See [Sandbox settings](/v4/docs/settings/sandboxSettings.html).
 - **On the machine, when you ask.** Code marked **Run on native process** runs next to API Maker, without Docker. It is faster and less isolated : use it for a browser with [Playwright](/v4/docs/guides/browser-automation.html), or the lowest delay. See [native process](/v4/docs/apis-all/custom-apis/user-created-custom-api.html#native-process).
-- **In TypeScript or JavaScript**, on Node.js or Bun. [API Maker Enterprise](/v4/docs/enterprise/index.html) adds Python, PHP, C#, Go, Rust, Java and Kotlin. See [Languages](/v4/docs/languages/index.html).
+- **In TypeScript or JavaScript**, on Node.js, Bun or Deno. [API Maker Enterprise](/v4/docs/enterprise/index.html) adds Python, PHP, C#, Go, Rust, Java and Kotlin. See [Languages](/v4/docs/languages/index.html).
 - **With one object, `g`.** Your code gets the request (`g.req`), the answer (`g.res`) and every API of API Maker (`g.sys.db`, `g.sys.system`, `g.sys.cache`). See [the global object g](/v4/docs/pre-defined-terms/global-object-g.html).
 
 You write the code in the admin panel, with completion of your tables and fields. Or in your own editor : the [local client](/v4/docs/features/developer-tools.html#your-own-editor) keeps a folder in sync, both ways.

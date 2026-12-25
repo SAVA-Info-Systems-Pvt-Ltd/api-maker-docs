@@ -182,6 +182,8 @@ class Build {
     static RELEASE_NOTES = 'v4/docs/blog/release-notes/';
     /** In the note at the top of each page about a feature of API Maker Enterprise (ENTERPRISE_NOTE of build/mkdocs_hooks.py). */
     static ENTERPRISE_NOTE = 'This page is about [API Maker Enterprise]';
+    /** The pages about the code of an app, whose client is open source in every language (CLIENT_DIRS of build/mkdocs_hooks.py). */
+    static CLIENT_DIRS = ['v4/docs/supabase/', 'v4/examples/app/'];
     /** The pages of the benchmarks : measured on API Maker Enterprise (BENCHMARKS_DIR of build/mkdocs_hooks.py). */
     static BENCHMARKS = 'v4/docs/benchmarks/';
     static OLDER_RELEASES = 'Older versions';
@@ -247,7 +249,7 @@ class Build {
         const enterprise = meta.body.indexOf(Build.ENTERPRISE_NOTE) >= 0;
         if (!enterprise && relPath.indexOf('v4/docs/enterprise/') !== 0 && relPath.indexOf(Build.RELEASE_NOTES) !== 0) {
             const editions: string[] = [];
-            if (page.languages.length > 1) editions.push('TypeScript and JavaScript run on API Maker, which is free and open source. The other languages are part of API Maker Enterprise.');
+            if (page.languages.length > 1 && !Build.CLIENT_DIRS.some(dir => relPath.indexOf(dir) === 0)) editions.push('TypeScript and JavaScript run on API Maker, which is free and open source. The other languages are part of API Maker Enterprise.');
             const named = ['SQL Server', 'Oracle'].filter(name => new RegExp(`\\b${name}\\b`).test(page.text));
             if (named.length) editions.push(`${named.join(' and ')}: with API Maker Enterprise.`);
             if (relPath.indexOf(Build.BENCHMARKS) === 0) editions.push('The numbers were measured on API Maker Enterprise, which runs on the same engine.');

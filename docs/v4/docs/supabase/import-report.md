@@ -19,7 +19,7 @@ keywords: supabase import, import report, migrations, compatibility, api maker, 
 | File | From |
 |---|---|
 | `migrations/<version>_<name>.sql` | Each migration, its SQL as it is : applied with Supabase's history, never an API Maker migration script. |
-| `edge_functions/<name>/`, `edge_functions/_shared/` | The Edge Functions and what they share, with `deno.json` and import maps. Never custom APIs. Their `.env` stays in `supabase/functions/`. |
+| `edge_functions/<name>/`, `edge_functions/_shared/` | The Edge Functions and what they share, with `deno.json`, import maps, `deno.lock` and `.npmrc`. Never custom APIs. Their `.env` stays in `supabase/functions/`. |
 | `src/instances/supabase/`, `src/groups/<role>/` | The database of the project as an instance of the account (each request runs as its caller's role), and a group per role. |
 | `src/web_socket_events/` | A WebSocket event per table of the realtime publication (`supabase/realtime/<schema>/<table>`), and per database webhook (`supabase/webhooks/<name>`). |
 | `webhooks/<name>.json` | The webhooks of Supabase's Dashboard, which the engine delivers : it disables their triggers at its start, and `[webhooks] mode = "database"` enables them again. |
@@ -35,7 +35,7 @@ keywords: supabase import, import report, migrations, compatibility, api maker, 
 |---|---|
 | Served | The engine answers it : a table or a view on `/rest/v1`, a function on `/rest/v1/rpc`, a policy enforced by PostgreSQL, a bucket on `/storage/v1`, a table of the realtime publication on `/realtime/v1`. |
 | Kept | It stays in PostgreSQL and works there : triggers, cron jobs (pg_cron), Vault secrets, database webhooks (pg_net, with `[webhooks] mode = "database"`), data. |
-| Needs a look | Something a person decides : a role made in this database only, an Edge Function which uses what is not there (`Supabase.ai`, `Deno.openKv`, `Deno.cron`, other programs). The report says why, and what to do. |
+| Needs a look | Something a person decides : a role made in this database only, an Edge Function which needs something of you (another program with `Deno.Command`, a model of your own with `Supabase.ai`) or which uses what is not there (`Deno.openKv`, `Deno.cron`). The report says why, and what to do. |
 
 The values of Vault secrets are never written in the report.
 

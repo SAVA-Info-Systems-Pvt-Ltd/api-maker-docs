@@ -175,7 +175,7 @@ A post hook is written in the language of its API, as every hook is : the code o
 | returns a value | That value becomes the answer and the remaining post hooks do not run. |
 | throws | The request answers with the error, whatever the API did. The database change of the API is **not** rolled back by that. |
 
-- A hook in any language other than TypeScript runs in the sandbox of its language. A hook in TypeScript runs [inside API Maker](/v4/docs/languages/index.html#in-the-server) when it needs nothing of a sandbox, else in its sandbox of Node.js or Bun ; the answer is the same. (`runOnNativeProcess` runs a hook on the machine of the server.) Every hook runs within the sandbox timeout of the call.
+- A hook in any language other than TypeScript runs in the sandbox of its language. A hook in TypeScript runs [inside API Maker](/v4/docs/languages/index.html#in-the-server) when it needs nothing of a sandbox, else in its sandbox of Node.js, Bun or Deno ; the answer is the same. (`runOnNativeProcess` runs a hook on the machine of the server.) Every hook runs within the sandbox timeout of the call.
 - No hook runs when the answer comes from the [cache](/v4/docs/features/automatic-caching.html). Calls from your own code skip hooks unless `skipHookRunning: false`.
 
 ## Reshape the answer

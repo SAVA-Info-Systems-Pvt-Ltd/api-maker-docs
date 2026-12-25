@@ -1,7 +1,7 @@
 ---
 title: "Debugging Backend Code with Breakpoints"
 description: Debug your custom APIs, hooks, schedulers and utility classes with breakpoints in every language, from the admin panel, in sandboxes and on the native process.
-keywords: debugger, debugging, breakpoints, step into, logpoint, conditional breakpoint, watch, call stack, debug console, debugpy, Xdebug, Delve, netcoredbg, lldb-dap, JDWP, Node.js inspector, Bun, API Maker
+keywords: debugger, debugging, breakpoints, step into, logpoint, conditional breakpoint, watch, call stack, debug console, debugpy, Xdebug, Delve, netcoredbg, lldb-dap, JDWP, Node.js inspector, Bun, Deno, API Maker
 ---
 
 # Debugging
@@ -23,7 +23,7 @@ Stop your code where it goes wrong, and look inside : the values of its variable
 
 <!-- am-video: debugging-every-language -->
 
-- **Every language** : TypeScript and JavaScript (Node.js, Bun), Python, PHP, C#, Go, Rust, Java and Kotlin.
+- **Every language** : TypeScript and JavaScript (Node.js, Bun, Deno), Python, PHP, C#, Go, Rust, Java and Kotlin.
 - **Every piece of code** : custom APIs and their hooks, the hooks of instances, databases, tables and system APIs, listeners of events, schedulers, process initializers, migration scripts, WebSocket events, token generators, utility classes and test cases.
 - **Wherever it runs** : in the sandboxes of your account, and on the [native process](/v4/docs/apis-all/custom-apis/user-created-custom-api.html#native-process) of the server (`runOnNativeProcess`).
 - **Nothing to install** : no IDE, no tunnel, no port to open. The admin panel is the debugger.
@@ -90,7 +90,7 @@ Send the request : the code stops at the breakpoint, its line is shown in the ed
 
 Code with `runOnNativeProcess: true` runs in a runner of the server itself : a request which asks for the debugger runs in the **debug runner of the server** for your account, never in the runner every account shares.
 
-The server makes the debug engine of the language ready the first time : debugpy for Python, Delve for Go, netcoredbg for C#, in a folder of its own. Node.js, Bun and the JVM have theirs. Rust needs `lldb-dap` on the server (Xcode on macOS, LLVM on Linux) and PHP the extension Xdebug : the answer of the request says how to install what is missing.
+The server makes the debug engine of the language ready the first time : debugpy for Python, Delve for Go, netcoredbg for C#, in a folder of its own. Node.js, Bun, Deno and the JVM have theirs. Rust needs `lldb-dap` on the server (Xcode on macOS, LLVM on Linux) and PHP the extension Xdebug : the answer of the request says how to install what is missing.
 
 On a Mac, Go and Rust are debugged through the debugserver of Xcode, which macOS lets take hold of the code only once the developer mode of the Mac is on. Turn it on once with `sudo DevToolsSecurity -enable` ; until then the request says so, and the same code can be debugged in its sandbox.
 
@@ -100,7 +100,7 @@ Nothing but the server reaches the debugger of your code, and what it shows trav
 
 - **Between the admin panel and the server**, every request of the debugger and every event of it (where the code stopped, what the code printed) goes inside the [encrypted channel of the admin panel](/v4/docs/getting-started/how-it-works.html) : the server answers the people of the panel there alone, never in the clear. Only the people of the account reach its debugger. (The channel keeps what it carries from who only listens ; HTTPS also proves to the browser that your server answers.)
 - **In a sandbox**, the debug engine listens on the loopback of the container : no port of the machine publishes it, and no other container or process reaches it over the network. The server comes through the agent of the sandbox, which takes only the connections that carry the token of that sandbox.
-- **On the native process**, each engine is reached where only the server is let in : the inspector of Node.js names its target by an id the runner tells the server alone, the inspector of Bun answers at a secret path of its runner, debugpy takes no request before the secret of its runner, Xdebug connects to a socket of the server and gives the secret its runner holds, Delve listens on a socket only the user of the server reaches, netcoredbg and lldb-dap are started by the server for each connection, and the JVM connects to the server itself as it starts. The secrets are new for each debug runner.
+- **On the native process**, each engine is reached where only the server is let in : the inspector of Node.js and of Deno names its target by an id the runner tells the server alone, the inspector of Bun answers at a secret path of its runner, debugpy takes no request before the secret of its runner, Xdebug connects to a socket of the server and gives the secret its runner holds, Delve listens on a socket only the user of the server reaches, netcoredbg and lldb-dap are started by the server for each connection, and the JVM connects to the server itself as it starts. The secrets are new for each debug runner.
 - The debug runners of an account are the account's alone : the runners every account shares never debug.
 - The sandboxes themselves are no wall against hostile code : [what they protect, and what they do not](/v4/docs/security/overview.html#sandboxes).
 

@@ -18,7 +18,7 @@ What Supabase Studio shows, the admin panel of API Maker shows in its Supabase s
 | Overview | The addresses and the keys (the secret ones in part), the database, how policies and webhooks run. |
 | Auth | How people sign in (providers, SAML, passkeys) ; the users : search, remove. |
 | Storage | The buckets, their files and size, where the files are kept (a folder, or your S3 bucket), image transformations, resumable uploads, the S3 protocol and its keys. |
-| Edge Functions | Each function, its file, `verify_jwt`, its address. Whether it runs, why it does not start, and the last lines it wrote. |
+| Edge Functions | Each function, its file, `verify_jwt`, its address. Whether it runs, why it does not start, and the last lines it wrote. Where they run : [their sandbox](functions.md#sandbox), or the server itself, with a link to its settings. |
 | Realtime | The tables which send their changes, the channels and their clients. |
 | Secrets | The secrets of the functions : names, where each comes from, a digest of the value. Read only. |
 | Mail and SMS | How the mails and SMS of Auth go out, a test of each, and the messages the catcher keeps. With API Maker Enterprise, SMTP too ([Mail and SMS](mail.md)). |

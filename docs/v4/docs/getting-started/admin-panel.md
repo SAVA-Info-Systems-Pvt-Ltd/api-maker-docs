@@ -62,6 +62,8 @@ The panel has a guided tour. Press the **route icon** in the top bar to open it.
 
 Right after your database answers, the tour offers **tour data** : a small shop of customers, products and orders, made in a new database the way your kind of database works. Every next step then has rows to show. The same step removes it in one click. It never touches your own tables.
 
+A connection string of PostgreSQL can name a database (`…:5432/shop`). Every call then works in that one, so the tour data goes there too, next to your tables. Removing it takes only its own tables.
+
 ## A tip about Launchpad { #launchpad-tip }
 
 A server installed without [API Maker Launchpad](/v4/docs/getting-started/local-run.html) shows a short tour of Launchpad : the install script, the Docker image, npm, or by hand. The root user and administrators see it on the dashboard, at most once a week. **Don't show again** ends it. The user menu opens it at any time : **Try API Maker Launchpad**. A server that Launchpad runs never shows it.

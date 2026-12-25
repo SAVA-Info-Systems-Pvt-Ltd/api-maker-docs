@@ -34,7 +34,7 @@ The first difference is your code. API Maker and self-hosted Supabase answer Sup
 ### What does not work yet ?
 
 - In Auth : a phone as the second factor, codes by WhatsApp, Web3 wallets, sign-in with X, CAPTCHA and the rate limits of its settings.
-- In Edge Functions : `Supabase.ai`, `Deno.openKv`, `Deno.cron`, and starting other programs.
+- In Edge Functions : `Deno.openKv` and `Deno.cron`.
 - `explain()`, `geojson()` and `listV2()` of supabase-js.
 - Branching, and Supabase's Management API.
 
@@ -94,7 +94,7 @@ Only for what runs in it : the PostgreSQL and the Redis which API Maker starts f
 
 ### What does a server need ?
 
-Linux (Ubuntu 22.04, Debian 12, Fedora 39 or newer), PostgreSQL and Redis. Node.js 22 or newer installs the engine, which is an npm package. The Edge Functions run in Deno, which the engine brings. [On your own server](production.md) goes from an empty server to HTTPS.
+Linux (Ubuntu 22.04, Debian 12, Fedora 39 or newer), PostgreSQL and Redis. Node.js 22 or newer installs the engine, which is an npm package. The Edge Functions run in Deno, in a sandbox of Docker. Without Docker the engine brings Deno itself. [On your own server](production.md) goes from an empty server to HTTPS.
 
 ### Can it run on several servers ?
 
