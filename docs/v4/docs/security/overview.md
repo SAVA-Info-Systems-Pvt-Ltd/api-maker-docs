@@ -57,7 +57,7 @@ The code of an account (custom APIs, hooks, schedulers, events) runs in Docker c
 They are not a wall against hostile code :
 
 - **The containers run without privileges, on one machine.** Docker drops the rights of Linux down to a short list, and a program can not gain new ones : an escape to the server is hard, not impossible. The code of every account runs on the same server.
-- **They have no memory limit.** A leak takes memory of the whole server.
+- **They have no memory limit until you give them one.** Without it, a leak takes memory of the whole server. Set the most memory and processors of a sandbox on the tab [Resources](/v4/docs/settings/sandboxSettings.html#resources) of the Sandbox Settings.
 - **The native process is not isolated at all.** Code with `runOnNativeProcess: true` runs on the machine of the server, beside API Maker.
 
 So run on one server only code you trust : your team's, or an AI's that your team reviewed. **For clients who must not see each other's data, use separate servers**, not separate accounts of one server.

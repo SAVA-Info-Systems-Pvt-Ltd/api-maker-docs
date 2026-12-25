@@ -136,6 +136,7 @@ let customApi: T.ICustomApiSettingsTypes = {
         version: '1.4',
         sandboxCount: 1,
         autoRestart: { afterTheseMuchSeconds: 3600 }, // a new sandbox every hour, no request dropped
+        resources: { memoryMb: 2048, processors: 2 }, // the most one sandbox of the group may take
         packages: {
             allowAllPackagesOfAdmin: true,           // the packages of the Sandbox Settings, and :
             sandboxPackages: [{ name: 'pdfkit', version: '0.15.0' }],
@@ -152,17 +153,18 @@ let customApi: T.ICustomApiSettingsTypes = {
 | `runtime`, `version` | A runtime of the language of the code (`node`, `bun` or `deno` for TypeScript) and a tag of its image. The runtime wins over the one the code names. Absent : the ones of the Sandbox Settings, with the version and Dockerfile they keep for that very runtime (a group on Bun never takes the version of Node.js). |
 | `permissions` | For a group on Deno : [what its code may do](/v4/docs/settings/sandboxSettings.html#permissions). Each is `true` (all of it), `false` (nothing) or a list : `{ net: ['api.stripe.com'], run: false }`. One which is left out is the one of the Sandbox Settings. |
 | `sandboxCount` | The most sandboxes of the group at a time, on each server : 1 to 50. |
+| `resources` | [What one sandbox of the group may take](/v4/docs/settings/sandboxSettings.html#resources) of its server : `memoryMb`, `processors`, `runners`, `runnerMemoryMb`, `sharedMemoryMb`. One which is left out is the one of the Sandbox Settings, `0` is no limit. |
 | `packages.sandboxPackages` | The packages of the group, from the registry of its language. |
 | `packages.allowAllPackagesOfAdmin` | `true` : the packages of the Sandbox Settings too. A package named in both is installed once, in the version of the group. |
 | `dockerFileOfSandbox` | A [Dockerfile](/v4/docs/settings/sandboxSettings.html#dockerfile) of the group, with the same markers. |
 | `autoRestart.afterTheseMuchSeconds` | A sandbox of the group gives its place to a new one after this many seconds (60 at least) : the new one starts while the old one still takes the requests, then the old one finishes what it runs. No request fails for it. Empty or `0` : never. The [restart](/v4/docs/settings/sandboxSettings.html#restart-every) of the Sandbox Settings is not the group's. |
 
-- **The custom APIs of a group share it.** Every API of the account which names the same group runs in the same sandboxes : all their packages are there, and what one leaves in `g.shared` the others find. So the group is what they say together : its runtime, version, Dockerfile, sandbox count and restart are said once, in any of them, and an API which names another value than another API of the group is refused when it is saved : `The custom API 'monthly' of the group 'reports' names the version '1.3' : …`. Name it in one of them only, or the same in each.
+- **The custom APIs of a group share it.** Every API of the account which names the same group runs in the same sandboxes : all their packages are there, and what one leaves in `g.shared` the others find. So the group is what they say together : its runtime, version, Dockerfile, sandbox count, restart and resources are said once, in any of them, and an API which names another value than another API of the group is refused when it is saved : `The custom API 'monthly' of the group 'reports' names the version '1.3' : …`. Name it in one of them only, or the same in each.
 - **The hooks of the versions of the API** run in the sandboxes of its group too, in the same request.
 - The group gets an image of its own (shared with any account which has the same settings), built when the API is saved.
-- Changing the settings of a group starts its sandboxes anew on every server.
-- Settings which can not be made are refused when the API is saved, in words : a runtime of another language, a version too old for its runtime, a package its registry does not take, a Dockerfile with `CMD`, a sandbox count out of range. So is a `runtime`, `version` or `sandboxCount` without a group : it would change nothing.
-- With [`runOnNativeProcess`](/v4/docs/apis-all/custom-apis/user-created-custom-api.html#native-process) the code runs on the machine of the server : on the runtime of its group, with the packages of its group. The version, Dockerfile, sandbox count and restart are the ones of sandboxes : it has none.
+- Changing the settings of a group starts its sandboxes anew on every server. Other `resources` alone build no image, and no request fails for them.
+- Settings which can not be made are refused when the API is saved, in words : a runtime of another language, a version too old for its runtime, a package its registry does not take, a Dockerfile with `CMD`, a sandbox count out of range, less memory than its runtime needs. So is a `runtime`, `version`, `sandboxCount` or `resources` without a group : it would change nothing.
+- With [`runOnNativeProcess`](/v4/docs/apis-all/custom-apis/user-created-custom-api.html#native-process) the code runs on the machine of the server : on the runtime of its group, with the packages of its group. The version, Dockerfile, sandbox count, restart and resources are the ones of sandboxes : it has none.
 - [API Testing](/v4/docs/features/developer-tools.html#api-testing-page) of the admin panel, sending [`x-am-meta: true`](/v4/docs/apis-all/header/requestHeader.html#x-am-meta), is told the group in `runBy` (`enableSeparateSandboxForThis`, `runtime`, `port`) ; [`x-am-run-in-sandbox`](/v4/docs/apis-all/header/requestHeader.html#x-am-run-in-sandbox) picks among the oldest sandboxes of the group.
 
 ## Related

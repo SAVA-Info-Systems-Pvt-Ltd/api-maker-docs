@@ -39,6 +39,7 @@ let customApi: T.ICustomApiSettingsTypes = {
     separateSandboxSettings: {
         enableSeparateSandboxForThis: 'browsers',   // every API which names this group shares its sandboxes
         sandboxCount: 1,
+        resources: { memoryMb: 2048, sharedMemoryMb: 1024 }, // the most the browsers take of the server, and /dev/shm for Chromium
         packages: {
             allowAllPackagesOfAdmin: false,
             sandboxPackages: [{ name: 'playwright', version: '1.63.0' }],
@@ -175,6 +176,7 @@ module.exports = main;
 
 - Write the files you want to send into the `uploads` folder and return `__am__downloadFilePath` : see [Download file](/v4/examples/custom-apis/custom-api.html#download-file). Upload them to a storage service instead when they must be kept.
 - Close the browser in every path of the code, errors included : an open browser keeps its memory.
+- `resources` holds the browsers to a part of the server : a page which needs more ends its browser or its request, not the server. [Resources](/v4/docs/settings/sandboxSettings.html#resources) says the other limits.
 - The native process runs TypeScript with the `node` of the server : Node.js must be installed there, on every server.
 - Code on the native process is not isolated from the server : prefer the sandbox when you can, and keep the native process for the APIs which need it.
 

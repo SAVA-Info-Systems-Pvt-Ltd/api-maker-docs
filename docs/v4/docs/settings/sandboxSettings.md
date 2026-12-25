@@ -1,17 +1,18 @@
 ---
 title: Sandbox Settings
-description: Where the code of an API Maker account runs - Node.js, Bun or Deno and their versions, npm packages, permissions, your own Dockerfile, and how many sandboxes run per server.
-keywords: sandbox settings, native languages, runOnNativeProcess, install node.js on server, runtime, node.js, bun, deno, deno permissions, edge functions sandbox, python, php, c#, go, rust, java, kotlin, jdk, maven, packages, dockerfile, sandbox count, sandboxes per server, automatic sandbox count, cpu cores, idle sandboxes, removeSandboxInactiveSinceMinutes, docker image, allowed origins, API Maker
+description: Where the code of an API Maker account runs - Node.js, Bun or Deno and their versions, npm packages, permissions, your own Dockerfile, memory and CPU limits, and how many sandboxes run per server.
+keywords: sandbox settings, native languages, runOnNativeProcess, install node.js on server, runtime, node.js, bun, deno, deno permissions, edge functions sandbox, python, php, c#, go, rust, java, kotlin, jdk, maven, packages, dockerfile, sandbox count, sandboxes per server, automatic sandbox count, cpu cores, idle sandboxes, removeSandboxInactiveSinceMinutes, docker image, resources, memory limit, cpu limit, processors, runners, out of memory, shared memory, allowed origins, API Maker
 ---
 
 # Sandbox settings
 
-The code of an account runs in sandboxes : Docker containers of the account, one kind per [language](/v4/docs/languages/index.html). This page says what each one is made of. Page : `Deployment → Sandbox Settings`, in four [tabs](#tabs) : **Languages**, **Images and sandboxes**, **Import & Export Tools** and **Allowed Origins**. The account of a [Supabase app](/v4/docs/supabase/index.html) has a fifth one : **Edge Functions**.
+The code of an account runs in sandboxes : Docker containers of the account, one kind per [language](/v4/docs/languages/index.html). This page says what each one is made of. Page : `Deployment → Sandbox Settings`, in five [tabs](#tabs) : **Languages**, **Resources**, **Images and sandboxes**, **Import & Export Tools** and **Allowed Origins**. The account of a [Supabase app](/v4/docs/supabase/index.html) has a sixth one : **Edge Functions**.
 
 !!! abstract "In short"
     - Your code runs in **sandboxes** : Docker containers, one kind per language.
     - This page sets each language : its runtime, its version, its packages and its Dockerfile.
     - Add a package here before your code imports it.
+    - Give a sandbox a limit of [memory and processors](#resources), so that one piece of code can not take the whole server.
 
 --8<-- "docs/v4/common/screens/ref-sandbox.html"
 
@@ -21,6 +22,7 @@ The code of an account runs in sandboxes : Docker containers of the account, one
 |---|---|
 | Languages | TypeScript / JavaScript, Python, PHP, C#, Go, Rust, Java, Kotlin : each with its own runtime, version, packages and Dockerfile |
 | Images | downloaded and built only for the languages your code is written in : in the background on every server when you save, or when its code first runs ; shared by every account with the same settings |
+| Resources | the most [memory and processors](#resources) of one sandbox, how many runners it opens and what each may take : for every language, or for some alone. No limit by default |
 | Sandboxes | the most sandboxes of one language at a time on a server : **Auto** by default (one sandbox, whose runners grow to the CPU cores of the server), for every server or for each one |
 | Idle sandboxes | kept by default (**Never**) ; removed after the minutes you set, for every server or for each one |
 | Restart every | sandboxes start anew after this many seconds, without dropping a request |
@@ -33,7 +35,7 @@ The code of an account runs in sandboxes : Docker containers of the account, one
 --8<-- "docs/v4/common/diagrams/sandboxes.html"
 
 !!! warning "A guard against faulty code, not hostile code"
-    The containers run without privileges : Docker drops the rights of Linux down to a short list, a program can not gain new ones, and Docker's default seccomp filter applies. They have no memory limit, and the code of every account runs on the same machine. So they guard against faulty code more than against hostile code : run only code you trust, and use separate servers for clients who must not see each other's data. See [the sandboxes](/v4/docs/security/overview.html#sandboxes) in the security overview.
+    The containers run without privileges : Docker drops the rights of Linux down to a short list, a program can not gain new ones, and Docker's default seccomp filter applies. They have no memory limit until you [give them one](#resources), and the code of every account runs on the same machine. So they guard against faulty code more than against hostile code : run only code you trust, and use separate servers for clients who must not see each other's data. See [the sandboxes](/v4/docs/security/overview.html#sandboxes) in the security overview.
 
 <!-- am-video: sandboxes-and-runtimes -->
 
@@ -43,19 +45,20 @@ The code of an account runs in sandboxes : Docker containers of the account, one
 |---|---|---|
 | **Languages** | the list of the languages ; for the one chosen, its [runtime and version](#runtime), its [native languages](#native-languages), its [permissions](#permissions) (Deno), its [packages](#packages) and its [Dockerfile](#dockerfile) | with **Save** |
 | **Edge Functions** | what the [Edge Functions](#edge-functions) of your Supabase app run in, and what they may do. Only for an account whose Supabase app the server runs | with **Save** |
+| **Resources** | [what a sandbox may take](#resources) of its server : its memory, its processors, its runners. For every language, and for each one | with **Save** |
 | **Images and sandboxes** | the [images and sandboxes](#images-and-sandboxes) of every language on each server, then [the sandboxes on the servers](#sandboxes-on-the-servers) : how many, when an idle one goes, the restart | with **Save** |
 | **Import & Export Tools** | [the programs](#import-export-tools) Import & Export and Automatic Backup run, with the version each one runs now on this server | as soon as they change |
 | **Allowed Origins** | [the web origins](#allowed-origins) allowed to call the APIs from a browser | as soon as they change |
 
 - **Save** saves the tabs marked so at once. A tab which holds changes not saved yet has a ✎ beside its name, and the bar says *Unsaved changes* : nothing is lost while another tab is shown.
 - **Images and sandboxes** has a red dot while a build failed on a server, an amber one while an image is being built. **Allowed Origins** says how many origins are allowed : with one, every other origin is refused.
-- The address names the tab shown (`?am_sandbox_tab=functions`, `images`, `tools` or `origins` ; nothing for the languages) : a reload, or a link sent to someone, opens it. The documentation icon of the bar opens the part of this page about the tab shown.
+- The address names the tab shown (`?am_sandbox_tab=functions`, `resources`, `images`, `tools` or `origins` ; nothing for the languages) : a reload, or a link sent to someone, opens it. The documentation icon of the bar opens the part of this page about the tab shown.
 
 ## Languages
 
 The tab **Languages**. The list on the left has one row per language, with the image its sandboxes are built from and a dot for the state of that image : green ready, amber building, red failed, grey not built yet, or no code of the language yet. Select a language to edit it.
 
-What no language owns is in the other tabs : [the images and sandboxes](#images-and-sandboxes) of every language with [the sandboxes on the servers](#sandboxes-on-the-servers), [the tools of Import & Export](#import-export-tools) and the [allowed origins](#allowed-origins).
+What no language owns is in the other tabs : [what a sandbox may take](#resources), [the images and sandboxes](#images-and-sandboxes) of every language with [the sandboxes on the servers](#sandboxes-on-the-servers), [the tools of Import & Export](#import-export-tools) and the [allowed origins](#allowed-origins).
 
 ### Runtime and version { #runtime }
 
@@ -199,6 +202,83 @@ The tab **Edge Functions** is there for the account of a [Supabase app](/v4/docs
 - `run_in` below `[edge_runtime]` of the `config.toml` of the app wins over **Run in** : the page then says so.
 - What you save holds within seconds, and the sandboxes of your code run on. Another memory of the sandbox, or other processors, make a new sandbox : the functions move there once it is ready.
 
+## Resources { #resources }
+
+The tab **Resources** says what one sandbox may take of its server. Without a word there, a sandbox takes all the memory and every processor it needs.
+
+### For every language { #resources-of-every-language }
+
+| Setting | What it says | Empty |
+|---|---|---|
+| **Size** | A quick start : it fills in the memory and the processors. **Small** is 512 MB and 1 processor, **Medium** 1 GB and 2, **Large** 4 GB and 4 | |
+| **Memory of a sandbox** | The most memory of one sandbox, in MB, from 128 : all of its runners together, with the programs your code starts | No limit |
+| **Processors of a sandbox** | The most processors it keeps busy : `1.5` is one and a half. Code which needs more is not stopped, it takes longer | No limit |
+| **Runners in a sandbox** | The most [runners](#runners-of-a-sandbox) it opens, from 1 to 256 | **Auto** |
+| **Memory of a runner** | The most memory of one runner, in MB, from 64. One request can then not take the memory of all the others | As much as its sandbox |
+| **Shared memory** | The size of `/dev/shm`, in MB. A [browser](/v4/docs/guides/browser-automation.html) needs 1024. It counts as memory of the sandbox | The 64 MB of Docker |
+
+- The limits hold **each sandbox**, on every server. An account with 3 languages and 2 sandboxes of each can run 6 of them : the page adds them up, and warns when they can take more than the server has.
+- Code marked `runOnNativeProcess` runs on the server itself : no limit holds it. The [Edge Functions](#edge-functions) have settings of their own.
+
+### Languages and groups { #resources-of-a-language }
+
+The table shows every language with what its sandboxes may take, and what they take on this server now : the memory, the most they held, the processors.
+
+- Switch **Own** on to give a language numbers of its own. A field left empty keeps the number of every language, and `0` is no limit.
+- A [group of separate sandboxes](/v4/docs/settings/customApiSettings.html#separate-sandbox) has the numbers of its language. Its custom APIs give it others : `resources` in their `separateSandboxSettings`.
+- **out of memory 3×** : the code of the language ran out of memory 3 times in the last 7 days, on any server. The pointer says when, and which limit it met.
+- **its least** : every language was given less than this one needs, so it has the least it runs in.
+
+| Runtime | The least memory of a sandbox | The least of a runner | **Auto** counts, for each runner |
+|---|---|---|---|
+| Node.js, Bun, Deno | 128 MB | 96 MB | 256 MB |
+| Python | 128 MB | 96 MB | 256 MB |
+| PHP | 128 MB | 96 MB | 128 MB |
+| .NET | 384 MB | 256 MB | 512 MB |
+| Go | 256 MB | 64 MB | 128 MB |
+| Rust | 512 MB | 64 MB | 128 MB |
+| Java | 256 MB | 192 MB | 384 MB |
+| Kotlin | 512 MB | 448 MB | 768 MB |
+
+Go, Rust, Java, Kotlin and C# compile your code in the sandbox : that is why some of them need more.
+
+### Runners of a sandbox { #runners-of-a-sandbox }
+
+A sandbox starts with one runner : the process which runs your code. While all of its runners are busy, it opens one more, up to the number you say.
+
+**Auto** opens as many as there is room for. It takes the lowest of :
+
+- the CPU cores of the server ;
+- two for each processor of the sandbox ;
+- the memory of the sandbox divided by the memory of a runner, or by the number of the table above.
+
+A sandbox of Node.js with 1 GB and 2 processors opens up to 4 runners on a server with 10 cores.
+
+Code which mostly waits (for a database, another API) shares a runner with other requests, so it seldom needs more. A number above the cores is for code which holds its runner while it waits.
+
+### When code needs more memory { #out-of-memory }
+
+The runtime is told how much memory its code may keep, so it cleans up in time : the heap of Node.js, Deno and the JVM, the limit of the garbage collector of Go and .NET, `memory_limit` of PHP. What still needs more ends with an error which names the limit it met :
+
+```json
+{
+    "success": false,
+    "statusCode": 500,
+    "errors": [{
+        "code": 500,
+        "message": "The code ran out of memory : its sandbox may take 512 MB. Give it more in Sandbox Settings, on the tab Resources, or keep less in memory at a time."
+    }]
+}
+```
+
+- **Only its runner ends.** The requests on the other runners of the sandbox go on, and the next request is answered at once.
+- It ends within a second, before the sandbox stands still for want of memory.
+- C#, Java and Kotlin may throw an error of their own at your code first (`OutOfMemoryException`, `OutOfMemoryError`) : the runner then goes on.
+
+### What happens when you save { #saving-the-resources }
+
+Nothing stops, and no request fails. At the next request of a language, a new sandbox starts with the new limits. The old one takes the requests until the new one is there, and goes once its requests are over. The table says **old limits** beside a sandbox which still runs with the ones of before.
+
 ## Images and sandboxes { #images-and-sandboxes }
 
 The tab **Images and sandboxes** : a table with a row for every language on each server, whichever language the tab Languages shows, and for each other runtime the code uses (Bun or Deno beside Node.js). The [Edge Functions](#edge-functions) of a Supabase app have a row of their own ; the rows of the language chosen there are marked on their left edge. It shows the server the page asked at first. Below it, the card [Sandboxes](#sandboxes-on-the-servers).
@@ -210,7 +290,7 @@ The tab **Images and sandboxes** : a table with a row for every language on each
 | Server | the name of the server, *this server* for the one the page asked, *not running now* for a server which is away but built the image once |
 | Image | **Ready**, **Building**, **Build failed** (the error when the pointer is on it), **Not built yet** (a server builds it when the settings are saved, or when its code first runs there) or **No code yet** : no code of the account is written in this language, so nothing is downloaded for it ([when an image is made](#when-an-image-is-made)) |
 | Built | when the build ended, or began while it runs ; the pointer says the date, and when another account built the same image (*the image was on the server already*) |
-| Sandboxes | the sandboxes of the language which run on that server : how many, their runners, the requests running, how long the oldest is up and the last used idle (the pointer says each sandbox with its port). *None running*, or **—** when the server did not say them within a few seconds |
+| Sandboxes | the sandboxes of the language which run on that server : how many, their runners, the requests running, the memory of the fullest one with [the most it may take](#resources), how long the oldest is up and the last used idle (the pointer says each sandbox with its port). *None running*, or **—** when the server did not say them within a few seconds |
 | | the log icon : the end of what the build printed |
 
 - **Filters**, under the titles of the columns : a part of the name of a language or of an image (press Enter), a **server** (clear it for every server), the state of the image (**Build failed** lists the builds which failed, on every server when no server is chosen).
@@ -236,7 +316,7 @@ The card **Sandboxes**, in the tab **Images and sandboxes** below the table, say
 
 The most sandboxes one language of the account runs at once on a server. Each sandbox opens one runner when it starts, and one more while all of its runners are busy, up to as many as the server has CPU cores : the runners of one sandbox keep every core busy. A sandbox does not belong to a thread : every thread of the API Maker process hands its code to the same sandboxes.
 
-**Auto** (`0`, the default) is one sandbox, whose runners grow to the CPU cores of the server.
+**Auto** (`0`, the default) is one sandbox, whose runners grow to the CPU cores of the server. A sandbox with [a limit of memory or processors](#resources) opens as many as it has room for.
 
 | Cores of the server | 2 | 4 | 10 | 32 |
 |---|---|---|---|---|
@@ -265,7 +345,7 @@ Every server runs with the settings above, unless you switch on **Own** in its r
 | Column | What it shows |
 |---|---|
 | Server | its name, *this server* for the one the page asked, *not running now* for a server which is away, and its id with its version |
-| Cores | the CPU cores of the server : the most runners each of its sandboxes opens |
+| Cores | the CPU cores of the server : the most runners each of its sandboxes opens, unless [its resources](#resources) say another number |
 | Sandboxes | what the server runs : its own count, the one of every server, or **auto** (one sandbox), with its runners (`× 10 runners`) |
 | Remove idle after | its own minutes, the ones of every server, or the default of the server |
 | Own | switched on, the row is edited in place : its count (**Auto** or a number) and its idle minutes (empty : the ones of every server ; **Never** : kept) |
@@ -338,7 +418,7 @@ The tab **Allowed Origins**. With one origin listed, a browser request from any 
 
 ## What is saved
 
-The settings are part of the admin user (`settings.sandbox.environments`, `sandboxCount`, `removeSandboxInactiveSinceMinutes`, `servers`, `automaticSandboxRestartInSeconds`, `allowedOrigins`, `settings.nativeLanguages` for the [native languages](#native-languages) and `settings.importExport` for the [tools](#import-export-tools)), so they have a history (the git button of the page) and travel with the project through [git](/v4/docs/Git/git.html).
+The settings are part of the admin user (`settings.sandbox.environments`, `resources`, `sandboxCount`, `removeSandboxInactiveSinceMinutes`, `servers`, `automaticSandboxRestartInSeconds`, `allowedOrigins`, `settings.nativeLanguages` for the [native languages](#native-languages) and `settings.importExport` for the [tools](#import-export-tools)), so they have a history (the git button of the page) and travel with the project through [git](/v4/docs/Git/git.html).
 
 ```yaml title="settings of src/admin_user/data.yaml"
 settings:
@@ -351,6 +431,15 @@ settings:
         sandboxCount: 6                     # nothing for the count of every server, 0 Auto
         removeSandboxInactiveSinceMinutes: 0
     automaticSandboxRestartInSeconds: 0
+    resources:                              # what a sandbox of every language may take : nothing, or 0, for no limit
+      memoryMb: 1024
+      processors: 2
+      runners: 0                            # 0 is Auto
+    environments:
+      python:
+        runtime: python
+        resources:                          # Python alone : what is left out is the one of every language
+          memoryMb: 4096
 ```
 
 ## Related
