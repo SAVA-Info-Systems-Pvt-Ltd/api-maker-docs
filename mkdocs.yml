@@ -540,7 +540,7 @@ extra:
         text: The APIs of your tables, custom APIs, hooks, events and schedulers, on one page.
     # Values used in the pages through markdownextradata : {{ am.version }} etc.
     am:
-        version: v4.8.1
+        version: v4.8.1-beta.1
         website: https://apimaker.dev
         docs: https://docs.apimaker.dev
         download: https://apimaker.dev/download
@@ -559,7 +559,7 @@ extra:
         client_maven_artifact: api-maker-client
         client_php: sava-info-systems/api-maker-client
         client_engine: "@sava-info-systems/api-maker"
-        client_version: 4.8.1
+        client_version: 4.8.1-beta.1
     # Pages which were removed or moved : build/mkdocs_hooks.py writes a small page at the old URL which
     # sends the visitor on to the new one (the #anchor of the old link comes along when the new URL has none),
     # so links from other sites, the npm README and search engines keep working. Old URL: new URL.
