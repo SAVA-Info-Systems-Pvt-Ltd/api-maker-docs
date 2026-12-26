@@ -13,7 +13,7 @@ keywords: atomic crm self host, self-host atomic crm, atomic crm supabase, open 
     - 2 import lines of Atomic CRM change, in 1 file, to [use API Maker's client](#swap). If it keeps supabase-js, no line changes.
     - No setting changes on your computer : the address and the key are the same.
     - Its own browser tests pass on API Maker, and so do the calls it makes to Supabase.
-    - Use an API Maker newer than 4.8.0 : the [OAuth server](auth.md#oauth-server) of its AI assistants came after it.
+    - Use API Maker 4.8.1 or newer : it has the [OAuth server](auth.md#oauth-server) of its AI assistants.
 
 <!-- am-video: atomic-crm-on-api-maker -->
 

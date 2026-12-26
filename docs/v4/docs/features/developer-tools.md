@@ -75,7 +75,7 @@ module.exports = () => {
 ### When the server refuses a file { #refused }
 
 - The terminal says why : `✗ Not applied on server : <errors>`. The file stays as you wrote it, and the server keeps what it had.
-- `.local-client/errors.md` (after 4.8.0) lists every item the server refuses now, with its errors. It is written again after each save, and is gone when nothing is refused. So nobody has to scroll the terminal, and an AI assistant reads one file.
+- `.local-client/errors.md` (since 4.8.1) lists every item the server refuses now, with its errors. It is written again after each save, and is gone when nothing is refused. So nobody has to scroll the terminal, and an AI assistant reads one file.
 - It also names the settings nobody reads : a timeout written into the YAML of a custom API, when its `.config.ts` is the one which counts.
 - Run one local client in a folder. A second one says which one runs there, and ends. `npm run start -- --force` starts it all the same.
 

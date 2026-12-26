@@ -65,7 +65,7 @@ module.exports = { schema };
 | `EType.boolean` | `true` / `false` | |
 | `EType.date` | dates | `min`, `max` ; sent and received as ISO strings |
 | `EType.objectId` | MongoDB ObjectId | strings in JSON |
-| `EType.json` | an object or a list, whatever is in it | free data, after 4.8.0 : see [below](#free-data) |
+| `EType.json` | an object or a list, whatever is in it | free data, since 4.8.1 : see [below](#free-data) |
 | `EType.file`, `EType.files` | uploaded files | the request schema of a custom API, not a table |
 
 ```typescript title="One field per type" linenums="1"

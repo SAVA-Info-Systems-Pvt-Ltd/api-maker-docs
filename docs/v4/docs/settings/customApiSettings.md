@@ -80,8 +80,8 @@ The language of the code of the API is chosen in the title bar of its editor, no
 
 ## An API without a token { #public-access }
 
-!!! note "In the versions after 4.8.0"
-    `publicAccess`, `label` and `g.sys.system.verifySignature` came after 4.8.0.
+!!! note "Since 4.8.1"
+    `publicAccess`, `label` and `g.sys.system.verifySignature` need API Maker 4.8.1 or newer.
 
 A webhook, a link in a mail, a health check : some APIs can not ask for a token. Say who calls them, and how the code knows it :
 

@@ -207,7 +207,7 @@ A webhook signs its body : the signature is checked against the exact bytes it s
 const event = stripe.webhooks.constructEvent(Buffer.from(g.req.rawBody, 'base64'), g.req.headers['stripe-signature'], secret);
 ```
 
-Without a package, `g.sys.system.verifySignature` (after 4.8.0) checks a signature, in every language : see [an API without a token](/v4/docs/settings/customApiSettings.html#public-access).
+Without a package, `g.sys.system.verifySignature` (since 4.8.1) checks a signature, in every language : see [an API without a token](/v4/docs/settings/customApiSettings.html#public-access).
 
 ## Validate the request with a schema
 
@@ -688,6 +688,7 @@ let customApi: T.ICustomApiSettingsTypes = {
     ```
 
 - `path` is where the code finds the file wherever it runs : `/opt/am/work/uploads/<filename>` in the sandbox, the uploads folder of the server with `runOnNativeProcess`. `uploads/<filename>` from the folder the code works in is the same file.
+- Every admin account has an uploads folder of its own. The code in its sandboxes sees the files of its account, and never those of another one. Code with `runOnNativeProcess` runs on the server itself, and finds its files in the uploads folder of the server.
 - A caller can send a body of JSON with a `files` of its own, too. Open an uploaded file by its base name in the uploads folder, `path.join('uploads', path.basename(f.filename))`, so nobody names another file of the machine.
 - A form may be as long as `uploadLimit` (512 MiB by default) : its files go to disk while they arrive, never into memory. Its text fields are in `g.req.body`, together no longer than `bodyLimit`.
 - `fileUpload.validations.files.maxFileSizeBytes` and `allowedExtensionsArr` in the settings refuse a wrong file before the code runs. Uploaded files are cleaned from the uploads folder after `uploadedFileRemoveOlderThanThisTimeInSeconds` (30 minutes by default). A request refused before the code runs (no such API, a caller who may not call it) leaves no file.

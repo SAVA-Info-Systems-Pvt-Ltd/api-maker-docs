@@ -38,7 +38,7 @@ Turn caching on and the reads of a table are answered from Redis, for every serv
 - A read which runs while the table is written gets its answer, but that answer is not kept : what comes from the cache is never older than the last write of the table through API Maker.
 - Cached answers run no hook : a pre hook which scopes rows to the caller still holds, because the caller is part of the key.
 - A failure of the moment is not kept : an error of the server or of the database (500 and above), a call which took too long (408) or came too often (429).
-- In a project which came from Supabase, the calls of Supabase's client (`/rest/v1`) are never cached : they always read PostgreSQL. Their writes drop the cached answers of API Maker's own APIs like any other write. A sign-up and an upload do the same. This needs an API Maker newer than 4.8.0 : up to 4.8.0, leave caching off in such a project.
+- In a project which came from Supabase, the calls of Supabase's client (`/rest/v1`) are never cached : they always read PostgreSQL. Their writes drop the cached answers of API Maker's own APIs like any other write. A sign-up and an upload do the same. This needs API Maker 4.8.1 or newer : up to 4.8.0, leave caching off in such a project.
 
 ## What a write drops
 
@@ -93,7 +93,7 @@ resetCacheOnModificationOf: [ 'DB:mongodb:shop:products', 'DB:mongodb:shop:categ
 - Never kept : whatever does something (an event, an index, a statement which writes, a reset), tokens, and the values of your keys in Redis.
 
 !!! note "Up to 4.8.0"
-    These are different, and fixed in the versions after 4.8.0.
+    These are different, and fixed in 4.8.1.
 
     Leave caching off for :
 

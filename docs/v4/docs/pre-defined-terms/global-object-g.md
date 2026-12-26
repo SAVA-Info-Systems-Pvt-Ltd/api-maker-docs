@@ -160,7 +160,7 @@ The code editor completes `g` in each of them, and offers the columns of your ta
 | `body` | The body, editable. |
 | `eventData` | The data of the event, in an event listener. |
 | `auth` | The opened tokens : `authAMUser` (the API user), `authAMDB` (the person, from a DB auth provider), `authCustom`, `authGoogle`, `authAWS`, `authAzure`. |
-| `reqInfo` | `url`, `apiCategory`, `reqMethod` and `apiInfo` (`id`, `name`, `schemaType`) : which API is running. `clientIp` (after 4.8.0) : the address of the caller, the one your proxy or Cloudflare names when the installation trusts it. A scheduler and an event have none. |
+| `reqInfo` | `url`, `apiCategory`, `reqMethod` and `apiInfo` (`id`, `name`, `schemaType`) : which API is running. `clientIp` (since 4.8.1) : the address of the caller, the one your proxy or Cloudflare names when the installation trusts it. A scheduler and an event have none. |
 | `isApiRequestFromUser` | `true` for an HTTP request, `false` for a call made from code. |
 | `scheduler` | In a scheduler : this run among the runs of the same moment, `worker` of `workers`, `firedAt`, its server and runner. A scheduler which [runs on every server](/v4/docs/apis-all/schedulers/user-created-schedulers-api.html#run-on-every-server) shares its work by them. |
 

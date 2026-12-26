@@ -481,7 +481,7 @@ A custom API which downloads an invoice from another server and sends it to its 
 
 - Called over HTTP, the request leaves from the server of API Maker.
 - Called from your code, it leaves from where the code runs : its sandbox. The names and the addresses the sandbox reaches are the ones the call reaches.
-- The files a call sends and saves are the ones of the uploads folder, which the server and the sandboxes share.
+- The files a call sends and saves are the ones of the uploads folder of your account, which its sandboxes share with the server.
 
 ## Errors of the call
 

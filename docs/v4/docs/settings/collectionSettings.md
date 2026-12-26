@@ -53,8 +53,8 @@ module.exports = instanceColSetting;
 
 ## Each person their own rows { #row-access }
 
-!!! note "In the versions after 4.8.0"
-    `rowAccess`, `rowOwner` and `personsMayWrite` came after 4.8.0. Before, a [pre-hook](/v4/docs/apis-all/hooks/preHook-api.html) does the same in code.
+!!! note "Since 4.8.1"
+    `rowAccess`, `rowOwner` and `personsMayWrite` need API Maker 4.8.1 or newer. Before, a [pre-hook](/v4/docs/apis-all/hooks/preHook-api.html) does the same in code.
 
 The groups say which APIs an application calls. They do not say which rows are whose : without more, every person who may call *get all* of `orders` reads the orders of everybody. Two lines of the settings change that :
 

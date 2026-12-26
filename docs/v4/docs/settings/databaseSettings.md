@@ -44,7 +44,7 @@ module.exports = instanceColSetting;
 | `enableCaching` | `true` / `false` | Cache the answers of the reads in Redis until a write changes what they show : see [automatic caching](/v4/docs/features/automatic-caching.html). Table and database level only. |
 | `rateLimit` | `{ skip, cost, rules }` | Rate limits of these APIs : `skip: true` (no limit at all), `cost` (what one call counts for in every plan limit), `rules` (limits of these APIs alone, besides the plans). The closest level which has it wins. See [rate limiting](/v4/docs/features/rate-limiting.html#the-settings-of-an-api). |
 
-| `databasePurpose` | `'production'`, `'test'`, `'unused'` | What the database is for (after 4.8.0). The [security report](/v4/docs/apis-security/api-security-report.html) puts the findings of the production databases first, and says one line only of an unused one. |
+| `databasePurpose` | `'production'`, `'test'`, `'unused'` | What the database is for (since 4.8.1). The [security report](/v4/docs/apis-security/api-security-report.html) puts the findings of the production databases first, and says one line only of an unused one. |
 
 - A setting is used when it is present : leave a key out to inherit it. The order is **API settings → table settings → database settings → secret → default**.
 

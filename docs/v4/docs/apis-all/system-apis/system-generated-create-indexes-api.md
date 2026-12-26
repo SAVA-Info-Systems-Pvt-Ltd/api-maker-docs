@@ -72,8 +72,8 @@ Creates one or more indexes with the same request on every database. An index wh
 
 ## An index of some rows { #some-rows }
 
-!!! note "In the versions after 4.8.0"
-    `where` came after 4.8.0.
+!!! note "Since 4.8.1"
+    `where` needs API Maker 4.8.1 or newer.
 
 One open order per customer, and as many closed ones as they like : a unique index of the open orders only.
 

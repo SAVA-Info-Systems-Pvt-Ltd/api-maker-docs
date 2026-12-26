@@ -158,8 +158,8 @@ The panel **Automatic scans** (on the overview, and in the summary above the fin
 
 ## From the terminal { #from-the-terminal }
 
-!!! note "In the versions after 4.8.0"
-    `npm run security`, the line of the local client and the folder `findings/` came after 4.8.0.
+!!! note "Since 4.8.1"
+    `npm run security`, the line of the local client and the folder `findings/` need API Maker 4.8.1 or newer.
 
 In the folder of the local client, one command scans the account now and lists what is open :
 
