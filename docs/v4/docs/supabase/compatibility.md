@@ -24,10 +24,12 @@ What of Supabase API Maker answers today, how it is checked, and what is not don
 | Database REST (PostgREST) | `/rest/v1` | Done |
 | Aggregates (`sum()`, `avg()`, groups) | `select` of `/rest/v1` ([Sums and groups](rest.md#aggregates)) | Done |
 | RPC (SQL functions) | `/rest/v1/rpc` | Done |
+| The OpenAPI document | `/rest/v1/`, with what the role of the key may use ([Database REST](rest.md#openapi)) | Done |
 | Row Level Security | Enforced by PostgreSQL for every request | Done |
 | Views, triggers, SQL functions | Stay in PostgreSQL | Done |
 | The settings file | `supabase/config.jsonc` or `supabase/config.toml`, with `env(NAME)` and the `.env` files ([The settings](project-mode.md#supabase-settings)) | Done |
 | Generated types | `npx api-maker supabase gen types typescript` | Done |
+| The database made again, its tests | `npx api-maker supabase db reset` and `supabase test db` (pgTAP) ([The command line](cli.md)) | Done |
 | Email and password, magic links, email codes | `/auth/v1` | Done |
 | Phone sign-in | `/auth/v1`, the SMS [by your own provider](mail.md#production). On your computer, any number | Done |
 | Anonymous sign-ins, MFA with TOTP | `/auth/v1` | Done |
@@ -63,7 +65,7 @@ What of Supabase API Maker answers today, how it is checked, and what is not don
 
 | Part | What is not there |
 |---|---|
-| Database REST | `.explain()`, `.geojson()`, the OpenAPI document at `/rest/v1/` |
+| Database REST | `.explain()`, `.geojson()` |
 | Auth | A phone as the second factor, codes by WhatsApp, Web3 wallets, sign-in with X (Twitter), CAPTCHA. Encrypted SAML assertions (signed ones are read) |
 | Settings of Auth | `[auth.rate_limit]`, `[auth.sessions]`, `[auth.captcha]`, `password_requirements`, `secure_password_change`, `require_current_password` and `jwt_issuer` are not read. [What to do](auth.md#not-there) |
 | Mails of Auth | The small mail server supabase.com has for tests. [Your own provider](mail.md#production) sends every mail |

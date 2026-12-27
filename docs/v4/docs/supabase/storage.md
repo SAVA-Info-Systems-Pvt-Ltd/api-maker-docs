@@ -22,8 +22,8 @@ keywords: supabase storage self hosted, supabase storage alternative, storage v1
 | Part | Done |
 |---|---|
 | Buckets : list, read, create, update, empty, delete ; size and type limits | Yes |
-| Objects : upload (`x-upsert`), update, download, info, list (folders first), move, copy, remove | Yes |
-| Public URLs, signed URLs (one or many), signed uploads | Yes |
+| Objects : upload (`x-upsert`), update, download, info, list, move, copy, remove | Yes |
+| Public URLs, signed URLs (one or many), signed uploads : a link for an upload is made for who may write there, and its holder needs no key | Yes |
 | Errors : Storage's own (`NoSuchKey`, `NoSuchBucket`, `KeyAlreadyExists`, `AccessDenied`…) | Yes |
 | Image transformations (`/render/image/public/…`, `/render/image/authenticated/…`, signed) | Yes |
 | Resumable uploads : TUS 1.0.0 at `/upload/resumable` | Yes |

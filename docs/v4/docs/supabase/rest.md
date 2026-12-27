@@ -21,13 +21,40 @@ keywords: supabase rest api, postgrest, postgrest alternative, rest v1, supabase
 | Aggregates : `count()`, `sum()`, `avg()`, `min()`, `max()`, with groups, casts and embedded tables | Yes, [once you turn them on](#aggregates) |
 | Filters : `eq`, `neq`, `gt`, `gte`, `lt`, `lte`, `like`, `ilike`, `match`, `imatch`, `in`, `is`, `isdistinct`, `fts`, `plfts`, `phfts`, `wfts`, `cs`, `cd`, `ov`, `sl`, `sr`, `nxl`, `nxr`, `adj`, `not.`, `or`, `and`, `any`/`all` | Yes |
 | `order`, `limit`, `offset`, `Range`, embedded order and limit | Yes |
-| `Prefer` : `count=exact|planned|estimated`, `return=minimal|representation|headers-only`, `resolution=merge-duplicates|ignore-duplicates`, `missing=default`, `tx=rollback`, `max-affected` | Yes |
+| `Prefer` : [`count=exact|planned|estimated`](#counts), `return=minimal|representation|headers-only`, `resolution=merge-duplicates|ignore-duplicates`, `missing=default`, `tx=rollback`, `max-affected` | Yes |
 | Insert, bulk insert, upsert (`on_conflict`), update, delete, `PUT` | Yes |
 | `Accept` : JSON, single object (`application/vnd.pgrst.object+json`), CSV | Yes |
 | Schemas : `Accept-Profile`, `Content-Profile` | Yes |
 | RPC : `GET` and `POST`, scalar, set and void results, named arguments | Yes |
 | Errors : PostgREST's codes (`PGRST…`) and PostgreSQL's (`23505`, `42501`…), with their statuses | Yes |
-| `.explain()`, `.geojson()` of supabase-js, the OpenAPI document at `/rest/v1/` | No |
+| The OpenAPI document at `/rest/v1/` | [Yes](#openapi) |
+| `.explain()`, `.geojson()` of supabase-js | No |
+
+## The OpenAPI document { #openapi }
+
+`GET /rest/v1/` describes the tables, the views and the functions of a schema, as PostgREST does : a Swagger 2.0 document. Another tool reads it to know your tables, as Grida does when somebody connects a Supabase project to a form.
+
+```sh
+curl "$API_URL/rest/v1/" -H "apikey: $SECRET_KEY"
+
+# Another schema
+curl "$API_URL/rest/v1/" -H "apikey: $SECRET_KEY" -H "Accept-Profile: reporting"
+```
+
+It names what the role of the key may use : with the publishable key, what a visitor may. The comments of the tables, the columns and the functions are its descriptions.
+
+## How many rows there are { #counts }
+
+```ts
+const { data, count } = await supabase
+    .from('orders')
+    .select('*', { count: 'estimated' })
+    .range(0, 19)
+```
+
+- `exact` counts every row the policies let the user see. On a large table that takes a while.
+- `estimated` counts no further than the rows a page may have (`max_rows`, 1,000 at first). When there are more, PostgreSQL's planner says how many it thinks there are. Use this one for the pages of a long list.
+- `planned` always asks the planner.
 
 ## Sums, averages and groups { #aggregates }
 

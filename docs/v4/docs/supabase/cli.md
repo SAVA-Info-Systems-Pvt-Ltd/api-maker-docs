@@ -44,6 +44,9 @@ To run a command of the Supabase CLI on API Maker, **put `npx api-maker` in fron
 | `supabase migration new <name>` | `npx api-maker supabase migration new <name>` : `supabase/migrations/<time>_<name>.sql`. |
 | `supabase migration list` | `npx api-maker supabase migration list` : the files, and the versions the database ran. |
 | `supabase migration up` | `npx api-maker supabase migration up` : the new migrations, each in a transaction, written in Supabase's history. |
+| `supabase db reset` (`--no-seed`) | `npx api-maker supabase db reset` : the database made again from the migrations and the seed. What it held is gone, the files of Storage too. Only for the database API Maker runs in Docker for this folder : never one of `[db] url`. |
+| `supabase test db` | `npx api-maker supabase test db` : the pgTAP tests of `supabase/tests`, run by `pg_prove` in Docker. Files or folders after it run only those ; `--db-url` names another database. |
+| `supabase test new <name>` | `npx api-maker supabase test new <name>` : `supabase/tests/<name>_test.sql`. |
 | `supabase functions new <name>` | `npx api-maker supabase functions new <name>`. |
 | `supabase functions serve` | `npx api-maker supabase functions serve` : the engine serves every function. |
 | | `npx api-maker supabase functions list` : each function, its file and `verify_jwt`. |
