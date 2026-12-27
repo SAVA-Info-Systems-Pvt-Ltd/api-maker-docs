@@ -107,6 +107,8 @@ The overview lists the databases, with how many of their tables the groups open.
 
 A table which two databases have, `shop` and `shop_dev`, is one finding which names both. Its fix is made in each of them.
 
+The scan reads the databases the login of the instance may open. One which its server lists and this login may not open (SQL Server) is counted under **not read** on the overview, with what the server says : of that one, the tables with a schema are scanned. For the ones without a schema, give the login the right to open the database.
+
 ## The score
 
 Open findings take points off 100, the worse the more, and the first ones the most : each fix shows, from the first one on. Skipped and fixed findings take nothing. The grade (A to F) and the trend over the last scans are shown on the overview and printed in the report.
@@ -133,8 +135,8 @@ Each finding offers what fixes it : an action when the fix can be automated, oth
 | Add "column" to the token of a provider | Puts a column of the users table into the `select` of a DB token generator, so the token carries it and the hook can compare it. Persons log in again to get the new token. |
 | Require a person token on this collection | Writes collection settings naming the auth providers, so every API of the collection needs a person token next to the API user token. Settings which keep the collection closed (`NO_ACCESS`) keep it closed. |
 | Activate the hook | Switches an inactive row scoping hook back on. |
-| Freeze to an explicit allow-list / turn the flag off | Narrows a broad group flag. Freeze writes what the group reaches today as explicit grants first, so nothing added later is reachable through it. The dialog shows the flag and the two ways side by side : a flag which can not be written as grants (fields, system APIs, custom APIs, WebSocket events) can only be turned off. |
-| Revoke grants | Takes sensitive system APIs, bulk APIs, or the APIs which write the users table, away from a group. The dialog lists them all checked : uncheck the ones the group keeps. |
+| Freeze to an explicit allow-list / turn the flag off | Narrows a broad group flag. Freeze writes what the group reaches today as explicit grants first, so nothing added later is reachable through it. **Freeze to an allow-list without aggregate** (or **without the generated APIs**) leaves those APIs out of these grants. The dialog shows the flag and the two ways side by side : a flag which can not be written as grants (fields, system APIs, custom APIs, WebSocket events) can only be turned off. |
+| Revoke grants | Takes sensitive system APIs, bulk APIs, the aggregate APIs, generated APIs which give closed fields, or the APIs which write the users table, away from a group. The dialog lists them all checked : uncheck the ones the group keeps. |
 | Skip | Marks a finding as acceptable, with a reason (type it, or pick a quick reason). It leaves the score. The reason is kept in `actions.yaml` of the report. |
 
 A finding which suggests code shows it in a read only editor, in its language, and links such as "Open the collection", "Open the group" or "Open the code" open the page of the target in a new tab, so the report stays where it is.

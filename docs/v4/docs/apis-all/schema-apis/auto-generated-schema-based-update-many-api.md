@@ -93,6 +93,7 @@ PUT /api/schema/admin/mysql8/inventory/customers/update-many
 ## What the schema does
 
 - `updateData` is converted and checked like an update : types, `conversionFun`, encryption, rules. `find` is converted like a query.
+- `updateData` holds columns with their new values. The operators of MongoDB (`$inc`, `$push`…) and an update by a pipeline work on [the generated API](#without-a-schema) : a key the schema does not have, `$inc` as well, is refused here with `400`.
 - The [version check](/v4/docs/features/optimistic-concurrency-control.html) does not apply : the rows are changed in the database without being read first.
 - The columns of `updateData` must be ones the groups of the caller may write.
 
@@ -114,6 +115,16 @@ Every table also answers this operation under `/api/gen`, with or without a sche
 | URL | `/api/gen/admin/mysql8/inventory/customers/update-many` |
 | API id | `GEN_UPDATE_MANY` |
 | From code | [`g.sys.db.gen.updateManyGen`](/v4/examples/sys/db/updateMany.html#without-a-schema) |
+
+On MongoDB, `updateData` also takes every update operator and an update by a pipeline :
+
+```json title="One order more for each gold customer, and a tag"
+{ "find": { "tier": "GOLD" }, "updateData": { "$inc": { "orders": 1 }, "$addToSet": { "tags": "2026" } } }
+```
+
+```json title="A column worked out from others"
+{ "find": { "tier": "GOLD" }, "updateData": [ { "$set": { "total": { "$multiply": [ "$price", "$qty" ] } } } ] }
+```
 
 The values go in as you send them, and `find` matches the type you send. On MongoDB, a text that looks like an ObjectId is turned into one. On SQL without a schema, API Maker knows no primary key : with `returnData: true`, `updatedRows` are the rows that `find` matches after the update.
 

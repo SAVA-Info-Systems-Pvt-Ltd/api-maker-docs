@@ -14,7 +14,7 @@ host:1521/service_name
 
 An Oracle instance takes three keys of the secret : the connect string, the username and the password. The connect string goes to the client libraries of Oracle as it is, so it can be an Easy Connect string, the name of an entry of `tnsnames.ora`, or a whole connect descriptor.
 
-Last updated : 16 December 2026.
+Last updated : 27 December 2026.
 
 !!! info "Oracle in API Maker"
     API Maker connects to Oracle with [API Maker Enterprise](/v4/docs/enterprise/index.html), which you get on AWS, Google Cloud and Azure Marketplace.
@@ -56,6 +56,8 @@ connectionString: {
 
 The **Privilege** of the instance (`SYSDBA`, `SYSOPER`…) is a setting of the instance, not of the secret.
 
+The database a request names is a user of Oracle, the owner of the tables. An instance reaches the tables of every user its own user has rights on, and Oracle refuses the others.
+
 ## The same database in SQL*Plus and JDBC
 
 In API Maker, the connect string, the username and the password are three keys. Other tools write the same connection their own way :
@@ -82,6 +84,7 @@ For Oracle, the form asks for three keys of the secret, the connect string, the 
 | What you see | What to check |
 |---|---|
 | `ORA-01017: invalid username/password` | The username and the password keys, and the privilege of the instance. |
+| `ORA-00942: table or view does not exist` | The user of the instance has no rights on the table, or it is not there : `GRANT SELECT ON crm."orders" TO app;` |
 | `ORA-12514` : the listener does not know the service | The service name : `lsnrctl status` on the server lists them. A pluggable database has its own. |
 | `ORA-12541` : no listener, or a timeout | The listener runs, the firewall lets API Maker in, the port is right. |
 | `DPI-1047` : the client libraries can not be loaded | The Oracle Instant Client is missing on the server of API Maker. On a server, API Maker Launchpad installs it in `/opt/oracle/instantclient`. On your computer, it installs it in `oracle_instantclient/` of the project when the project has an Oracle database. |

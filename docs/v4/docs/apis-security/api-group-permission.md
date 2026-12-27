@@ -45,6 +45,9 @@ A group is a list of what may be called : tables and their APIs, fields readable
 ## Good to know
 
 - The pre and post hooks of an API can be limited to some groups : they run only for callers of those groups.
+- A filter, a sort, a group or a pipeline which names a field the group may not read is refused with `403`.
+- Leave **Aggregate** off for your applications : its caller sends the whole pipeline. Take a few values in a [custom API](/v4/docs/apis-all/schema-apis/auto-generated-schema-based-aggregate-api.html#from-a-custom-api), and write the pipeline there.
+- The fields of a group hold on the schema APIs. The [generated APIs](/v4/docs/apis-all/overview.html) (`/api/gen`) follow no schema and give every field : do not grant them on a table whose fields you close. The security report finds the groups which do.
 - The [APIs Security Report](/v4/docs/apis-security/api-security-report.html) lists the groups which reach too far.
 - Groups go to Git : the same permissions on every environment.
 

@@ -10,6 +10,8 @@ keywords: aggregate, g.sys.db.aggregate, aggregate from code, code example, API 
 
 `g.sys.db.aggregate` calls the [aggregate schema API](/v4/docs/apis-all/schema-apis/auto-generated-schema-based-aggregate-api.html) of any table from your code, with the same headers and query parameters as over HTTP. It returns the data. The whole envelope (`success`, `statusCode`, `data`, `totalCount`, `errors`…) comes back when `true` is passed as the second argument in TypeScript, and through `full` in the other languages : `g.sys.db.full` (`g.Sys.Db.Full` in C# and Go, `$g->sys->db->full` in PHP).
 
+Call it with stages your code writes, and with values of the request you checked, never with stages of the request : [a custom API which does so](/v4/docs/apis-all/schema-apis/auto-generated-schema-based-aggregate-api.html#from-a-custom-api).
+
 Aggregation runs on MongoDB. `aggregateQuery` is a pipeline of MongoDB : every stage and operator of the [MongoDB manual](https://www.mongodb.com/docs/manual/reference/operator/aggregation-pipeline/) works, so this page shows three common shapes.
 
 ## Group, filter and count : $group, $match

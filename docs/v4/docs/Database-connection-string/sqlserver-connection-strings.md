@@ -12,7 +12,7 @@ A SQL Server connection string, also called an MSSQL connection string, is a lis
 Server=host,1433;Database=name;User Id=user;Password=password;TrustServerCertificate=True;
 ```
 
-Last updated : 16 December 2026.
+Last updated : 27 December 2026.
 
 !!! info "SQL Server in API Maker"
     API Maker connects to SQL Server with [API Maker Enterprise](/v4/docs/enterprise/index.html), which you get on AWS, Google Cloud and Azure Marketplace.
@@ -45,12 +45,13 @@ Server=host,port;Database=name;User Id=user;Password=password;Encrypt=True;Trust
 | Key | What it is |
 |---|---|
 | `Server` (or `Data Source`) | `host,port`, or `host\instance` for a named instance. `1433` when no port is given. |
-| `Database` (or `Initial Catalog`) | Optional : the database a connection starts in. |
+| `Database` (or `Initial Catalog`) | Optional : the database a connection starts in. An instance reaches every database its login may open : each request goes to the database it names, and SQL Server refuses what the login may not do there. |
 | `User Id`, `Password` | A login of SQL Server. API Maker signs in with a user and a password : Windows sign-in is not used. |
 | `Encrypt` | `True` (the default) : the whole connection is encrypted. `False` : only the sign-in is. |
 | `TrustServerCertificate` | `True` : the certificate of the server is taken without a check, as with the self-signed certificate of a new SQL Server. `False` (the default) : it is checked. |
 | `Connection Timeout` | Seconds to connect, `15` by default. |
 | `ApplicationIntent=ReadOnly` | The connection only reads : an Always On group sends it to a readable secondary. |
+| `useUTC` | The time zone of the columns which have none (`datetime2`, `datetime`, `smalldatetime`, `date`). `True` (the default) : UTC. `False` : the time zone of the server API Maker runs on. See [dates](#dates). |
 
 ## The same database in sqlcmd, JDBC and .NET
 
@@ -76,6 +77,21 @@ Password="Pa;ss1"
 Password={Pa;ss1}
 ```
 
+## Dates { #dates }
+
+Only `datetimeoffset` keeps a time zone. In every other column a date is a time of UTC : it is saved, read and filtered as one.
+
+What a column holds after a request with `2026-12-27T20:30:00.000Z` :
+
+| Connection string | `datetime2`, `datetime`, `smalldatetime` | `date` | `datetimeoffset` |
+|---|---|---|---|
+| By default | `2026-12-27 20:30:00` | `2026-12-27` | `2026-12-27 20:30:00 +00:00` |
+| With `useUTC=False`, API Maker in India | `2026-12-28 02:00:00` | `2026-12-28` | `2026-12-28 02:00:00 +05:30` |
+
+- The date you save is the date you read, and a filter with it finds the row, with both settings.
+- Set `useUTC=False` for tables in which other programs write local times (`GETDATE()`). API Maker has to run in the same time zone then : with Docker, `TZ` [sets it](/v4/docs/getting-started/install-with-docker.html).
+- For a default value of a column, `SYSUTCDATETIME()` gives times of UTC.
+
 ## Encryption and certificates
 
 - `Encrypt=True` is the default : the whole connection is encrypted.
@@ -100,6 +116,7 @@ Server=myserver.database.windows.net,1433;Database=inventory;User Id=app;Passwor
 | What you see | What to check |
 |---|---|
 | `Login failed for user 'app'` | The login and the password, and that the server accepts SQL Server sign-in (mixed mode). |
+| `The server principal "app" is not able to access the database "crm"` | The login may not open the database the request names : `USE crm; CREATE USER app FOR LOGIN app;`, and the rights on its tables. |
 | A certificate error | A server with a self-signed certificate needs `TrustServerCertificate=True`, or a certificate API Maker can check. |
 | A timeout | TCP/IP is enabled in the configuration of SQL Server, the firewall lets API Maker in, the port is right. |
 | A named instance can not be found | The SQL Server Browser service runs and UDP port `1434` is open, or give the port in place of the name : `Server=10.0.0.5,1433`. |

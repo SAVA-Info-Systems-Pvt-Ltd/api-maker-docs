@@ -68,7 +68,7 @@ let Secret: T.ISecretType | any = {
     multiTenant: {
         crm: <T.IMultiTenantSecretObj>{
             instanceName: 'catalog',                 // instance of the tenants table
-            databaseName: 'public',
+            databaseName: 'catalog',
             collectionName: 'tenants',
             usernameColumn: 'username',
             connectionStringColumn: 'connection_string',

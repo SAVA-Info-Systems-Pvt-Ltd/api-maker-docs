@@ -14,7 +14,7 @@ mongodb://user:password@host:27017/?authSource=admin
 
 API Maker connects to MongoDB with the official driver of MongoDB, so it takes the connection strings of the [MongoDB manual](https://www.mongodb.com/docs/manual/reference/connection-string/), with their options.
 
-Last updated : 12 December 2026.
+Last updated : 27 December 2026.
 
 ## Examples
 
@@ -50,7 +50,7 @@ mongodb+srv://user:password@cluster.example.net/?option=value
 | `host:port` | `27017` when no port is given. |
 | `?options` | Options of the driver : `authSource`, `replicaSet`, `directConnection`, `tls`, `readPreference`, `w`, `maxPoolSize`… |
 
-A database in the path only says where the user is defined, when `authSource` does not. An instance reaches every database its user may read.
+A database in the path only says where the user is defined, when `authSource` does not. An instance reaches every database its user may read : each request goes to the database it names, and MongoDB refuses what the user may not do there.
 
 ## MongoDB Atlas
 
@@ -103,6 +103,7 @@ There the password `p@ss:w0rd` is written `p%40ss%3Aw0rd`.
 | What you see | What to check |
 |---|---|
 | `Authentication failed` | The user, the password, and `authSource` : the database the user was created in, often `admin`. |
+| `not authorized on crm to execute command` | The user has no role in the database the request names : `{ role: "readWrite", db: "crm" }`. |
 | `Server selection timeout` | API Maker can reach the server : the firewall, and `bindIp` in `mongod.conf`. A replica set answers with the names of its members : API Maker must reach those names too, or add `directConnection=true` to talk to one member only. |
 | A timeout with MongoDB Atlas | The address of your API Maker server is in the IP access list of the cluster. |
 | An error about the replica set | `replicaSet` is the name of the replica set, as `rs.status()` shows it. |

@@ -207,7 +207,7 @@ The query APIs take the same keys in their body.
 | Bits | `$bitsAllSet` `$bitsAnySet` `$bitsAllClear` `$bitsAnyClear` |
 | Geo <span class="am-pill am-pill--green">MongoDB</span> | `$geoWithin` `$geoIntersects` `$near` `$nearSphere` |
 
-SQL databases get the same filter, translated. `$like` : `%` is any text, `_` one character, on every database.
+SQL databases get the same filter, translated. `$like` : `%` is any text, `_` one character, on every database, and `\%` is a `%`. A text is always a text : `{ $expr: { $gt: ['$paid_at', '$due_at'] } }` compares two columns.
 
 </div>
 
@@ -1084,6 +1084,7 @@ The keys of `common`. From code : `g.sys.system.getSecret(['common.secret'])`. A
 - [ ] Change the passwords of `root@root.com` and `admin@admin.com`. Turn on two-factor sign-in.
 - [ ] Replace the API user `default` and the group `Default` : it grants everything.
 - [ ] A row scoping pre hook on each table people reach.
+- [ ] No group opens **Aggregate** : pipelines run in [custom APIs](/v4/docs/apis-all/schema-apis/auto-generated-schema-based-aggregate-api.html#from-a-custom-api).
 - [ ] Run the security report : fix every finding, aim for grade A.
 - [ ] Review the `IS_PUBLIC` APIs and the allowed origins.
 - [ ] HTTPS only. Databases on a private network. Backups. A Supabase app : [keys of its own](/v4/docs/supabase/production.html#keys).

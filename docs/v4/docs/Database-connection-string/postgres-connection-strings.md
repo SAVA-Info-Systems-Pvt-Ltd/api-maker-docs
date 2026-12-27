@@ -12,7 +12,7 @@ A PostgreSQL connection string is a URL which names the user, the password, the 
 postgresql://user:password@host:5432/database
 ```
 
-Last updated : 16 December 2026.
+Last updated : 27 December 2026.
 
 ## Examples
 
@@ -44,8 +44,10 @@ postgresql://user:password@host:port/database?sslmode=require
 | `postgresql://` | `postgres://` works too. |
 | `user:password@` | The user and its password : see [special characters in the password](#special-characters-in-the-password). |
 | `host:port` | `5432` when no port is given. |
-| `/database` | The database a connection starts in. |
+| `/database` | Optional : the database a connection starts in, from which the list of databases is read. Without it, that is the one named as the user : it has to be there. |
 | `?options` | The TLS options below. API Maker reads no other option. |
+
+An instance reaches every database its user may connect to. Each request goes to the database it names, also when the connection string names another one, and PostgreSQL refuses what the user may not do there.
 
 ## The same database in psql, JDBC and .NET
 
@@ -144,6 +146,8 @@ A connection string which says nothing of TLS connects without it.
 |---|---|
 | `password authentication failed for user "app"` | The user and the password. |
 | `no pg_hba.conf entry for host "10.0.0.2"` | Add the address of API Maker to `pg_hba.conf`, then reload PostgreSQL. |
+| `permission denied for database "crm"` | The user may not open the database the request names : `GRANT CONNECT ON DATABASE crm TO app;`, and the rights on its tables. |
+| `database "crm" does not exist` | The name of the database in the request, or in the connection string. |
 | A timeout, or the connection refused | `listen_addresses` in `postgresql.conf`, the firewall, the port. |
 | `self-signed certificate` or `unable to verify the first certificate` | Give the authority with `sslrootcert`. `sslmode=no-verify` skips the check, for tests only. |
 

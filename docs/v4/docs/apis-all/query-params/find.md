@@ -12,7 +12,7 @@ keywords: find, filter, $in, $gt, $like, $regex, $or, $and, $nor, $not, $exists,
     - `{ "first_name": "Bob" }` : equal. `{ "pincode": { "$gte": 382345 } }` : an operator.
     - `$and`, `$or`, `$nor` and `$not` combine conditions, on every database.
     - A key with dots reaches a column of a related table : `{ "customer_id.loyalty_tier": "GOLD" }`.
-    - On SQL, every value is sent as a parameter of the statement, never as SQL.
+    - On SQL, every value is sent as a parameter of the statement, never as SQL. A text is always a text : `$expr` compares two columns.
 
 ```text title="As a query param (JSON5)"
 GET /api/schema/admin/mysql8/inventory/customers?find={first_name:'Bob'}
@@ -45,7 +45,10 @@ On a MongoDB instance every operator is the one of MongoDB. The last column says
 - Two keys in one object are both required : `{ "first_name": "Eve", "pincode": 382349 }`.
 - Several operators on one field are all required, on every database : `{ "customer_id": { "$gte": 1, "$lte": 9 } }`.
 - Comparisons work on numbers, strings and dates in ISO format : `{ "last_update": { "$gte": "2022-11-01T00:00:00.000Z" } }`.
-- `$in` and `$nin` take an array. `$in` of an empty array returns no row, `$nin` of one every row.
+- `$in` and `$nin` take an array of any length. `$in` of an empty array returns no row, `$nin` of one every row.
+- On a SQL instance a long array of numbers or texts (over 1,000 values on Oracle, 2,000 on SQL Server, 10,000 on PostgreSQL) is sent as one value. Oracle reads it from version 12c on, SQL Server from 2016 on (compatibility level 130).
+- A column without a condition (`{ "customer_id": {} }`, `{ "customer_id": [] }`) and an operand of the wrong kind (`{ "$gt": [ 1, 2 ] }`) are refused on a SQL instance with `400`, and the message names the operator.
+- A number a column can not hold is a number all the same : `{ "customer_id": { "$gt": 1.5 } }` returns the customers from 2 on.
 
 ### Logical
 
@@ -57,6 +60,14 @@ On a MongoDB instance every operator is the one of MongoDB. The last column says
 | `$not` | `{ "customer_id": { "$not": { "$gt": 3 } } }` | the opposite of the operators | `NOT (a > ?)`, `NOT IN`, `NOT LIKE` |
 
 `$and`, `$or` and `$nor` take an array of conditions, and go inside each other as deep as you need. Columns next to them are required too.
+
+On a SQL instance an array can be empty, as code which collects conditions makes it. MongoDB refuses an empty array, and takes `{}` for a condition every row meets.
+
+| find | Rows returned on a SQL instance |
+|---|---|
+| `{ "$or": [] }` | none : no condition is true |
+| `{ "$and": [] }`, `{ "$nor": [] }` | every row : no condition is false |
+| `{ "$or": [ {}, { "customer_id": 1 } ] }` | those of the other conditions : `{}` among conditions says nothing, and is left out |
 
 ```json title="Columns, $or, $and and $nor together"
 {
@@ -87,7 +98,7 @@ AND NOT ("first_name" = $8 OR "pincode" < $9)
 | Operator | Example | Rows returned | SQL |
 |---|---|---|---|
 | `$regex`, `$options` | `{ "first_name": { "$regex": "^ma", "$options": "i" } }` | matching the regular expression | [by database](#regular-expressions) |
-| `$mod` | `{ "customer_id": { "$mod": [ 2, 0 ] } }` | whose value divided by 2 leaves 0 | `MOD(a, 2) = 0`, `a % 2 = 0` |
+| `$mod` | `{ "customer_id": { "$mod": [ 2, 0 ] } }` | whose value divided by 2 leaves 0. What stands behind the point does not count : `5.7` is read as `5`, on every database. A divisor of 0 is refused | `MOD(a, 2) = 0`, `a % 2 = 0` |
 | `$expr` | `{ "$expr": { "$gt": [ "$spent", "$budget" ] } }` | for which the expression is true : it compares fields | [comparisons and arithmetic](#expr-on-a-sql-instance) |
 | `$text` | `{ "$text": { "$search": "coffee" } }` | found by the text index | MongoDB |
 | `$where` | `{ "$where": "this.a > this.b" }` | for which the JavaScript is true | MongoDB |
@@ -146,8 +157,10 @@ For MongoDB instances, on a field with a `2dsphere` or `2d` index.
 | `"%ar%"` | holding `ar` |
 | `"Bob"` | which are `Bob` |
 | `"B_b"`, `"B%b"` | `_` is any one character and `%` any text, wherever they stand |
+| `"50\\%"`, `"a\\_b"` | which are `50%` and `a_b` : behind a backslash `%` and `_` are themselves, and so is a second backslash (JSON writes each backslash twice) |
 
-- **MongoDB** has no `LIKE` : API Maker asks it with the regular expression which matches the same values, `{ first_name: /^Bob/is }` for `"Bob%"`. Every other character of the pattern is itself, so `"%1+1%"` and `"%a.b%"` need no escaping, and the case is ignored.
+- Every other character is itself, on every database : `"%1+1%"`, `"%a.b%"` and `"%[x]%"` need no escaping.
+- **MongoDB** has no `LIKE` : API Maker asks it with the regular expression which matches the same values, `{ first_name: /^Bob/is }` for `"Bob%"`. The case is ignored.
 - **SQL instances** are asked with `LIKE` and the pattern itself. The collation of the column decides about the case, as for `=` : see [Regular expressions](#regular-expressions).
 
 ## null on a SQL instance
@@ -161,6 +174,8 @@ A column of a table always exists : what it can lack is a value, and SQL calls t
 | `{ "last_update": { "$exists": false } }`, `{ "last_update": { "$isNull": true } }` | `"last_update" IS NULL` |
 | `{ "pincode": { "$in": [ 382345, null ] } }` | `("pincode" IN (?) OR "pincode" IS NULL)` |
 | `{ "pincode": { "$nin": [ 382345, null ] } }` | `"pincode" NOT IN (?)` |
+
+On **Oracle** an empty text is `NULL` too : `{ "first_name": "" }` returns the rows without a value, `{ "first_name": { "$ne": "" } }` the ones with one. On the other databases an empty text is a value like any other.
 
 !!! note "Rows without a value and the operators which negate"
     For SQL a comparison with `NULL` is neither true nor false. A row whose column is `NULL` is returned by none of `$ne`, `$nin`, `$not` and `$nor` on a SQL instance, where MongoDB returns a document without the field. Ask for those rows too with `$or` : `{ "$or": [ { "pincode": { "$ne": 382345 } }, { "pincode": null } ] }`.
@@ -178,8 +193,11 @@ A column of a table always exists : what it can lack is a value, and SQL calls t
 | SQL Server | `[first_name] LIKE 'ma%'` |
 
 - **Case** : without `i`, MongoDB, PostgreSQL and Oracle match the case as written. MySQL, MariaDB and SQL Server follow the collation of the column, as their `=` and `LIKE` do, and most collations ignore the case.
-- **SQL Server** has no regular expressions. An expression which says no more than `LIKE` can is written as `LIKE` : a text, `.`, `.*`, `[a-z]`, `\d`, with `^` and `$` at the ends. Any other expression is refused there with a message.
-- **`%` at an end** (`"%son"`, `"Ma%"`, `"%ar%"`) is read as the [`$like`](#of-api-maker) pattern, on every database.
+- **SQL Server** has no regular expressions. An expression which says no more than `LIKE` can is written as `LIKE` : a text, `.`, `.*`, `[a-z]`, `\d`, with `^` and `$` at the ends. `.*` goes over line breaks there. Any other expression is refused there with a message.
+- **Oracle** has no `\b` and nothing which looks ahead or behind (`(?=`, `(?!`, `(?<`) : an expression with one of them is refused there with a message.
+- **The options mean the same everywhere** : without `s`, `.` matches no line break ; with `x`, blanks and notes (`# …`) in the expression are left out.
+- **`%` at an end** (`"%son"`, `"Ma%"`, `"%ar%"`) is read as the [`$like`](#of-api-maker) pattern, on every database. It takes `$options` too.
+- An empty expression matches every text.
 - `$not` takes a regular expression too : `{ "first_name": { "$not": { "$regex": "^ma" } } }`.
 
 ## $expr on a SQL instance
@@ -190,12 +208,18 @@ A column of a table always exists : what it can lack is a value, and SQL calls t
 - the arithmetic `$add`, `$subtract`, `$multiply`, `$divide`, `$mod`, `$abs` ;
 - a field as `"$price"`, a value as it is, and a text which starts with `$` as `{ "$literal": "$5" }`.
 
+Whole numbers are calculated with what stands behind the point, as MongoDB does : 5 divided by 2 is 2.5. A row whose calculation divides by 0, or has a column without a value in it, is not returned. A date next to a date column is that date, as in any other condition.
+
 ```json title="Orders which cost more than their budget, tax included"
 { "$expr": { "$gt": [ { "$multiply": [ "$price", 1.18 ] }, "$budget" ] } }
 ```
 
 ```sql title="What a MySQL instance is asked"
 (`price` * ?) > `budget`
+```
+
+```json title="Two columns : the orders which were paid later than they were due"
+{ "$expr": { "$gt": [ "$paid_at", "$due_at" ] } }
 ```
 
 ## Find and join : fields of related tables
@@ -224,7 +248,7 @@ A key with dots follows a column which refers to another table, as the [schema](
 ## Types
 
 - **Schema APIs** convert the values to the types of the schema : `{ "customer_id": "8" }` matches the number 8, a date string becomes a date, an id string an ObjectId. That holds wherever a value stands : below an operator, in the array of `$in` or `$all`, inside `$not`, `$nor` and `$elemMatch`, and for the items of an array field (`{ "scores": { "$gt": "5" } }`). `null` stays `null`.
-- **Generated APIs** compare what you send : `{ "customer_id": "8" }` looks for the string.
+- **Generated APIs** compare what you send : `{ "customer_id": "8" }` looks for the string. Two texts are taken for what they look like : on MongoDB one of 24 characters which is an ObjectId or an ISO date, on a SQL instance an ISO date with its time and its zone (`2024-02-29T10:20:30.000Z`) next to a date-time column.
 
 ## A column as a query param
 
@@ -321,4 +345,4 @@ On get all, get all by stream and distinct, a column name in the URL is a filter
 
 ## Security
 
-`find` is powerful : with it a caller reads every row a table has, unless a [pre hook](/v4/docs/apis-all/hooks/preHook-api.html) narrows it to their own rows. The [APIs Security Report](/v4/docs/apis-security/api-security-report.html) tells which tables need that hook and writes it for you. On SQL instances every value of a `find` is a parameter of the statement : a text which starts with `__:` is a value like any other, which matches the rows holding that text, never SQL.
+`find` is powerful : with it a caller reads every row a table has, unless a [pre hook](/v4/docs/apis-all/hooks/preHook-api.html) narrows it to their own rows. The [APIs Security Report](/v4/docs/apis-security/api-security-report.html) tells which tables need that hook and writes it for you. On SQL instances every value of a `find` is a parameter of the statement : a text which starts with `__:` or `~~` is a value like any other, which matches the rows holding that text, never SQL and never a column. A key is always the name of a column.

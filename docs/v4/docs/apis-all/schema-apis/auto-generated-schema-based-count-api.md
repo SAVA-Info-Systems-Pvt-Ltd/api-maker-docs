@@ -55,7 +55,7 @@ POST /api/schema/admin/mysql8/inventory/customers/count
 ## Good to know
 
 - **Types.** The values take the types of the schema : `"pincode": "382345"` counts the number 382345.
-- **No related row.** When a filter on a related table matches no row there, `data` is an empty list `[]`, not `0`.
+- **Nothing found.** `data` is `0`, also when a filter on a related table matches no row there.
 - **A list and its total** in one call : [query](/v4/docs/apis-all/schema-apis/auto-generated-schema-based-query-for-get-data-api.html) with `getTotalCount: true`.
 - **Cache.** With caching on, the count answers from Redis until a write changes the table.
 

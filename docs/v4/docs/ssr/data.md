@@ -72,7 +72,8 @@ export default defineSite({
 What the server checks :
 
 - A call by id (`getById`, `updateById`, `replaceById`, `removeById`) finds the row, and checks it against the rule : a row of another visitor is not found (`404`).
-- `deep` reads other tables : each needs a rule of `data.read`. So does a path through a column which refers to another table (`customer_id.email` in `select`, `find` or `sort`).
+- `deep` reads other tables : each needs a rule of `data.read`, and gives the rows of its `where` with the columns of its `fields`. So does a path through a column which refers to another table (`customer_id.email` in `select`, `find` or `sort`) : it names one of the `fields` of that table.
+- `aggregate` of MongoDB : each table a stage joins (`$lookup`, `$graphLookup`, `$unionWith`) needs a rule of `data.read`, and the pipeline gets the rows of its `where` with the columns of its `fields`. `$merge` and `$out` are refused : a page writes with the calls which save.
 - `$user._id` is a value of the visitor's row, as a text (an `ObjectId` of MongoDB is its hex text).
 - A visitor without the field a rule names (`$user.customer_id` for a user with none) reaches nothing (`403`).
 

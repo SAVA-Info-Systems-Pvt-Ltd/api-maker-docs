@@ -65,7 +65,7 @@ Besides the code (see [The code scan](#the-code-scan)), these are the findings o
 | A weak merge (`ROW_SCOPE_WEAK_MERGE`) | medium | The owner is put next to the filter of the caller with a spread, or in its place, not with `$and` |
 | Internal calls scoped too (`ROW_SCOPE_NO_INTERNAL_GUARD`) | info | Custom APIs, schedulers and events which carry no person are scoped too |
 | **Public access** | | |
-| A public collection or API (`INSTANCE_API_PUBLIC`) | critical | `IS_PUBLIC` : anyone on the internet reads, writes and deletes the rows |
+| A public collection or API (`INSTANCE_API_PUBLIC`) | critical | `IS_PUBLIC` : anyone on the internet reads, writes and deletes the rows. The finding says so when the aggregate API of MongoDB is open with it |
 | A public system API (`SYSTEM_API_PUBLIC`) | critical for the sensitive ones, lower for the others | `IS_PUBLIC` in the settings of a system API : anyone runs a query, reads the secrets, makes the server call an address ... (the API which gives tokens is public by design and not reported) |
 | A public custom API (`CUSTOM_API_PUBLIC`) | medium when it reads the databases, low otherwise | The custom API answers without a token, and nothing says how it knows its callers ([`publicAccess`](/v4/docs/settings/customApiSettings.html#public-access)) |
 | A check which is not made (`PUBLIC_CHECK_MISSING`) | high | The settings say that callers sign what they send, or share a key, and the code does not check it |
@@ -73,6 +73,8 @@ Besides the code (see [The code scan](#the-code-scan)), these are the findings o
 | Broad flags (`GROUP_ALL_INSTANCES`, `GROUP_ALL_DATABASES`, `GROUP_ALL_COLLECTIONS`, `GROUP_ALL_INSTANCE_APIS`, `GROUP_ALL_SYSTEM_APIS`, `GROUP_ALL_CUSTOM_APIS`, `GROUP_ALL_WEB_SOCKET_EVENTS`, `GROUP_ALL_FIELDS`) | critical to low | A group reaches everything of a kind, including what is added later |
 | Sensitive system APIs granted (`GROUP_DANGEROUS_SYSTEM_API`) | high | Execute plain query, Get secret keys, the cache APIs, the indexes, Call external API, Is valid connection string |
 | Bulk update / delete granted (`GROUP_BULK_WRITE_APIS`) | medium | update-many and remove-by-query, which change every row a filter matches |
+| The aggregate API granted (`GROUP_AGGREGATE_APIS`) | high | A group opens the aggregate API of a MongoDB table, by name or through a flag : its callers send whole pipelines, and decide what is computed, under which name it comes back, which tables are joined and how long the database works for it. Fix : **Take the aggregate APIs out of the group**, or **Freeze to an allow-list without aggregate** where a flag opens them, and [run the pipeline in a custom API](/v4/docs/apis-all/schema-apis/auto-generated-schema-based-aggregate-api.html#from-a-custom-api) (the finding shows one for the table). A table whose settings or hook refuse aggregate is not reported |
+| Closed fields given by the generated APIs (`GROUP_CLOSED_FIELDS_OPEN`) | high, medium when the fields are only read | A group closes fields of a table, and opens generated APIs of it. The fields of a group hold on the schema APIs (`/api/schema`) ; the generated ones (`/api/gen`) follow no schema and give every field. Fix : **Take these generated APIs out of the group**, and call the schema APIs with the same requests |
 | Tables of the rate limits writable (`RATE_LIMIT_TABLE_WRITABLE`) | high | A group writes a table the plans of the [rate limits](/v4/docs/features/rate-limiting.html) are read from : a caller gives itself a bigger plan |
 | An unused database still open (`DATABASE_UNUSED_REACHABLE`) | medium | Its settings say that nobody needs it (`databasePurpose: 'unused'`), and groups still open its tables |
 | **Auth providers** | | |
@@ -131,7 +133,7 @@ Its findings are in the category **Code**. Each one names the piece of code, the
 | Tokens returned (`CODE_TOKEN_ECHOED`) | low | `g.req.auth` or the headers are part of the answer | |
 | Sensitive values in the logs (`CODE_SENSITIVE_LOGGED`) | medium | A token, a password or a secret is printed to the logs | |
 | The users table read with its passwords (`CODE_USERS_TABLE_UNSELECTED`) | high in a custom API, medium elsewhere | A call reads the table of an auth provider without leaving its password column out | adds a `select` which leaves the column out |
-| The caller writes the filter (`CODE_CALLER_CONTROLS_FILTER`) | high | The filter (or the whole query) of a call of `g.sys.db` comes from the request as it is | |
+| The caller writes the filter or the pipeline (`CODE_CALLER_CONTROLS_FILTER`) | high ; critical for a pipeline | The filter (or the whole query) of a call of `g.sys.db` comes from the request as it is, or stages of its aggregate do : a caller reads any table of the database with `$lookup` | |
 | Rows of persons read unscoped (`CODE_OWNED_ROWS_UNSCOPED`) | high | A table whose rows belong to persons is read with no filter on its owner column | |
 | A row by an id the caller sends (`CODE_ID_FROM_REQUEST`) | high for writes, medium for reads | The id comes from the request and the code never reads who the caller is | |
 | The body written as it is (`CODE_MASS_ASSIGNMENT`) | medium | Every column the caller sends is written : the owner, a role, a price | |

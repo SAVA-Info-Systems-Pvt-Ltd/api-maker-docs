@@ -14,7 +14,7 @@ mariadb://user:password@host:3306/database
 
 MariaDB takes the same strings as [MySQL](/v4/docs/Database-connection-string/mysql-connection-strings.html) : `mariadb://` and `mysql://` both work.
 
-Last updated : 12 December 2026.
+Last updated : 27 December 2026.
 
 ## Examples
 
@@ -48,7 +48,7 @@ mariadb://user:password@host:port/database
 | `mariadb://` | `mysql://` works too. |
 | `user:password@` | The user and its password : see [special characters in the password](#special-characters-in-the-password). |
 | `host:port` | `3306` when no port is given. |
-| `/database` | Optional : the database a connection starts in. An instance reaches every database its user may read. |
+| `/database` | Optional : the database a connection starts in. An instance reaches every database its user may read : each request goes to the database it names, and MariaDB refuses what the user may not do there. |
 
 --8<-- "docs/v4/common/commonText.md:mysqlFamily"
 

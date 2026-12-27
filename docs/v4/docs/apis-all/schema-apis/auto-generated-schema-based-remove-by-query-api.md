@@ -11,7 +11,7 @@ Deletes every row that `find` matches, and answers how many rows went. With `ret
 !!! abstract "In short"
     - `POST /api/schema/<user-path>/<instance>/<database>/<table>/query/delete`
     - Body : `{ "find": {…} }`. The answer is `{ deletedRowsCount }`.
-    - A missing or empty `find` is refused. So no call deletes a whole table by mistake.
+    - A missing or empty `find`, and one which says nothing (`{ "$and": [ {} ] }`), is refused. So no call deletes a whole table by mistake.
 
 <div class="am-facts" markdown>
 
@@ -86,7 +86,7 @@ POST /api/schema/admin/mysql8/inventory/customers/query/delete
 
 ## No find, no delete
 
-A body without `find`, or with `"find": {}`, deletes nothing. The answer is `500` :
+A body without `find`, with `"find": {}`, or with a `find` which says nothing (`{ "$and": [] }`), also as one way of an `$or` (`{ "$or": [ {}, { "customer_id": 5 } ] }`), deletes nothing. The answer is `500` :
 
 ```json
 { "success": false, "statusCode": 500, "errors": [ { "message": "Please provide 'find' property having query to remove data.", "field": null, "type": null, "value": { "find": {} } } ] }

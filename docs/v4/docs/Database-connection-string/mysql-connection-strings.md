@@ -14,7 +14,7 @@ mysql://user:password@host:3306/database
 
 This page also serves Percona Server and TiDB, which speak the protocol of MySQL. MariaDB has [its own page](/v4/docs/Database-connection-string/mariadb-connection-strings.html).
 
-Last updated : 12 December 2026.
+Last updated : 27 December 2026.
 
 ## Examples
 
@@ -46,7 +46,7 @@ mysql://user:password@host:port/database
 | `mysql://` | `mariadb://` works too. |
 | `user:password@` | The user and its password : see [special characters in the password](#special-characters-in-the-password). |
 | `host:port` | `3306` when no port is given. TiDB listens on `4000`. |
-| `/database` | Optional : the database a connection starts in. An instance reaches every database its user may read. |
+| `/database` | Optional : the database a connection starts in. An instance reaches every database its user may read : each request goes to the database it names, and MySQL refuses what the user may not do there. |
 
 --8<-- "docs/v4/common/commonText.md:mysqlFamily"
 
