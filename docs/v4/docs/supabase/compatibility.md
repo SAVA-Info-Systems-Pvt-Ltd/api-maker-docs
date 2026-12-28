@@ -84,4 +84,6 @@ TeamBoard is a Supabase app made for this : teams, projects, tasks, comments, la
 
 The import of the same app names 178 of 178 objects as working as on Supabase.
 
+Real apps are checked the same way, against the Supabase of their day. The newest one, [Zola](zola.md), ran on Supabase CLI 3.8.0 first (28 December 2026 : GoTrue 2.200.0, PostgREST 16.8, Realtime 2.194.4, Storage 1.112.34). Beside its own tests, 405 steps of sign-ins and 525 requests for files were recorded there, and API Maker answers each of them the same way.
+
 Something answers differently in your app ? [Shadow mode](client.md#shadow-mode) finds it, and we want to know : [{{ am.contact }}](mailto:{{ am.contact }}).

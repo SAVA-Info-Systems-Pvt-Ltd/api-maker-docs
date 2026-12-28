@@ -30,6 +30,29 @@ keywords: supabase storage self hosted, supabase storage alternative, storage v1
 | The S3 protocol at `/storage/v1/s3` | Yes |
 | `listV2()` of supabase-js, analytics buckets, vector buckets | No |
 
+## How a file is served { #served }
+
+- **Parts of a file** : a request with `Range` gets that part (`206`), so a video starts in the middle and a download goes on where it stopped.
+- **Files which did not change** : `ETag` and `Last-Modified` are sent, and a browser which has the file gets `304`, without its bytes.
+- **HTML is shown as text** : a page somebody uploads never runs in the browser of somebody else, at the address of your project. Supabase does the same.
+- `cacheControl` of the upload is the `Cache-Control` of the file. `?download` makes the browser save it.
+
+## Which policies a call needs { #policies }
+
+The policies of `storage.objects` decide, as on Supabase. This is what each call needs, for the role of who calls :
+
+| Call | Policies |
+|---|---|
+| `upload(path, file)`, `createSignedUploadUrl(path)` | `insert` |
+| `upload(path, file, { upsert: true })` | `insert` and `select` ; `update` too, when the file is there |
+| `update(path, file)` | `insert`, `update` and `select` |
+| `download`, `list`, `info`, `createSignedUrl` | `select` ; none for the public URL of a public bucket |
+| `move` | `update` and `select` |
+| `copy` | `insert` and `select` |
+| `remove` | `delete` and `select` |
+
+The secret key passes every policy.
+
 ## Buckets of the settings { #buckets-of-the-settings }
 
 `[storage.buckets.<name>]` in the settings of `supabase/` makes a bucket, as `supabase start` does :

@@ -13,7 +13,7 @@ The client of every language runs the engine of the app's `api_maker/` folder in
     - REST, Storage, Auth, Realtime and [`g`](g.md) reach it by calls of its library : the network is not used.
     - One engine for a folder in a process : every client of the process uses it.
     - The ports of the project (its API, its admin panel) open only with `listen`.
-    - A URL of another machine is reached over HTTP, as before.
+    - A URL of another machine is reached over HTTP, as before. An app of Node.js which runs next to its engine under a public name keeps it inside with [`API_MAKER=local`](client.md#ssr).
     - Eight languages : TypeScript (and JavaScript), Python, PHP, C#, Go, Rust, Java and Kotlin.
 
 ## Before you start { #start }
@@ -22,6 +22,8 @@ The client of every language runs the engine of the app's `api_maker/` folder in
 - `SUPABASE_URL` is the local URL of the project, and `SUPABASE_ANON_KEY` its public key. `npx api-maker supabase status -o env` prints both.
 
 Pick your language in the tabs : every example of the page follows.
+
+An app of Next.js, SvelteKit or Nuxt, with its session in cookies, takes `{{ am.client_js }}/ssr` in the place of `@supabase/ssr` : [the client package](client.md#ssr).
 
 ## 1. Install the client { #install }
 

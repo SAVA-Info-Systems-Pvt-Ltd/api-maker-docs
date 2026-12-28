@@ -11,6 +11,7 @@ The client of API Maker has one name in every language : `{{ am.client_name }}`.
 !!! abstract "In short"
     - In Node.js, the first `createClient` of a local URL runs the engine of `./api_maker` inside the app's process : [The engine inside your app](in-process.md).
     - In a browser, a worker or an edge runtime, it is supabase-js against the URL it is given.
+    - An app with its session in cookies (Next.js, SvelteKit, Nuxt) takes [`/ssr`](#ssr) in the place of `@supabase/ssr`.
     - `API_MAKER=off` makes it plain supabase-js : back to Supabase in one variable.
     - Every language installs `{{ am.client_name }}` from its own registry : npm, PyPI, Go modules, crates.io, NuGet, Maven Central, Packagist.
 
@@ -38,11 +39,12 @@ deno add npm:{{ am.client_js }}
 
 On **Deno**, give your app three permissions for the engine : `deno run --allow-ffi --allow-read --allow-env app.ts`, and the ones it needs itself, as `--allow-net`. The engine runs [inside your app's process](in-process.md) as a library, so Deno's permissions hold your code, not the engine.
 
-The client brings two packages with it, also from npm :
+The client brings three packages with it, also from npm :
 
 | Package | What it is |
 |---|---|
 | `@supabase/supabase-js` | The client itself : `{{ am.client_js }}` gives supabase-js. |
+| `@supabase/ssr` | Sessions in cookies : `{{ am.client_js }}/ssr` gives it. |
 | `{{ am.client_engine }}` | The engine of the machine and `npx api-maker`. An optional dependency : npm installs the build of your platform, and skips it where it cannot run (a browser bundle, an edge runtime). |
 
 ## Where the clients come from { #packages }
@@ -77,6 +79,35 @@ createClient(url, key, { apiMaker: { engine: 'auto', project: './api_maker' } })
 | `off` | Plain supabase-js. |
 
 `project` names the api_maker folder (default `./api_maker`, or `API_MAKER_PROJECT`).
+
+`API_MAKER=local` in the environment (4.8.2 or newer) says `local` for every client whose code names no `engine`. `API_MAKER=off` turns the engine off for all of them, whatever the code says.
+
+## Next.js, SvelteKit, Nuxt : sessions in cookies { #ssr }
+
+Apps which render on their server keep the session in cookies, with `@supabase/ssr`. The client brings it under a name of its own. One import changes, and `@supabase/ssr` leaves your `package.json` :
+
+```ts title="lib/supabase/server.ts"
+import { createServerClient } from '{{ am.client_js }}/ssr'      // was : '@supabase/ssr'
+import { cookies } from 'next/headers'
+
+export async function createClient() {
+    const store = await cookies()
+    return createServerClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!, {
+        cookies: {
+            getAll: () => store.getAll(),
+            setAll: all => all.forEach(({ name, value, options }) => store.set(name, value, options)),
+        },
+    })
+}
+```
+
+- `createServerClient` and `createBrowserClient` take the arguments of `@supabase/ssr` and give the same clients.
+- On the server the engine runs [inside the process of the app](in-process.md), when the URL is one of this machine. `getUser()` in a middleware is then a call of a function. [Zola](zola.md) asks it dozens of times for one page.
+- In a browser and on an edge runtime it is `@supabase/ssr` itself.
+- **On the Internet** the URL is a public name, the same for the server of the app and the browsers. When the app runs next to its engine, set `API_MAKER=local`, and `API_MAKER_PROJECT` to its `api_maker` folder : the server asks its own process, the browsers ask the name.
+- To keep the versions of supabase-js and `@supabase/ssr` your app has, name them in `overrides` of `package.json` (`resolutions` for Yarn, `pnpm.overrides` for pnpm).
+
+This needs {{ am.client_js }} 4.8.2 or newer.
 
 ## The engine of the machine
 

@@ -98,6 +98,14 @@ enabled = true
 
 A link of a mail, and an OAuth sign-in, go only to the addresses of `[auth] site_url` and `additional_redirect_urls`, as on Supabase.
 
+## Accounts nobody confirmed { #confirm }
+
+With `[auth.email] enable_confirmations = true`, a new account waits until its owner opens the link of the mail or types its code. As on Supabase :
+
+- Until then its password does not sign in (`email_not_confirmed`, `phone_not_confirmed`), whatever the setting says by now. An admin confirms an account with `supabase.auth.admin.updateUserById(id, { email_confirm: true })`.
+- When the owner comes in by a magic link or a forgotten password instead, a password set before is gone : somebody else may have written it.
+- `enable_signup = false` takes nobody new, by a magic link or a code neither.
+
 ## Hooks { #hooks }
 
 A hook is your own code at a step of Auth : a function of the database, or a URL such as an Edge Function. The settings, the payloads and the signatures are Supabase's, so a hook written for Supabase works here.
