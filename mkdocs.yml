@@ -70,6 +70,7 @@ nav:
     - Supabase:
           - v4/docs/supabase/index.md
           - Move your app:
+                - Keep supabase-js: v4/docs/supabase/keep-supabase-js.md
                 - A project of your computer: v4/docs/supabase/migrate.md
                 - A project of supabase.com: v4/docs/supabase/hosted.md
                 - On your own server: v4/docs/supabase/production.md

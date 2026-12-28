@@ -146,7 +146,7 @@ On your computer there is nothing to set : the panel shows every mail and every 
 npx api-maker dev          # the engine, on the ports Supabase uses on a computer
 ```
 
-Set `SUPABASE_URL` and the publishable key of your app to the ones `npx api-maker supabase status` prints. Sign in with an account of the hosted project, open a page with rows, upload a file, call a function.
+Set `SUPABASE_URL` and the publishable key of your app to the ones `npx api-maker supabase status` prints. The code of the app stays as it is, supabase-js included ([how](keep-supabase-js.md)). Sign in with an account of the hosted project, open a page with rows, upload a file, call a function.
 
 People sign in again after the move : the new server signs its own tokens. Their passwords, their linked accounts and their data are the same.
 

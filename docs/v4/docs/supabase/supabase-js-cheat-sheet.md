@@ -6,7 +6,7 @@ keywords: supabase-js cheat sheet, supabase js examples, supabase select, supaba
 
 # supabase-js cheat sheet
 
-The calls of supabase-js an app uses most, ready to copy. They work on Supabase, and on API Maker with the same code : the conformance tests of API Maker run most of them, and compare the answers with the ones Supabase gave. The last part, [`g`](#g), is API Maker's own : the calls of its code, for your server.
+The calls of supabase-js an app uses most, ready to copy. They work on Supabase, and on API Maker with the same code ([keep supabase-js](keep-supabase-js.md)) : the conformance tests of API Maker run most of them, and compare the answers with the ones Supabase gave. The last part, [`g`](#g), is API Maker's own : the calls of its code, for your server.
 
 !!! abstract "In short"
     - Every call answers `{ data, error }` : look at `error` first.

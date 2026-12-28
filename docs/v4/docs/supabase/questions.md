@@ -44,7 +44,9 @@ The first difference is your code. API Maker and self-hosted Supabase answer Sup
 
 ### Do I have to change my code ?
 
-One import, or nothing. `import { createClient } from '{{ am.client_js }}'` gives the client of supabase-js, and starts the engine on your computer. supabase-js itself works too, against the engine's URL.
+No. Your app may keep supabase-js, with every import and every call : it sends its requests to the engine's URL. [Keep supabase-js](keep-supabase-js.md) shows it with a small example.
+
+Or change one import : `import { createClient } from '{{ am.client_js }}'` gives the client of supabase-js, and starts the engine on your computer.
 
 ### Do my users keep their passwords ?
 

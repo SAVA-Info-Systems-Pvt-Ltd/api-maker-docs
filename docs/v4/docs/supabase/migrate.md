@@ -121,6 +121,7 @@ Exit codes : `0` done, `1` something must be answered first (nothing was changed
 
 ## Next
 
+- [Keep supabase-js](keep-supabase-js.md) : your app on API Maker without a change in its code.
 - [On your own server](production.md) : keys of your own, HTTPS, start at boot, backups.
 - [Mail and SMS](mail.md) : nothing to set on your computer, your own provider on the Internet.
 - [The import report](import-report.md) : what each statement of your migrations became.

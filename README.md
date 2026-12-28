@@ -96,6 +96,7 @@ const supabase = createClient(process.env.SUPABASE_URL!, process.env.SUPABASE_AN
 ```
 
 The import may also stay as it is: the engine answers on Supabase's URL, so supabase-js itself works against it.
+[Keep supabase-js](https://docs.apimaker.dev/v4/docs/supabase/keep-supabase-js.html) shows how.
 
 > [!TIP]
 > **Going back is one command too.** `npx api-maker supabase restore` puts the project back at its restore point.
@@ -108,6 +109,7 @@ Every page of the **Supabase** tab of the docs, by what you want to do. The last
 | You want to… | Page | Source |
 |---|---|---|
 | See the whole picture first | [Run a Supabase app on API Maker](https://docs.apimaker.dev/v4/docs/supabase/index.html) | [index.md](docs/v4/docs/supabase/index.md) |
+| Keep supabase-js, and change no code | [Keep supabase-js in your app](https://docs.apimaker.dev/v4/docs/supabase/keep-supabase-js.html) | [keep-supabase-js.md](docs/v4/docs/supabase/keep-supabase-js.md) |
 | Migrate a Supabase project of your computer, and go back | [Migrate from Supabase in one command, and back](https://docs.apimaker.dev/v4/docs/supabase/migrate.html) | [migrate.md](docs/v4/docs/supabase/migrate.md) |
 | Move a project of supabase.com: schema, rows, users, files | [Move a supabase.com project to your own server](https://docs.apimaker.dev/v4/docs/supabase/hosted.html) | [hosted.md](docs/v4/docs/supabase/hosted.md) |
 | Self-host the backend of a Lovable, Bolt, v0 or Cursor app | [Lovable, Bolt, v0 and Cursor apps](https://docs.apimaker.dev/v4/docs/supabase/lovable.html) | [lovable.md](docs/v4/docs/supabase/lovable.md) |

@@ -134,7 +134,7 @@ npx api-maker dev                      # the engine
 npx api-maker supabase status          # its URL and its keys
 ```
 
-In the `.env` of the app :
+The code of the app stays as it is : it [keeps supabase-js](keep-supabase-js.md). In the `.env` of the app :
 
 ```sh
 VITE_SUPABASE_URL=http://127.0.0.1:54321

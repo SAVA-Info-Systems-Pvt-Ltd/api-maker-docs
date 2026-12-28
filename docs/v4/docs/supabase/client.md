@@ -15,6 +15,9 @@ The client of API Maker has one name in every language : `{{ am.client_name }}`.
     - `API_MAKER=off` makes it plain supabase-js : back to Supabase in one variable.
     - Every language installs `{{ am.client_name }}` from its own registry : npm, PyPI, Go modules, crates.io, NuGet, Maven Central, Packagist.
 
+!!! tip "You may keep supabase-js"
+    You do not need this package to use API Maker. supabase-js works with the engine's URL and key, without a change in your code : [Keep supabase-js](keep-supabase-js.md) says how, and [what this package adds](keep-supabase-js.md#which).
+
 ```ts
 import { createClient } from '{{ am.client_js }}'
 import type { Database } from './database.types'

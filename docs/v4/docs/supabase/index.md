@@ -9,7 +9,7 @@ keywords: supabase alternative, drop-in replacement for supabase, self-hosted su
 **API Maker is a free, open source drop-in replacement for the backend of a Supabase app.** It answers Supabase's APIs on your computer, or on your own server : `/rest/v1`, `/auth/v1`, `/storage/v1`, `/realtime/v1`, `/functions/v1` and `/graphql/v1`. Your app keeps supabase-js. Your data stays in PostgreSQL, and your policies still decide who reads what.
 
 !!! abstract "In short"
-    - One import changes, or none : the engine answers on the URL and the ports Supabase used.
+    - Your code may stay as it is : [keep supabase-js](keep-supabase-js.md), and the engine answers on the URL and the ports Supabase used. Or change one import, and in Node.js the client starts the engine for you.
     - `npx api-maker supabase import` moves the project. It makes a restore point first, and works on its own copy of the database.
     - `npx api-maker supabase restore` brings the project back to Supabase. `API_MAKER=off` switches the client back, with one variable.
     - API Maker is open source, under the Apache License 2.0. You host it, so there is no plan and no meter.
@@ -24,6 +24,7 @@ keywords: supabase alternative, drop-in replacement for supabase, self-hosted su
 | Is hosted on supabase.com | [Move a project of supabase.com](hosted.md) : its schema, its rows, its files |
 | Was made with Lovable, Bolt, v0 or Cursor | [Lovable, Bolt, v0 and Cursor apps](lovable.md) |
 | You want to see a real app moved first | [Zola](zola.md), an AI chat on Next.js, [Grida](grida.md), a design canvas with 92 tables, [Atomic CRM](atomic-crm.md), with 2 import lines changed, or [Midday](midday.md), with 1 line changed : their projects, settings and tests |
+| Must keep its code as it is | [Keep supabase-js](keep-supabase-js.md) : how it works, with a small example |
 | Is ready for real users | [On your own server](production.md) : keys, HTTPS, start at boot, backups |
 | You want to look first | [Compatibility](compatibility.md) and [Questions](questions.md) |
 
@@ -44,7 +45,9 @@ import { createClient } from '{{ am.client_js }}'
 const supabase = createClient(process.env.SUPABASE_URL!, process.env.SUPABASE_ANON_KEY!)
 ```
 
-`createClient` takes the arguments of supabase-js and gives the same client. The import may also stay as it is : the engine answers on Supabase's URL, so supabase-js itself works against it.
+`createClient` takes the arguments of supabase-js and gives the same client.
+
+**You do not have to change that line.** The engine answers on Supabase's URL, so supabase-js itself works against it, while `npx api-maker dev` runs. [Keep supabase-js](keep-supabase-js.md) explains it in simple words, and says when the client package is worth the change.
 
 Prefer buttons ? The page **Supabase To API Maker** of [API Maker Launchpad](migrate.md#with-api-maker-launchpad) does the same.
 
@@ -75,7 +78,7 @@ A project moved with `npx api-maker supabase import` (or Launchpad) goes back to
 
 ## The pages of this section
 
-- **Move** : [a project of your computer](migrate.md), [a project of supabase.com](hosted.md), [on your own server](production.md), [Lovable, Bolt, v0 and Cursor apps](lovable.md), real apps : [Zola](zola.md), [Grida](grida.md), [Atomic CRM](atomic-crm.md) and [Midday](midday.md).
+- **Move** : [keep supabase-js](keep-supabase-js.md), [a project of your computer](migrate.md), [a project of supabase.com](hosted.md), [on your own server](production.md), [Lovable, Bolt, v0 and Cursor apps](lovable.md), real apps : [Zola](zola.md), [Grida](grida.md), [Atomic CRM](atomic-crm.md) and [Midday](midday.md).
 - **The APIs** : [Database REST](rest.md), [Auth](auth.md), [Row Level Security](policies.md), [Storage](storage.md), [Realtime](realtime.md), [Edge Functions](functions.md), [GraphQL](graphql.md), [Queues](queues.md), [Mail and SMS](mail.md).
 - **At hand** : the [supabase-js cheat sheet](supabase-js-cheat-sheet.md), the [error codes](error-codes.md) and how to fix them, [recipes of `g` for your app](/v4/examples/app/g.html).
 - **Your project** : [the api_maker folder](project-mode.md), [the command line](cli.md), [the import report](import-report.md), [the client package](client.md), [`g` in your app](g.md), [other languages](languages.md), [the panel](panel.md).

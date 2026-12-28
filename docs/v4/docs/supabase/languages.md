@@ -24,7 +24,7 @@ The engine answers Supabase's APIs over HTTP, so the Supabase SDK of every langu
 | [Kotlin and Java](#kotlin-and-java) | [Maven Central](https://central.sonatype.com) | `implementation("{{ am.client_maven_group }}:{{ am.client_maven_artifact }}:{{ am.client_version }}")` |
 | [PHP](#php) | [Packagist](https://packagist.org) | `composer require {{ am.client_php }}` |
 
-Each client runs the engine of the machine : install it once next to the app with `npm install {{ am.client_engine }}`, or name a program with `AM_ENGINE_PATH` (see [The engine of the machine](client.md#the-engine-of-the-machine)). JavaScript has a whole client of its own : [The client package](client.md).
+Each client runs the engine of the machine : install it once next to the app with `npm install {{ am.client_engine }}`, or name a program with `AM_ENGINE_PATH` (see [The engine of the machine](client.md#the-engine-of-the-machine)). JavaScript has a whole client of its own : [The client package](client.md). It may also [keep supabase-js](keep-supabase-js.md).
 
 Every client also gives your app `g.sys` of the code of API Maker, with the library of its language : [`g` in your app](g.md#languages).
 
