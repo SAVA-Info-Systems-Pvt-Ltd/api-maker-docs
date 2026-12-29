@@ -11,6 +11,7 @@ import * as fs from 'fs';
  *     them, and the section markers ( <!-- --8<-- [start:body] --> ) are removed ;
  *   - the HTML of the components (cards, steps, download and release lists, HTML tables) becomes lists, links
  *     and tables, and a diagram becomes its description ;
+ *   - a part which works only in a browser (a form of docs/v4/common) becomes the words of its data-twin ;
  *   - admonitions ( !!! info "Title" ) become quotes, content tabs become titles, and the options of a code
  *     block ( title="..." linenums="1" ) are removed, with the title kept above the block ;
  *   - a video ( <!-- am-video: <slug> --> , build/am_videos.py ) becomes a link to its page, with its length ;
@@ -535,6 +536,7 @@ class MarkdownText {
                 return '#'.repeat(+node.tag[1]) + ' ' + this.inlineAll(node.children, false).trim();
         }
         if (/\bam-diagram\b/.test(cls)) return this.diagram(node);
+        if (node.attrs['data-twin']) return node.attrs['data-twin'];
         if ('markdown' in node.attrs) return this.flow(node.children).replace(/^\n+|\s+$/g, '');
         return this.blocks(node.children).join('\n\n');
     }
@@ -619,7 +621,7 @@ class MarkdownText {
                 return this.keepCodeSpan(tick + pad + (inTable ? code.replace(/\|/g, '\\|') : code) + pad + tick);
             }
         }
-        if (/__icon\b/.test(cls)) return '';
+        if (/__(?:icon|play)\b/.test(cls)) return ''; // __play : the button on a moving picture
         if (this.blockTags.indexOf(node.tag) >= 0) return this.block(node); // a block inside a line : its text
         const inner = this.inlineAll(node.children, markdown).trim();
         if (node.tag === 'b' || node.tag === 'strong' || /__(title|os)\b/.test(cls)) return this.wrap('**', inner);

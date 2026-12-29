@@ -14,6 +14,14 @@ keywords: supabase graphql, pg_graphql, graphql v1, graphql_public, postgres gra
     - Turn pg_graphql on with one line of SQL, as on Supabase.
     - GraphQL clients (Apollo, urql, graphql-request) work unchanged.
 
+## Try a query first { #try }
+
+The page **Supabase → GraphQL** of the panel runs a query before you write a client. A table `tasks` is `tasksCollection`, with `filter`, `orderBy`, `first` and the columns you name :
+
+--8<-- "docs/v4/common/screens/sb-graphql.html"
+
+As a visitor the list is empty here : `{"data": {"tasksCollection": {"edges": []}}}`. The [policies](policies.md) want a signed-in person. That is no error, so look there first when a query of yours answers nothing.
+
 ## Turn it on
 
 Supabase keeps pg_graphql off in a new project. Turn it on with a migration :
@@ -75,9 +83,6 @@ const { data, errors } = await response.json()
 comment on schema public is e'@graphql({"inflect_names": true})';
 ```
 
-## In the panel
-
-**Supabase → GraphQL** shows whether pg_graphql is on, the address of `/graphql/v1`, and runs a query. Pick **Anon key** to see what a visitor sees, or **Secret key** to see every row.
 
 ## Related
 

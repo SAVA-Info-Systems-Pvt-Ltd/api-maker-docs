@@ -58,6 +58,34 @@ Their first password is the ID of the server :
 
 Over SSH, `sudo cat /root/config/first-sign-in.txt` says how to sign in, and `sudo journalctl -u api_maker_first_boot` shows the first start.
 
+## Your first API { #first-api }
+
+The server has no database of yours yet. Three steps bring its tables online. SQL Server is the example here : Oracle, MySQL, MariaDB, PostgreSQL and MongoDB go the same way.
+
+**1. Put the connection string into the secret.** **Security → Secret Management**, the default secret, below `connectionString`. The [page of your database](/v4/docs/Database-connection-string/sqlserver-connection-strings.html) has a box which writes the string for you :
+
+--8<-- "docs/v4/common/screens/conn-sqlserver-secret.html"
+
+**2. Add the instance.** **Development → Instance API (DB API)**, **+**, pick the key of the secret, then **Test Instance** :
+
+--8<-- "docs/v4/common/screens/conn-sqlserver-instance.html"
+
+**3. Call it.** Every table has its APIs now. Get a token, then read a table :
+
+```sh
+AM=http://<the public address of the server>:8080
+
+TOKEN=$(curl -s -X POST "$AM/api/system-api/admin/token" \
+  -H "Content-Type: application/json" \
+  -d '{"u": "default", "p": "<its password in the secret>"}' | jq -r .data.token)
+
+curl "$AM/api/gen/admin/<instance>/<database>/<table>?limit=3" -H "x-am-authorization: $TOKEN"
+```
+
+`default` is the API user every account has. Give each app [an API user of its own](/v4/docs/authorization/handle-role-based-permissions.html), with only the tables it needs. Then [Before you go live](/v4/docs/security/go-live.html).
+
+A database in the same cloud network needs no public address : use its private one in the string, and let its firewall take the address of this server.
+
 ## The license
 
 The license key of a marketplace server names its marketplace. API Maker asks its cloud whether the license is good. It sends nothing of yours to SAVA.

@@ -37,6 +37,8 @@ keywords: supabase import, import report, migrations, compatibility, api maker, 
 | Kept | It stays in PostgreSQL and works there : triggers, cron jobs (pg_cron), Vault secrets, database webhooks (pg_net, with `[webhooks] mode = "database"`), data. |
 | Needs a look | Something a person decides : a role made in this database only, an Edge Function which needs something of you (another program with `Deno.Command`, a model of your own with `Supabase.ai`) or which uses what is not there (`Deno.openKv`, `Deno.cron`). The report says why, and what to do. |
 
+The settings of `supabase/` are read one by one too. One which does nothing here is named, with what to do instead : nothing is left out in silence. `npx api-maker doctor` and the page **Import report** of the panel name them later too, and what your app asked for meanwhile which API Maker does not do.
+
 The values of Vault secrets are never written in the report.
 
 ## Mails, SMS and hooks { #auth }

@@ -115,7 +115,7 @@ That is all. Open your app : sign-in, tables, files, live updates and Edge Funct
 
 - `@supabase/ssr` (Next.js, SvelteKit, Nuxt) stays too : it uses supabase-js.
 - The Supabase libraries of other languages work the same way, with the URL and the key : [From other languages](languages.md).
-- A few parts of Supabase are not there yet. Look at [the list](compatibility.md#not-yet) before you move.
+- A few parts of Supabase are not there. Look at [the list](compatibility.md#not-yet) before you move.
 
 ## Keep supabase-js, or take API Maker's client ? { #which }
 

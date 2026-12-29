@@ -101,6 +101,8 @@ Every table also answers this operation under `/api/gen`, with or without a sche
 | API id | `GEN_PUT_UPDATE_BY_ID` |
 | From code | [`g.sys.db.gen.updateByIdGen`](/v4/examples/sys/db/updateById.html#without-a-schema) |
 
+On an SQL database, name the key column after the id : `/update-by-id/1/customer_id`. Without a schema API Maker does not look for it, and answers `400` : `Unable to find the primary key of 'customers'. Please provide it after the id, ex : /get-by-id/1/customer_id.` On MongoDB the key is `_id`.
+
 The columns go in as you send them : nothing is converted or checked. On MongoDB, a text that looks like an ObjectId is turned into one.
 
 --8<-- "docs/v4/common/commonText.md:opFooter"

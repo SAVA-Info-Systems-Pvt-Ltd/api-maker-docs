@@ -167,6 +167,8 @@ Page **Reverse Proxy**, tab **API access**, **Make a token** :
 | It ends after | 30 days, 90 days, 180 days or 1 year. |
 | Allowed from | Addresses or networks it works from (`203.0.113.10`, `10.0.0.0/8`). Empty : every address. |
 
+--8<-- "docs/v4/common/screens/proxy-token.html"
+
 The token is shown **once**. API Maker keeps only its SHA-256 hash : nobody can read it again, not even the root user.
 Remove a token on the same tab : programs that use it are refused at once.
 
@@ -254,6 +256,22 @@ Every answer has the shape of the other answers of API Maker :
 | `written` | Written. The server did not say yet that it runs them (it does not run the built-in web server, or not within 20 seconds). |
 | `checked` | `dryRun` : the settings can be applied. Nothing was written. |
 | `unchanged` | The server has these settings already. Nothing was written. |
+
+A file with a mistake changes nothing, and the answer names the place. Here a redirect said `video` in place of `/video` :
+
+```json
+{
+  "success": false,
+  "statusCode": 422,
+  "errors": [{
+    "file": "sites/shop.json",
+    "at": "redirects[0].from",
+    "place": "sites.shop.redirects[0].from",
+    "message": "sites.shop.redirects[0].from : a path starts with / (/old-page, /old/* for every path below)",
+    "code": 422
+  }]
+}
+```
 
 `GET …/settings` answers `{ server, checksum, document }`.
 

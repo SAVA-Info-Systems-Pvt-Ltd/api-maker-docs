@@ -1,7 +1,7 @@
 ---
 title: "supabase-js Cheat Sheet: Queries, Auth, Storage and API Maker g"
 description: "The most used supabase-js calls on one page: select, filters, joins, upsert, rpc, auth, storage, realtime. Then g, the calls of API Maker's code."
-keywords: supabase-js cheat sheet, supabase js examples, supabase select, supabase filter, supabase join, supabase upsert, supabase rpc, supabase auth example, supabase storage upload, supabase realtime example, createClient, g.sys, createG, getAllGen, executeQuery, getLock, rateLimit, api maker
+keywords: supabase-js cheat sheet, supabase js examples, supabase select, supabase filter, supabase join, supabase upsert, supabase rpc, supabase auth example, supabase storage upload, supabase realtime example, createClient, g.sys, createG, getAllGen, executeQuery, getLock, api maker
 ---
 
 # supabase-js cheat sheet
@@ -13,6 +13,41 @@ The calls of supabase-js an app uses most, ready to copy. They work on Supabase,
     - `from()` reads and writes tables, `rpc()` calls SQL functions, `auth` signs people in, `storage` keeps files, `channel()` listens, `functions.invoke()` calls Edge Functions.
     - An error has a `code` : the [error codes](error-codes.md) page says what each one means.
     - On API Maker, your server also gets [`g`](#g) : the calls of API Maker's code, as a custom API makes them.
+
+## Try it in a minute { #try }
+
+Copy this into `try.mjs`, put your own table in, and run `node try.mjs`. The URL and the key of a project on your computer come from `npx api-maker supabase status -o env`, or from `supabase status -o env`.
+
+```js title="try.mjs"
+import { createClient } from '@supabase/supabase-js'
+
+const supabase = createClient('http://127.0.0.1:54321', 'sb_publishable_…')
+
+const { error: refused } = await supabase.auth.signInWithPassword({ email: 'maya@studio-north.example', password: '…' })
+if (refused) throw refused
+
+const { data, error } = await supabase
+  .from('tasks')
+  .select('id, title, status, project:projects(name)')
+  .neq('status', 'done')
+  .order('due_on')
+  .limit(3)
+
+console.log(error ?? data)
+process.exit()
+```
+
+And what came back from our sample project, a board of tasks :
+
+```js
+[
+  { id: 5, title: 'Send the invoice to the printer', status: 'todo', project: { name: 'Autumn sale' } },
+  { id: 3, title: 'Check the site on a phone', status: 'todo', project: { name: 'New website' } },
+  { id: 6, title: 'Plan the posts for social media', status: 'doing', project: { name: 'Autumn sale' } }
+]
+```
+
+An empty list, and no error ? Then a [policy](policies.md) hides the rows from this user. An error ? [Paste it here](error-codes.md).
 
 ## The client
 
@@ -294,7 +329,7 @@ await queues.rpc('archive', { queue_name: 'emails', message_id: 1 })
 
 ## `g` : API Maker's code on your server { #g }
 
-supabase-js does what a Supabase app does. On API Maker, the code of your server also gets `g` : the calls a custom API of API Maker makes. Big tables read row by row, SQL of your own, locks across your servers, rate limits, events to the browsers, secrets, the cache.
+supabase-js does what a Supabase app does. On API Maker, the code of your server also gets `g` : the calls a custom API of API Maker makes. Big tables read row by row, SQL of your own, locks across your servers, events to the browsers, secrets, the cache.
 
 The engine makes each call for the project's account, without the policies. So `g` runs on a server, never in a browser.
 
@@ -328,10 +363,6 @@ const lock = await g.sys.system.getLock({ name: 'nightly-report', ttlSeconds: 60
 if (lock.acquired) {
   try { /* the job */ } finally { await g.sys.system.releaseLock(lock) }
 }
-
-// A limit for each user : five exports an hour
-const limit = await g.sys.system.rateLimit({ key: `export:${userId}`, maxCalls: 5, windowSeconds: 3600 })
-if (!limit.allowed) throw new Error(`Try again in ${limit.retryAfterSeconds} s`)
 
 // Tell the browsers, read a secret, keep an answer five minutes
 await g.sys.system.emitEventWS('order-paid', { orderId: 42 })

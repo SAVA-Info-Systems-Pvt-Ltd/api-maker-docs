@@ -1,7 +1,7 @@
 ---
 title: The api_maker Folder and config.toml
 description: "The api_maker folder of a Supabase project moved to API Maker: config.toml and its keys, the engine next to the app, engine.json, where data is kept."
-keywords: api maker, project mode, config.toml, supabase config, supabase config.jsonc, engine, local socket, engine.json, api_maker folder
+keywords: postgresql://postgres:postgres@127.0.0.1:54322/postgres, supabase local database url, supabase db url, port 54322, api maker, project mode, config.toml, supabase config, supabase config.jsonc, engine, local socket, engine.json, api_maker folder
 ---
 
 # The api_maker folder
@@ -11,6 +11,7 @@ A project moved from Supabase has an `api_maker/` folder beside `supabase/`. The
 !!! abstract "In short"
     - `config.toml` holds the settings ; the [settings of `supabase/`](#supabase-settings) are its defaults.
     - The engine runs next to the app : `npx api-maker dev`, or in the background with `npx api-maker project start`.
+    - The database of a project on your computer is at `postgresql://postgres:postgres@127.0.0.1:54322/postgres` : [what each part means](#db-url).
     - `.run/engine.json` says where a running engine answers ; `.run/engine.sock` is its local socket.
 
 ## The folder
@@ -75,7 +76,8 @@ mode = "events"                # the engine delivers the database webhooks ; "da
 | `[redis] url`, `[redis] docker` | The Redis of the engine. |
 | `[storage] backend`, `folder` | Where the files of Storage are kept : `"folder"` (the default : `api_maker/data/storage`, or `folder`), or `"s3"`. See [Storage](storage.md#where-the-files-are-kept). |
 | `[storage.s3]` | `bucket`, `region`, `endpoint`, `access_key_id = "env(…)"`, `secret_access_key = "env(…)"`, `session_token`, `prefix`, `force_path_style` : your own bucket ([Storage](storage.md#your-own-s3-bucket)). |
-| `[auth.saml] enabled`, `private_key` | SAML single sign-on ([Auth](auth.md#saml-single-sign-on)). |
+| `[auth.saml] enabled`, `private_key`, `allow_encrypted_assertions` | SAML single sign-on ([Auth](auth.md#saml-single-sign-on)). |
+| `[auth.rate_limit] enabled` | `true` counts the tries of a sign-in, with the numbers of Supabase's settings ([a limit for sign-in](production.md#limit)). |
 | `[mail] port`, `bind` | Where the mail catcher listens. Default : `54324`, on `127.0.0.1` only. |
 | `[mail] sending`, `keep_copy`, `[sms] sending` | How the mails and the SMS of Auth go out : [the settings](mail.md#settings). |
 | `[auth.hook.<name>]` | `enabled`, `uri`, `secrets` : [a hook of Auth](auth.md#hooks), with Supabase's own keys. |
@@ -90,7 +92,7 @@ mode = "events"                # the engine delivers the database webhooks ; "da
 
 ## The settings of supabase/ { #supabase-settings }
 
-The engine reads the settings file which the Supabase CLI reads. Nothing in it changes. A few settings have no effect yet : [the list](compatibility.md#not-yet).
+The engine reads the settings file which the Supabase CLI reads. Nothing in it changes. A setting which has no effect here is named by the import report, by `npx api-maker doctor` and in the panel, with what to do instead ([the list](compatibility.md#not-yet)).
 
 | In `supabase/` | What it is |
 |---|---|
@@ -116,6 +118,62 @@ A running engine describes itself in `.run/engine.json` (readable by its owner a
 ## The local socket
 
 `.run/engine.sock` answers as the API port does, for programs of the same user on the same machine. Its file is readable and writable by its owner alone, a client of another user is refused, and each request carries the token of `engine.json` in `x-am-local-token`. The socket gives no more rights than the port : the API key and the user's JWT still decide the role.
+
+## The address of the database { #db-url }
+
+A project of the Supabase CLI has its PostgreSQL on port `54322`. API Maker keeps that port, so this address works before and after the move :
+
+```text
+postgresql://postgres:postgres@127.0.0.1:54322/postgres
+```
+
+| Part | What it is |
+|---|---|
+| `postgres:postgres` | The user and the password. The same on every computer, so this is for your own computer only |
+| `127.0.0.1` | This computer. From a container it is `host.docker.internal` |
+| `54322` | The port : `[db] port` of `supabase/`. A second project on the same computer needs another one |
+| `/postgres` | The name of the database |
+
+`npx api-maker supabase status -o env` prints it as `DB_URL`. Any program for PostgreSQL takes it :
+
+=== "psql"
+
+    ```sh
+    psql postgresql://postgres:postgres@127.0.0.1:54322/postgres -c "select count(*) from public.tasks"
+
+    # No psql on your computer ? The container has one
+    docker exec -it am-db-my-app psql -U postgres
+    ```
+
+=== "Prisma, Drizzle"
+
+    ```sh title=".env"
+    DATABASE_URL="postgresql://postgres:postgres@127.0.0.1:54322/postgres"
+    ```
+
+=== "DBeaver, TablePlus, pgAdmin"
+
+    | Field | Value |
+    |---|---|
+    | Host | `127.0.0.1` |
+    | Port | `54322` |
+    | Database | `postgres` |
+    | User, password | `postgres`, `postgres` |
+
+<div class="am-says" markdown>
+
+| It says | Why | What to do |
+|---|---|---|
+| `Connection refused` | Nothing listens on this port | Start the project : `npx api-maker dev`, or `supabase start` |
+| `password authentication failed for user "postgres"` | Another PostgreSQL has this port, or the password was changed | `docker ps` shows who has `54322` |
+| `database "shop" does not exist` | The name after the last `/` | It is `postgres` here, for every project |
+| `must be owner of …`, `permission denied for schema auth` | `postgres` is no superuser here, as on supabase.com | Your own tables are yours. For the others : the user `supabase_admin`, with the same password |
+
+</div>
+
+[Connection strings of PostgreSQL](/v4/docs/Database-connection-string/postgres-connection-strings.html) has a box which writes one for you.
+
+On a server this port is open for the server itself only. Reach it from your computer through SSH : `ssh -L 54322:127.0.0.1:54322 you@api.example.com`, then use the same address.
 
 ## Without Supabase running
 

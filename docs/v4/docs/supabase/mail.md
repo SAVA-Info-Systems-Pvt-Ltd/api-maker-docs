@@ -26,6 +26,8 @@ The engine keeps each mail and each SMS in its mail catcher. You need no account
 
 The texts are your own templates, else Supabase's : `[auth.email.template.<kind>]` and `[auth.sms] template` of the [settings of `supabase/`](project-mode.md#supabase-settings).
 
+`[auth.email.notification.<name>] enabled = true` sends a mail when something changed : `password_changed`, `email_changed`, `phone_changed`, `identity_linked`, `identity_unlinked`, `mfa_factor_enrolled`, `mfa_factor_unenrolled`. With a `subject` and a `content_path` of your own, as on Supabase.
+
 Your computer is what `[api] external_url` says : an address of this machine or of a private network. A project with a public address sends its messages out, as below.
 
 ## On the Internet : your own provider { #production }

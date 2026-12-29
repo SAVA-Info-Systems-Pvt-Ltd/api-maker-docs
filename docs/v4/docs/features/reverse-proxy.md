@@ -1,7 +1,7 @@
 ---
 title: "Reverse Proxy: Domains and HTTPS"
 description: "Set up every Caddyfile rule in API Maker's built-in web server: conditions, redirects, rewrites, headers, error pages, compression."
-keywords: reverse proxy, Caddyfile, Caddy, import Caddyfile, redirects, rewrites, headers, matchers, error pages, compression, gzip, zstd, brotli, basic auth, static sites, HTTPS, certificates, API Maker
+keywords: reverse proxy, caddy ui, caddyfile to json, caddy admin panel, Caddyfile, Caddy, import Caddyfile, redirects, rewrites, headers, matchers, error pages, compression, gzip, zstd, brotli, basic auth, static sites, HTTPS, certificates, API Maker
 ---
 
 # Reverse Proxy
@@ -36,6 +36,62 @@ The page has two grids :
 **Add a site** starts from an example : an app on this server, a website of files, and more. **Import a Caddyfile**
 reads a Caddyfile. **Check** asks the server whether it can apply the sites : it writes nothing. **Save and apply**
 writes the files, and the server applies them within two seconds.
+
+## A first site, from a Caddyfile { #first-site }
+
+**1. Paste the Caddyfile you have.** This one has a shop behind a proxy and a folder of docs, with rules both share :
+
+```text title="Caddyfile" linenums="1"
+{
+    email ops@example.com
+}
+
+(common) {
+    encode zstd gzip
+    header -Server
+}
+
+shop.example.com {
+    import common
+    redir /video /videos permanent
+    @pictures path *.webp *.svg
+    header @pictures Cache-Control "public, max-age=2592000"
+    reverse_proxy 127.0.0.1:3000 {
+        health_uri /health
+    }
+    handle_errors {
+        respond "Back in a moment" 503
+    }
+}
+
+docs.example.com {
+    import common
+    root * /srv/docs
+    try_files {path} {path}.html =404
+    file_server
+    tls {
+        dns cloudflare {env.CF_TOKEN}
+    }
+}
+```
+
+**2. Click Read it.** Each block becomes a file. What API Maker does another way is a note with its line :
+
+--8<-- "docs/v4/common/screens/proxy-caddyfile.html"
+
+**3. Look at a site**, then **Save and apply** :
+
+--8<-- "docs/v4/common/screens/proxy-site.html"
+
+**4. Ask it.** We sent these requests to the shop :
+
+| Request | Answer | The rule |
+|---|---|---|
+| `GET /desk` | `200`, the page of the shop. No header `Server` | The proxy, and the shared rule set |
+| The same, with `Accept-Encoding: gzip` | `200`, `Content-Encoding: gzip` : 132 bytes in place of 1,994 | `encode` |
+| `GET /video` | `301`, `Location: /videos` | `redir` |
+| `GET /logo.svg` | `200`, `Cache-Control: public, max-age=2592000` | `header @pictures` |
+| `GET /desk` while the shop is off | `503`, `Back in a moment` | `handle_errors` |
 
 ## The editor of a site
 

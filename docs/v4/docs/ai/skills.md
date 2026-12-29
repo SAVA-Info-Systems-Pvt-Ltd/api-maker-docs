@@ -1,7 +1,7 @@
 ---
 title: Skills for AI Agents like Claude Code and Codex
 description: Skills for AI agents which work with API Maker - move a Supabase app, write APIs, tables and tests. Download them, or get them with each Git commit.
-keywords: supabase skill, migrate from supabase with AI, agent skills, SKILL.md, .agents/skills, .claude/skills, Claude Code skills, Codex skills, Copilot skills, Cursor skills, Gemini CLI skills, AGENTS.md, AI agent, API Maker
+keywords: ai skill allowlist, ai skill allowlisting, allow agent skills, supabase skill, migrate from supabase with AI, agent skills, SKILL.md, .agents/skills, .claude/skills, Claude Code skills, Codex skills, Copilot skills, Cursor skills, Gemini CLI skills, AGENTS.md, AI agent, API Maker
 ---
 
 # Skills for AI agents
@@ -12,6 +12,7 @@ A **skill** is a folder with a file `SKILL.md` : a name, one line which says wha
     - [A public pack](#the-public-pack) has every skill, and a zip of each, for your repositories, your personal folders and claude.ai.
     - API Maker writes the skill `api-maker-moving-from-supabase` into the repository of the account on every commit : `.agents/skills/` and `.claude/skills/`, the same files. API Maker Enterprise writes all of them but the last one of the table.
     - An agent sees the names and the descriptions at the start, opens a skill when its task fits, and one part of it when a step needs it : it knows a lot and reads little.
+    - [Which skills an agent may use](#allowlist) is yours to say : by what is in the folders, and by its permission rules.
     - `AGENTS.md` is the short map : the rules that always hold, and which skill to open for which job.
 
 ## Move a Supabase app with an agent { #supabase }
@@ -53,6 +54,28 @@ The skill knows the commands of [the move](/v4/docs/supabase/migrate.html), the 
 | `am-calling-apis` | addresses, tokens, the answer, errors, WebSockets, encrypted payloads | in the code of an app which calls your APIs (public pack only) |
 
 The skills follow the version of API Maker : an update brings its skills with the next commit, and their texts are held to the code by the tests of API Maker. Some also speak of what Enterprise adds, such as more languages, and say so.
+
+## Which skills may an agent use ? { #allowlist }
+
+A skill is text an agent follows. So treat a skill as you treat code : know who wrote it, and decide who may start it. There is no single switch for all agents. These four gates together make an allowlist :
+
+1. **What is in the repository.** Agents read the folders `.agents/skills/` and `.claude/skills/`. Let every change of them pass a review, for example with `CODEOWNERS`. A skill which is not there can not be opened.
+2. **Who may start it.** In Claude Code a skill with `disable-model-invocation: true` runs only when a person types its name. Good for deploying, sending or deleting.
+3. **What is refused.** Permission rules of Claude Code name skills : `Skill(name)` is one skill, `Skill(name *)` one with any words after it, `Skill` alone is all of them.
+4. **What the skill may touch.** The rights of the tools it uses still hold : files, commands, the network. For API Maker, give the agent an [API user](/v4/docs/authorization/handle-role-based-permissions.html) of its own, with a group which opens only what it needs.
+
+```json title=".claude/settings.json : no question for two skills, never for a third"
+{
+  "permissions": {
+    "allow": ["Skill(am-writing-tests)", "Skill(am-reviewing-changes)"],
+    "deny": ["Skill(am-going-live)"]
+  }
+}
+```
+
+An `allow` rule only leaves out the question. It does not keep the agent from other skills : for that, deny them, or leave them out of the folders.
+
+The rules of Claude Code come from [its docs](https://code.claude.com/docs/en/skills), read on 29 December 2026. Other agents have their own settings.
 
 ## In your repository
 

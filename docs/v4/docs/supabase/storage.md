@@ -1,7 +1,7 @@
 ---
 title: Supabase Storage on Your Own Server or S3 Bucket
 description: "/storage/v1 of API Maker answers Supabase Storage: buckets, signed URLs, image transformations, TUS, the S3 protocol. Files in a folder or your own S3 bucket."
-keywords: supabase storage self hosted, supabase storage alternative, storage v1, buckets, signed url, upload, image transformation, tus, s3 protocol, own s3 bucket, storage pull, api maker
+keywords: supabase storage limit, supabase storage policy example, supabase signed url, supabase storage self hosted, supabase storage alternative, storage v1, buckets, signed url, upload, image transformation, tus, s3 protocol, own s3 bucket, storage pull, api maker
 ---
 
 # Storage
@@ -17,18 +17,96 @@ keywords: supabase storage self hosted, supabase storage alternative, storage v1
     - The files of your Supabase project come over with `npx api-maker supabase storage pull`.
     - The buckets of the settings (`[storage.buckets]`) are made and filled at each start, as `supabase start` does.
 
+## Step by step { #steps }
+
+Avatars which everyone may see, and documents for one team only.
+
+**1. Name the buckets** in the [settings of `supabase/`](#buckets-of-the-settings), so every environment gets the same ones :
+
+```toml
+[storage.buckets.avatars]
+public = true
+file_size_limit = "2MiB"
+allowed_mime_types = ["image/png", "image/webp"]
+
+[storage.buckets.documents]
+public = false
+```
+
+A text file sent to `avatars` is refused : `415`, `mime type text/plain is not supported`.
+
+**2. Say who may read a file.** Here each team has a folder named after its id : `documents/1/offer.txt`. The policy compares the folder with the teams of the caller. `is_team_member()` is the function of the page [Policies](policies.md#two-teams).
+
+```sql
+create policy "Members read the documents of their team" on storage.objects
+  for select to authenticated using (bucket_id = 'documents'
+    and public.is_team_member((storage.foldername(name))[1]::bigint));
+
+create policy "Members add documents to their team" on storage.objects
+  for insert to authenticated with check (bucket_id = 'documents'
+    and public.is_team_member((storage.foldername(name))[1]::bigint));
+```
+
+**3. Upload and read**, as a member of team 1, then as somebody else :
+
+```ts
+await supabase.storage.from('documents').upload('1/offer.txt', file)
+await supabase.storage.from('documents').download('1/offer.txt')
+
+// Lena, of team 2
+await supabase.storage.from('documents').download('1/offer.txt')   // 404 NoSuchKey : Object not found
+await supabase.storage.from('documents').upload('1/x.txt', file)   // 403 AccessDenied : new row violates row-level security policy
+```
+
+**4. Lend a file for a minute.** A signed URL opens one file for whoever has the link :
+
+```ts
+const { data } = await supabase.storage.from('documents').createSignedUrl('1/offer.txt', 60)
+// 200 for sixty seconds, then 400 InvalidJWT : "exp" claim timestamp check failed
+```
+
+**5. Send small pictures.** The avatar has 512 pixels, the app needs 96. Turn it on once, `[storage.image_transformation] enabled = true`, then ask for the size you show :
+
+```ts
+supabase.storage.from('avatars').getPublicUrl('maya.png', { transform: { width: 96, height: 96 } })
+// 13 KB became 1.8 KB
+```
+
+**6. Look at it** on the page **Supabase → Storage** of the panel :
+
+--8<-- "docs/v4/common/screens/sb-storage.html"
+
+## How much may you store ? { #how-much }
+
+There is no quota of a plan. The files take the space of your own disk, or of [your S3 bucket](#your-own-s3-bucket).
+
+| Limit | Where it is set |
+|---|---|
+| One file, for the whole project | `[storage] file_size_limit` : `"50MiB"`, unless you say more |
+| One file, for one bucket | `file_size_limit` of the bucket. Never more than the project's |
+| The kinds of files | `allowed_mime_types` of the bucket |
+| What a web server in front lets through | Nginx stops at 1 MB : set [`client_max_body_size`](production.md#limit). Caddy has no such limit |
+
+This query says how much each bucket holds now :
+
+```sql
+select bucket_id, count(*) as files, pg_size_pretty(sum((metadata ->> 'size')::bigint)) as size
+from storage.objects group by bucket_id;
+```
+
 ## What is answered
 
 | Part | Done |
 |---|---|
 | Buckets : list, read, create, update, empty, delete ; size and type limits | Yes |
-| Objects : upload (`x-upsert`), update, download, info, list, move, copy, remove | Yes |
+| Objects : upload (`x-upsert`), update, download, info, list (`listV2()` too), move, copy, remove | Yes |
 | Public URLs, signed URLs (one or many), signed uploads : a link for an upload is made for who may write there, and its holder needs no key | Yes |
 | Errors : Storage's own (`NoSuchKey`, `NoSuchBucket`, `KeyAlreadyExists`, `AccessDenied`…) | Yes |
 | Image transformations (`/render/image/public/…`, `/render/image/authenticated/…`, signed) | Yes |
 | Resumable uploads : TUS 1.0.0 at `/upload/resumable` | Yes |
 | The S3 protocol at `/storage/v1/s3` | Yes |
-| `listV2()` of supabase-js, analytics buckets, vector buckets | No |
+| Older versions of a file, files which go by themselves after some days | No. The answers are the ones of a Supabase where this is off |
+| Analytics buckets, vector buckets | No. pgvector in the database works |
 
 ## How a file is served { #served }
 
@@ -124,7 +202,11 @@ secret_access_key = "env(STORAGE_S3_SECRET_ACCESS_KEY)"
 
 ## Image transformations
 
-With `[storage.image_transformation] enabled = true`, `getPublicUrl(path, { transform })`, `createSignedUrl(path, expires, { transform })` and `download(path, { transform })` give the image resized : `width`, `height`, `resize` (`cover`, `contain`, `fill`), `quality`, `format` (`origin` keeps the file's own). A transformed image is kept, so the next request is read, not made again. The size limits are Supabase's.
+With `[storage.image_transformation] enabled = true`, `getPublicUrl(path, { transform })`, `createSignedUrl(path, expires, { transform })` and `download(path, { transform })` give the image resized : `width`, `height`, `resize` (`cover`, `contain`, `fill`), `quality`, `format` (`origin` keeps the file's own). A transformed image is kept, so the next request is read, not made again. What nobody asked for in 30 days goes, and so does everything of a file you remove. The size limits are Supabase's.
+
+- `cover` keeps the middle. `&gravity=no` in the address keeps the top, `so`, `ea`, `we` the other sides, `nowe` and the like the corners.
+- It reads JPEG, PNG, WebP, GIF and SVG. A GIF or a WebP which moves goes on moving. An SVG stays an SVG, without its scripts.
+- A browser which takes WebP gets WebP. AVIF is not written : WebP comes in its place.
 
 ## Resumable uploads
 

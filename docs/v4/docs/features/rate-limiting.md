@@ -32,6 +32,55 @@ Rate limits decide how often each caller may call the APIs of your account : a f
 
 --8<-- "docs/v4/common/diagrams/rate-limit-flow.html"
 
+## Your first limit, step by step { #first }
+
+Five calls a minute for each app, so that you see it work. Every number below came back from a server of ours.
+
+**1. Add a limit for everyone.** Open **Security → Rate Limits**, tab **Limits**, **For everyone → Add a limit**. It needs no table and no plan :
+
+--8<-- "docs/v4/common/screens/limit-new.html"
+
+**2. Click On, and call.** The sixth call of the minute is refused. Every answer before it already said how many are left :
+
+```text
+1  200  RateLimit-Limit: 5   RateLimit-Remaining: 4
+2  200  RateLimit-Limit: 5   RateLimit-Remaining: 3
+3  200  RateLimit-Limit: 5   RateLimit-Remaining: 2
+4  200  RateLimit-Limit: 5   RateLimit-Remaining: 1
+5  200  RateLimit-Limit: 5   RateLimit-Remaining: 0
+6  429  Retry-After: 39
+        Too many calls : limit for everyone 'five a minute' allows 5 calls per minute
+        for each API user. Try again in 39 seconds.
+```
+
+--8<-- "docs/v4/common/screens/limit-on.html"
+
+**3. Teach your app to wait.** A `429` is no error to show at once. Wait the seconds the answer names, then ask again :
+
+```js
+async function politeFetch(url, options, tries = 3) {
+  const res = await fetch(url, options)
+  if (res.status !== 429 || tries <= 1) return res
+  const seconds = Number(res.headers.get('retry-after') ?? 1)
+  await new Promise(done => setTimeout(done, seconds * 1000))
+  return politeFetch(url, options, tries - 1)
+}
+```
+
+### How many calls to allow ? { #how-many }
+
+A day has 86,400 seconds. So 10,000 calls a day are 0.12 calls a second on average. People do not spread their calls over the night, so plan for about ten times the average :
+
+| Calls a day | On average | At the busiest moment | A limit which fits |
+|---|---|---|---|
+| 100 | One every 14 minutes | Less than 1 a minute | 100 a day, and 10 a minute |
+| 1,000 | One every 86 seconds | 7 a minute | 1,000 a day, and 30 a minute |
+| 10,000 | 0.12 a second | 1.2 a second | 10,000 a day, and 5 a second |
+| 100,000 | 1.2 a second | 12 a second | 100,000 a day, and 40 a second |
+| 1,000,000 | 11.6 a second | 116 a second | A plan of its own, and a look at the server |
+
+Two limits work best together : a long one for the plan somebody pays for, and a short one against a loop which runs wild.
+
 ## Start
 
 **One limit for everyone** needs no table : **Limits → For everyone → Add a limit**, name it, for example `per ip` with 60 calls a minute for each IP address. Then click **On** at the top of the page. Each limit for everyone is an item of the account, as a custom API is : a [Git](/v4/docs/Git/git.html) commit writes it into `src/rate_limits/<name>/<name>.yaml` and a pull saves it, so the same limits reach every environment. Its dialog shows its Git history.

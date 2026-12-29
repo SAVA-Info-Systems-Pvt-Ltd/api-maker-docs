@@ -1,7 +1,7 @@
 ---
 title: Supabase Realtime on Your Own Server
 description: "/realtime/v1 of API Maker answers Supabase Realtime: database changes with row level security, broadcast, presence, private channels and database webhooks."
-keywords: supabase realtime self hosted, supabase realtime alternative, realtime v1, postgres_changes, broadcast, presence, private channels, phoenix, database webhooks, api maker
+keywords: supabase realtime not working, supabase realtime example, supabase realtime delete event, replica identity full, supabase realtime self hosted, supabase realtime alternative, realtime v1, postgres_changes, broadcast, presence, private channels, phoenix, database webhooks, api maker
 ---
 
 # Realtime
@@ -13,9 +13,75 @@ keywords: supabase realtime self hosted, supabase realtime alternative, realtime
     - Broadcast from clients (with `self` and `ack`), from `POST /realtime/v1/api/broadcast`, and from the database (`realtime.send`).
     - Presence, and private channels decided by the policies of `realtime.messages`.
 
+--8<-- "docs/v4/common/screens/sb-live-film.html"
+
+## Step by step { #steps }
+
+A board of tasks which moves for everyone who has it open. No message is sent by hand : the app saves a row, PostgreSQL tells the rest.
+
+**1. Say which tables tell**, in a migration. Without the first line a table is silent :
+
+```sql
+alter publication supabase_realtime add table public.tasks;
+alter table public.tasks replica identity full;   -- for deletes, when you listen with a filter
+```
+
+**2. Listen, and say you are there.** One channel carries both : the changes of the table, and who has the board open.
+
+```ts
+const room = supabase.channel('team-1', { config: { presence: { key: me.name } } })
+
+room
+  .on('postgres_changes', { event: '*', schema: 'public', table: 'tasks', filter: 'team_id=eq.1' },
+    ({ eventType, new: task, old }) => {
+      if (eventType === 'DELETE') tasks.delete(old.id)
+      else tasks.set(task.id, task)
+      draw()
+    })
+  .on('presence', { event: 'sync' }, () => drawPeople(Object.keys(room.presenceState())))
+  .subscribe(async status => { if (status === 'SUBSCRIBED') await room.track({ at: Date.now() }) })
+```
+
+**3. Load the rows once `status` is `SUBSCRIBED`**, not before. So no change is lost between the two.
+
+**4. See who listens**, on the page **Supabase → Realtime** of the panel :
+
+--8<-- "docs/v4/common/screens/sb-realtime.html"
+
+## Nothing arrives ? { #nothing-arrives }
+
+Look at these in this order :
+
+<div class="am-says" markdown>
+
+| What you see | Why | What to do |
+|---|---|---|
+| No change at all | The table is not in the publication | `alter publication supabase_realtime add table public.tasks;`. This query lists the ones which are : `select tablename from pg_publication_tables where pubname = 'supabase_realtime';` |
+| Nothing, and the page **Realtime** shows the client | The caller may not read the row : a `select` policy hides it | Read the same row with `supabase.from('tasks').select()` as this user. What `select` does not show, Realtime does not tell |
+| Changes come, deletes never | You listen with a `filter`. Of a deleted row PostgreSQL tells the primary key alone, so `team_id=eq.1` finds nothing in it | `alter table public.tasks replica identity full;` |
+| `old` holds only the `id` | The same reason. With `replica identity full`, an update brings the whole old row. A delete still brings the `id` alone, when the table has Row Level Security | Keep the rows you show in a map by `id` |
+| `Token has expired … seconds ago` | A client of your own joins with an old token | supabase-js sends each new token by itself. Without its sign-in, call `supabase.realtime.setAuth(token)` before you join |
+| Nothing with a database of your own | `wal_level` is not `logical` | `npx api-maker doctor` says so, and what to run |
+
+</div>
+
+A delete goes to everybody whose filter fits : the row is gone, so no policy can be asked about it. It carries the `id`, and nothing else of the row.
+
+## How fast, how many { #measured }
+
+We let clients listen to the table of tasks, then changed one task. Engine, database and clients ran on one Mac, so no network is in these numbers.
+
+| What | Result |
+|---|---|
+| From the save to the other browser | 53 ms, the median of 40 changes |
+| 1,000 clients listen | A change reached the last of them after 0.12 to 0.13 seconds, five times in a row |
+| Memory of the engine | 42 MB before they came, 71 MB with all 1,000 |
+
+API Maker 4.8.1, 29 December 2026.
+
 ## Database changes
 
-The engine reads the changes of the database by logical replication, with the SQL of Supabase Realtime itself : each change goes to the subscriptions whose role sees the row (`realtime.apply_rls`), with their filters (`eq`, `neq`, `lt`, `lte`, `gt`, `gte`, `in`). It needs `wal_level = logical`, as Supabase does : `npx api-maker doctor` checks it.
+The engine reads the changes of the database by logical replication, with the SQL of Supabase Realtime itself : each change goes to the subscriptions whose role sees the row (`realtime.apply_rls`), with their filters (`eq`, `neq`, `lt`, `lte`, `gt`, `gte`, `in`, `like`, `ilike`, `match`, `imatch`, `is`, `isdistinct`, each with `not.` too). It needs `wal_level = logical`, as Supabase does : `npx api-maker doctor` checks it.
 
 The engine reads the changes only while something needs them : a client joined to a channel, an API Maker WebSocket client which waits for one of the [events of the tables](#websocket-events-of-the-account), or the [database webhooks](#database-webhooks). A project at rest reads nothing. The replication slots are temporary : they live while the engine reads, and go with it.
 
@@ -25,9 +91,11 @@ The engine reads the changes only while something needs them : a client joined t
 |---|---|
 | Broadcast from a client, JSON or binary, `self`, `ack` | Yes |
 | Broadcast by REST (`POST /realtime/v1/api/broadcast`) | Yes |
-| Broadcast from the database (`realtime.send`, `realtime.messages`) | Yes |
+| Broadcast from the database (`realtime.send`, `realtime.broadcast_changes`, `realtime.messages`) | Yes |
+| The broadcasts of the last days for who joins a private channel later (`broadcast: { replay: { since, limit } }`) | Yes |
 | Presence : `track`, `untrack`, `presence_state`, `presence_diff`, a leave when a client goes | Yes |
 | Private channels : a join, a broadcast and a track allowed by the policies of `realtime.messages` | Yes |
+| A channel ends when its token ends, and when a new token may no longer read it | Yes |
 | One project served by several engine processes : what one process's clients and feed make reaches the clients of every process, through Redis | Yes |
 
 ## WebSocket events of the account

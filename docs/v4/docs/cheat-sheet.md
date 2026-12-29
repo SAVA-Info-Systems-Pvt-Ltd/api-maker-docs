@@ -634,7 +634,8 @@ module.exports = [{
     g.sys.db.gen.getAllGen(…)                       the same, schemaless, with the Gen suffix
     g.sys.system.encrypt decrypt hash getToken callExternalApi executeQuery getSecret getTableMeta createIndexes
         dropIndexes getIndexes emitEvent emitEventWS isValidDataForTable isValidDataForCustomAPI
-        multiTenantInstanceUpdated isValidConnectionString getLock releaseLock rateLimit rateLimitStatus resetRateLimit
+        isValidConnectionString getLock releaseLock
+        with Enterprise : multiTenantInstanceUpdated rateLimit rateLimitStatus resetRateLimit
     g.sys.cache.getKey setKey removeKey resetCacheDB resetCacheCustomApis resetCacheSystemApis
     g.logger.debug log info warn error            g.res.shared.x = …   travels with the request : pre hook → API → post hook
     g.shared.x = …                                lives as long as the runner, shared by the requests it serves

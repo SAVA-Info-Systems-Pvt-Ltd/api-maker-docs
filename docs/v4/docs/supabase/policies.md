@@ -1,7 +1,7 @@
 ---
 title: Supabase Row Level Security on Your Own Server
 description: "Supabase RLS policies work on API Maker as they are: the keys, the roles anon, authenticated and service_role, auth.uid(), and the policies people write most."
-keywords: supabase rls, row level security, supabase policies, rls examples, auth.uid, anon, authenticated, service_role, apikey, x-supabase-authorization, self-hosted, api maker
+keywords: supabase multi tenant, supabase rls test, supabase policy example, pgtap, supabase rls, row level security, supabase policies, rls examples, auth.uid, anon, authenticated, service_role, apikey, x-supabase-authorization, self-hosted, api maker
 ---
 
 # Row Level Security, keys and roles
@@ -67,6 +67,68 @@ create policy "Team rows" on public.tasks for select to authenticated using (pub
 - A table with Row Level Security on and no policy shows nothing, to anyone but the service role.
 - `(select auth.uid())`, with its `select`, is worked out once for the query, not once for each row : faster on a large table.
 - Refused ? [Error 42501](error-codes.md#42501) says why, and what to change.
+
+## Two teams, one table, step by step { #two-teams }
+
+Two companies use the same app and the same table of tasks. Each must see its own rows only.
+
+**1. Write who may see a row.** One function says whether the caller is in a team. The policies ask it :
+
+```sql
+create function public.is_team_member(team bigint) returns boolean
+  language sql stable security definer set search_path = ''
+  as $$ select exists (select 1 from public.team_members m
+                       where m.team_id = team and m.user_id = (select auth.uid())) $$;
+
+alter table public.tasks enable row level security;
+
+create policy "Members see tasks" on public.tasks for select to authenticated
+  using (public.is_team_member(team_id));
+create policy "Members add tasks" on public.tasks for insert to authenticated
+  with check (public.is_team_member(team_id));
+create policy "Members change tasks" on public.tasks for update to authenticated
+  using (public.is_team_member(team_id)) with check (public.is_team_member(team_id));
+```
+
+**2. Look at them as PostgreSQL holds them**, on the page **Supabase → Policies** of the panel. It also says which tables have Row Level Security off :
+
+--8<-- "docs/v4/common/screens/sb-policies.html"
+
+**3. The same call, three callers.** The code of the app has no filter by team, and still nobody sees the rows of others :
+
+```ts
+await supabase.from('tasks').select('id, title')
+// Maya, of team 1      8 tasks, all of her team
+// Lena, of team 2      2 tasks, all of hers
+// nobody signed in     []
+
+// Lena writes into team 1
+await supabase.from('tasks').insert({ team_id: 1, project_id: 1, title: 'x' })
+// 403 42501 : new row violates row-level security policy for table "tasks"
+
+// Lena changes a task of team 1 : it is not hers, so there is nothing to change
+await supabase.from('tasks').update({ status: 'done' }).eq('id', 3).select()      // []
+```
+
+**4. Test it, so it stays that way.** A policy breaks easily in the next migration. A few lines of pgTAP say what must never happen :
+
+```sql title="supabase/tests/tasks_test.sql"
+begin;
+select plan(2);
+select set_config('request.jwt.claims', json_build_object('role', 'authenticated',
+  'sub', (select id from auth.users where email = 'lena@harbor-cafe.example'))::text, true);
+set local role authenticated;
+select is((select count(*)::int from public.tasks where team_id = 1), 0, 'Lena sees no task of team 1');
+select is((select count(*)::int from public.tasks where team_id = 2), 2, 'Lena sees her own');
+select * from finish();
+rollback;
+```
+
+```sh
+npx api-maker supabase test db      # All tests successful. Result: PASS
+```
+
+## Ask as a user { #as-a-user }
 
 To try a policy, run a query as a user :
 

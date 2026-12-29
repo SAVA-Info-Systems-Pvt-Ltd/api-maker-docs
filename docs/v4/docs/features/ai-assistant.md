@@ -44,6 +44,8 @@ It uses the key of an AI provider you set up in [AI Integration](/v4/docs/featur
 3. Choose what this server is : **development**, **test** or **production**. On production the assistant may do less.
 4. Press **Turn on**.
 
+--8<-- "docs/v4/common/screens/ai-assistant-start.html"
+
 Each account turns it on for itself. A new account starts with it off.
 
 **Turn off** stops every chat of the account at once. Your chats stay.

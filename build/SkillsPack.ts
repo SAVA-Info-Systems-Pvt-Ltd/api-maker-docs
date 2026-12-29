@@ -20,11 +20,20 @@ import * as zlib from 'zlib';
  * The pack follows the latest version, like the docs. A repository gets the skills of its own engine with its commits.
  */
 
-/** The skills of the engine, in the project next to this one. */
-export const ENGINE_SKILLS = path.join(__dirname, '..', '..', 'api_maker_be_rust', 'crates', 'am-core', 'assets', 'skills');
+/**
+ * The skills of an engine : in its project next to this one, else a copy of them in engine-skills/. The server which builds
+ * docs.apimaker.dev has this repository alone, so the deployment copies them there. This repository itself holds no copy.
+ */
+function engineSkills(project: string[], copy: string): string {
+    const there = path.join(__dirname, '..', '..', ...project, 'crates', 'am-core', 'assets', 'skills');
+    return fs.existsSync(there) ? there : path.join(__dirname, '..', 'engine-skills', copy);
+}
 
-/** The skill of the open source engine, in its project next to this one. */
-export const OPEN_SOURCE_SKILLS = path.join(__dirname, '..', '..', 'api_maker_community', 'api_maker_be', 'crates', 'am-core', 'assets', 'skills');
+/** The skills of the engine. */
+export const ENGINE_SKILLS = engineSkills(['api_maker_be_rust'], 'enterprise');
+
+/** The skill of the open source engine. */
+export const OPEN_SOURCE_SKILLS = engineSkills(['api-maker-community', 'api_maker_be'], 'open-source');
 
 /** The skills of this repository : the client skill. */
 export const CLIENT_SKILLS = path.join(__dirname, '..', 'skills');

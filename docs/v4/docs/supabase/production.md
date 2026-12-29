@@ -27,6 +27,8 @@ The ports are the ones of your Supabase project ; `[api]` of `api_maker/config.t
 
 API Maker starts PostgreSQL and Redis in Docker for you (`[db] docker`, `[redis] docker`). Or it uses the ones you run : `[db] url` and `[redis] url`. A PostgreSQL of your own must already have Supabase's schemas and roles : the image `supabase/postgres`, or a database a Supabase project made.
 
+**How much memory ?** On our small project, at rest, the engine takes 31 MB, PostgreSQL 81 MB and Redis 5 MB. The [sandbox of the Edge Functions](functions.md#sandbox) comes on top, when you have some. What your app needs under load is another question : measure it with your own calls.
+
 ## 1. The server
 
 You need a Linux server (x86-64 or ARM64) with [Docker](https://docs.docker.com/engine/install/) and [Node.js 22 or newer](https://nodejs.org/en/download), and two domains which point at it. Here : `api.example.com` and `panel.example.com`.
@@ -84,6 +86,7 @@ npx api-maker supabase status     # the keys the engine uses now
 
 - `umask 077` : what this shell writes from now on is for `deploy` alone, the data of the engine too.
 - The legacy `anon` and `service_role` keys are made from the JWT secret : `status` shows them.
+- `[auth]` of the settings may name the keys too, as Supabase reads them : `secret_key = "env(MY_SECRET_KEY)"`, `publishable_key`. A variable above wins.
 - Look at the output. A variable of the same name in `.env`, `.env.local` or `supabase/.env` wins over `api_maker/.env.secrets` : change it there.
 - The key which signs the tokens of your users is made once for the server, in `api_maker/data/keys.json`. Do the [settings of `supabase/`](project-mode.md#supabase-settings) name a file of its own for it (`signing_keys_path`) ? That file is not in Git : make one on the server with `npx supabase gen signing-key --append`.
 - `api_maker/.env.secrets` is not committed : `.gitignore` names it.
@@ -204,6 +207,30 @@ panel.example.com {
 
 `sudo systemctl reload caddy`. Caddy gets the certificates from Let's Encrypt, and passes the WebSockets of Realtime too.
 
+**Is it there ?** Ask Auth for its health, from your own computer :
+
+```sh
+curl https://api.example.com/auth/v1/health -H "apikey: sb_publishable_…"
+# {"version":"v2.199.0","name":"GoTrue","description":"GoTrue is a user registration and authentication API"}
+```
+
+The version is the one of Supabase Auth which API Maker answers like.
+
+**The pages of your app may live on the same server.** One more block of the same file, for a folder of files, or for a program of Node.js :
+
+```text
+app.example.com {
+    root * /var/www/app             # the folder your build made
+    try_files {path} /index.html
+    file_server
+}
+
+# or, for Next.js, TanStack Start, Nuxt…
+app.example.com {
+    reverse_proxy 127.0.0.1:3000
+}
+```
+
 Then point the app at the server, and build it :
 
 ```sh
@@ -213,7 +240,21 @@ SUPABASE_PUBLISHABLE_KEY=sb_publishable_…     # the one of step 3
 
 ### A limit for sign-in { #limit }
 
-API Maker does not count the tries of a sign-in, and does not read `[auth.rate_limit]`. Let the web server in front do it, for the paths below `/auth/v1/`. With Nginx :
+Since 4.8.2 API Maker counts how often one address tries, as `[auth.rate_limit]` of your Supabase settings says. Past the number the answer is `429 over_request_rate_limit`.
+
+| Setting | What is counted | In five minutes, unless you say more |
+|---|---|---|
+| `sign_in_sign_ups` | Sign-ups, and the codes and links people ask for | 30 |
+| `token_refresh` | Sign-ins with a password, and new tokens | 150 |
+| `token_verifications` | Codes people type in | 30 |
+| `anonymous_users` | Guests | 30 in an hour |
+
+Two things have to be true for it :
+
+- `api_maker/config.toml` has `[auth.rate_limit]` with `enabled = true`. An import writes it ; add it to a project which moved before.
+- The web server in front says who asks, in `X-Forwarded-For`. Caddy does it by itself. Without it every visitor has the address of the web server, and an address of your own network is not counted.
+
+The web server may count too, before a request reaches API Maker. With Nginx :
 
 ```nginx
 # in http { … } : 30 requests a minute for one address, and 30 at once

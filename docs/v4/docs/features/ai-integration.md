@@ -1,7 +1,7 @@
 ---
 title: AI Integration
 description: Bring your OpenAI, Claude, Gemini, Grok, Mistral or DeepSeek keys to API Maker - sealed with AES-256-GCM, never sent to a browser, every call with its cost.
-keywords: AI integration, OpenAI API key, Anthropic API key, Claude, Gemini API key, Grok, xAI, Mistral, DeepSeek, LLM, AI keys, token usage, AI cost, share API keys, API Maker
+keywords: AI integration, AI API integration, call OpenAI from an API, hide AI API key, OpenAI API key, Anthropic API key, Claude, Gemini API key, Grok, xAI, Mistral, DeepSeek, LLM, AI keys, token usage, AI cost, share API keys, API Maker
 ---
 
 # AI Integration
@@ -31,6 +31,7 @@ AI Integration is where you give API Maker the keys of the AI providers you alre
 
 </div>
 
+--8<-- "docs/v4/common/screens/ai-keys.html"
 ## The providers
 
 | Provider | Models offered first | Get a key |
@@ -70,6 +71,8 @@ You can also write any model id by hand.
 4. Press **Test**. API Maker asks one short question with these settings, before anything is saved. You see the answer, the time and the tokens.
 5. Press **Save**.
 
+--8<-- "docs/v4/common/screens/ai-key-dialog.html"
+
 | Setting | What it does |
 |---|---|
 | API key | Sealed on the server as soon as it is saved. To change it, write another one. Empty keeps the one you have. |
@@ -84,6 +87,80 @@ You can also write any model id by hand.
 
 !!! tip "Which model for reports ?"
     A health report reads a few thousand tokens and writes a few hundred words. A fast model is enough : GPT-5 mini, Claude Sonnet 5.5 or Haiku 5.5, Gemini 2.5 Flash, Mistral Medium, DeepSeek Chat. Take a larger model when you want a deeper analysis.
+
+## A model in your own API { #your-api }
+
+The keys of this page are for the features of API Maker. An API of your own calls a model with a key of its own, so you see what each one costs. Your app then never holds the key.
+
+**1. Keep the key** in the [default secret](/v4/docs/secrets/secrets.html) of the account : `ai: { key: 'sk-…' }`.
+
+**2. Write a custom API.** This one writes a sentence for a product :
+
+```typescript title="POST /product-text" linenums="1"
+import * as T from 'types';
+
+async function main(g: T.IAMGlobal) {
+    // Each app gets 20 texts a day : every one costs money
+    const app = g.req.auth.authAMUser?.username;
+    await g.sys.system.rateLimit({ key: `ai:${app}`, maxCalls: 20, windowSeconds: 86400, throwIfLimited: true });
+
+    const answer = await fetch('https://api.openai.com/v1/chat/completions', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+            Authorization: `Bearer ${await g.sys.system.getSecret('ai.key')}`,
+        },
+        body: JSON.stringify({
+            model: 'gpt-5-mini',
+            messages: [
+                { role: 'system', content: 'Write one sentence for a shop. Promise nothing about price or delivery.' },
+                { role: 'user', content: g.req.body.product },
+            ],
+        }),
+        signal: AbortSignal.timeout(30_000),
+    });
+
+    if (!answer.ok) {
+        g.logger.error(`The model answered ${answer.status} : ${await answer.text()}`);
+        throw [{ code: 500, message: 'No text right now. Please try again in a minute.' }];
+    }
+    const { choices, usage } = await answer.json() as any;
+    return { text: choices[0].message.content, tokens: usage.total_tokens };
+}
+module.exports = main;
+```
+
+**3. Call it** as any other API :
+
+```json
+// POST /api/custom-api/admin/product-text   { "product": "Desk lamp, warm white, 40 cm" }
+{
+  "success": true,
+  "statusCode": 200,
+  "data": { "text": "A warm light for the evenings you read a little longer.", "tokens": 52 }
+}
+```
+
+**4. See the limit at work.** Lines 4 to 6 give each app 20 texts a day. The next call gets :
+
+```json
+{
+  "success": false,
+  "statusCode": 429,
+  "errors": [{
+    "code": 429,
+    "message": "Too many calls : the limit 'ai:default' of the code allows 20 calls per day. Try again in 15870 seconds.",
+    "retryAfterSeconds": 15870
+  }]
+}
+```
+
+We ran this code against a stand-in which answers in the shape of the provider, so the text above is no real answer of a model.
+
+- **Mistral AI and DeepSeek take the same request** : `https://api.mistral.ai/v1/chat/completions` and `https://api.deepseek.com/chat/completions`, with a model of theirs.
+- **Claude and Gemini** have a request of their own. Their packages write it for you : `@anthropic-ai/sdk` and `@google/genai`. Add one on [Sandbox Settings](/v4/docs/settings/sandboxSettings.html).
+- **Never put the text of a visitor into the instructions.** Here it is a message of the role `user`, and the rules are in the role `system`.
+- More about limits in code : [Rate limiting](/v4/docs/features/rate-limiting.html#limits-from-code).
 
 ## Share the keys of the root user
 

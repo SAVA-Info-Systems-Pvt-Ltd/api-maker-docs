@@ -538,6 +538,8 @@ API Maker reads the user, the password, the host, the port and the database, and
 --8<-- [end:mysqlFamily]
 
 --8<-- [start:mysqlErrors]
+<div class="am-says" markdown>
+
 | What you see | What to check |
 |---|---|
 | `Access denied for user 'app'@'10.0.0.2'` | The password, and a user allowed from the address of API Maker : `CREATE USER 'app'@'10.0.0.2'`, or `'app'@'%'`. |
@@ -545,6 +547,8 @@ API Maker reads the user, the password, the host, the port and the database, and
 | A timeout, or the connection refused | The server listens on the network (`bind-address`), the firewall lets API Maker in, the port is right. |
 | `Invalid URL : …` | The string starts with `mysql://` or `mariadb://` and names a host. |
 | The server asks for TLS | Not supported, see above. |
+
+</div>
 --8<-- [end:mysqlErrors]
 
 The end of the page of each operation of a table (docs/v4/docs/apis-all/schema-apis/*.md) : what every operation shares

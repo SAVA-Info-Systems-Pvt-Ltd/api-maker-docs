@@ -1187,6 +1187,19 @@ document.addEventListener('click', e => {
     if (button) playVideo(button);
 });
 
+// A moving picture (docs/v4/common/screens/*-film.html) : its first picture waits, a click plays it in place, a second click
+// stops it. Without this script, the link opens the moving picture.
+document.addEventListener('click', e => {
+    const film = e.target instanceof Element ? e.target.closest('.am-shot__frame--film') : null;
+    const picture = film && film.querySelector('img');
+    if (!film || !picture || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault();
+    const still = picture.getAttribute('data-still') || picture.getAttribute('src') || '';
+    const plays = film.classList.toggle('am-shot__frame--plays');
+    picture.setAttribute('data-still', still);
+    picture.setAttribute('src', plays ? film.getAttribute('href') || still : still);
+});
+
 
 // ==== Search : Cmd + K on a Mac, Ctrl + K elsewhere, puts the cursor in the search field of the header and opens the
 // search, as / and s do. Material's bundle may not be there yet (build/page_speed.py) : the search opens with its toggle

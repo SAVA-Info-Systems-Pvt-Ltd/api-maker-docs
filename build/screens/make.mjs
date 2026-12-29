@@ -18,7 +18,7 @@
  *   node build/screens/make.mjs lp-welcome ...     only these
  *   node build/screens/make.mjs --preview out.jpg  also a contact sheet with the boxes drawn in, to check them by eye
  *
- * Needs sharp : SHARP=<folder of the sharp package>, else the one of api_maker_website_rust/build-work/videos
+ * Needs sharp : SHARP=<folder of the sharp package>, else the one of api-maker-website/build-work/videos
  * (`npm install` there once). CAPTURES=<folder> changes where the captures are read.
  */
 import fs from 'node:fs';
@@ -30,7 +30,7 @@ const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, '../..');
 const FULL = path.resolve(ROOT, '..');
 const require = createRequire(import.meta.url);
-const sharp = require(process.env.SHARP || path.join(FULL, 'api_maker_website_rust/build-work/videos/node_modules/sharp'));
+const sharp = require(process.env.SHARP || path.join(FULL, 'api-maker-website/build-work/videos/node_modules/sharp'));
 const VIDEO_REPO = path.join(FULL, 'api_maker_video_work_rust');
 // The captures are in `mediaDir` of the video config, which may be on another disk
 const CAPTURES = process.env.CAPTURES || path.resolve(VIDEO_REPO, JSON.parse(fs.readFileSync(path.join(VIDEO_REPO, 'video_config.json'), 'utf8')).mediaDir);

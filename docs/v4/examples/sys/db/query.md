@@ -1,8 +1,39 @@
 ---
 title: "g.sys.db.query: Filtered Reads from Code"
-description: Perform complex queries to retrieve data from a collection with filtering, sorting, and pagination using API Maker.
+description: "g.sys.db.query reads rows with a filter from the code of API Maker: every operator with an example, select, sort, pages, related rows, in eight languages."
 keywords: query, for, get, data, g.sys.db.query, query for get data from code, code example, API Maker
 ---
+
+# Query rows from code
+
+`g.sys.db.query` reads the rows of a table which fit a filter. It calls the [query for get data API](/v4/docs/apis-all/schema-apis/auto-generated-schema-based-query-for-get-data-api.html), and gives your code the list of rows : an empty list when none fits.
+
+```typescript title="The three cheapest products above 100"
+const rows = await g.sys.db.query({
+    instance: 'mysql_8', database: 'inventory', collection: 'products',
+    find: { price: { $gt: 100 }, active: 1 },
+    select: 'id,name,price', sort: 'price', limit: 3,
+});
+```
+
+## Every operator { #operators }
+
+Two keys beside each other must both be true. The links lead to each operator in all eight languages.
+
+| `find` | Finds the rows where |
+|---|---|
+| `{ category_id: 1 }`, [`$eq`](#eq-equal-to-query) | the value is this one |
+| `{ price: { $gte: 50, $lt: 100 } }`, [`$gt`](#gt-greater-than-query), [`$gte`](#gte-greater-than-equal-query), [`$lt`](#lt-less-than-query), [`$lte`](#lte-less-than-equal-query) | the value is between two others |
+| `{ category_id: { $ne: 1 } }`, [`$ne`](#ne-not-equal-to-query) | the value is another one |
+| `{ id: { $in: [1, 2, 3] } }`, [`$in`](#in-in-query), [`$nin`](#nin-not-in-query) | the value is in the list, or is not |
+| `{ name: { $like: '%Lamp%' } }`, [`$like`](#like-like-query) | the text matches. `%` is any text. SQL databases |
+| `{ phone: { $isNull: true } }`, [`$isNull`](#isnull-null-check-with-sql-databases) | there is no value. `false` : there is one |
+| `{ price: { $not: { $gt: 100 } } }`, [`$not`](#not-not-query) | the condition does not hold |
+| `{ $or: [{ id: 1 }, { name: { $like: '%Lamp%' } }] }`, [`$or`](#or-or-query), [`$and`](#and-and-query) | one of them holds, or all of them |
+
+**Order and pages** : `sort: 'category_id,-price'` sorts by the category, then by the price from high to low. `limit: 20, skip: 40` is the third page. With SQL Server, `skip` needs a `sort`.
+
+**A key which is no column** is refused, so a typing error never reads the wrong rows : `Unable to find property 'titel' in schema of 'mysql_8' ➞ 'inventory' ➞ 'products'.`
 
 ## Simple query
 

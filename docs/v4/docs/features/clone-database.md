@@ -1,7 +1,7 @@
 ---
-title: "Clone a Database, With Masked Data"
+title: "Clone a Database: Rows, Keys and Triggers, Then Checked"
 description: Clone a database under a new name on the same server in API Maker - MongoDB, PostgreSQL, MySQL, MariaDB, SQL Server or Oracle, with indexes and triggers.
-keywords: clone database, copy database, duplicate database, new database from existing database, CREATE DATABASE TEMPLATE, BACKUP DATABASE COPY_ONLY, RESTORE WITH MOVE, AS COPY OF, Data Pump, REMAP_SCHEMA, $merge, INSERT SELECT, SHOW CREATE TABLE, pg_dump pg_restore, mysqldump, mongodump mongorestore, SqlPackage, bacpac, masked database names, API Maker
+keywords: clone database, database cloning, clone MariaDB database, clone PostgreSQL database, copy database, duplicate database, new database from existing database, CREATE DATABASE TEMPLATE, BACKUP DATABASE COPY_ONLY, RESTORE WITH MOVE, AS COPY OF, Data Pump, REMAP_SCHEMA, $merge, INSERT SELECT, SHOW CREATE TABLE, pg_dump pg_restore, mysqldump, mongodump mongorestore, SqlPackage, bacpac, masked database names, API Maker
 ---
 
 # Clone a Database
@@ -42,6 +42,18 @@ Make a new database from a database you have, under a new name, on the same serv
 The dialog then follows the clone : a bar, each step with what it does and how long it took, and the tables and rows done. **Stop** stops it, and the new database is removed. If you close the dialog, the clone goes on : follow it, with its log, in the **Jobs** tab of Import & Export.
 
 When the clone is done, the **Databases** card lists the new database, and the dialog [compares it with its source](#the-check-at-the-end).
+
+## An example { #example }
+
+A shop in MariaDB : 4 tables, a view and a trigger, 740,800 rows, 90 MB. This is the dialog :
+
+--8<-- "docs/v4/common/screens/clone-dialog.html"
+
+Three seconds later the new database is there, and compared with its source :
+
+--8<-- "docs/v4/common/screens/clone-done.html"
+
+Database and API Maker ran on one Mac. On a server, the disk of the database decides how long it takes.
 
 ## The ways
 
@@ -190,6 +202,7 @@ With **Structure only**, the rows are not compared. Each table that differs is a
 ## When a clone fails
 
 - The step which failed turns red, with the error. The full log is open below it.
+- The message says what stood in the way, and what to do. With **Copy the database files** of PostgreSQL, while another program used the database, we got : `1 other session(s) use shop : app@192.168.215.1/32 (pid 9085). The server copies the files of a database no one uses : choose to close them, or the way of pg_dump piped into pg_restore, which copies a database in use.`
 - The new database is removed, if the clone made it. A database which could not be removed is named in a warning : remove it by hand.
 - **Try again** opens the form with what you chose.
 

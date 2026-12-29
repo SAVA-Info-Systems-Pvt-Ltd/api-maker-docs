@@ -47,6 +47,35 @@ To follow what API Maker says :
 docker logs -f api-maker
 ```
 
+### Is it well ? { #check }
+
+```sh
+curl http://127.0.0.1:38246/ping      # {"ping":"pong"}
+docker stats --no-stream api-maker api-maker-redis
+```
+
+On our machine the first start answered after 0.9 seconds. At rest API Maker took 41 MB of memory, and its Redis 8 MB. A restart took 0.4 seconds.
+
+The log of a good start ends like this :
+
+```text
+✅ Embedded store (SQLite) opened for API Maker's data. file=/var/lib/api-maker/data/api_maker.db
+✅ Admin panel served on port : http://0.0.0.0:4626
+✅ Server started on port : http://0.0.0.0:38246 (10 worker threads)
+✅ WebSocket server started on the same port : ws://0.0.0.0:38246
+```
+
+<div class="am-says" markdown>
+
+| The log says | What is missing |
+|---|---|
+| `/var/lib/api-maker is inside this container : the data goes with the container` | The folder of the server : `-v /var/lib/api-maker:/var/lib/api-maker` |
+| `Docker is not reachable (no /var/run/docker.sock)` | The Docker socket : `-v /var/run/docker.sock:/var/run/docker.sock`. Without it your tables have their APIs, and custom APIs do not run |
+| `cache events can not be subscribed … Connection refused` | Redis does not run, or `AM_REDIS_HOST` and `AM_REDIS_PORT` name another place |
+| `The firewall of this machine tracks … connections at most` | Nothing on a small server. For many thousands of web sockets, raise it as the line says |
+
+</div>
+
 ## The same without Compose
 
 ```sh

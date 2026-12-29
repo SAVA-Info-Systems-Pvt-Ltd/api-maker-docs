@@ -83,7 +83,7 @@ createG({
 |---|---|---|
 | `g.sys.db` | `getAll`, `getById`, `query`, `saveSingleOrMultiple`, `masterSave`, `updateById`, `updateMany`, `replaceById`, `arrayOperations`, `removeById`, `removeByQuery`, `aggregate`, `count`, `distinct`, `distinctQuery`, `getAllByStream`, `queryByStream` | [Database APIs](/v4/examples/sys/db/getAll.html) |
 | `g.sys.db.gen` | the same, without schema : `getAllGen`, `saveSingleOrMultipleGen`, `queryByStreamGen`… | |
-| `g.sys.system` | `executeQuery`, `emitEvent`, `emitEventWS`, `getLock`, `releaseLock`, `rateLimit`, `rateLimitStatus`, `resetRateLimit` ([rate limits](../features/rate-limiting.md)), `getSecret`, `encrypt`, `decrypt`, `hash`, `getToken`, `callExternalApi`, `getTableMeta`, `getIndexes`, `createIndexes`, `dropIndexes`, `isValidDataForTable`, `isValidDataForCustomAPI`, `applyRecordedChanges`… | [System APIs from code](/v4/examples/sys/system/system.html) |
+| `g.sys.system` | `executeQuery`, `emitEvent`, `emitEventWS`, `getLock`, `releaseLock`, `getSecret`, `encrypt`, `decrypt`, `hash`, `getToken`, `callExternalApi`, `getTableMeta`, `getIndexes`, `createIndexes`, `dropIndexes`, `isValidDataForTable`, `isValidDataForCustomAPI`, `applyRecordedChanges`… With API Maker Enterprise also `rateLimit`, `rateLimitStatus`, `resetRateLimit` ([rate limits](../features/rate-limiting.md)) | [System APIs from code](/v4/examples/sys/system/system.html) |
 | `g.sys.cache` | `getKey`, `setKey`, `removeKey`, `resetCacheDB`, `resetCacheCustomApis`, `resetCacheSystemApis` | |
 | `g.logger` | `log`, `info`, `warn`, `error`, `debug` : the console of your app | |
 

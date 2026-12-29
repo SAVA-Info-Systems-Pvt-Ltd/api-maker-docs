@@ -1,7 +1,7 @@
 ---
 title: "A Supabase Studio Alternative: The Admin Panel"
 description: "The Supabase section of API Maker's admin panel: users, buckets, policies, Edge Functions, realtime, queues, GraphQL, mails, webhooks and the import report."
-keywords: supabase studio alternative, api maker admin panel, supabase dashboard, api maker supabase section
+keywords: supabase admin panel, supabase admin ui, supabase self hosted dashboard, supabase studio alternative, api maker admin panel, supabase dashboard, api maker supabase section
 ---
 
 # The Supabase section of the panel
@@ -12,6 +12,19 @@ What Supabase Studio shows, the admin panel of API Maker shows in its Supabase s
     - One tile, only on the dashboard of the project's account.
     - Its pages show what the project has. Queues and GraphQL are turned on there too.
     - Edge Functions are shown there, never in the list of custom APIs.
+
+## Open it { #open }
+
+```sh
+npx api-maker dev                  # the engine, and the panel with it
+npx api-maker supabase status      # the addresses and the keys
+```
+
+The panel is at `http://127.0.0.1:54323`, the port of Supabase Studio. Sign in as the admin of the project, then open the tile **Supabase**. On a server, reach it [through SSH or HTTPS](production.md#7-https).
+
+--8<-- "docs/v4/common/screens/sb-overview.html"
+
+## The pages { #pages }
 
 | Page | What it shows |
 |---|---|
@@ -30,5 +43,33 @@ What Supabase Studio shows, the admin panel of API Maker shows in its Supabase s
 | Queues | pgmq and the queues : make one, empty it, drop it ; send, read, archive and delete messages ; expose the queues to apps ([Queues](queues.md)). |
 
 The page **Secret Management** of the account shows the same secrets as a read-only card beside the account's own secrets.
+
+## What people open most { #most }
+
+**Users** : who signed up, how, and when they came last.
+
+--8<-- "docs/v4/common/screens/sb-auth.html"
+
+**Edge Functions** : their addresses, who may call them, and the last lines they wrote.
+
+--8<-- "docs/v4/common/screens/sb-functions.html"
+
+**Policies** : who may see which row, as the database holds it now.
+
+--8<-- "docs/v4/common/screens/sb-policies.html"
+
+**Queues** : what waits, and how often a worker took it.
+
+--8<-- "docs/v4/common/screens/sb-queues.html"
+
+**Webhooks** : each delivery to another program, with the answer it got.
+
+--8<-- "docs/v4/common/screens/sb-webhooks.html"
+
+**Import report** : what became of each table, policy and function on the day of the move.
+
+--8<-- "docs/v4/common/screens/sb-report.html"
+
+## Beside the Supabase section { #beside }
 
 The rest of the panel works for the project too : the [table designer](/v4/docs/schema/table-designer.html) for your tables, [API Testing](/v4/docs/features/developer-tools.html#api-testing-page) for your calls, the [log explorer](/v4/docs/logs/logs-and-dashboards.html#log-explorer) for what was asked.

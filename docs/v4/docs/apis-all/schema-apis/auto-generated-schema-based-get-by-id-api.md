@@ -88,6 +88,8 @@ Every table also answers this operation under `/api/gen`, with or without a sche
 | API id | `GEN_GET_BY_ID` |
 | From code | [`g.sys.db.gen.getByIdGen`](/v4/examples/sys/db/getById.html#without-a-schema) |
 
+On an SQL database, name the key column after the id : `/get-by-id/1/customer_id`. Without a schema API Maker does not look for it, and answers `400` : `Unable to find the primary key of 'customers'. Please provide it after the id, ex : /get-by-id/1/customer_id.` On MongoDB the key is `_id`.
+
 Without a schema, the id takes the type it looks like : on MongoDB, an id that looks like an ObjectId is one, a number is a number, anything else is a text.
 
 --8<-- "docs/v4/common/commonText.md:opFooter"

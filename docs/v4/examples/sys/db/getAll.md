@@ -1,6 +1,6 @@
 ---
 title: "g.sys.db.getAll: Get Rows from Code"
-description: Retrieve all records from a specified collection in your database using API Maker's `g.sys.db.getAll` method.
+description: "g.sys.db.getAll reads the rows of a table from the code of API Maker. What comes back, pages, sorting, a filter, and when query or a stream fits better."
 keywords: get, all, g.sys.db.getAll, get all from code, code example, API Maker
 ---
 
@@ -71,6 +71,46 @@ keywords: get, all, g.sys.db.getAll, get all from code, code example, API Maker
     ```kotlin title="Get all data from table 'customers'" linenums="1"
     val getAll = g.sys.db.getAll(GetAll("mysql_8", "inventory", "customers"))
     ```
+
+What comes back is the list of the rows, each with the types of the schema :
+
+```js
+[
+  { id: 1, sku: 'LT-1001', name: 'Desk Lamp', category_id: 1, price: '39.90', stock: 120, active: 1, created_at: 2026-10-02T09:15:00.000Z },
+  …
+]
+```
+
+## Get all, query or stream ? { #which }
+
+| Take | When you want | Why |
+|---|---|---|
+| `getAll` | A small table, whole : countries, categories, settings | One call, no filter |
+| [`query`](/v4/examples/sys/db/query.html) | Some rows : a filter, the newest ten, a page | The filter is its own argument |
+| [`getAllByStream`](/v4/examples/sys/db/getAllByStream.html) | Every row of a large table : an export, a nightly job | Rows come one by one, so memory stays small |
+| [`count`](/v4/examples/sys/db/count.html) | How many rows there are | The database counts, no row travels |
+
+`getAll` without a `limit` brings the whole table into the memory of your code. For a page of it, name the order too, or two pages may show the same row :
+
+```typescript
+const page = await g.sys.db.getAll({
+    instance: 'mysql_8', database: 'inventory', collection: 'products',
+    queryParams: { select: 'id,name,price', sort: 'id', limit: 20, skip: 40 },      // the third page
+});
+```
+
+### Common mistakes { #mistakes }
+
+<div class="am-says" markdown>
+
+| What you see | Why | What to do |
+|---|---|---|
+| All rows, though you wrote a filter | `find` stands beside `collection`. `getAll` reads it only inside `queryParams`, and says nothing | `queryParams: { find: { id: 1 } }`, or use `query`, where `find` is an argument |
+| `Schema is not defined for this collection 'salaries'…` | The table has no [schema](/v4/docs/schema/schema.html) | Make one, or call [`g.sys.db.gen.getAllGen`](#without-a-schema) |
+| `Unable to find property 'titel' in schema of 'mysql_8' ➞ 'inventory' ➞ 'products'.` | A key of `find` is no column | Look at its name in the schema |
+| `Table 'inventory.produkts' doesn't exist` | The name of the table, or the database | The database itself says it, in its own words |
+
+</div>
 
 ## With header
 

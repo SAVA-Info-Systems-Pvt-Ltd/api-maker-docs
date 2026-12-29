@@ -13,6 +13,55 @@ To run a command of the Supabase CLI on API Maker, **put `npx api-maker` in fron
     - `npx api-maker supabase …` : the commands made for Supabase projects, with Supabase's names and outputs.
     - `--dir=<folder>` names the api_maker folder ; by default `./api_maker`.
 
+## A day of work { #day }
+
+The commands you know, with `npx api-maker` in front. The times are from our Mac, with a small project of 6 tables.
+
+**Start.** The engine was ready in half a second. When PostgreSQL and Redis were stopped too, it took a second and a half :
+
+```sh
+npx api-maker dev
+npx api-maker supabase status -o env      # API_URL, PUBLISHABLE_KEY, DB_URL, MAILPIT_URL …
+```
+
+**Change a table.** Write the SQL into the new file, run it, and write the types your editor uses again :
+
+```sh
+npx api-maker supabase migration new add_priority     # supabase/migrations/<time>_add_priority.sql
+npx api-maker supabase migration up
+npx api-maker supabase gen types typescript > src/database.types.ts
+```
+
+**Add a function**, and give it its key. A saved file is what the next call runs :
+
+```sh
+npx api-maker supabase functions new page-price
+npx api-maker supabase secrets set SHOP_API_KEY=…
+```
+
+**Test, before you push.** The pgTAP tests of `supabase/tests` run in under a second here :
+
+```sh
+npx api-maker supabase test db       # Files=1, Tests=2 … Result: PASS
+```
+
+**Something is wrong ?** These two say what :
+
+```sh
+npx api-maker doctor                 # the database, Redis, the ports, the functions, mails and SMS
+npx api-maker logs                   # the end of the engine's log
+```
+
+**Start over.** The database is made again from your migrations and your seed. What it held is gone :
+
+```sh
+npx api-maker supabase db reset
+```
+
+The move itself is two commands, one there and one back :
+
+--8<-- "docs/v4/common/screens/sb-move-film.html"
+
 ## API Maker's own verbs
 
 | Command | What it does |
@@ -43,12 +92,20 @@ To run a command of the Supabase CLI on API Maker, **put `npx api-maker` in fron
 | `supabase gen types typescript` | `npx api-maker supabase gen types typescript --schema public,reporting` : the same file, byte for byte. |
 | `supabase migration new <name>` | `npx api-maker supabase migration new <name>` : `supabase/migrations/<time>_<name>.sql`. |
 | `supabase migration list` | `npx api-maker supabase migration list` : the files, and the versions the database ran. |
-| `supabase migration up` | `npx api-maker supabase migration up` : the new migrations, each in a transaction, written in Supabase's history. |
+| `supabase migration up` | `npx api-maker supabase migration up` : the new migrations, each in a transaction, written in Supabase's history. One which is older than the last one the database ran is applied too, and named. |
+| `supabase migration down`, `repair`, `fetch` | `npx api-maker supabase migration down`, `repair`, `fetch` : the last ones undone, the history mended, the files written again from the history. |
+| `supabase db push` (`--include-all`, `--include-seed`, `--dry-run`) | `npx api-maker supabase db push` : the new migrations, on the database of the project, or on the one of `--db-url`. |
+| `supabase db query` | `npx api-maker supabase db query "select …"` : one statement and its answer, as a table, JSON or CSV. |
 | `supabase db reset` (`--no-seed`) | `npx api-maker supabase db reset` : the database made again from the migrations and the seed. What it held is gone, the files of Storage too. Only for the database API Maker runs in Docker for this folder : never one of `[db] url`. |
 | `supabase test db` | `npx api-maker supabase test db` : the pgTAP tests of `supabase/tests`, run by `pg_prove` in Docker. Files or folders after it run only those ; `--db-url` names another database. |
 | `supabase test new <name>` | `npx api-maker supabase test new <name>` : `supabase/tests/<name>_test.sql`. |
 | `supabase functions new <name>` | `npx api-maker supabase functions new <name>`. |
 | `supabase functions serve` | `npx api-maker supabase functions serve` : the engine serves every function. |
+| `supabase functions deploy`, `download`, `delete` | The same words, for the functions this project serves (`api_maker/edge_functions`) : not for a project at supabase.com. |
+| `supabase seed buckets` | `npx api-maker supabase seed buckets` : the buckets of the settings, with their files. |
+| `supabase storage ls`, `cp`, `mv`, `rm` | `npx api-maker supabase storage ls ss:///avatars` : the files of the project's buckets. |
+| `supabase gen signing-key`, `gen bearer-jwt` | `npx api-maker supabase gen signing-key`, `gen bearer-jwt` : a key of your own, a token for a test. |
+| `supabase db diff`, `pull`, `dump`, `lint`, `advisors` ; `migration squash` ; `inspect db …`, `inspect report` ; `gen types --lang=go`, `python`, `swift` ; `config validate`, `convert` ; `issues` | The same words after `npx api-maker supabase`. Supabase's own command line does the work, if your project or your computer has it. It is told where the database of this project is. |
 | | `npx api-maker supabase functions list` : each function, its file and `verify_jwt`. |
 | `supabase secrets set NAME=VALUE …` (`--env-file`) | `npx api-maker supabase secrets set` : the secrets of the Edge Functions, in `api_maker/edge_functions/.env` (its owner's only, never committed). Read within seconds. Names which start with `SUPABASE_` are skipped, as Supabase skips them. |
 | `supabase secrets list`, `unset` | `npx api-maker supabase secrets list` (`-o json`) : each name with a SHA-256 digest of its value ; `unset NAME …`. |

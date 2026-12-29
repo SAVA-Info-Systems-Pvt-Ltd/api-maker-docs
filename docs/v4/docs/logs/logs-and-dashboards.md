@@ -35,6 +35,9 @@ A log profile says which calls are written to the log database. Several profiles
 2. Make it active. From now on every call of those APIs, on every server, writes an entry : who called, from where, how long it took, the payload and the console output of your code.
 3. Open the Log Explorer to search them.
 
+!!! warning "An entry holds what the call held"
+    The headers and the payload are kept as they came : the token of the caller, and every field of the form. So leave the sign-in API (`token`, in the system APIs) out of your profiles, because its payload is a password. Select only the APIs you want to look at, and turn a profile off when you are done.
+
 - Logs live in the log database of the [configuration](/v4/docs/am-resources/api-maker-configurations.html) (`logs.mongo_db_connection_logs`) and are trimmed to `maxLogsCount` by a daily job.
 - Log profiles go to Git.
 
@@ -121,20 +124,29 @@ The **Servers** card of the dashboard of the root user lists every server of the
 
 <!-- am-video: relations-and-er-diagram -->
 
-`Development → ER Diagram` draws the account : every active instance, its databases, their tables, and the relations the [schemas](/v4/docs/schema/schema.html#6-relations-and-virtual-fields) declare with `collection` and `column`.
+`Development → ER Diagram` draws the tables of your databases, and the relations their [schemas](/v4/docs/schema/schema.html#6-relations-and-virtual-fields) declare with `collection` and `column`.
+
+1. Tick an instance, a database, or some of its tables in the list on the left.
+2. Press **Apply Selection**.
+3. Click a table : its relations light up. `Esc` ends it.
+
+--8<-- "docs/v4/common/screens/er-diagram.html"
 
 <div class="am-facts" markdown>
 
 | | |
 |---|---|
-| Boxes | One per table, with its fields and their types, grouped by database and instance. **Expand All** and **Collapse All**. |
-| Lines | A relation from a field to the column of another table. Virtual fields draw the reverse. |
-| Marks | `PK` primary key · `AM+` auto increment by API Maker · `DB+` auto increment by the database · `R` required |
-| Zoom | Double click zooms in, `Shift` + double click zooms out, the mouse wheel does both. |
+| Boxes | One per table, with its fields and their types, grouped by database and instance. **Auto-Arrange** puts them in order. |
+| Lines | A relation from a field to the column of another table. |
+| Marks | **Legend** explains them : primary key, foreign key, required field. |
+| Move | `⌘` or `Ctrl` and the wheel zoom. Drag the ground to move the picture, a box to move a table. **Fit** shows everything. |
+| Search | `⌘ K` or `Ctrl K` in the diagram finds a table, a column or a database. |
+| Export | A PNG or an SVG, for your documentation. |
 
 </div>
 
-- A table without a schema shows without relations : generate its schema to see them.
+- **A table is missing ?** The list holds the tables which have a [schema](/v4/docs/schema/schema.html). API Maker writes it from the table : open the table on **Instance API (DB API)**, press its schema button, and save.
+- **Step by step**, from the connection string to the picture : [How to draw an ER diagram of a database](https://apimaker.dev/guides/how-to-draw-an-er-diagram-of-a-database).
 
 ## Related
 

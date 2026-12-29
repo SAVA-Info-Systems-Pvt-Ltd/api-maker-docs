@@ -1,7 +1,7 @@
 ---
 title: Self-Host the Backend of a Lovable, Bolt or v0 App
 description: "Move the backend of a Lovable, Bolt, v0 or Cursor app to your own server: the same supabase-js code, its migrations, Edge Functions, users and rows."
-keywords: lovable self host, lovable own backend, lovable supabase migration, export lovable database, lovable cloud alternative, bolt supabase, v0 supabase, cursor supabase, self host ai app, api maker
+keywords: vite_supabase_url, vite_supabase_publishable_key, lovable storage limit, lovable supabase storage quota, lovable self host, lovable own backend, lovable supabase migration, export lovable database, lovable cloud alternative, bolt supabase, v0 supabase, cursor supabase, self host ai app, api maker
 ---
 
 # Lovable, Bolt, v0 and Cursor apps
@@ -23,7 +23,30 @@ Apps made with an AI builder mostly talk to Supabase : their code calls supabase
 | Bolt, v0, Cursor, Claude Code… with a Supabase project | supabase.com | [Move a project of supabase.com](hosted.md) |
 | Any app whose code calls supabase-js | Supabase | One of the two |
 
-The steps below are for Lovable's built-in backend. The facts about Lovable come from [its own guide](https://docs.lovable.dev/tips-tricks/external-deployment-hosting), read on 16 December 2026.
+The steps below are for Lovable's built-in backend. The facts about Lovable come from [its own guide](https://docs.lovable.dev/tips-tricks/external-deployment-hosting), read on 29 December 2026.
+
+## The names in the .env { #names }
+
+The `.env` of the repository says which backend the app uses. Change the values, and the app has a new backend. The code stays.
+
+| Name | What it is | Set it to |
+|---|---|---|
+| `VITE_SUPABASE_URL` | The address of the backend, for the browser | `https://api.example.com`, your server. While you try : `http://127.0.0.1:54321` |
+| `VITE_SUPABASE_PUBLISHABLE_KEY` | The key a browser may have | `PUBLISHABLE_KEY` of `npx api-maker supabase status -o env` |
+| `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY` | The same two, for the server part of a newer app | The same two values |
+| `VITE_SUPABASE_PROJECT_ID` | The name of the project at Supabase | It names no server. Look for it in your code before you remove it |
+
+Values of names which begin with `VITE_` are written into the pages when they are built. After a change, build again : a restart is not enough. They are for everybody to read, so a secret key never goes into one.
+
+## How much may you store ? { #storage }
+
+| Backend | All files together | One file |
+|---|---|---|
+| Lovable's built-in backend | Its docs name no number. What you store and what visitors load use up credits | No number either |
+| Your own project at supabase.com | 1 GB on the free plan. 100 GB on Pro, then $0.0213 for each GB and month | 50 MB on the free plan, up to 500 GB on Pro |
+| API Maker on your server | The disk of the server, or [your S3 bucket](storage.md#your-own-s3-bucket) | 50 MiB, unless `[storage] file_size_limit` says more |
+
+From the docs of [Lovable](https://docs.lovable.dev/introduction/plans-and-credits) and [Supabase](https://supabase.com/docs/guides/platform/manage-your-usage/storage-size), read on 29 December 2026.
 
 ## 1. Get the code
 
@@ -35,7 +58,16 @@ cd my-lovable-app
 npm install
 ```
 
-Look for the migrations :
+What kind of app is it ? This line finds nothing in an older one :
+
+```sh
+grep -E "tanstack-config|react-start|nitro" package.json
+```
+
+- **An older app** is React and Vite : `npm run build` makes plain files, in `dist/`.
+- **A newer app** is TanStack Start : it has a server part, a program of Node.js. Its host must run that program.
+
+Then look for the migrations :
 
 - **`supabase/migrations/`** : go on with step 2.
 - **`drizzle/migrations/`** : API Maker does not read that folder. Run its SQL files yourself after step 2, in the order of `drizzle/migrations/meta/_journal.json`, with `psql` against the database of step 2.
@@ -75,10 +107,14 @@ docker exec $DB pg_restore -U supabase_admin -d postgres \
 
 All or nothing : when a row fails, nothing stays.
 
+<div class="am-says" markdown>
+
 | When it says | Do this |
 |---|---|
 | `duplicate key value violates unique constraint` | A migration already wrote that row. Empty that table as the buckets above, and run `pg_restore` again |
 | `column … does not exist` in `auth` or `storage` | The export comes from a newer version. Take that table out of `/tmp/rows.list`, with one more word in the second `grep` |
+
+</div>
 
 ## 4. The files
 
@@ -143,11 +179,47 @@ VITE_SUPABASE_PUBLISHABLE_KEY=sb_publishable_…
 
 A TanStack Start app also reads `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY` on its server. Values which start with `VITE_` go into the build : build again after a change.
 
-Sign in with an account of the old app : the passwords are the same. People who were signed in sign in once more.
+Sign up with a new address first. No mail leaves your computer : it waits in the panel, with its link and its code.
+
+--8<-- "docs/v4/common/screens/sb-mail.html"
+
+Then sign in with an account of the old app : the passwords are the same. People who were signed in sign in once more.
 
 ## 7. Go online
 
 [On your own server](production.md) puts the backend online, with keys of its own and HTTPS. The frontend goes wherever you like : a static host, a container, or the same server.
+
+On the same server, one [Caddy](https://caddyserver.com/docs/install) has both, with HTTPS. The two domains point at the server :
+
+=== "An older app : React and Vite"
+
+    ```text title="/etc/caddy/Caddyfile"
+    app.example.com {
+        root * /var/www/app
+        try_files {path} /index.html
+        file_server
+    }
+    api.example.com {
+        reverse_proxy 127.0.0.1:54321
+    }
+    ```
+
+    Build it with `npm run build`, and copy `dist/` to `/var/www/app`.
+
+=== "A newer app : TanStack Start"
+
+    ```text title="/etc/caddy/Caddyfile"
+    app.example.com {
+        reverse_proxy 127.0.0.1:3000
+    }
+    api.example.com {
+        reverse_proxy 127.0.0.1:54321
+    }
+    ```
+
+    Build it with `NITRO_PRESET=node-server npm run build`, and run `node .output/server/index.mjs` : it listens on port 3000. Give that program `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY` too.
+
+Before you change the domain, sign in, upload a file and reset a password on the new address. Lovable gives one export every 24 hours : plan the last one, and let nobody write between it and the change.
 
 You may go on building in Lovable. It pushes its changes to your repository : new migrations run with `npx api-maker supabase migration up`.
 

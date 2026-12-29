@@ -1,7 +1,7 @@
 ---
 title: Supabase Edge Functions on Your Own Server
 description: "/functions/v1 of API Maker runs the Edge Functions of a Supabase project in a Deno sandbox on your server: npm and jsr packages, streaming, WebSockets, secrets."
-keywords: supabase edge functions self hosted, supabase edge functions alternative, functions v1, deno, deno sandbox, deno permissions, deno.serve, npm, jsr, private npm packages, supabase.ai, gte-small, embeddings, ollama, websocket, streaming, verify_jwt, edge function limits, api maker
+keywords: supabase edge functions self hosted, supabase edge function example, supabase edge function cors, supabase functions invoke, server-sent events, supabase edge functions alternative, functions v1, deno, deno sandbox, deno permissions, deno.serve, npm, jsr, private npm packages, supabase.ai, gte-small, embeddings, ollama, websocket, streaming, verify_jwt, edge function limits, api maker
 ---
 
 # Edge Functions
@@ -15,6 +15,132 @@ Edge Functions are not custom APIs : they never show in the list of custom APIs.
     - `npm:`, `jsr:` and `https:` packages, private ones too, `deno.json` and import maps, streaming answers, WebSockets, background tasks, `Supabase.ai`.
     - Each function is a process of its own, with the permissions it has on Supabase. You can allow more, or less.
     - `verify_jwt` of each function is checked as Supabase's gateway checks it.
+
+## Write your first one { #first }
+
+A function which reads the name and the price of a product from its page. Good shops write both into the page for search engines, as JSON-LD, so nothing has to be guessed from the HTML.
+
+**1. Start it.** The command writes a small function which already answers :
+
+```sh
+npx api-maker supabase functions new page-price
+```
+
+**2. Write it.** Save the file, and the next call runs it. There is nothing to deploy on your computer.
+
+```typescript title="supabase/functions/page-price/index.ts" linenums="1"
+// The name and the price of a product page, read from its structured data (JSON-LD)
+Deno.serve(async (request) => {
+    const { url } = await request.json();
+    const page = await fetch(url, { headers: { 'User-Agent': 'price-watch/1.0 (+https://example.com/bot)' } });
+    if (!page.ok) return Response.json({ error: `The page answered ${page.status}` }, { status: 502 });
+
+    const html = await page.text();
+    for (const [, json] of html.matchAll(/<script[^>]+application\/ld\+json[^>]*>([\s\S]*?)<\/script>/g)) {
+        const data = JSON.parse(json);
+        if (data['@type'] !== 'Product') continue;
+        const { price, priceCurrency, availability } = data.offers;
+        console.log(`${data.name} : ${price} ${priceCurrency}`);
+        return Response.json({ name: data.name, price, priceCurrency, inStock: availability.endsWith('InStock') });
+    }
+    return Response.json({ error: 'No product on this page' }, { status: 404 });
+});
+```
+
+**3. Call it** from your app. The token of the signed-in user goes with the call :
+
+```ts
+const { data, error } = await supabase.functions.invoke('page-price', { body: { url } })
+// { name: 'Desk Lamp', price: '39.90', priceCurrency: 'EUR', inStock: true }
+```
+
+The first call started the function and took 0.23 seconds. The next ones took about 20 ms, with the product page on the same computer.
+
+**4. Read what it wrote**, on the page **Supabase → Edge Functions** of the panel :
+
+--8<-- "docs/v4/common/screens/sb-functions.html"
+
+**5. Give it a key**, when it asks another service. It reads the key with `Deno.env.get('SHOP_API_KEY')`, and [the panel shows a digest of it](#secrets), never the value :
+
+```sh
+npx api-maker supabase secrets set SHOP_API_KEY=…
+```
+
+An answer of 400 or more is an error for supabase-js. [How to read it](error-codes.md#non-2xx).
+
+*Reading pages of others ? Ask their `robots.txt` and their terms first, and say who you are in the `User-Agent`, as line 4 does.*
+
+## Stream an answer { #stream }
+
+A function may send its answer piece by piece. So the words of an AI model, or the steps of a long job, show at once :
+
+```typescript title="supabase/functions/countdown/index.ts" linenums="1"
+// Server-sent events : the caller gets each line when it is written
+Deno.serve(() => {
+    const text = new TextEncoder();
+    const body = new ReadableStream({
+        async start(stream) {
+            for (let left = 3; left >= 0; left--) {
+                stream.enqueue(text.encode(`data: ${left ? left : 'Go!'}\n\n`));
+                await new Promise((done) => setTimeout(done, 1000));
+            }
+            stream.close();
+        },
+    });
+    return new Response(body, { headers: { 'Content-Type': 'text/event-stream' } });
+});
+```
+
+For the type `text/event-stream`, supabase-js gives you the answer itself, to read as it comes :
+
+```ts
+const { data } = await supabase.functions.invoke('countdown')
+const reader = data.body.pipeThrough(new TextDecoderStream()).getReader()
+for (let part; !(part = await reader.read()).done;) console.log(part.value)
+// after 0.07 s  data: 3
+// after 1.07 s  data: 2
+// after 2.07 s  data: 1
+// after 3.07 s  data: Go!
+```
+
+## Call it from a browser : CORS { #cors }
+
+Before a page may call another address, the browser asks that address with `OPTIONS`.
+
+- **On API Maker** each function answers this by itself, for every site. You write nothing.
+- **On supabase.com** the function has to do it. This one works on both :
+
+```ts
+const cors = {
+    'Access-Control-Allow-Origin': '*',
+    'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
+}
+
+Deno.serve(async (request) => {
+    if (request.method === 'OPTIONS') return new Response('ok', { headers: cors })
+    return Response.json({ message: 'Hello' }, { headers: cors })
+})
+```
+
+API Maker answers `*`, even when your function names one site there. CORS stops only browsers, no other program : let [`verify_jwt`](#verify_jwt) and your own code decide who gets an answer.
+
+## Run it on a schedule { #schedule }
+
+pg_cron calls the function at the time you say, as on Supabase. Keep it in a migration :
+
+```sql
+create extension if not exists pg_cron;
+create extension if not exists pg_net;
+
+select cron.schedule('prices', '0 6 * * *', $$
+  select net.http_post(
+    url := 'https://api.example.com/functions/v1/page-price',
+    headers := '{"Content-Type": "application/json", "apikey": "<publishable key>"}'::jsonb,
+    body := '{"url": "https://shop.example/desk-lamp"}'::jsonb)
+$$);
+```
+
+pg_cron counts in UTC. `select * from cron.job_run_details order by start_time desc limit 5;` says whether it ran. Or write a [scheduler of API Maker](/v4/docs/apis-all/schedulers/user-created-schedulers-api.html), in TypeScript.
 
 ## What a function may use { #deno }
 
@@ -145,6 +271,8 @@ The functions read, the later over the earlier :
 | `supabase/functions/<name>/.env`, then `api_maker/edge_functions/<name>/.env` | that function alone reads it, as `supabase functions serve` does. A name which begins with `SUPABASE_` is skipped |
 
 A changed value is read within seconds, with no restart of the engine. A change of the settings is read at the next start. The code of the project's account reads the same values with `g.sys.system.getSecret('NAME')`, and so does your app's server with [`g`](g.md). The page **Secrets** of the Supabase section, and the page **Secret Management** of the account, show each name, where it comes from and a SHA-256 digest of its value : never the value. The `.env` file of one function is not on these pages.
+
+--8<-- "docs/v4/common/screens/sb-secrets.html"
 
 ## verify_jwt
 

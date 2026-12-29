@@ -1,21 +1,25 @@
 ---
 title: "Supabase Compatible: What API Maker Answers Today"
-description: "Which parts of Supabase work on API Maker, what is not done yet, and how it is checked: 191 tests which ran on Supabase itself first."
+description: "Which parts of Supabase work on API Maker, which do not, and how it is checked: what Supabase itself answered to 8,659 requests is asked of every version."
 keywords: supabase compatible, supabase compatibility, supabase alternative, drop-in replacement, postgrest, gotrue, realtime, storage, edge functions, api maker
 ---
 
 # Compatibility with Supabase
 
-What of Supabase API Maker answers today, how it is checked, and what is not done yet.
+What of Supabase API Maker answers today, what it does not, and how both are checked.
 
 !!! abstract "In short"
     - Database REST, RPC, Auth, Storage, Realtime, Edge Functions, GraphQL and Queues answer as Supabase answers.
     - Row Level Security, triggers, cron jobs, Vault and database webhooks work in PostgreSQL, as on Supabase.
-    - OAuth, ID tokens, SAML, passkeys, image transformations, resumable uploads and the S3 protocol are done.
+    - OAuth, ID tokens, SAML, passkeys, a phone as the second factor, CAPTCHA, image transformations, resumable uploads and the S3 protocol are done.
     - The files of Storage are kept in a folder or in your own S3 bucket.
     - PostgreSQL only : the tables stay in the project's PostgreSQL.
     - Edge Functions run in real Deno, in a sandbox of the project. Mails and SMS go out with your own provider, through Supabase's own hooks.
-    - Not there : a phone as the second factor, CAPTCHA, branching, the Management API. [The whole list](#not-yet).
+    - Not there : Web3 wallets, codes by WhatsApp, analytics and vector buckets, branching, the Management API. [The whole list](#not-yet).
+    - Every version is asked what Supabase was asked, 8,659 times, before it is released. [How it is checked](#checked).
+
+!!! note "Since 4.8.2"
+    This page is about 4.8.2 and newer versions. An older one has fewer of these parts : [update it](/v4/docs/features/deploy-api-maker.html) first.
 
 ## What works { #works }
 
@@ -27,23 +31,26 @@ What of Supabase API Maker answers today, how it is checked, and what is not don
 | The OpenAPI document | `/rest/v1/`, with what the role of the key may use ([Database REST](rest.md#openapi)) | Done |
 | Row Level Security | Enforced by PostgreSQL for every request | Done |
 | Views, triggers, SQL functions | Stay in PostgreSQL | Done |
+| `.explain()`, `.geojson()`, CSV, the kinds of answers your own functions make | `/rest/v1` ([Why is a request slow](rest.md#explain)) | Done |
 | The settings file | `supabase/config.jsonc` or `supabase/config.toml`, with `env(NAME)` and the `.env` files ([The settings](project-mode.md#supabase-settings)) | Done |
-| Generated types | `npx api-maker supabase gen types typescript` | Done |
+| Generated types | `npx api-maker supabase gen types typescript`, the same file byte for byte | Done |
+| The command line | Migrations, `db push`, `db query`, `storage cp`, `secrets`… ; `db diff`, `db pull`, `db lint` and the like through Supabase's own ([The command line](cli.md)) | Done |
 | The database made again, its tests | `npx api-maker supabase db reset` and `supabase test db` (pgTAP) ([The command line](cli.md)) | Done |
 | Email and password, magic links, email codes | `/auth/v1` | Done |
 | Phone sign-in | `/auth/v1`, the SMS [by your own provider](mail.md#production). On your computer, any number | Done |
-| Anonymous sign-ins, MFA with TOTP | `/auth/v1` | Done |
-| OAuth providers | `authorize` and `callback`, PKCE and implicit flows, account linking | Done |
+| Anonymous sign-ins, MFA with TOTP, WebAuthn, a phone, recovery codes | `/auth/v1` | Done |
+| OAuth providers | Google, GitHub, Apple, X and the others ; one of your own ; PKCE and implicit flows, account linking | Done |
+| CAPTCHA, limits for sign-ins, rules for passwords, an end for sessions, the audit log | The settings of `[auth]` ([Who may try, and how often](auth.md#guards)) | Done |
 | Auth hooks | All seven, `pg-functions://` and `https://` ([Hooks](auth.md#hooks)) | Done |
 | Sign in with an ID token | Apple, Google, Azure, Facebook, Keycloak, Kakao | Done |
 | SAML single sign-on | `/sso`, the ACS, the metadata, the admin API | Done |
-| Passkeys, MFA with WebAuthn | `/passkeys`, `factors` | Done |
+| Passkeys | `/passkeys` | Done |
 | Auth mails | [Your own provider](mail.md#production) : Resend, SendGrid, Postmark, any SMTP server. On your computer, a mail catcher with Mailpit's API | Done |
 | Storage, public buckets, signed URLs, signed uploads | `/storage/v1`, the files in a folder or your own S3 bucket | Done |
 | The files of a Supabase project | `npx api-maker supabase storage pull` ([Storage](storage.md#bring-the-files-of-your-supabase-project)) | Done |
 | Image transformations, resumable uploads (TUS), S3 protocol | `/render/image`, `/upload/resumable`, `/storage/v1/s3` | Done |
 | Realtime database changes | Logical replication, with Supabase Realtime's own SQL ; WebSocket events of the account too | Done |
-| Broadcast, presence, private channels | `/realtime/v1`, across the processes of an installation | Done |
+| Broadcast, its replay, presence, private channels | `/realtime/v1`, across the processes of an installation | Done |
 | Edge Functions | Deno in a sandbox of the project, a process for each function ([Edge Functions](functions.md)) : streaming, WebSockets, background tasks, npm and jsr packages, private ones too | Done |
 | Models in Edge Functions | `Supabase.ai.Session` : the embeddings of `gte-small`, and other models through [Ollama or a server which answers as OpenAI](functions.md#ai) | Done |
 | Function secrets | `npx api-maker supabase secrets set`, read by the functions and `getSecret` | Done |
@@ -61,29 +68,50 @@ What of Supabase API Maker answers today, how it is checked, and what is not don
 | Studio | The admin panel of API Maker | Done |
 | Connection pooler (Supavisor) | Not needed : the engine pools its connections | |
 
-## What is not done yet { #not-yet }
+## What is not there { #not-yet }
 
-| Part | What is not there |
-|---|---|
-| Database REST | `.explain()`, `.geojson()` |
-| Auth | A phone as the second factor, codes by WhatsApp, Web3 wallets, sign-in with X (Twitter), CAPTCHA. Encrypted SAML assertions (signed ones are read) |
-| Settings of Auth | `[auth.rate_limit]`, `[auth.sessions]`, `[auth.captcha]`, `password_requirements`, `secure_password_change`, `require_current_password` and `jwt_issuer` are not read. [What to do](auth.md#not-there) |
-| Mails of Auth | The small mail server supabase.com has for tests. [Your own provider](mail.md#production) sends every mail |
-| Storage | `listV2()`, analytics buckets, vector buckets |
-| Realtime | The replay of old broadcasts |
-| Edge Functions | `Deno.openKv` and `Deno.cron`. [The import report](import-report.md) names the functions which use them |
-| Platform | Branching, the Management API, the services of supabase.com around the project |
+| Part | What is not there | In its place |
+|---|---|---|
+| Auth | Web3 wallets, codes by WhatsApp | Codes by SMS, passkeys |
+| Mails and SMS of Auth | The small mail server supabase.com has for tests, the SMS providers of the settings, how many go out in an hour | [Your own provider](mail.md#production) sends them : one command writes the function |
+| Storage | Analytics buckets, vector buckets | pgvector in the database |
+| Storage | Older versions of a file, files which go by themselves after some days | The answers are the ones of a Supabase where this is off |
+| Edge Functions | `Deno.openKv`, `Deno.cron`, regions | Tables, pg_cron, one server |
+| Settings | `[db.pooler]`, `[db.settings]`, `[db.network_restrictions]`, `[api.tls]`, `[remotes]` | The engine pools its connections ; your PostgreSQL and the web server in front have settings of their own |
+| Platform | Branching, the Management API, the services of supabase.com around the project | |
+
+A setting of yours which does nothing here is named when you move ([The import report](import-report.md)), and so is what your app asks for later.
+
+## What is different on purpose { #different }
+
+Some answers are other ones than Supabase's, because they help or because apps of API Maker count on them :
+
+| Part | On Supabase | On API Maker |
+|---|---|---|
+| Names of files | `账本.json` or `Größe.pdf` is refused | Files keep the names people gave them |
+| A request which can not get a connection to the database | Is refused after ten seconds (`PGRST003`) | Waits for one |
+| Pictures | `format=avif` gives an AVIF | It gives a WebP. An SVG stays an SVG |
+| Errors of Supabase itself (`500`) | A broken template of a mail, a limit of `-1`, metadata of SAML which are none… | An answer which says what is wrong, or the right one |
+| SAML | Requests are signed with SHA-1 | With SHA-256. `[auth.saml] request_signature = "rsa-sha1"` is for a provider which wants the other one |
+| `supabase migration up` | Stops at a migration which is older than the last one | Applies it, and says so |
+| The `Function not found` of an Edge Function | A sentence more, about Supabase's command line | The first sentence |
+
+The code of the comparison names all of them, each with its reason : `tools/supabase_compat/different.json`.
 
 ## How it is checked { #checked }
 
-TeamBoard is a Supabase app made for this : teams, projects, tasks, comments, labels, files, live updates. It uses most of Supabase : 14 tables, 26 SQL functions, 44 policies, 4 triggers, 2 views, a second schema, 6 Edge Functions, 2 cron jobs, a database webhook, secrets of Vault, three buckets, seed files, a role of `roles.sql`, the tokens of another sign-in service. Its settings are in `config.jsonc`, the file `supabase init` writes today.
+We do not trust our reading of the docs. Supabase itself is asked, and API Maker has to say the same.
 
-1. Its 191 tests ran against Supabase itself : CLI 3.6.0, supabase-js 2.120.0, Postgres 17.12, GoTrue 2.199.0, PostgREST 16.7, Realtime 2.190.3, Storage 1.106.5. The answers of 184 of them were kept. The other 7 check that what `config.jsonc` says is what is served. 35 send tokens which REST, Auth, Storage and the functions must refuse : their words were kept too.
-2. Supabase was stopped. The same tests ran on API Maker, with the same code.
-3. The answers are the same on a Mac, on a Linux server of the Internet (Ubuntu 24.04, x64 : all 191, twice) and on Windows 11 (the engine for x64 : all 191). The 143 tests of the suite before 16 December passed on Linux ARM64 too. Last run : 16 December 2026.
+**1. Everything Supabase has is written down.** Eight lists hold 1,191 lines : each setting, each address of Auth and Storage, each operator and header of the REST API, each message of Realtime, each method of supabase-js, each command. A line says what API Maker does with it, and a line which says « the same » needs a test which asked both. A program reads the names out of Supabase's own sources, so what is new there is not missed.
 
-The import of the same app names 178 of 178 objects as working as on Supabase.
+**2. Both are asked the same things.** 28 stories ask Supabase and API Maker, and compare the status, the headers, the body and the order of its fields. What Supabase answered is kept : 8,659 answers of Supabase CLI 3.8.0 (Auth 2.200.0, PostgREST 16.8, Realtime 2.194.4, Storage 1.112.34, PostgreSQL 17.12), recorded on 29 December 2026. Every version of API Maker is asked all of it before it is released. An answer which differs stops it, unless the reason is written beside it.
 
-Real apps are checked the same way, against the Supabase of their day. The newest one, [Zola](zola.md), ran on Supabase CLI 3.8.0 first (28 December 2026 : GoTrue 2.200.0, PostgREST 16.8, Realtime 2.194.4, Storage 1.112.34). Beside its own tests, 405 steps of sign-ins and 525 requests for files were recorded there, and API Maker answers each of them the same way.
+**3. Supabase's own tests run against API Maker**, without a change in them : the ones of `postgrest-js`, `auth-js`, `storage-js`, `functions-js` and `supabase-js` 2.121.0, and the ones of Realtime.
+
+**4. An app made for this.** TeamBoard uses most of Supabase : 14 tables, 26 SQL functions, 44 policies, 4 triggers, 2 views, a second schema, 6 Edge Functions, 2 cron jobs, a database webhook, secrets of Vault, three buckets, seed files, a role of `roles.sql`, the tokens of another sign-in service. Its 191 tests ran on Supabase first, then on API Maker with the same code : the answers are the same. On a Mac on 29 December 2026, on a Linux server of the Internet (Ubuntu 24.04, x64) and on Windows 11 on 16 December 2026.
+
+**5. Real apps.** [Zola](zola.md), [Grida](grida.md), [Atomic CRM](atomic-crm.md) and [Midday](midday.md) ran on both, and so did the calls of three more : ElatoAI, ClassroomIO and BeeCount.
+
+The comparison is part of the open repository (`tools/supabase_compat`). It runs on your computer too, against your own Supabase.
 
 Something answers differently in your app ? [Shadow mode](client.md#shadow-mode) finds it, and we want to know : [{{ am.contact }}](mailto:{{ am.contact }}).

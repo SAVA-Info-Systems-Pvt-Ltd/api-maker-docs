@@ -33,9 +33,9 @@ The first difference is your code. API Maker and self-hosted Supabase answer Sup
 
 ### What does not work yet ?
 
-- In Auth : a phone as the second factor, codes by WhatsApp, Web3 wallets, sign-in with X, CAPTCHA and the rate limits of its settings.
+- In Auth : codes by WhatsApp and Web3 wallets.
 - In Edge Functions : `Deno.openKv` and `Deno.cron`.
-- `explain()`, `geojson()` and `listV2()` of supabase-js.
+- In Storage : analytics buckets, vector buckets (pgvector works), older versions of a file.
 - Branching, and Supabase's Management API.
 
 [Compatibility](compatibility.md) has the whole list.

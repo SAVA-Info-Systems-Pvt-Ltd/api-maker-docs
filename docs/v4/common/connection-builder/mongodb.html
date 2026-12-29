@@ -1,0 +1,20 @@
+<div class="am-conn" data-db="mongodb" markdown="0" data-twin="On the page, a form writes the string for API Maker, mongosh, the drivers and others. In this text, take one of the examples below and put your own values in.">
+<form class="am-conn__form" aria-label="Your MongoDB connection">
+<label class="am-conn__field am-conn__field--wide"><span>What you connect to</span><select name="kind"><option value="one">One server</option><option value="set">A replica set</option><option value="srv">MongoDB Atlas (mongodb+srv)</option></select></label>
+<label class="am-conn__field am-conn__field--wide"><span>Host, or hosts with commas</span><input name="host" value="127.0.0.1" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+<label class="am-conn__field am-conn__field--short" data-when="kind=one|set"><span>Port</span><input name="port" value="27017" inputmode="numeric" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+<label class="am-conn__field" data-when="kind=set"><span>Name of the replica set</span><input name="set" value="rs0" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+<label class="am-conn__field"><span>User</span><input name="user" value="app" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+<label class="am-conn__field"><span>Password</span><input name="password" value="p@ss:w0rd" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+<label class="am-conn__field"><span>Database</span><input name="database" value="shop" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+<div class="am-conn__ticks"><label class="am-conn__tick" data-when="kind=one|set"><input type="checkbox" name="tls"> <span>TLS</span></label></div>
+</form>
+<div class="am-conn__tabs" role="group" aria-label="Where you use it"></div>
+<div class="am-conn__out">
+<div class="am-conn__code"><code></code></div>
+<button type="button" class="am-conn__copy">Copy</button>
+</div>
+<p class="am-conn__note" aria-live="polite"></p>
+<p class="am-conn__safe">Made in your browser. Nothing you type is sent or kept.</p>
+</div>
+<script src="/assets/ts/connection-builder.js" defer></script>

@@ -23,12 +23,12 @@ keywords: supabase rest api, postgrest, postgrest alternative, rest v1, supabase
 | `order`, `limit`, `offset`, `Range`, embedded order and limit | Yes |
 | `Prefer` : [`count=exact|planned|estimated`](#counts), `return=minimal|representation|headers-only`, `resolution=merge-duplicates|ignore-duplicates`, `missing=default`, `tx=rollback`, `max-affected` | Yes |
 | Insert, bulk insert, upsert (`on_conflict`), update, delete, `PUT` | Yes |
-| `Accept` : JSON, single object (`application/vnd.pgrst.object+json`), CSV | Yes |
+| `Accept` : JSON, single object (`application/vnd.pgrst.object+json`), without the empty fields (`nulls=stripped`), CSV, GeoJSON (`.geojson()`, with PostGIS), the kinds your own functions make | Yes |
+| `.explain()` : the plan of a request | Yes, [once you turn it on](#explain) |
 | Schemas : `Accept-Profile`, `Content-Profile` | Yes |
 | RPC : `GET` and `POST`, scalar, set and void results, named arguments | Yes |
 | Errors : PostgREST's codes (`PGRST…`) and PostgreSQL's (`23505`, `42501`…), with their statuses | Yes |
 | The OpenAPI document at `/rest/v1/` | [Yes](#openapi) |
-| `.explain()`, `.geojson()` of supabase-js | No |
 
 ## The OpenAPI document { #openapi }
 
@@ -90,6 +90,21 @@ They are off until you turn them on, as on Supabase. Use one of the two :
     ```
 
 While they are off, the answer is `400`, `PGRST123`. A sum over a large table reads every row of it : keep an index on the columns you filter by.
+
+## Why is a request slow ? { #explain }
+
+`.explain()` answers with the plan PostgreSQL makes for the request, in the place of the rows :
+
+```ts
+const { data } = await supabase.from('orders').select('*').eq('status', 'open').explain({ analyze: true })
+```
+
+It is off until you turn it on, as on Supabase : a plan tells a stranger about your tables. Turn it on where you build :
+
+```sql
+alter role authenticator set pgrst.db_plan_enabled = 'true';
+notify pgrst, 'reload config';
+```
 
 ## SQL of your own { #sql }
 
