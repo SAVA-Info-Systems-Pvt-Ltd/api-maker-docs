@@ -1657,6 +1657,59 @@ Call external API using global object 'g'.
     )
     ```
 
+### An address somebody gives
+
+- `onlyPublicAddresses` : the server refuses an address which is not on the internet, and each redirect to one. For webhooks and domains people type.
+
+=== "TypeScript"
+
+    ```typescript linenums="1"
+    await g.sys.system.callExternalApi({ url: hook.url, method: "POST", body: event, onlyPublicAddresses: true });
+    ```
+
+=== "Python"
+
+    ```python linenums="1"
+    await g.sys.system.call_external_api(hook['url'], method='POST', body=event, only_public_addresses=True)
+    ```
+
+=== "PHP"
+
+    ```php linenums="1"
+    <?php
+    $g->sys->system->callExternalApi($hook['url'], method: 'POST', body: $event, onlyPublicAddresses: true);
+    ```
+
+=== "C#"
+
+    ```csharp linenums="1"
+    await g.Sys.System.CallExternalApi(new CallExternalApi(url) { Method = "POST", Body = body, OnlyPublicAddresses = true });
+    ```
+
+=== "Go"
+
+    ```go linenums="1"
+    _, err := g.Sys.System.CallExternalApi(am.CallExternalApi{URL: url, Method: "POST", Body: event, OnlyPublicAddresses: true})
+    ```
+
+=== "Rust"
+
+    ```rust linenums="1"
+    g.sys.system.call_external_api(CallExternalApi::new(url).method("POST").body(event).only_public_addresses(true))?;
+    ```
+
+=== "Java"
+
+    ```java linenums="1"
+    g.sys.system.callExternalApi(new CallExternalApi(url).method("POST").body(event).onlyPublicAddresses(true));
+    ```
+
+=== "Kotlin"
+
+    ```kotlin linenums="1"
+    g.sys.system.callExternalApi(CallExternalApi(url).method("POST").body(event).onlyPublicAddresses(true))
+    ```
+
 ### A call which may fail
 
 - `allowFailure` : when the call fails, its answer is `{ statusCode: 0, ok: false, error: { message } }`, and the calls after it run.

@@ -48,7 +48,7 @@ Makes HTTP calls to any API from the server : REST with JSON, a form, an upload 
 | `auth` | Who asks : see [authentication](#authentication). |
 | `responseType` | How the body of the answer is given : see [the answer](#the-answer). |
 | `download` | Saves the body of the answer as a file : see [download a file](#download-a-file). |
-| `followRedirects`, `retry`, `throwOnError`, `allowFailure`, `maxResponseSize` | See [redirects, retries and failures](#redirects-retries-and-failures). |
+| `followRedirects`, `retry`, `throwOnError`, `allowFailure`, `maxResponseSize`, `onlyPublicAddresses` | See [redirects, retries and failures](#redirects-retries-and-failures). |
 | `id` | A name for this call, used by `preProcess` and `postProcess` of other calls. |
 | `preProcess`, `postProcess` | Rules `{ from, to }` run before and after the call : `from` is a path starting with the `id` of a call (`saveApi.output.body.data.id`), `to` a path in a call (`setApi.body.customerId`). |
 | `output` | Filled with the answer of the call, for the rules of the others. |
@@ -256,6 +256,7 @@ curl -X POST 'https://example.com/api/system-api/admin/call-external-api' \
 | `throwOnError` | `true` : a status of 400 or above is thrown as an error with the status as its `code`, and the `statusCode`, `headers` and `body` of the answer. |
 | `allowFailure` | `true` : a call which failed is not thrown. Its answer is `{ "statusCode": 0, "ok": false, "error": { "message": "…" } }`, and the calls after it run. |
 | `maxResponseSize` | The most bytes of the answer. 64 MB when it is not given, 2 GB for a `download`. |
+| `onlyPublicAddresses` | `true` : the address has to be on the internet. For one somebody typed : see [addresses somebody gives](#only-public). |
 | `timeout` | Milliseconds one request may take : each try has that long. |
 
 | Key of `retry` | Default | Meaning |
@@ -280,6 +281,25 @@ curl -X POST 'https://example.com/api/system-api/admin/call-external-api' \
 - A `retry-after` header of the answer is waited for, up to `maxDelay`.
 - When every try failed, the answer is the last one. `attempts` says how many times the request was sent.
 - A `POST` which is sent again can be done twice by the API it calls : name the statuses which are safe to try again, or send a key the API recognises a repeated request by.
+
+## An address somebody gives { #only-public }
+
+!!! note "Since 4.8.2"
+    `onlyPublicAddresses` needs API Maker 4.8.2 or newer.
+
+The webhook of a customer, a domain they typed, a storage of their own : some addresses are not yours. Without a check your server calls them from inside your network, `http://10.0.0.5/admin` and the metadata of your cloud (`http://169.254.169.254`) included. `onlyPublicAddresses: true` holds the call to the internet :
+
+```typescript linenums="1"
+await g.sys.system.callExternalApi({ url: hook.url, method: 'POST', body: event, onlyPublicAddresses: true });
+```
+
+- The server looks the name up **once**, and connects to the address it looked at. A name which leads elsewhere a second later changes nothing.
+- One address which is not public refuses the call : this machine, a private network, link-local addresses, the metadata of a cloud, also written as a number (`http://2130706433`) or inside an address of IPv6.
+- Each redirect which is followed is looked at again.
+- The error says that the address is not public, and nothing of what is there.
+- The request is sent by the API Maker server itself, not by the sandbox the code runs in.
+
+Every language has it : `only_public_addresses=True` in Python, `.only_public_addresses(true)` in Rust, `OnlyPublicAddresses = true` in C#. The [security report](/v4/docs/apis-security/api-security-report.html) finds the calls which lack it (`CODE_SSRF`), and adds it with one click.
 
 ## In parallel, in sequence
 

@@ -48,6 +48,7 @@ module.exports = instanceColSetting;
 
 | `rowAccess`, `rowOwner` | `'owner'`, `'shared'` | Whose the rows are : see [each person their own rows](#row-access). Table level only. |
 | `personsMayWrite` | names of columns | Columns persons decide themselves, though their name looks like one the system decides (a harmless `status`). The [security report](/v4/docs/apis-security/api-security-report.html) asks about them no more. Table level only. |
+| `serverWrites` | columns with their values | Columns the server writes, whatever a person sends for them : see [columns the server writes](#server-writes). Table level only. |
 
 - A setting is used when it is present : leave a key out to inherit it. The order is **API settings → table settings → database settings → secret → default**.
 
@@ -105,6 +106,33 @@ The token alone decides it. Take a field persons can not change themselves : the
 ### A list everybody may read
 
 `rowAccess: 'shared'` says that the rows are for everybody : countries, products. Nothing is filtered. It tells the security report, and the next developer, that this is meant.
+
+## Columns the server writes { #server-writes }
+
+!!! note "Since 4.8.2"
+    `serverWrites` needs API Maker 4.8.2 or newer.
+
+A person may open a ticket, and must not decide that it is closed. The rows are theirs, and so is what they write into them : a [row owner](#row-access) does not help here. Say which columns the server writes, and with which value :
+
+```typescript title="Settings of tickets" linenums="1"
+let instanceColSetting: T.IInstanceApiSettingsTypes = {
+    authProviders: ['users_tg'],
+    rowAccess: 'owner',
+    rowOwner: { column: 'user_id', identity: 'authAMDB._id' },
+    serverWrites: { status: 'OPEN', active: true, created_at: 'NOW' },
+};
+```
+
+- **Diya opens a ticket with `status: 'CLOSED'`**, or without a status : it is saved as `OPEN`. A required column has its value before the row is checked.
+- **She changes the title of her ticket and sends a status with it** : the title changes, the status stays as it is. An update with nothing else in it is refused.
+- `'NOW'` is the time of the save. Every other value is written as it stands there.
+- Your own code (`g.sys.db` in a custom API, a scheduler) writes the columns as before : a custom API closes the ticket. So do the persons of `rowOwner.everybody`.
+- What can not leave the columns alone is refused : replacing a whole row, an update by a pipeline, an update which inserts.
+- It works the same on every database, for the APIs of the table and their generated twins, one row or a list, and master save.
+- MySQL, MariaDB and SQL Server take `STATUS` for `status` : another spelling of the column is the column, here and for `rowOwner`. In the generated APIs a name which is not in plain letters has to be one the schema of the table knows.
+
+!!! tip "Not the rules of a group"
+    A group can make a column read only too (`allowWrite: false`). For a column a row has to have this stops every save : who sends it gets `403`, who leaves it out gets `400`.
 
 ## Related
 

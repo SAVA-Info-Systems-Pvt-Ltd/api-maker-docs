@@ -113,9 +113,44 @@ module.exports = main;
 |---|---|---|
 | `SIGNATURE` | signs what it sends with a secret you share | calls `verifySignature` with the body as it came |
 | `SHARED_KEY` | sends a key only you two know | calls `verifySignature` without a `payload`, or compares it with a secret |
+| `STORED_KEY` | sends a key of its own, which stands in a table | finds the row by the key first, and refuses when there is none |
 | `NONE` | anybody | nothing it gives or changes matters |
 
 The [security report](/v4/docs/apis-security/api-security-report.html) reads the code for the check you name. A webhook which names one and does not make it is a finding.
+
+### Callers with a key of their own { #stored-key }
+
+!!! note "Since 4.8.2"
+    `STORED_KEY` needs API Maker 4.8.2 or newer.
+
+Programs of your customers call an API each with their own key. Say where the keys stand :
+
+```typescript title="Basic Info" linenums="1"
+publicAccess: { check: 'STORED_KEY', table: 'users', column: 'api_token_hash', reason: 'Called by programs of our customers' },
+rateLimit: { rules: [{ name: 'public', countBy: 'ip', maxCalls: 60, windowSeconds: 60 }] },
+```
+
+```typescript title="Its code" linenums="1"
+import * as crypto from 'crypto';
+
+async function main(g: T.IAMGlobal) {
+    const key = String(g.req.headers['x-api-key'] || '');
+    const hash = crypto.createHash('sha256').update(key).digest('hex');
+    const [user] = await g.sys.db.query({ instance: 'sql', database: 'shop', collection: 'users', find: { api_token_hash: hash }, limit: 1 });
+    if (!user) { g.res.statusCode = T.EStatusCode.UNAUTHORIZED; throw new Error('Wrong key.'); }
+    // ... from here on `user` is who calls
+}
+module.exports = main;
+```
+
+- Keep the hash of a key in the table, never the key.
+- `String(…)` matters : a value of the body can be an object, and `{ "$ne": null }` finds any row.
+- Give the API a rate limit by address : every wrong key costs a query.
+- The secret of a webhook can stand in a table as well (each shop has one) : read it, then check the signature. That is still `SIGNATURE`.
+
+### An API for everybody
+
+A price list with `check: 'NONE'` is only told by the report, not asked about any more, when its settings give a reason and a `rateLimit` with rules, and its code changes nothing with what a caller sends and reads no rows which belong to persons.
 
 ## Separate sandbox { #separate-sandbox }
 

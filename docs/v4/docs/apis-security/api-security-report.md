@@ -121,8 +121,8 @@ Each finding offers what fixes it : an action when the fix can be automated, oth
 |---|---|
 | Limit persons to their own rows | Writes `rowAccess: 'owner'` into the [settings of the table](/v4/docs/settings/collectionSettings.html#row-access), with the owner column and the field of the token you pick. Every API of the table then keeps each person to their own rows. There is no code to keep, so it is recommended before a hook. |
 | Everybody may read these rows | Writes `rowAccess: 'shared'`, for a list like countries or products. |
-| Persons may write them / Only read these columns | Two answers to a column which looks like one the system decides (a balance, a role). The first notes in the settings that persons do decide it (`personsMayWrite`). The second lets the group read it and no more. |
-| Say who calls it | Writes [`publicAccess`](/v4/docs/settings/customApiSettings.html#public-access) into the Basic Info of a public custom API : a signature, a shared key, or nobody has to be known, and why it sends no token. |
+| The server writes them / Persons may write them / Only read these columns | Three answers to a column which looks like one the system decides (a balance, a role, the state of a ticket). The first writes [`serverWrites`](/v4/docs/settings/collectionSettings.html#server-writes) : every new row gets the value you give, whatever a person sends. The second notes in the settings that persons do decide it (`personsMayWrite`). The third lets the group read it and no more. |
+| Say who calls it | Writes [`publicAccess`](/v4/docs/settings/customApiSettings.html#public-access) into the Basic Info of a public custom API : a signature, a shared key, a key of their own which stands in a table, or nobody has to be known, and why it sends no token. |
 | Limit its calls | Writes a [rate limit](/v4/docs/features/rate-limiting.html#the-settings-of-an-api) into the Basic Info of a public custom API : so many calls a minute from one address. |
 | Move it to a secret | Keeps a value written in the code once in the default secret, and changes every place which holds it to read it from there. Change the value itself afterwards : it has been in the code, and in git. |
 | Delete the group | Deletes a group no API user and no person has. It is refused when somebody got it since the scan. |
@@ -201,7 +201,7 @@ The report goes to the repository with the rest of the project, when you commit 
 | `report.yaml` | The same, machine readable |
 | `actions.yaml` | The skipped findings with their reasons, and the log of the actions taken from the page |
 
-API Maker only ever **writes** these files. The one thing it reads back is the `skipped` section of `actions.yaml`, on a git pull, so the decisions of the team follow the project. An AI assistant working on the repository can read `report.md`, open the findings it works on, fix the settings, groups, hooks and providers in their own folders, and run `npm run security` to see them closed.
+API Maker only ever **writes** these files. The one thing it reads back is the `skipped` section of `actions.yaml`, on a git pull, so the decisions of the team follow the project. A skip names a piece of code by its `guid` : it holds after every pull, on each server of the project, and when the item gets another name. An AI assistant working on the repository can read `report.md`, open the findings it works on, fix the settings, groups, hooks and providers in their own folders, and run `npm run security` to see them closed.
 
 ### How to fix it, in the files
 

@@ -47,7 +47,7 @@ Besides the code (see [The code scan](#the-code-scan)), these are the findings o
 |---|---|---|
 | **Row gate** | | |
 | A collection not scoped to the caller (`ROW_SCOPE_MISSING`) | critical when its owner column is sure, high or medium otherwise | Neither the settings nor an active pre-hook limit a person to their rows : every person reads every row |
-| Persons write what the system decides (`ROW_WRITE_TRUSTED_COLUMN`) | high for money and rights, medium for a state or a date | The rows are the person's own, and so is the column `balance` or `role` in them : a person gives themselves credit, or a right. Fix : let the group read the column and not write it, or note in the settings that persons do decide it (`personsMayWrite`) |
+| Persons write what the system decides (`ROW_WRITE_TRUSTED_COLUMN`) | high for money and rights, medium for a state or a date | The rows are the person's own, and so is the column `balance` or `role` in them : a person gives themselves credit, or a right. Fix : let the server write the column into every new row ([`serverWrites`](/v4/docs/settings/collectionSettings.html#server-writes)), let the group read it and not write it (for a column a row can go without), or note in the settings that persons do decide it (`personsMayWrite`) |
 | A list for everybody which persons change (`SHARED_TABLE_WRITABLE`) | high | The settings say everybody may read the table (`rowAccess: 'shared'`), and the groups may write it too |
 | Settings which name nobody (`ROW_OWNER_NOT_READY`) | medium | `rowOwner` names a column or a field of the token which is not there : the table answers nobody |
 | Persons can let themselves see all rows (`ROW_SCOPE_EXCEPTION_WRITABLE`) | critical | Some persons see every row by a column of theirs (`role`), and persons can write that column |
@@ -67,8 +67,8 @@ Besides the code (see [The code scan](#the-code-scan)), these are the findings o
 | **Public access** | | |
 | A public collection or API (`INSTANCE_API_PUBLIC`) | critical | `IS_PUBLIC` : anyone on the internet reads, writes and deletes the rows. The finding says so when the aggregate API of MongoDB is open with it |
 | A public system API (`SYSTEM_API_PUBLIC`) | critical for the sensitive ones, lower for the others | `IS_PUBLIC` in the settings of a system API : anyone runs a query, reads the secrets, makes the server call an address ... (the API which gives tokens is public by design and not reported) |
-| A public custom API (`CUSTOM_API_PUBLIC`) | medium when it reads the databases, low otherwise | The custom API answers without a token, and nothing says how it knows its callers ([`publicAccess`](/v4/docs/settings/customApiSettings.html#public-access)) |
-| A check which is not made (`PUBLIC_CHECK_MISSING`) | high | The settings say that callers sign what they send, or share a key, and the code does not check it |
+| A public custom API (`CUSTOM_API_PUBLIC`) | medium when it uses the databases, itself or through a utility class, low otherwise ; info once its settings and its code agree | The custom API answers without a token, and nothing says how it knows its callers ([`publicAccess`](/v4/docs/settings/customApiSettings.html#public-access)), or it is open on purpose and does more than what is for everybody |
+| A check which is not made (`PUBLIC_CHECK_MISSING`) | high | The settings say that callers sign what they send, share a key, or have a key of their own in a table, and the code does not check it |
 | **API gate** | | |
 | Broad flags (`GROUP_ALL_INSTANCES`, `GROUP_ALL_DATABASES`, `GROUP_ALL_COLLECTIONS`, `GROUP_ALL_INSTANCE_APIS`, `GROUP_ALL_SYSTEM_APIS`, `GROUP_ALL_CUSTOM_APIS`, `GROUP_ALL_WEB_SOCKET_EVENTS`, `GROUP_ALL_FIELDS`) | critical to low | A group reaches everything of a kind, including what is added later |
 | Sensitive system APIs granted (`GROUP_DANGEROUS_SYSTEM_API`) | high | Execute plain query, Get secret keys, the cache APIs, the indexes, Call external API, Is valid connection string |
@@ -134,15 +134,15 @@ Its findings are in the category **Code**. Each one names the piece of code, the
 | Sensitive values in the logs (`CODE_SENSITIVE_LOGGED`) | medium | A token, a password or a secret is printed to the logs | |
 | The users table read with its passwords (`CODE_USERS_TABLE_UNSELECTED`) | high in a custom API, medium elsewhere | A call reads the table of an auth provider without leaving its password column out | adds a `select` which leaves the column out |
 | The caller writes the filter or the pipeline (`CODE_CALLER_CONTROLS_FILTER`) | high ; critical for a pipeline | The filter (or the whole query) of a call of `g.sys.db` comes from the request as it is, or stages of its aggregate do : a caller reads any table of the database with `$lookup` | |
-| Rows of persons read unscoped (`CODE_OWNED_ROWS_UNSCOPED`) | high | A table whose rows belong to persons is read with no filter on its owner column | |
-| A row by an id the caller sends (`CODE_ID_FROM_REQUEST`) | high for writes, medium for reads | The id comes from the request and the code never reads who the caller is | |
+| Rows of persons read unscoped (`CODE_OWNED_ROWS_UNSCOPED`) | high, medium when the code decides something by the person | A table whose rows belong to persons is read or changed with no filter on its owner column, or with one the caller can take out again (`body.userId \|\| me`), and the code neither asks for a right first nor whose the row is | |
+| A row by an id the caller sends (`CODE_ID_FROM_REQUEST`) | high for writes, medium for reads | The id comes from the request, or the row was found by something of it (an e-mail address), and the code neither reads who the caller is nor asks for a secret of the row | |
 | The body written as it is (`CODE_MASS_ASSIGNMENT`) | medium | Every column the caller sends is written : the owner, a role, a price | |
 | The owner the caller names (`CODE_OWNER_FROM_REQUEST`) | high for writes, medium for reads | The code takes whose rows it reads or writes from the request (`user_id: g.req.body.user_id`), not from the token : a caller sends the id of somebody else | |
 | Error stacks returned (`CODE_ERROR_DETAILS_RETURNED`) | low | A stack trace is part of the answer | |
 | SQL put together from the request (`CODE_SQL_INJECTION`) | critical | A value of the request is pasted into the text of a statement | |
 | Commands run (`CODE_COMMAND_EXECUTION`) | critical with a value of the request, medium otherwise | `exec`, `system`, `subprocess`, `Runtime.exec` ... | |
 | Code made at run time (`CODE_DYNAMIC_EVAL`) | critical with a value of the request, medium otherwise | `eval`, `new Function` ... | |
-| An address the caller chooses (`CODE_SSRF`) | high | An outgoing call goes where the request says : the metadata of the cloud, the databases, the other services | |
+| An address the caller chooses (`CODE_SSRF`) | high | An outgoing call goes where the request says, or where a row says which persons write : the metadata of the cloud, the databases, the other services. A column only the system or an admin writes is none. The finding names the table, the column and who writes it. For an address somebody has to give : [`onlyPublicAddresses`](/v4/docs/apis-all/system-apis/system-generated-call-external-api.html#only-public) | yes, for `callExternalApi` |
 | A file the caller names (`CODE_PATH_TRAVERSAL`) | high | A path of the request reaches a file of the machine | |
 | TLS checks off (`CODE_TLS_VERIFY_DISABLED`) | high | `rejectUnauthorized: false`, `verify=False`, `InsecureSkipVerify: true` ... | turns the checks back on |
 | Weak password hashes (`CODE_WEAK_PASSWORD_HASH`) | medium | A password is hashed with MD5 or SHA-1 | |
@@ -151,6 +151,29 @@ Its findings are in the category **Code**. Each one names the piece of code, the
 | A caller who turns the scoping off (`CODE_HOOK_CALLER_BYPASS`) | high | A hook returns before it scopes the rows when the request holds a header, a parameter or a field | |
 
 The key of a finding names the rule, the piece of code and what was found, not the line : a finding stays the same finding (and a skip stays a skip) when lines are added above it.
+
+### What counts as a check { #checks-in-code }
+
+The scan follows the calls of a custom API into your utility classes, in every language, and reads what stands before a row is read or changed. These end a finding about rows of persons :
+
+| The code | What it proves |
+|---|---|
+| `find: { user_id: g.req.auth.authAMDB._id }`, also through a helper (`Orders.find(g, { user_id: personId(g) })`) | only rows of the person |
+| `if (!order || order.user_id !== me) throw …`, a helper which does it (`assertOwner(g, order)`), each row of a list | this row is the person's |
+| `await assertShop(g, order.shop_id)` with a helper which refuses whoever does not own that shop | the order belongs to a shop of theirs |
+| `if ((await Shops.find(g, { name })).length) throw …` | no row leaves : the code only asks whether there is one |
+| `if (me.role !== 'admin') throw …`, `assertAdmin(g)` | only persons with a right come here |
+| `find: { api_token_hash: hash(key) }` and a refusal without a row, a code of a mail which is compared, a password for `getToken` | who calls is the owner of that row |
+| a signature which is checked in constant time | the partner speaks for its customers |
+
+- **A check counts from where it stands.** A change before it, or in the branch for a wrong code, is told.
+- **It has to run in any case.** `if (body.check) assertAdmin(g)`, `body.check && assertOwner(g, order)` and one in a `try` whose `catch` goes on are none.
+- **One row says nothing of the others** : `orders[0].user_id === me` does not open `orders[1]`.
+- **What was sent is no row** : comparing `body.order.user_id` with the person says nothing of the rest of `body.order`.
+- **What the caller can take out again is no check** : `body.user_id || me`, `if (body.mine) find.user_id = me`, `{ user_id: me, ...body.find }`.
+- **An object is asked by the key which is read** : `{ user_id: me, shop_id: body.shop_id }` is the person under `user_id` alone. A filter with its `shop_id` reads the rows of any shop.
+- **Each call is read for what it hands over** : a helper which leaves without an id (`if (!shop.id) return;`) does nothing for an object without one, and is told for one with an id of the request.
+- Columns which hold secrets are known by the schema (hashing), by their names (`api_token`, `reset_code`), or by [`publicAccess`](/v4/docs/settings/customApiSettings.html#public-access).
 
 ## Related
 
