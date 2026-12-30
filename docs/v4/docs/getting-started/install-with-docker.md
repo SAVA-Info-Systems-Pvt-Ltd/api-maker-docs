@@ -147,7 +147,7 @@ The page **Upgrade/Downgrade Engine** of the admin panel does not upgrade API Ma
 The tag `4` follows every release of API Maker v4. To stay on one version, name it in `docker-compose.yml` :
 
 ```yaml
-    image: savainfosystems/api-maker:4.8.1
+    image: savainfosystems/api-maker:4.8.2
 ```
 
 ### Go back to a version
@@ -158,7 +158,7 @@ Name the older version, then run `docker compose up -d`. If that version can not
 
 | Tag | Points at |
 |---|---|
-| `4.8.1` | One release. It never moves. |
+| `4.8.2` | One release. It never moves. |
 | `4.8` | The newest fix of 4.8. |
 | `4` and `latest` | The newest release of API Maker v4. |
 | `4.9.0-beta.1` and `beta` | Prereleases. They never become `latest`. |
