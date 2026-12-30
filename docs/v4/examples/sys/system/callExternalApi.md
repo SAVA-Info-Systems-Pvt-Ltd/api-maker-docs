@@ -1664,50 +1664,90 @@ Call external API using global object 'g'.
 === "TypeScript"
 
     ```typescript linenums="1"
-    await g.sys.system.callExternalApi({ url: hook.url, method: "POST", body: event, onlyPublicAddresses: true });
+    // The address a customer typed for their webhook, as your table keeps it.
+    const url = "https://hooks.customer.example/orders";
+    await g.sys.system.callExternalApi({ url, method: "POST", body: { event: "order" }, onlyPublicAddresses: true });
     ```
 
 === "Python"
 
     ```python linenums="1"
-    await g.sys.system.call_external_api(hook['url'], method='POST', body=event, only_public_addresses=True)
+    # The address a customer typed for their webhook, as your table keeps it.
+    url = 'https://hooks.customer.example/orders'
+    await g.sys.system.call_external_api(url, method='POST', body={'event': 'order'}, only_public_addresses=True)
     ```
 
 === "PHP"
 
     ```php linenums="1"
-    <?php
-    $g->sys->system->callExternalApi($hook['url'], method: 'POST', body: $event, onlyPublicAddresses: true);
+    // The address a customer typed for their webhook, as your table keeps it.
+    $url = 'https://hooks.customer.example/orders';
+    $g->sys->system->callExternalApi($url, method: 'POST', body: ['event' => 'order'], onlyPublicAddresses: true);
     ```
 
 === "C#"
 
     ```csharp linenums="1"
-    await g.Sys.System.CallExternalApi(new CallExternalApi(url) { Method = "POST", Body = body, OnlyPublicAddresses = true });
+    // The address a customer typed for their webhook, as your table keeps it.
+    var url = "https://hooks.customer.example/orders";
+    await g.Sys.System.CallExternalApi(new CallExternalApi(url)
+    {
+        Method = "POST",
+        Body = new { @event = "order" },
+        OnlyPublicAddresses = true,
+    });
     ```
 
 === "Go"
 
     ```go linenums="1"
-    _, err := g.Sys.System.CallExternalApi(am.CallExternalApi{URL: url, Method: "POST", Body: event, OnlyPublicAddresses: true})
+    // The address a customer typed for their webhook, as your table keeps it.
+    url := "https://hooks.customer.example/orders"
+    if _, err := g.Sys.System.CallExternalApi(am.CallExternalApi{
+    	Url:                 url,
+    	Method:              "POST",
+    	Body:                am.M{"event": "order"},
+    	OnlyPublicAddresses: true,
+    }); err != nil {
+    	return nil, err
+    }
     ```
 
 === "Rust"
 
     ```rust linenums="1"
-    g.sys.system.call_external_api(CallExternalApi::new(url).method("POST").body(event).only_public_addresses(true))?;
+    // The address a customer typed for their webhook, as your table keeps it.
+    let url = "https://hooks.customer.example/orders";
+    g.sys.system.call_external_api(
+        CallExternalApi::new(url)
+            .method("POST")
+            .body(json!({ "event": "order" }))
+            .only_public_addresses(true),
+    )?;
     ```
 
 === "Java"
 
     ```java linenums="1"
-    g.sys.system.callExternalApi(new CallExternalApi(url).method("POST").body(event).onlyPublicAddresses(true));
+    // The address a customer typed for their webhook, as your table keeps it.
+    String url = "https://hooks.customer.example/orders";
+    g.sys.system.callExternalApi(new CallExternalApi(url)
+        .method("POST")
+        .body(Map.of("event", "order"))
+        .onlyPublicAddresses(true));
     ```
 
 === "Kotlin"
 
     ```kotlin linenums="1"
-    g.sys.system.callExternalApi(CallExternalApi(url).method("POST").body(event).onlyPublicAddresses(true))
+    // The address a customer typed for their webhook, as your table keeps it.
+    val url = "https://hooks.customer.example/orders"
+    g.sys.system.callExternalApi(
+        CallExternalApi(url)
+            .method("POST")
+            .body(mapOf("event" to "order"))
+            .onlyPublicAddresses(true),
+    )
     ```
 
 ### A call which may fail
