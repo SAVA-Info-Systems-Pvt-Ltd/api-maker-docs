@@ -202,9 +202,11 @@ def on_config(config):
     # The filter of the left nav reads assets/nav.json (write_nav_json) : its address carries the hash of the nav, so a
     # browser takes the new file when the nav changes (theme_overrides/partials/am-nav-filter.html).
     config.extra['am_nav_version'] = hashlib.sha1(json.dumps(config.nav, sort_keys=True).encode('utf-8')).hexdigest()[:10]
-    # 7. of build/page_speed.py : each stylesheet and script of the site is linked with the hash of its file
+    # 7. of build/page_speed.py : each stylesheet and script of the site is linked with the hash of its file, the scripts which
+    # only some pages load (a box of docs/v4/common) too
     _asset_versions.clear()
-    for path in list(config.extra_css) + [getattr(script, 'path', script) for script in config.extra_javascript]:
+    scripts = [f'assets/ts/{name}' for name in sorted(os.listdir(os.path.join(config.docs_dir, 'assets', 'ts'))) if name.endswith('.js')]
+    for path in dict.fromkeys(list(config.extra_css) + [getattr(script, 'path', script) for script in config.extra_javascript] + scripts):
         file = os.path.join(config.docs_dir, *str(path).split('/'))
         if os.path.isfile(file):
             with open(file, 'rb') as f:
