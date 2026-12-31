@@ -14,6 +14,9 @@ folder which moved as a whole (`extra.am_moved_folders`, old folder: new folder)
 too, where every link of before still points. And before the pages are read, build/release_notes_summary.py brings
 the release notes summary up to date with the release pages.
 
+The tables of some pages are data files too, docs/data/*.json and *.csv : build/datasets.py brings them up to date before
+the pages are read, and those pages say so to search engines (a schema.org Dataset, theme_overrides/main.html).
+
 A page whose front matter says `faq: true` gives its questions (the headings which end with ?) to search engines and
 AI assistants as a FAQPage (theme_overrides/main.html).
 
@@ -42,6 +45,7 @@ import urllib.parse
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import release_notes_summary  # noqa: E402
 import am_videos  # noqa: E402
+import datasets  # noqa: E402
 import page_speed  # noqa: E402
 
 log = logging.getLogger('mkdocs.hooks.markdown_twins')
@@ -69,6 +73,9 @@ def on_startup(command, dirty):
 def on_pre_build(config):
     if release_notes_summary.write_if_changed():
         log.info('Release notes summary updated from the release pages')
+    changed = datasets.write_if_changed()
+    if changed:
+        log.info('Data files updated from the tables of the pages : %s', ', '.join(changed))
 
 
 RELEASE_NOTES_DIR = 'v4/docs/blog/release-notes/'
@@ -93,6 +100,8 @@ def on_page_markdown(markdown, page, config, files):
         page.canonical_url = config.site_url
     if page.meta.get('faq'):
         page.meta['am_faqs'] = questions_of(markdown, config)
+    # The tables of the page as files, docs/data/ (build/datasets.py) : their schema.org Dataset
+    page.meta['am_datasets'] = datasets.json_ld(page.file.src_uri, str(((config.extra or {}).get('am') or {}).get('version', '')).lstrip('v'))
     # <!-- am-video: <slug> --> : the video, its thumbnail first (build/am_videos.py)
     markdown = am_videos.expand(markdown, page.file.src_uri)
     # The hero of a release page counts the items of its sections (release_notes_summary.fill_counts).
@@ -137,6 +146,10 @@ CODE_TABS_RE = re.compile(r'<div class="tabbed-set[^"]*"[^>]*>(?:(?!<div class="
 ENTERPRISE_LINK = '<a href="/v4/docs/enterprise/index.html">API Maker Enterprise</a>'
 LANGUAGES_LINE = f'<p class="am-ent-line">TypeScript and JavaScript run on API Maker. The other languages are part of {ENTERPRISE_LINK}.</p>\n'
 MEASURED_LINE = f'<p class="am-ent-line">Measured on {ENTERPRISE_LINK}, which runs on the same engine.</p>\n'
+# The numbers of the benchmarks as files : the website writes them (its build-work/datasets.ts)
+BENCHMARK_FILES = (('v4/docs/benchmarks/websockets/', 'websocket_benchmark'), (BENCHMARKS_DIR, 'rest_benchmark'))
+DATA_LINE = ('<p class="am-ent-line">These numbers as data : <a href="https://apimaker.dev/json/{0}.json">JSON</a>, '
+             '<a href="https://apimaker.dev/json/{0}.csv">CSV</a>. <a href="https://apimaker.dev/datasets">All our datasets</a>.</p>\n')
 # A link with plain words in it : not a card, not a picture
 PLAIN_LINK_RE = re.compile(r'<a\b[^>]*\shref="([^"#?]+)[^"]*"[^>]*>(?:[^<]|</?(?:code|strong|em|b)>)*</a>(?!\s*\((?:Enterprise|with Enterprise)\b)')
 ENTERPRISE_MARK = '<span class="am-ent" title="Part of API Maker Enterprise">Enterprise</span>'
@@ -164,7 +177,8 @@ def mark_enterprise(html_text, page_url):
     if first:
         html_text = html_text[:first.start()] + LANGUAGES_LINE + html_text[first.start():]
     if page_url.startswith(BENCHMARKS_DIR):
-        html_text = re.sub(r'<h2\b', lambda m: MEASURED_LINE + m.group(0), html_text, count=1)
+        file = next(name for folder, name in BENCHMARK_FILES if page_url.startswith(folder))
+        html_text = re.sub(r'<h2\b', lambda m: MEASURED_LINE + DATA_LINE.format(file) + m.group(0), html_text, count=1)
     named = [name for name in ('SQL Server', 'Oracle') if re.search(rf'\b{name}\b', re.sub(r'<[^>]+>', ' ', html_text))]
     if named:
         html_text += f'\n<p class="am-ent-line">{" and ".join(named)} : with {ENTERPRISE_LINK}.</p>'

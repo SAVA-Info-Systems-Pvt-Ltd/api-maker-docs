@@ -46,8 +46,10 @@ Numbers in a vector are floats of 4 bytes in most databases : `0.1` comes back a
 
 ### MongoDB
 
-- Lists and objects are stored as they are.
-- A BSON vector (binary data of subtype 9, as the vector search of Atlas stores it) is read as its numbers : floats, signed bytes, or bits as `0` and `1`.
+| Type | Read as |
+|---|---|
+| lists, objects | as they are stored |
+| BSON vector (binary data of subtype 9, as the vector search of Atlas stores it) | list of its numbers : floats, signed bytes, or bits as `0` and `1` |
 
 ### MySQL and MariaDB
 
@@ -56,12 +58,12 @@ Numbers in a vector are floats of 4 bytes in most databases : `0.1` comes back a
 | `VECTOR(n)` | list of numbers |
 | `JSON` | the JSON value on MySQL ; the text on MariaDB, where `JSON` is a `LONGTEXT` |
 | `BINARY`, `VARBINARY`, `BLOB` (all sizes), `BIT` | `Buffer` |
-| `GEOMETRY`, `POINT`, `LINESTRING`, `POLYGON`, the multi kinds, `GEOMETRYCOLLECTION` | points `{ x, y }`, lines and polygons as lists of them |
+| `GEOMETRY`, `POINT`, `LINESTRING`, `POLYGON`, `MULTIPOINT`, `MULTILINESTRING`, `MULTIPOLYGON`, `GEOMETRYCOLLECTION` | points `{ x, y }`, lines and polygons as lists of them |
 | `DECIMAL` | text, every digit kept |
 | `BOOLEAN` | `1` or `0` (it is a `TINYINT`) |
+| `UUID` (MariaDB), `INET4` (MariaDB), `INET6` (MariaDB) | text |
 
 - A point of the system 4326 is written from GeoJSON as longitude, then latitude : `{ "type": "Point", "coordinates": [20, 10] }` is read as `{ "x": 20, "y": 10 }`.
-- MariaDB `UUID`, `INET4` and `INET6` are texts.
 
 ### PostgreSQL
 
@@ -69,7 +71,7 @@ Numbers in a vector are floats of 4 bytes in most databases : `0.1` comes back a
 |---|---|
 | `json`, `jsonb` | the JSON value |
 | arrays (`integer[]`, `text[]`, `jsonb[]`, `bytea[]`, `vector(2)[]`…) | lists |
-| `vector`, `halfvec` (pgvector) | list of numbers |
+| `vector` (pgvector), `halfvec` (pgvector) | list of numbers |
 | `sparsevec` (pgvector) | `{ "dimensions": 5, "indices": [0, 2], "values": [1.5, 2] }`, places counted from 0 |
 | `bytea` | `Buffer` |
 | `interval` | `{ "days", "hours", "minutes", "seconds", "milliseconds" }`, the parts it has |
@@ -97,7 +99,7 @@ Numbers in a vector are floats of 4 bytes in most databases : `0.1` comes back a
 | Type | Read as |
 |---|---|
 | `JSON` (21c+) | the JSON value |
-| `VECTOR` (23ai), `FLOAT32`, `FLOAT64`, `INT8` | list of numbers |
+| `VECTOR` (23ai) | list of numbers, whether it holds `FLOAT32`, `FLOAT64` or `INT8` |
 | `BOOLEAN` (23ai) | `true`, `false` |
 | `RAW`, `BLOB` | `Buffer` |
 | `INTERVAL DAY TO SECOND` | `{ "days", "hours", "minutes", "seconds", "fseconds" }`, `fseconds` in nanoseconds |
@@ -147,6 +149,10 @@ The [generated APIs](/v4/docs/apis-all/schema-apis/auto-generated-schema-based-s
 
 `g.sys.db` sends the same values in every language : lists, maps and the `Buffer` object as a plain map. See [save single or multiple](/v4/examples/sys/db/saveSingleOrMultiple.html#save-vectors-json-and-bytes) for the code of all eight languages.
 
+## As data { #data }
+
+Every type of this page, one row for each : [JSON](/data/database_types_as_json.json) or [CSV](/data/database_types_as_json.csv). Use it freely, with a link to this page ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). [All our datasets](https://apimaker.dev/datasets).
+
 ## Related
 
-- [Table schema](/v4/docs/schema/schema.html) · [Connection strings](/v4/docs/Database-connection-string/mysql-connection-strings.html) · [Save single or multiple](/v4/examples/sys/db/saveSingleOrMultiple.html)
+- [Column types of the six databases compared, with a converter](/v4/docs/databases/data-types.html) · [Table schema](/v4/docs/schema/schema.html) · [Connection strings](/v4/docs/Database-connection-string/mysql-connection-strings.html) · [Save single or multiple](/v4/examples/sys/db/saveSingleOrMultiple.html)

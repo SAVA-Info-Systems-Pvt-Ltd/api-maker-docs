@@ -308,7 +308,12 @@ A webhook of Stripe or GitHub sends no JWT : set `verify_jwt = false` for its fu
 
 - Ask PostgreSQL as the user : `set local role authenticated; set local request.jwt.claims = '{"sub": "<user id>", "role": "authenticated"}';` inside a transaction, then your query.
 - On API Maker, `npx api-maker logs` shows the log of the engine, and the page **Policies** of the panel shows every policy as PostgreSQL has it.
+- The code has five characters and is not on this page ? [All 252 error codes of PostgreSQL](/v4/docs/databases/postgresql-error-codes.html), each with its HTTP status.
 - The calls themselves : [supabase-js cheat sheet](supabase-js-cheat-sheet.md).
+
+## As data { #data }
+
+Every error of this page, one row for each code : [JSON](/data/supabase_error_codes.json) or [CSV](/data/supabase_error_codes.csv). Use it freely, with a link to this page ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). [All our datasets](https://apimaker.dev/datasets).
 
 ## Run Supabase's APIs on your own server
 

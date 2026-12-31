@@ -1,0 +1,253 @@
+code,name,class,class_name,rest_status_visitor,rest_status_signed_in,try_again,what_to_do
+03000,sql_statement_not_yet_complete,03,SQL statement not yet complete,400,400,no,"A statement is still running on this connection. Wait for its answer, or take another connection."
+08000,connection_exception,08,Connection exception,503,503,yes,"The connection broke, or was never there. Open a new one : a pool does it. What an open transaction did is undone."
+08001,sqlclient_unable_to_establish_sqlconnection,08,Connection exception,503,503,yes,"The client can not reach the server : the host, the port, the firewall."
+08003,connection_does_not_exist,08,Connection exception,503,503,yes,"The connection broke, or was never there. Open a new one : a pool does it. What an open transaction did is undone."
+08004,sqlserver_rejected_establishment_of_sqlconnection,08,Connection exception,503,503,yes,The server refused the connection : its log says why.
+08006,connection_failure,08,Connection exception,503,503,yes,"The connection broke in the middle : the network, a proxy with a time limit, or a server which restarted."
+08007,transaction_resolution_unknown,08,Connection exception,503,503,yes,The connection broke during COMMIT : nobody knows whether it happened. Look for the row before you run it again.
+08P01,protocol_violation,08,Connection exception,503,503,yes,"The two sides do not speak the same protocol : often a pooler, or a port which is no PostgreSQL."
+09000,triggered_action_exception,09,Triggered action exception,500,500,no,A trigger failed. Look into its function.
+0A000,feature_not_supported,0A,Feature not supported,400,400,no,"Not supported. With ""cached plan must not change result type"" the table changed under a prepared statement : connect again."
+0B000,invalid_transaction_initiation,0B,Invalid transaction initiation,400,400,no,A transaction can not start here.
+0F000,locator_exception,0F,Locator exception,400,400,no,A reference to a large object is wrong.
+0F001,invalid_locator_specification,0F,Locator exception,400,400,no,A reference to a large object is wrong.
+0L000,invalid_grantor,0L,Invalid grantor,403,403,no,"Who gives a right has to hold it, with GRANT OPTION."
+0LP01,invalid_grant_operation,0L,Invalid grantor,403,403,no,You can not give a right you do not hold yourself.
+0P000,invalid_role_specification,0P,Invalid role specification,403,403,no,A role is named which can not be used here.
+0Z000,diagnostics_exception,0Z,Diagnostics exception,400,400,no,GET STACKED DIAGNOSTICS works inside an EXCEPTION block only.
+0Z002,stacked_diagnostics_accessed_without_active_handler,0Z,Diagnostics exception,400,400,no,GET STACKED DIAGNOSTICS works inside an EXCEPTION block only.
+10608,invalid_argument_for_xquery,10,XQuery error,400,400,no,An argument of a regular expression of XQuery is wrong.
+20000,case_not_found,20,Case not found,400,400,no,"Add the missing WHEN, or an ELSE."
+21000,cardinality_violation,21,Cardinality violation,500,500,no,"A subquery gave more than one row where one is wanted, or ON CONFLICT DO UPDATE met the same row twice : take the duplicates out of the list first."
+22000,data_exception,22,Data exception,400,400,no,"A value is wrong for its type or its function : too long, too large, or no such value at all. Check the input before the statement."
+22001,string_data_right_truncation,22,Data exception,400,400,no,"The text is longer than its column. text has no length, varchar(n) counts characters."
+22002,null_value_no_indicator_parameter,22,Data exception,400,400,no,"A value is wrong for its type or its function : too long, too large, or no such value at all. Check the input before the statement."
+22003,numeric_value_out_of_range,22,Data exception,400,400,no,"The number is too large : an integer ends at 2,147,483,647. Change the column to bigint."
+22004,null_value_not_allowed,22,Data exception,400,400,no,"NULL where none is allowed, often EXECUTE of a text which is NULL."
+22005,error_in_assignment,22,Data exception,400,400,no,A value can not be assigned to its variable.
+22007,invalid_datetime_format,22,Data exception,400,400,no,The text is no date. Send 2026-12-31.
+22008,"datetime_field_overflow, datetime_value_out_of_range",22,Data exception,400,400,no,"The day or the hour does not exist, such as 30 February, or month and day are the wrong way round : DateStyle."
+22009,invalid_time_zone_displacement_value,22,Data exception,400,400,no,The offset from UTC is wrong.
+2200B,escape_character_conflict,22,Data exception,400,400,no,"A value is wrong for its type or its function : too long, too large, or no such value at all. Check the input before the statement."
+2200C,invalid_use_of_escape_character,22,Data exception,400,400,no,"A value is wrong for its type or its function : too long, too large, or no such value at all. Check the input before the statement."
+2200D,invalid_escape_octet,22,Data exception,400,400,no,"A value is wrong for its type or its function : too long, too large, or no such value at all. Check the input before the statement."
+2200F,zero_length_character_string,22,Data exception,400,400,no,"A value is wrong for its type or its function : too long, too large, or no such value at all. Check the input before the statement."
+2200G,most_specific_type_mismatch,22,Data exception,400,400,no,"The types do not fit, often in a composite value."
+2200H,sequence_generator_limit_exceeded,22,Data exception,400,400,no,"The sequence is at its end : make it a bigint, and the column too."
+2200L,not_an_xml_document,22,Data exception,400,400,no,"A value is wrong for its type or its function : too long, too large, or no such value at all. Check the input before the statement."
+2200M,invalid_xml_document,22,Data exception,400,400,no,The text is no XML document.
+2200N,invalid_xml_content,22,Data exception,400,400,no,The text is no XML.
+2200S,invalid_xml_comment,22,Data exception,400,400,no,"A value is wrong for its type or its function : too long, too large, or no such value at all. Check the input before the statement."
+2200T,invalid_xml_processing_instruction,22,Data exception,400,400,no,"A value is wrong for its type or its function : too long, too large, or no such value at all. Check the input before the statement."
+22010,invalid_indicator_parameter_value,22,Data exception,400,400,no,"A value is wrong for its type or its function : too long, too large, or no such value at all. Check the input before the statement."
+22011,substring_error,22,Data exception,400,400,no,The length of a substring is negative.
+22012,division_by_zero,22,Data exception,400,400,no,"Divide by NULLIF(x, 0) : the answer is NULL then."
+22013,invalid_preceding_or_following_size,22,Data exception,400,400,no,"A value is wrong for its type or its function : too long, too large, or no such value at all. Check the input before the statement."
+22014,invalid_argument_for_ntile_function,22,Data exception,400,400,no,"A value is wrong for its type or its function : too long, too large, or no such value at all. Check the input before the statement."
+22015,interval_field_overflow,22,Data exception,400,400,no,"A value is wrong for its type or its function : too long, too large, or no such value at all. Check the input before the statement."
+22016,invalid_argument_for_nth_value_function,22,Data exception,400,400,no,"A value is wrong for its type or its function : too long, too large, or no such value at all. Check the input before the statement."
+22018,invalid_character_value_for_cast,22,Data exception,400,400,no,"A value is wrong for its type or its function : too long, too large, or no such value at all. Check the input before the statement."
+22019,invalid_escape_character,22,Data exception,400,400,no,ESCAPE takes one character.
+2201B,invalid_regular_expression,22,Data exception,400,400,no,The regular expression is wrong. Escape what a person typed.
+2201E,invalid_argument_for_logarithm,22,Data exception,400,400,no,A logarithm of zero or less.
+2201F,invalid_argument_for_power_function,22,Data exception,400,400,no,"A value is wrong for its type or its function : too long, too large, or no such value at all. Check the input before the statement."
+2201G,invalid_argument_for_width_bucket_function,22,Data exception,400,400,no,"A value is wrong for its type or its function : too long, too large, or no such value at all. Check the input before the statement."
+2201W,invalid_row_count_in_limit_clause,22,Data exception,400,400,no,LIMIT has to be zero or more.
+2201X,invalid_row_count_in_result_offset_clause,22,Data exception,400,400,no,OFFSET has to be zero or more.
+22021,character_not_in_repertoire,22,Data exception,400,400,no,The bytes are no text of this encoding. 0x00 is allowed in no text of PostgreSQL : take it out first.
+22022,indicator_overflow,22,Data exception,400,400,no,"A value is wrong for its type or its function : too long, too large, or no such value at all. Check the input before the statement."
+22023,invalid_parameter_value,22,Data exception,400,400,no,"An argument has a value which is not allowed. role ""…"" does not exist means the token names a role which is not there."
+22024,unterminated_c_string,22,Data exception,400,400,no,"A value is wrong for its type or its function : too long, too large, or no such value at all. Check the input before the statement."
+22025,invalid_escape_sequence,22,Data exception,400,400,no,A LIKE pattern ends with a backslash.
+22026,string_data_length_mismatch,22,Data exception,400,400,no,The bits or the text do not have the exact length.
+22027,trim_error,22,Data exception,400,400,no,"A value is wrong for its type or its function : too long, too large, or no such value at all. Check the input before the statement."
+2202E,"array_element_error, array_subscript_error",22,Data exception,400,400,no,"The lists of an array have different lengths, or a place of an array is wrong."
+2202G,invalid_tablesample_repeat,22,Data exception,400,400,no,"A value is wrong for its type or its function : too long, too large, or no such value at all. Check the input before the statement."
+2202H,invalid_tablesample_argument,22,Data exception,400,400,no,"A value is wrong for its type or its function : too long, too large, or no such value at all. Check the input before the statement."
+22030,duplicate_json_object_key_value,22,Data exception,400,400,no,The same key stands twice in the JSON object.
+22031,invalid_argument_for_sql_json_datetime_function,22,Data exception,400,400,no,"A value is wrong for its type or its function : too long, too large, or no such value at all. Check the input before the statement."
+22032,invalid_json_text,22,Data exception,400,400,no,The text is no JSON.
+22033,invalid_sql_json_subscript,22,Data exception,400,400,no,A place in a JSON path is no number.
+22034,more_than_one_sql_json_item,22,Data exception,400,400,no,"A value is wrong for its type or its function : too long, too large, or no such value at all. Check the input before the statement."
+22035,no_sql_json_item,22,Data exception,400,400,no,The JSON path found nothing.
+22036,non_numeric_sql_json_item,22,Data exception,400,400,no,"A value is wrong for its type or its function : too long, too large, or no such value at all. Check the input before the statement."
+22037,non_unique_keys_in_a_json_object,22,Data exception,400,400,no,"A value is wrong for its type or its function : too long, too large, or no such value at all. Check the input before the statement."
+22038,singleton_sql_json_item_required,22,Data exception,400,400,no,"A value is wrong for its type or its function : too long, too large, or no such value at all. Check the input before the statement."
+22039,sql_json_array_not_found,22,Data exception,400,400,no,"A value is wrong for its type or its function : too long, too large, or no such value at all. Check the input before the statement."
+2203A,sql_json_member_not_found,22,Data exception,400,400,no,"A value is wrong for its type or its function : too long, too large, or no such value at all. Check the input before the statement."
+2203B,sql_json_number_not_found,22,Data exception,400,400,no,"A value is wrong for its type or its function : too long, too large, or no such value at all. Check the input before the statement."
+2203C,sql_json_object_not_found,22,Data exception,400,400,no,"A value is wrong for its type or its function : too long, too large, or no such value at all. Check the input before the statement."
+2203D,too_many_json_array_elements,22,Data exception,400,400,no,"A value is wrong for its type or its function : too long, too large, or no such value at all. Check the input before the statement."
+2203E,too_many_json_object_members,22,Data exception,400,400,no,"A value is wrong for its type or its function : too long, too large, or no such value at all. Check the input before the statement."
+2203F,sql_json_scalar_required,22,Data exception,400,400,no,"A value is wrong for its type or its function : too long, too large, or no such value at all. Check the input before the statement."
+2203G,sql_json_item_cannot_be_cast_to_target_type,22,Data exception,400,400,no,"A value is wrong for its type or its function : too long, too large, or no such value at all. Check the input before the statement."
+22P01,floating_point_exception,22,Data exception,400,400,no,"A value is wrong for its type or its function : too long, too large, or no such value at all. Check the input before the statement."
+22P02,invalid_text_representation,22,Data exception,400,400,no,"A text which can not become the type of the column : ""undefined"" for a uuid, an empty text for a number, a value which is not in the enum."
+22P03,invalid_binary_representation,22,Data exception,400,400,no,A value sent in binary does not fit the type : the driver thinks the parameter is of another type.
+22P04,bad_copy_file_format,22,Data exception,400,400,no,"A line of COPY has too few or too many columns, or another separator."
+22P05,untranslatable_character,22,Data exception,400,400,no,A character has no place in the encoding of the client. Use UTF8 on both sides.
+22P06,nonstandard_use_of_escape_character,22,Data exception,400,400,no,"A value is wrong for its type or its function : too long, too large, or no such value at all. Check the input before the statement."
+22P07,datum_version_mismatch,22,Data exception,400,400,no,"A value is wrong for its type or its function : too long, too large, or no such value at all. Check the input before the statement."
+23000,integrity_constraint_violation,23,Integrity constraint violation,400,400,no,A constraint of the table.
+23001,restrict_violation,23,Integrity constraint violation,400,400,no,"The row is still pointed at, and the key says RESTRICT."
+23502,not_null_violation,23,Integrity constraint violation,400,400,no,"A column takes no NULL : send the value, or give the column a default."
+23503,foreign_key_violation,23,Integrity constraint violation,409,409,no,"The row it points at is not there, or a row which is deleted still has children."
+23505,unique_violation,23,Integrity constraint violation,409,409,no,"The value is taken. INSERT … ON CONFLICT updates the row in its place. When it is an id which the database counts itself, the sequence is behind : setval()."
+23514,check_violation,23,Integrity constraint violation,400,400,no,A CHECK says no. The name of the constraint says which.
+23P01,exclusion_violation,23,Integrity constraint violation,400,400,no,"Two rows overlap, such as two bookings of one room."
+24000,invalid_cursor_state,24,Invalid cursor state,400,400,no,"The cursor is not open, or stands before the first row."
+25000,invalid_transaction_state,25,Invalid transaction state,500,500,no,The statement does not fit the state of the transaction. After an error only ROLLBACK works.
+25001,active_sql_transaction,25,Invalid transaction state,500,500,no,"The statement can not run inside a transaction : CREATE INDEX CONCURRENTLY, VACUUM, CREATE DATABASE. Take it out of the BEGIN of your migration tool."
+25002,branch_transaction_already_active,25,Invalid transaction state,500,500,no,The statement does not fit the state of the transaction. After an error only ROLLBACK works.
+25003,inappropriate_access_mode_for_branch_transaction,25,Invalid transaction state,500,500,no,The statement does not fit the state of the transaction. After an error only ROLLBACK works.
+25004,inappropriate_isolation_level_for_branch_transaction,25,Invalid transaction state,500,500,no,The statement does not fit the state of the transaction. After an error only ROLLBACK works.
+25005,no_active_sql_transaction_for_branch_transaction,25,Invalid transaction state,500,500,no,The statement does not fit the state of the transaction. After an error only ROLLBACK works.
+25006,read_only_sql_transaction,25,Invalid transaction state,405,405,no,A write in a read-only transaction. Often it went to a replica.
+25007,schema_and_data_statement_mixing_not_supported,25,Invalid transaction state,500,500,no,The statement does not fit the state of the transaction. After an error only ROLLBACK works.
+25008,held_cursor_requires_same_isolation_level,25,Invalid transaction state,500,500,no,The statement does not fit the state of the transaction. After an error only ROLLBACK works.
+25P01,no_active_sql_transaction,25,Invalid transaction state,500,500,no,"COMMIT or ROLLBACK without a BEGIN, or a statement which needs a transaction."
+25P02,in_failed_sql_transaction,25,Invalid transaction state,500,500,no,"An earlier statement failed : look at that error. ROLLBACK, then start again."
+25P03,idle_in_transaction_session_timeout,25,Invalid transaction state,500,500,yes,The transaction stood open without work for longer than idle_in_transaction_session_timeout. Something waited between BEGIN and COMMIT.
+25P04,transaction_timeout,25,Invalid transaction state,500,500,no,The transaction ran longer than transaction_timeout.
+26000,"invalid_sql_statement_name, undefined_pstatement",26,Invalid SQL statement name,400,400,no,The prepared statement is not on this connection : a pooler in transaction mode gives another one each time. Turn prepared statements off in the driver.
+27000,triggered_data_change_violation,27,Triggered data change violation,400,400,no,A trigger changed the row which its own statement is changing. Use an AFTER trigger.
+28000,invalid_authorization_specification,28,Invalid authorization specification,403,403,no,"No line of pg_hba.conf lets this user in from this address, or the role may not log in : ALTER ROLE … LOGIN."
+28P01,invalid_password,28,Invalid authorization specification,403,403,no,"The password is wrong, or the user does not exist : the message is the same. In a URL the password has to be percent-encoded."
+2B000,dependent_privilege_descriptors_still_exist,2B,Dependent objects still exist,400,400,no,Something else hangs on it.
+2BP01,dependent_objects_still_exist,2B,Dependent objects still exist,400,400,no,"A foreign key, a view or a function still uses it. DROP … CASCADE drops those too : read the list in the message first."
+2D000,invalid_transaction_termination,2D,Invalid transaction termination,500,500,no,"COMMIT works in a procedure started by CALL, not in a function."
+2F000,sql_routine_exception,2F,SQL routine exception,400,400,no,A function did what it may not do.
+2F002,modifying_sql_data_not_permitted,2F,SQL routine exception,400,400,no,A function did what it may not do.
+2F003,prohibited_sql_statement_attempted,2F,SQL routine exception,400,400,no,A function did what it may not do.
+2F004,reading_sql_data_not_permitted,2F,SQL routine exception,400,400,no,A function did what it may not do.
+2F005,function_executed_no_return_statement,2F,SQL routine exception,400,400,no,A function did what it may not do.
+34000,"invalid_cursor_name, undefined_cursor",34,Invalid cursor name,400,400,no,"A cursor ends with its transaction, unless it is WITH HOLD."
+38000,external_routine_exception,38,External routine exception,500,500,no,Code of a function in another language failed.
+38001,containing_sql_not_permitted,38,External routine exception,500,500,no,Code of a function in another language failed.
+38002,modifying_sql_data_not_permitted,38,External routine exception,500,500,no,Code of a function in another language failed.
+38003,prohibited_sql_statement_attempted,38,External routine exception,500,500,no,Code of a function in another language failed.
+38004,reading_sql_data_not_permitted,38,External routine exception,500,500,no,Code of a function in another language failed.
+39000,external_routine_invocation_exception,39,External routine invocation exception,500,500,no,"A function in another language was called, or answered, in the wrong way."
+39001,invalid_sqlstate_returned,39,External routine invocation exception,500,500,no,"A function in another language was called, or answered, in the wrong way."
+39004,null_value_not_allowed,39,External routine invocation exception,500,500,no,"A function in another language was called, or answered, in the wrong way."
+39P01,trigger_protocol_violated,39,External routine invocation exception,500,500,no,"A function in another language was called, or answered, in the wrong way."
+39P02,srf_protocol_violated,39,External routine invocation exception,500,500,no,"A function in another language was called, or answered, in the wrong way."
+39P03,event_trigger_protocol_violated,39,External routine invocation exception,500,500,no,"A function in another language was called, or answered, in the wrong way."
+3B000,savepoint_exception,3B,Savepoint exception,500,500,no,There is no savepoint of this name in the transaction.
+3B001,invalid_savepoint_specification,3B,Savepoint exception,500,500,no,"The savepoint is gone, or was never set."
+3D000,"invalid_catalog_name, undefined_database",3D,Invalid catalog name,400,400,no,"The database in the connection string does not exist. Without a name, PostgreSQL looks for one named like the user."
+3F000,"invalid_schema_name, undefined_schema",3F,Invalid schema name,400,400,no,"The schema does not exist, or search_path is empty."
+40000,transaction_rollback,40,Transaction rollback,500,500,yes,PostgreSQL undid the transaction because of another one. Run the whole transaction again.
+40001,serialization_failure,40,Transaction rollback,500,500,yes,"Another transaction changed what this one read. Run all of it again, the reads too."
+40002,transaction_integrity_constraint_violation,40,Transaction rollback,500,500,yes,PostgreSQL undid the transaction because of another one. Run the whole transaction again.
+40003,statement_completion_unknown,40,Transaction rollback,500,500,yes,Nobody knows whether the statement was carried out.
+40P01,deadlock_detected,40,Transaction rollback,500,500,yes,"Two transactions waited for each other, and this one was ended. Run it again, and touch the rows in the same order everywhere."
+42000,syntax_error_or_access_rule_violation,42,Syntax error or access rule violation,400,400,no,"The statement is wrong, names something which is not there, or may not be run by this user."
+42501,insufficient_privilege,42,Syntax error or access rule violation,401,403,no,"The user has no right on it : GRANT, also USAGE on the schema. Or a policy of row level security let nothing in."
+42601,syntax_error,42,Syntax error or access rule violation,400,400,no,"The statement is written wrong : the message names the word, the mistake is there or just before."
+42602,invalid_name,42,Syntax error or access rule violation,400,400,no,The name is not allowed.
+42611,invalid_column_definition,42,Syntax error or access rule violation,400,400,no,The column is defined wrong.
+42622,name_too_long,42,Syntax error or access rule violation,400,400,no,A name has more than 63 bytes.
+42701,duplicate_column,42,Syntax error or access rule violation,400,400,no,The column is there already : ADD COLUMN IF NOT EXISTS.
+42702,ambiguous_column,42,Syntax error or access rule violation,400,400,no,"Two tables have a column of this name : write the table before it. In a function, a variable can have the name too."
+42703,undefined_column,42,Syntax error or access rule violation,400,400,no,"There is no such column. ""Text"" in double quotes is a name too, use single quotes for a value. Names with capital letters need the double quotes."
+42704,undefined_object,42,Syntax error or access rule violation,400,400,no,"The type, the role, the extension or the setting is not there. For a type of an extension : CREATE EXTENSION, and its schema in search_path."
+42710,duplicate_object,42,Syntax error or access rule violation,400,400,no,It is there already.
+42712,duplicate_alias,42,Syntax error or access rule violation,400,400,no,Two tables of the query have the same alias.
+42723,duplicate_function,42,Syntax error or access rule violation,400,400,no,A function with these arguments is there already : CREATE OR REPLACE.
+42725,ambiguous_function,42,Syntax error or access rule violation,400,400,no,Several functions fit : cast the arguments.
+42803,grouping_error,42,Syntax error or access rule violation,400,400,no,"A column stands beside an aggregate, and not in GROUP BY."
+42804,datatype_mismatch,42,Syntax error or access rule violation,400,400,no,"The types do not fit : cast one side, or look at the order of the columns in the INSERT."
+42809,wrong_object_type,42,Syntax error or access rule violation,400,400,no,"It is something else : a view where a table is wanted, or a procedure where a function is."
+42830,invalid_foreign_key,42,Syntax error or access rule violation,400,400,no,The foreign key points at columns which have no unique constraint.
+42846,cannot_coerce,42,Syntax error or access rule violation,400,400,no,There is no cast from one type to the other.
+42883,undefined_function,42,Syntax error or access rule violation,404,404,no,No function or operator takes these types. Often a text is compared with a number : cast it. For a function of an extension : CREATE EXTENSION.
+428C9,generated_always,42,Syntax error or access rule violation,400,400,no,"The column is GENERATED ALWAYS : leave it out of the INSERT, or write OVERRIDING SYSTEM VALUE."
+42939,reserved_name,42,Syntax error or access rule violation,400,400,no,The name is kept for the system : names which start with pg_.
+42P01,undefined_table,42,Syntax error or access rule violation,404,404,no,"There is no such table in the schemas of search_path. A table made with ""Capital"" letters needs the double quotes."
+42P02,undefined_parameter,42,Syntax error or access rule violation,400,400,no,"The statement names a parameter, $1, for which nothing was sent."
+42P03,duplicate_cursor,42,Syntax error or access rule violation,400,400,no,The cursor is open already.
+42P04,duplicate_database,42,Syntax error or access rule violation,400,400,no,The database is there already.
+42P05,duplicate_prepared_statement,42,Syntax error or access rule violation,400,400,no,The prepared statement is there already : the sign of a pooler in transaction mode. Turn prepared statements off in the driver.
+42P06,duplicate_schema,42,Syntax error or access rule violation,400,400,no,The schema is there already : CREATE SCHEMA IF NOT EXISTS.
+42P07,duplicate_table,42,Syntax error or access rule violation,400,400,no,"The table, the index or the view is there already : they share their names within a schema."
+42P08,ambiguous_parameter,42,Syntax error or access rule violation,400,400,no,PostgreSQL can not tell the type of a parameter : write $1::text.
+42P09,ambiguous_alias,42,Syntax error or access rule violation,400,400,no,"The statement is wrong, names something which is not there, or may not be run by this user."
+42P10,invalid_column_reference,42,Syntax error or access rule violation,400,400,no,"ON CONFLICT names columns which have no unique constraint, or ORDER BY does not fit DISTINCT."
+42P11,invalid_cursor_definition,42,Syntax error or access rule violation,400,400,no,"The statement is wrong, names something which is not there, or may not be run by this user."
+42P12,invalid_database_definition,42,Syntax error or access rule violation,400,400,no,"The statement is wrong, names something which is not there, or may not be run by this user."
+42P13,invalid_function_definition,42,Syntax error or access rule violation,400,400,no,"The function is defined wrong, or CREATE OR REPLACE would change what it returns : drop it first."
+42P14,invalid_prepared_statement_definition,42,Syntax error or access rule violation,400,400,no,"The statement is wrong, names something which is not there, or may not be run by this user."
+42P15,invalid_schema_definition,42,Syntax error or access rule violation,400,400,no,"The statement is wrong, names something which is not there, or may not be run by this user."
+42P16,invalid_table_definition,42,Syntax error or access rule violation,400,400,no,"A table is defined wrong, or a view would lose a column."
+42P17,invalid_object_definition,42,Syntax error or access rule violation,500,500,no,"A policy reads its own table and never ends, or an index uses a function which is not IMMUTABLE."
+42P18,indeterminate_datatype,42,Syntax error or access rule violation,400,400,no,PostgreSQL can not tell the type of a parameter : write $1::text.
+42P19,invalid_recursion,42,Syntax error or access rule violation,400,400,no,WITH RECURSIVE is written wrong.
+42P20,windowing_error,42,Syntax error or access rule violation,400,400,no,A window function stands where it can not.
+42P21,collation_mismatch,42,Syntax error or access rule violation,400,400,no,"The statement is wrong, names something which is not there, or may not be run by this user."
+42P22,indeterminate_collation,42,Syntax error or access rule violation,400,400,no,Two texts of different collations are compared : name one with COLLATE.
+44000,with_check_option_violation,44,WITH CHECK OPTION violation,400,400,no,The new row does not meet the WHERE of the view.
+53000,insufficient_resources,53,Insufficient resources,503,503,later,"The server is full : disk, memory or connections."
+53100,disk_full,53,Insufficient resources,503,503,later,The disk is full. Do not delete files of the WAL by hand : look for an old replication slot.
+53200,out_of_memory,53,Insufficient resources,503,503,later,The memory is used up : work_mem times the connections.
+53300,too_many_connections,53,Insufficient resources,503,503,later,"All connections are taken. Use a pool, or a pooler before the server. Raising max_connections costs memory."
+53400,configuration_limit_exceeded,53,Insufficient resources,500,500,later,"A limit of the configuration, such as temp_file_limit."
+54000,program_limit_exceeded,54,Program limit exceeded,500,500,no,"A limit, such as a value of an index over 2,704 bytes : make an index on its hash."
+54001,statement_too_complex,54,Program limit exceeded,500,500,no,The statement is nested too deep : often a function which calls itself.
+54011,too_many_columns,54,Program limit exceeded,500,500,no,"A table has 1,600 columns at most."
+54023,too_many_arguments,54,Program limit exceeded,500,500,no,"A function takes 100 arguments at most. A statement of a driver takes 65,535 parameters."
+55000,object_not_in_prerequisite_state,55,Object not in prerequisite state,500,500,later,"The object is not ready : currval() before nextval(), or a materialized view which was never filled."
+55006,object_in_use,55,Object not in prerequisite state,500,500,later,It is in use : DROP DATABASE … WITH (FORCE) ends the connections to it.
+55P02,cant_change_runtime_param,55,Object not in prerequisite state,500,500,later,The setting needs a restart of the server.
+55P03,lock_not_available,55,Object not in prerequisite state,500,500,yes,"Another transaction holds the lock, and lock_timeout or NOWAIT did not wait."
+55P04,unsafe_new_enum_value_usage,55,Object not in prerequisite state,500,500,later,A new value of an enum can be used after COMMIT only.
+57000,operator_intervention,57,Operator intervention,500,500,later,"Somebody, or a time limit, stopped the statement or the server."
+57014,query_canceled,57,Operator intervention,500,500,later,"statement_timeout ended the query, or somebody did. Look at its plan : an index is missing."
+57P01,admin_shutdown,57,Operator intervention,503,503,yes,"An administrator ended the connection, or the server is stopping. Connect again."
+57P02,crash_shutdown,57,Operator intervention,500,500,yes,"Another process of the server crashed, and all connections were ended. Look into the log."
+57P03,cannot_connect_now,57,Operator intervention,500,500,yes,"The server is starting, or still recovering. Wait some seconds."
+57P04,database_dropped,57,Operator intervention,500,500,later,The database was dropped.
+57P05,idle_session_timeout,57,Operator intervention,500,500,yes,The connection stood idle for longer than idle_session_timeout.
+58000,system_error,58,System error,500,500,no,The disk or the system below PostgreSQL failed. Look into the log of the server.
+58030,io_error,58,System error,500,500,no,Reading or writing a file failed : check the disk.
+58P01,undefined_file,58,System error,500,500,no,A file is not there : often the library of an extension which was not installed on this server.
+58P02,duplicate_file,58,System error,500,500,no,The disk or the system below PostgreSQL failed. Look into the log of the server.
+58P03,file_name_too_long,58,System error,500,500,no,The disk or the system below PostgreSQL failed. Look into the log of the server.
+F0000,config_file_error,F0,Configuration file error,500,500,no,A mistake in a file of the configuration.
+F0001,lock_file_exists,F0,Configuration file error,500,500,no,A mistake in a file of the configuration.
+HV000,fdw_error,HV,Foreign data wrapper error,500,500,no,The other database behind a foreign table failed. Try the connection of the foreign server by itself.
+HV001,fdw_out_of_memory,HV,Foreign data wrapper error,500,500,no,The other database behind a foreign table failed. Try the connection of the foreign server by itself.
+HV002,fdw_dynamic_parameter_value_needed,HV,Foreign data wrapper error,500,500,no,The other database behind a foreign table failed. Try the connection of the foreign server by itself.
+HV004,fdw_invalid_data_type,HV,Foreign data wrapper error,500,500,no,The other database behind a foreign table failed. Try the connection of the foreign server by itself.
+HV005,fdw_column_name_not_found,HV,Foreign data wrapper error,500,500,no,The other database behind a foreign table failed. Try the connection of the foreign server by itself.
+HV006,fdw_invalid_data_type_descriptors,HV,Foreign data wrapper error,500,500,no,The other database behind a foreign table failed. Try the connection of the foreign server by itself.
+HV007,fdw_invalid_column_name,HV,Foreign data wrapper error,500,500,no,The other database behind a foreign table failed. Try the connection of the foreign server by itself.
+HV008,fdw_invalid_column_number,HV,Foreign data wrapper error,500,500,no,The other database behind a foreign table failed. Try the connection of the foreign server by itself.
+HV009,fdw_invalid_use_of_null_pointer,HV,Foreign data wrapper error,500,500,no,The other database behind a foreign table failed. Try the connection of the foreign server by itself.
+HV00A,fdw_invalid_string_format,HV,Foreign data wrapper error,500,500,no,The other database behind a foreign table failed. Try the connection of the foreign server by itself.
+HV00B,fdw_invalid_handle,HV,Foreign data wrapper error,500,500,no,The other database behind a foreign table failed. Try the connection of the foreign server by itself.
+HV00C,fdw_invalid_option_index,HV,Foreign data wrapper error,500,500,no,The other database behind a foreign table failed. Try the connection of the foreign server by itself.
+HV00D,fdw_invalid_option_name,HV,Foreign data wrapper error,500,500,no,The other database behind a foreign table failed. Try the connection of the foreign server by itself.
+HV00J,fdw_option_name_not_found,HV,Foreign data wrapper error,500,500,no,The other database behind a foreign table failed. Try the connection of the foreign server by itself.
+HV00K,fdw_reply_handle,HV,Foreign data wrapper error,500,500,no,The other database behind a foreign table failed. Try the connection of the foreign server by itself.
+HV00L,fdw_unable_to_create_execution,HV,Foreign data wrapper error,500,500,no,The other database behind a foreign table failed. Try the connection of the foreign server by itself.
+HV00M,fdw_unable_to_create_reply,HV,Foreign data wrapper error,500,500,no,The other database behind a foreign table failed. Try the connection of the foreign server by itself.
+HV00N,fdw_unable_to_establish_connection,HV,Foreign data wrapper error,500,500,no,The other database behind a foreign table failed. Try the connection of the foreign server by itself.
+HV00P,fdw_no_schemas,HV,Foreign data wrapper error,500,500,no,The other database behind a foreign table failed. Try the connection of the foreign server by itself.
+HV00Q,fdw_schema_not_found,HV,Foreign data wrapper error,500,500,no,The other database behind a foreign table failed. Try the connection of the foreign server by itself.
+HV00R,fdw_table_not_found,HV,Foreign data wrapper error,500,500,no,The other database behind a foreign table failed. Try the connection of the foreign server by itself.
+HV010,fdw_function_sequence_error,HV,Foreign data wrapper error,500,500,no,The other database behind a foreign table failed. Try the connection of the foreign server by itself.
+HV014,fdw_too_many_handles,HV,Foreign data wrapper error,500,500,no,The other database behind a foreign table failed. Try the connection of the foreign server by itself.
+HV021,fdw_inconsistent_descriptor_information,HV,Foreign data wrapper error,500,500,no,The other database behind a foreign table failed. Try the connection of the foreign server by itself.
+HV024,fdw_invalid_attribute_value,HV,Foreign data wrapper error,500,500,no,The other database behind a foreign table failed. Try the connection of the foreign server by itself.
+HV090,fdw_invalid_string_length_or_buffer_length,HV,Foreign data wrapper error,500,500,no,The other database behind a foreign table failed. Try the connection of the foreign server by itself.
+HV091,fdw_invalid_descriptor_field_identifier,HV,Foreign data wrapper error,500,500,no,The other database behind a foreign table failed. Try the connection of the foreign server by itself.
+P0000,plpgsql_error,P0,PL/pgSQL error,500,500,no,Raised by a function written in PL/pgSQL.
+P0001,raise_exception,P0,PL/pgSQL error,400,400,no,RAISE EXCEPTION in a function or a trigger : the text is written by your own team.
+P0002,no_data_found,P0,PL/pgSQL error,500,500,no,SELECT INTO STRICT found no row.
+P0003,too_many_rows,P0,PL/pgSQL error,500,500,no,SELECT INTO STRICT found more than one row.
+P0004,assert_failure,P0,PL/pgSQL error,500,500,no,An ASSERT was not true.
+XX000,internal_error,XX,Internal error,500,500,no,"An internal error, or one of an extension : the message says more than the code. Poolers answer it too, such as « Tenant or user not found » of Supabase."
+XX001,data_corrupted,XX,Internal error,500,500,no,"A page of a table can not be read. Stop writing, copy the files, then restore from a backup."
+XX002,index_corrupted,XX,Internal error,500,500,no,"An index is broken : REINDEX it, and check the memory and the disk."

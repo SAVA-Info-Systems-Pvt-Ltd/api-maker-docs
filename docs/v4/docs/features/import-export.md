@@ -245,6 +245,7 @@ The tools are in `__import_export_tools` next to the other folders of the instal
 
 ## Related
 
+- To another kind of database : [column types compared](/v4/docs/databases/data-types.html), with what happens to the values
 - [Clone a Database](/v4/docs/features/clone-database.html) : a new database from one you have, on the same server.
 - [Table designer](/v4/docs/schema/table-designer.html) : design tables, run a SQL script, drop a table.
 - [Database migration scripts](/v4/docs/features/database-migration.html) : change the structure of the databases in code, once per environment.

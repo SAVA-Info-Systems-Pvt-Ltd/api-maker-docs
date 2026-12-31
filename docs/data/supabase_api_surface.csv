@@ -1,0 +1,1192 @@
+area,group,name,default,state,on_api_maker,read_from
+Settings,,$schema,,local,For the editor.,Supabase CLI 3.8.0
+Settings,,project_id,,same,,Supabase CLI 3.8.0
+Settings,,analytics.enabled,true,local,The log server of Supabase's containers.,Supabase CLI 3.8.0
+Settings,,analytics.port,54327,local,The log server of Supabase's containers.,Supabase CLI 3.8.0
+Settings,,analytics.backend,"""postgres""",local,The log server of Supabase's containers.,Supabase CLI 3.8.0
+Settings,,analytics.*,,local,The log server of Supabase's containers.,Supabase CLI 3.8.0
+Settings,,api.enabled,true,same,,Supabase CLI 3.8.0
+Settings,,api.port,54321,same,,Supabase CLI 3.8.0
+Settings,,api.schemas,"[""public"", ""graphql_public""]",same,,Supabase CLI 3.8.0
+Settings,,api.extra_search_path,"[""public"", ""extensions""]",same,,Supabase CLI 3.8.0
+Settings,,api.max_rows,1000,same,,Supabase CLI 3.8.0
+Settings,,api.db_pool,,different,[db] max_connections of api_maker/config.toml says how many connections the endpoints open.,Supabase CLI 3.8.0
+Settings,,api.auto_expose_new_tables,,same,,Supabase CLI 3.8.0
+Settings,,api.tls.enabled,false,different,"The engine speaks HTTP. TLS is the job of the proxy in front of it, or of the built-in web server.",Supabase CLI 3.8.0
+Settings,,api.tls.cert_path,,different,"The engine speaks HTTP. TLS is the job of the proxy in front of it, or of the built-in web server.",Supabase CLI 3.8.0
+Settings,,api.tls.key_path,,different,"The engine speaks HTTP. TLS is the job of the proxy in front of it, or of the built-in web server.",Supabase CLI 3.8.0
+Settings,,api.external_url,,same,,Supabase CLI 3.8.0
+Settings,,auth.enabled,true,different,Auth answers all the same. enable_signup = false lets nobody new in.,Supabase CLI 3.8.0
+Settings,,auth.site_url,"""http://127.0.0.1:3000""",same,,Supabase CLI 3.8.0
+Settings,,auth.additional_redirect_urls,"[""https://127.0.0.1:3000""]",same,,Supabase CLI 3.8.0
+Settings,,auth.jwt_expiry,3600,same,,Supabase CLI 3.8.0
+Settings,,auth.jwt_issuer,,same,,Supabase CLI 3.8.0
+Settings,,auth.signing_keys_path,,same,,Supabase CLI 3.8.0
+Settings,,auth.enable_refresh_token_rotation,true,same,,Supabase CLI 3.8.0
+Settings,,auth.refresh_token_reuse_interval,10,same,,Supabase CLI 3.8.0
+Settings,,auth.enable_manual_linking,false,same,,Supabase CLI 3.8.0
+Settings,,auth.enable_signup,true,same,,Supabase CLI 3.8.0
+Settings,,auth.enable_anonymous_sign_ins,false,same,,Supabase CLI 3.8.0
+Settings,,auth.minimum_password_length,6,same,,Supabase CLI 3.8.0
+Settings,,auth.password_requirements,"""""",same,,Supabase CLI 3.8.0
+Settings,,auth.publishable_key,,same,,Supabase CLI 3.8.0
+Settings,,auth.secret_key,,same,,Supabase CLI 3.8.0
+Settings,,auth.jwt_secret,,same,,Supabase CLI 3.8.0
+Settings,,auth.anon_key,,same,,Supabase CLI 3.8.0
+Settings,,auth.service_role_key,,same,,Supabase CLI 3.8.0
+Settings,,auth.rate_limit.email_sent,2,different,The mails of an hour are not counted : your mail provider does it. [auth.email] max_frequency is followed.,Supabase CLI 3.8.0
+Settings,,auth.rate_limit.sms_sent,30,different,The SMS of an hour are not counted : your SMS provider does it. [auth.sms] max_frequency is followed.,Supabase CLI 3.8.0
+Settings,,auth.rate_limit.anonymous_users,30,same,,Supabase CLI 3.8.0
+Settings,,auth.rate_limit.token_refresh,150,same,,Supabase CLI 3.8.0
+Settings,,auth.rate_limit.sign_in_sign_ups,30,same,,Supabase CLI 3.8.0
+Settings,,auth.rate_limit.token_verifications,30,same,,Supabase CLI 3.8.0
+Settings,,auth.rate_limit.web3,30,absent,Nobody signs in with a wallet (Web3).,Supabase CLI 3.8.0
+Settings,,auth.captcha.enabled,false,same,,Supabase CLI 3.8.0
+Settings,,auth.captcha.provider,,same,,Supabase CLI 3.8.0
+Settings,,auth.captcha.secret,,same,,Supabase CLI 3.8.0
+Settings,,auth.hook.mfa_verification_attempt.enabled,false,same,,Supabase CLI 3.8.0
+Settings,,auth.hook.mfa_verification_attempt.uri,,same,,Supabase CLI 3.8.0
+Settings,,auth.hook.mfa_verification_attempt.secrets,,same,,Supabase CLI 3.8.0
+Settings,,auth.hook.password_verification_attempt.enabled,false,same,,Supabase CLI 3.8.0
+Settings,,auth.hook.password_verification_attempt.uri,,same,,Supabase CLI 3.8.0
+Settings,,auth.hook.password_verification_attempt.secrets,,same,,Supabase CLI 3.8.0
+Settings,,auth.hook.custom_access_token.enabled,false,same,,Supabase CLI 3.8.0
+Settings,,auth.hook.custom_access_token.uri,,same,,Supabase CLI 3.8.0
+Settings,,auth.hook.custom_access_token.secrets,,same,,Supabase CLI 3.8.0
+Settings,,auth.hook.send_sms.enabled,false,same,,Supabase CLI 3.8.0
+Settings,,auth.hook.send_sms.uri,,same,,Supabase CLI 3.8.0
+Settings,,auth.hook.send_sms.secrets,,same,,Supabase CLI 3.8.0
+Settings,,auth.hook.send_email.enabled,false,same,,Supabase CLI 3.8.0
+Settings,,auth.hook.send_email.uri,,same,,Supabase CLI 3.8.0
+Settings,,auth.hook.send_email.secrets,,same,,Supabase CLI 3.8.0
+Settings,,auth.hook.before_user_created.enabled,false,same,,Supabase CLI 3.8.0
+Settings,,auth.hook.before_user_created.uri,,same,,Supabase CLI 3.8.0
+Settings,,auth.hook.before_user_created.secrets,,same,,Supabase CLI 3.8.0
+Settings,,auth.mfa.totp.enroll_enabled,false,same,,Supabase CLI 3.8.0
+Settings,,auth.mfa.totp.verify_enabled,false,same,,Supabase CLI 3.8.0
+Settings,,auth.mfa.phone.enroll_enabled,false,same,,Supabase CLI 3.8.0
+Settings,,auth.mfa.phone.verify_enabled,false,same,,Supabase CLI 3.8.0
+Settings,,auth.mfa.phone.otp_length,6,same,,Supabase CLI 3.8.0
+Settings,,auth.mfa.phone.template,"""Your code is {{ .Code }}""",same,,Supabase CLI 3.8.0
+Settings,,auth.mfa.phone.max_frequency,"""5s""",same,,Supabase CLI 3.8.0
+Settings,,auth.mfa.web_authn.enroll_enabled,false,same,,Supabase CLI 3.8.0
+Settings,,auth.mfa.web_authn.verify_enabled,false,same,,Supabase CLI 3.8.0
+Settings,,auth.mfa.recovery_codes.enroll_enabled,false,same,,Supabase CLI 3.8.0
+Settings,,auth.mfa.recovery_codes.verify_enabled,false,same,,Supabase CLI 3.8.0
+Settings,,auth.mfa.max_enrolled_factors,10,same,,Supabase CLI 3.8.0
+Settings,,auth.sessions.timebox,,same,,Supabase CLI 3.8.0
+Settings,,auth.sessions.inactivity_timeout,,same,,Supabase CLI 3.8.0
+Settings,,auth.email.enabled,true,same,,Supabase CLI 3.8.0
+Settings,,auth.email.enable_signup,true,same,,Supabase CLI 3.8.0
+Settings,,auth.email.double_confirm_changes,true,same,,Supabase CLI 3.8.0
+Settings,,auth.email.enable_confirmations,false,same,,Supabase CLI 3.8.0
+Settings,,auth.email.secure_password_change,false,same,,Supabase CLI 3.8.0
+Settings,,auth.email.require_current_password,false,same,,Supabase CLI 3.8.0
+Settings,,auth.email.max_frequency,"""1s""",same,,Supabase CLI 3.8.0
+Settings,,auth.email.otp_length,6,same,,Supabase CLI 3.8.0
+Settings,,auth.email.otp_expiry,3600,same,,Supabase CLI 3.8.0
+Settings,,auth.email.smtp.enabled,false,different,"The mails go out by a function of yours : npx api-maker hook new send-email --provider=smtp writes it, with these values.",Supabase CLI 3.8.0
+Settings,,auth.email.smtp.host,,different,"The mails go out by a function of yours : npx api-maker hook new send-email --provider=smtp writes it, with these values.",Supabase CLI 3.8.0
+Settings,,auth.email.smtp.port,,different,"The mails go out by a function of yours : npx api-maker hook new send-email --provider=smtp writes it, with these values.",Supabase CLI 3.8.0
+Settings,,auth.email.smtp.user,,different,"The mails go out by a function of yours : npx api-maker hook new send-email --provider=smtp writes it, with these values.",Supabase CLI 3.8.0
+Settings,,auth.email.smtp.pass,,different,"The mails go out by a function of yours : npx api-maker hook new send-email --provider=smtp writes it, with these values.",Supabase CLI 3.8.0
+Settings,,auth.email.smtp.admin_email,,different,"The mails go out by a function of yours : npx api-maker hook new send-email --provider=smtp writes it, with these values.",Supabase CLI 3.8.0
+Settings,,auth.email.smtp.sender_name,,different,"The mails go out by a function of yours : npx api-maker hook new send-email --provider=smtp writes it, with these values.",Supabase CLI 3.8.0
+Settings,,auth.email.template.*.subject,"""""",same,,Supabase CLI 3.8.0
+Settings,,auth.email.template.*.content_path,"""""",same,,Supabase CLI 3.8.0
+Settings,,auth.email.notification.*.enabled,false,same,,Supabase CLI 3.8.0
+Settings,,auth.email.notification.*.subject,"""""",same,,Supabase CLI 3.8.0
+Settings,,auth.email.notification.*.content_path,"""""",same,,Supabase CLI 3.8.0
+Settings,,auth.sms.enabled,false,same,,Supabase CLI 3.8.0
+Settings,,auth.sms.enable_signup,false,same,,Supabase CLI 3.8.0
+Settings,,auth.sms.enable_confirmations,false,same,,Supabase CLI 3.8.0
+Settings,,auth.sms.template,"""Your code is {{ .Code }}""",same,,Supabase CLI 3.8.0
+Settings,,auth.sms.max_frequency,"""5s""",same,,Supabase CLI 3.8.0
+Settings,,auth.sms.otp_length,6,same,,Supabase CLI 3.8.0
+Settings,,auth.sms.otp_expiry,60,same,,Supabase CLI 3.8.0
+Settings,,auth.sms.twilio.enabled,false,different,"The SMS go out by a function of yours : npx api-maker hook new send-sms --provider=twilio writes it, with these values.",Supabase CLI 3.8.0
+Settings,,auth.sms.twilio.account_sid,"""""",different,"The SMS go out by a function of yours : npx api-maker hook new send-sms --provider=twilio writes it, with these values.",Supabase CLI 3.8.0
+Settings,,auth.sms.twilio.message_service_sid,"""""",different,"The SMS go out by a function of yours : npx api-maker hook new send-sms --provider=twilio writes it, with these values.",Supabase CLI 3.8.0
+Settings,,auth.sms.twilio.content_sid,,different,"The SMS go out by a function of yours : npx api-maker hook new send-sms --provider=twilio writes it, with these values.",Supabase CLI 3.8.0
+Settings,,auth.sms.twilio.auth_token,,different,"The SMS go out by a function of yours : npx api-maker hook new send-sms --provider=twilio writes it, with these values.",Supabase CLI 3.8.0
+Settings,,auth.sms.twilio_verify.enabled,false,different,Twilio Verify is not called. The SMS go out by a function of yours : npx api-maker hook new send-sms --provider=twilio writes it.,Supabase CLI 3.8.0
+Settings,,auth.sms.twilio_verify.account_sid,,different,Twilio Verify is not called. The SMS go out by a function of yours : npx api-maker hook new send-sms --provider=twilio writes it.,Supabase CLI 3.8.0
+Settings,,auth.sms.twilio_verify.message_service_sid,,different,Twilio Verify is not called. The SMS go out by a function of yours : npx api-maker hook new send-sms --provider=twilio writes it.,Supabase CLI 3.8.0
+Settings,,auth.sms.twilio_verify.auth_token,,different,Twilio Verify is not called. The SMS go out by a function of yours : npx api-maker hook new send-sms --provider=twilio writes it.,Supabase CLI 3.8.0
+Settings,,auth.sms.messagebird.enabled,false,different,"The SMS go out by a function of yours : npx api-maker hook new send-sms --provider=messagebird writes it, with these values.",Supabase CLI 3.8.0
+Settings,,auth.sms.messagebird.originator,,different,"The SMS go out by a function of yours : npx api-maker hook new send-sms --provider=messagebird writes it, with these values.",Supabase CLI 3.8.0
+Settings,,auth.sms.messagebird.access_key,,different,"The SMS go out by a function of yours : npx api-maker hook new send-sms --provider=messagebird writes it, with these values.",Supabase CLI 3.8.0
+Settings,,auth.sms.textlocal.enabled,false,different,"The SMS go out by a function of yours : npx api-maker hook new send-sms --provider=textlocal writes it, with these values.",Supabase CLI 3.8.0
+Settings,,auth.sms.textlocal.sender,,different,"The SMS go out by a function of yours : npx api-maker hook new send-sms --provider=textlocal writes it, with these values.",Supabase CLI 3.8.0
+Settings,,auth.sms.textlocal.api_key,,different,"The SMS go out by a function of yours : npx api-maker hook new send-sms --provider=textlocal writes it, with these values.",Supabase CLI 3.8.0
+Settings,,auth.sms.vonage.enabled,false,different,"The SMS go out by a function of yours : npx api-maker hook new send-sms --provider=vonage writes it, with these values.",Supabase CLI 3.8.0
+Settings,,auth.sms.vonage.from,,different,"The SMS go out by a function of yours : npx api-maker hook new send-sms --provider=vonage writes it, with these values.",Supabase CLI 3.8.0
+Settings,,auth.sms.vonage.api_key,,different,"The SMS go out by a function of yours : npx api-maker hook new send-sms --provider=vonage writes it, with these values.",Supabase CLI 3.8.0
+Settings,,auth.sms.vonage.api_secret,,different,"The SMS go out by a function of yours : npx api-maker hook new send-sms --provider=vonage writes it, with these values.",Supabase CLI 3.8.0
+Settings,,auth.sms.test_otp.*,,same,,Supabase CLI 3.8.0
+Settings,,auth.external.apple.enabled,false,same,,Supabase CLI 3.8.0
+Settings,,auth.external.apple.client_id,"""""",same,,Supabase CLI 3.8.0
+Settings,,auth.external.apple.secret,,same,,Supabase CLI 3.8.0
+Settings,,auth.external.apple.url,"""""",same,,Supabase CLI 3.8.0
+Settings,,auth.external.apple.redirect_uri,"""""",same,,Supabase CLI 3.8.0
+Settings,,auth.external.apple.skip_nonce_check,false,same,,Supabase CLI 3.8.0
+Settings,,auth.external.apple.email_optional,false,same,,Supabase CLI 3.8.0
+Settings,,auth.external.azure.enabled,false,same,,Supabase CLI 3.8.0
+Settings,,auth.external.azure.client_id,"""""",same,,Supabase CLI 3.8.0
+Settings,,auth.external.azure.secret,,same,,Supabase CLI 3.8.0
+Settings,,auth.external.azure.url,"""""",same,,Supabase CLI 3.8.0
+Settings,,auth.external.azure.redirect_uri,"""""",same,,Supabase CLI 3.8.0
+Settings,,auth.external.azure.skip_nonce_check,false,same,,Supabase CLI 3.8.0
+Settings,,auth.external.azure.email_optional,false,same,,Supabase CLI 3.8.0
+Settings,,auth.external.bitbucket.enabled,false,same,,Supabase CLI 3.8.0
+Settings,,auth.external.bitbucket.client_id,"""""",same,,Supabase CLI 3.8.0
+Settings,,auth.external.bitbucket.secret,,same,,Supabase CLI 3.8.0
+Settings,,auth.external.bitbucket.url,"""""",same,,Supabase CLI 3.8.0
+Settings,,auth.external.bitbucket.redirect_uri,"""""",same,,Supabase CLI 3.8.0
+Settings,,auth.external.bitbucket.skip_nonce_check,false,same,,Supabase CLI 3.8.0
+Settings,,auth.external.bitbucket.email_optional,false,same,,Supabase CLI 3.8.0
+Settings,,auth.external.discord.enabled,false,same,,Supabase CLI 3.8.0
+Settings,,auth.external.discord.client_id,"""""",same,,Supabase CLI 3.8.0
+Settings,,auth.external.discord.secret,,same,,Supabase CLI 3.8.0
+Settings,,auth.external.discord.url,"""""",same,,Supabase CLI 3.8.0
+Settings,,auth.external.discord.redirect_uri,"""""",same,,Supabase CLI 3.8.0
+Settings,,auth.external.discord.skip_nonce_check,false,same,,Supabase CLI 3.8.0
+Settings,,auth.external.discord.email_optional,false,same,,Supabase CLI 3.8.0
+Settings,,auth.external.facebook.enabled,false,same,,Supabase CLI 3.8.0
+Settings,,auth.external.facebook.client_id,"""""",same,,Supabase CLI 3.8.0
+Settings,,auth.external.facebook.secret,,same,,Supabase CLI 3.8.0
+Settings,,auth.external.facebook.url,"""""",same,,Supabase CLI 3.8.0
+Settings,,auth.external.facebook.redirect_uri,"""""",same,,Supabase CLI 3.8.0
+Settings,,auth.external.facebook.skip_nonce_check,false,same,,Supabase CLI 3.8.0
+Settings,,auth.external.facebook.email_optional,false,same,,Supabase CLI 3.8.0
+Settings,,auth.external.figma.enabled,false,same,,Supabase CLI 3.8.0
+Settings,,auth.external.figma.client_id,"""""",same,,Supabase CLI 3.8.0
+Settings,,auth.external.figma.secret,,same,,Supabase CLI 3.8.0
+Settings,,auth.external.figma.url,"""""",same,,Supabase CLI 3.8.0
+Settings,,auth.external.figma.redirect_uri,"""""",same,,Supabase CLI 3.8.0
+Settings,,auth.external.figma.skip_nonce_check,false,same,,Supabase CLI 3.8.0
+Settings,,auth.external.figma.email_optional,false,same,,Supabase CLI 3.8.0
+Settings,,auth.external.github.enabled,false,same,,Supabase CLI 3.8.0
+Settings,,auth.external.github.client_id,"""""",same,,Supabase CLI 3.8.0
+Settings,,auth.external.github.secret,,same,,Supabase CLI 3.8.0
+Settings,,auth.external.github.url,"""""",same,,Supabase CLI 3.8.0
+Settings,,auth.external.github.redirect_uri,"""""",same,,Supabase CLI 3.8.0
+Settings,,auth.external.github.skip_nonce_check,false,same,,Supabase CLI 3.8.0
+Settings,,auth.external.github.email_optional,false,same,,Supabase CLI 3.8.0
+Settings,,auth.external.gitlab.enabled,false,same,,Supabase CLI 3.8.0
+Settings,,auth.external.gitlab.client_id,"""""",same,,Supabase CLI 3.8.0
+Settings,,auth.external.gitlab.secret,,same,,Supabase CLI 3.8.0
+Settings,,auth.external.gitlab.url,"""https://gitlab.com""",same,,Supabase CLI 3.8.0
+Settings,,auth.external.gitlab.redirect_uri,"""""",same,,Supabase CLI 3.8.0
+Settings,,auth.external.gitlab.skip_nonce_check,false,same,,Supabase CLI 3.8.0
+Settings,,auth.external.gitlab.email_optional,false,same,,Supabase CLI 3.8.0
+Settings,,auth.external.google.enabled,false,same,,Supabase CLI 3.8.0
+Settings,,auth.external.google.client_id,"""""",same,,Supabase CLI 3.8.0
+Settings,,auth.external.google.secret,,same,,Supabase CLI 3.8.0
+Settings,,auth.external.google.url,"""""",same,,Supabase CLI 3.8.0
+Settings,,auth.external.google.redirect_uri,"""""",same,,Supabase CLI 3.8.0
+Settings,,auth.external.google.skip_nonce_check,false,same,,Supabase CLI 3.8.0
+Settings,,auth.external.google.email_optional,false,same,,Supabase CLI 3.8.0
+Settings,,auth.external.kakao.enabled,false,same,,Supabase CLI 3.8.0
+Settings,,auth.external.kakao.client_id,"""""",same,,Supabase CLI 3.8.0
+Settings,,auth.external.kakao.secret,,same,,Supabase CLI 3.8.0
+Settings,,auth.external.kakao.url,"""""",same,,Supabase CLI 3.8.0
+Settings,,auth.external.kakao.redirect_uri,"""""",same,,Supabase CLI 3.8.0
+Settings,,auth.external.kakao.skip_nonce_check,false,same,,Supabase CLI 3.8.0
+Settings,,auth.external.kakao.email_optional,false,same,,Supabase CLI 3.8.0
+Settings,,auth.external.keycloak.enabled,false,same,,Supabase CLI 3.8.0
+Settings,,auth.external.keycloak.client_id,"""""",same,,Supabase CLI 3.8.0
+Settings,,auth.external.keycloak.secret,,same,,Supabase CLI 3.8.0
+Settings,,auth.external.keycloak.url,"""""",same,,Supabase CLI 3.8.0
+Settings,,auth.external.keycloak.redirect_uri,"""""",same,,Supabase CLI 3.8.0
+Settings,,auth.external.keycloak.skip_nonce_check,false,same,,Supabase CLI 3.8.0
+Settings,,auth.external.keycloak.email_optional,false,same,,Supabase CLI 3.8.0
+Settings,,auth.external.linkedin_oidc.enabled,false,same,,Supabase CLI 3.8.0
+Settings,,auth.external.linkedin_oidc.client_id,"""""",same,,Supabase CLI 3.8.0
+Settings,,auth.external.linkedin_oidc.secret,,same,,Supabase CLI 3.8.0
+Settings,,auth.external.linkedin_oidc.url,"""""",same,,Supabase CLI 3.8.0
+Settings,,auth.external.linkedin_oidc.redirect_uri,"""""",same,,Supabase CLI 3.8.0
+Settings,,auth.external.linkedin_oidc.skip_nonce_check,false,same,,Supabase CLI 3.8.0
+Settings,,auth.external.linkedin_oidc.email_optional,false,same,,Supabase CLI 3.8.0
+Settings,,auth.external.notion.enabled,false,same,,Supabase CLI 3.8.0
+Settings,,auth.external.notion.client_id,"""""",same,,Supabase CLI 3.8.0
+Settings,,auth.external.notion.secret,,same,,Supabase CLI 3.8.0
+Settings,,auth.external.notion.url,"""""",same,,Supabase CLI 3.8.0
+Settings,,auth.external.notion.redirect_uri,"""""",same,,Supabase CLI 3.8.0
+Settings,,auth.external.notion.skip_nonce_check,false,same,,Supabase CLI 3.8.0
+Settings,,auth.external.notion.email_optional,false,same,,Supabase CLI 3.8.0
+Settings,,auth.external.twitch.enabled,false,same,,Supabase CLI 3.8.0
+Settings,,auth.external.twitch.client_id,"""""",same,,Supabase CLI 3.8.0
+Settings,,auth.external.twitch.secret,,same,,Supabase CLI 3.8.0
+Settings,,auth.external.twitch.url,"""""",same,,Supabase CLI 3.8.0
+Settings,,auth.external.twitch.redirect_uri,"""""",same,,Supabase CLI 3.8.0
+Settings,,auth.external.twitch.skip_nonce_check,false,same,,Supabase CLI 3.8.0
+Settings,,auth.external.twitch.email_optional,false,same,,Supabase CLI 3.8.0
+Settings,,auth.external.twitter.enabled,false,same,,Supabase CLI 3.8.0
+Settings,,auth.external.twitter.client_id,"""""",same,,Supabase CLI 3.8.0
+Settings,,auth.external.twitter.secret,,same,,Supabase CLI 3.8.0
+Settings,,auth.external.twitter.url,"""""",same,,Supabase CLI 3.8.0
+Settings,,auth.external.twitter.redirect_uri,"""""",same,,Supabase CLI 3.8.0
+Settings,,auth.external.twitter.skip_nonce_check,false,same,,Supabase CLI 3.8.0
+Settings,,auth.external.twitter.email_optional,false,same,,Supabase CLI 3.8.0
+Settings,,auth.external.x.enabled,false,same,,Supabase CLI 3.8.0
+Settings,,auth.external.x.client_id,"""""",same,,Supabase CLI 3.8.0
+Settings,,auth.external.x.secret,,same,,Supabase CLI 3.8.0
+Settings,,auth.external.x.url,"""""",same,,Supabase CLI 3.8.0
+Settings,,auth.external.x.redirect_uri,"""""",same,,Supabase CLI 3.8.0
+Settings,,auth.external.x.skip_nonce_check,false,same,,Supabase CLI 3.8.0
+Settings,,auth.external.x.email_optional,false,same,,Supabase CLI 3.8.0
+Settings,,auth.external.slack_oidc.enabled,false,same,,Supabase CLI 3.8.0
+Settings,,auth.external.slack_oidc.client_id,"""""",same,,Supabase CLI 3.8.0
+Settings,,auth.external.slack_oidc.secret,,same,,Supabase CLI 3.8.0
+Settings,,auth.external.slack_oidc.url,"""""",same,,Supabase CLI 3.8.0
+Settings,,auth.external.slack_oidc.redirect_uri,"""""",same,,Supabase CLI 3.8.0
+Settings,,auth.external.slack_oidc.skip_nonce_check,false,same,,Supabase CLI 3.8.0
+Settings,,auth.external.slack_oidc.email_optional,false,same,,Supabase CLI 3.8.0
+Settings,,auth.external.spotify.enabled,false,same,,Supabase CLI 3.8.0
+Settings,,auth.external.spotify.client_id,"""""",same,,Supabase CLI 3.8.0
+Settings,,auth.external.spotify.secret,,same,,Supabase CLI 3.8.0
+Settings,,auth.external.spotify.url,"""""",same,,Supabase CLI 3.8.0
+Settings,,auth.external.spotify.redirect_uri,"""""",same,,Supabase CLI 3.8.0
+Settings,,auth.external.spotify.skip_nonce_check,false,same,,Supabase CLI 3.8.0
+Settings,,auth.external.spotify.email_optional,false,same,,Supabase CLI 3.8.0
+Settings,,auth.external.workos.enabled,false,same,,Supabase CLI 3.8.0
+Settings,,auth.external.workos.client_id,"""""",same,,Supabase CLI 3.8.0
+Settings,,auth.external.workos.secret,,same,,Supabase CLI 3.8.0
+Settings,,auth.external.workos.url,"""""",same,,Supabase CLI 3.8.0
+Settings,,auth.external.workos.redirect_uri,"""""",same,,Supabase CLI 3.8.0
+Settings,,auth.external.workos.skip_nonce_check,false,same,,Supabase CLI 3.8.0
+Settings,,auth.external.workos.email_optional,false,same,,Supabase CLI 3.8.0
+Settings,,auth.external.zoom.enabled,false,same,,Supabase CLI 3.8.0
+Settings,,auth.external.zoom.client_id,"""""",same,,Supabase CLI 3.8.0
+Settings,,auth.external.zoom.secret,,same,,Supabase CLI 3.8.0
+Settings,,auth.external.zoom.url,"""""",same,,Supabase CLI 3.8.0
+Settings,,auth.external.zoom.redirect_uri,"""""",same,,Supabase CLI 3.8.0
+Settings,,auth.external.zoom.skip_nonce_check,false,same,,Supabase CLI 3.8.0
+Settings,,auth.external.zoom.email_optional,false,same,,Supabase CLI 3.8.0
+Settings,,auth.web3.solana.enabled,false,absent,Nobody signs in with a wallet (Web3).,Supabase CLI 3.8.0
+Settings,,auth.web3.ethereum.enabled,false,absent,Nobody signs in with a wallet (Web3).,Supabase CLI 3.8.0
+Settings,,auth.oauth_server.enabled,false,same,,Supabase CLI 3.8.0
+Settings,,auth.oauth_server.authorization_url_path,"""/oauth/consent""",same,,Supabase CLI 3.8.0
+Settings,,auth.oauth_server.allow_dynamic_registration,false,same,,Supabase CLI 3.8.0
+Settings,,auth.third_party.firebase.enabled,false,same,,Supabase CLI 3.8.0
+Settings,,auth.third_party.firebase.project_id,,same,,Supabase CLI 3.8.0
+Settings,,auth.third_party.auth0.enabled,false,same,,Supabase CLI 3.8.0
+Settings,,auth.third_party.auth0.tenant,,same,,Supabase CLI 3.8.0
+Settings,,auth.third_party.auth0.tenant_region,,same,,Supabase CLI 3.8.0
+Settings,,auth.third_party.aws_cognito.enabled,false,same,,Supabase CLI 3.8.0
+Settings,,auth.third_party.aws_cognito.user_pool_id,,same,,Supabase CLI 3.8.0
+Settings,,auth.third_party.aws_cognito.user_pool_region,,same,,Supabase CLI 3.8.0
+Settings,,auth.third_party.clerk.enabled,false,same,,Supabase CLI 3.8.0
+Settings,,auth.third_party.clerk.domain,,same,,Supabase CLI 3.8.0
+Settings,,auth.third_party.workos.enabled,false,same,,Supabase CLI 3.8.0
+Settings,,auth.third_party.workos.issuer_url,,same,,Supabase CLI 3.8.0
+Settings,,auth.third_party.custom.*.enabled,false,same,,Supabase CLI 3.8.0
+Settings,,auth.third_party.custom.*.issuer_url,,same,,Supabase CLI 3.8.0
+Settings,,db.port,54322,same,,Supabase CLI 3.8.0
+Settings,,db.shadow_port,54320,local,For the command line of Supabase itself.,Supabase CLI 3.8.0
+Settings,,db.health_timeout,"""2m""",local,For the containers of Supabase.,Supabase CLI 3.8.0
+Settings,,db.major_version,17,local,The import makes its database with this version (15 or 17). A database in Docker whose image you do not name is 17.,Supabase CLI 3.8.0
+Settings,,db.orioledb_version,,absent,OrioleDB is a storage engine of Supabase's own images.,Supabase CLI 3.8.0
+Settings,,db.pooler.enabled,false,different,There is no pooler beside the database. The engine keeps its own connections ; other programs use the address of the database.,Supabase CLI 3.8.0
+Settings,,db.pooler.port,54329,different,There is no pooler beside the database. The engine keeps its own connections ; other programs use the address of the database.,Supabase CLI 3.8.0
+Settings,,db.pooler.pool_mode,"""transaction""",different,There is no pooler beside the database. The engine keeps its own connections ; other programs use the address of the database.,Supabase CLI 3.8.0
+Settings,,db.pooler.default_pool_size,20,different,There is no pooler beside the database. The engine keeps its own connections ; other programs use the address of the database.,Supabase CLI 3.8.0
+Settings,,db.pooler.max_client_conn,100,different,There is no pooler beside the database. The engine keeps its own connections ; other programs use the address of the database.,Supabase CLI 3.8.0
+Settings,,db.migrations.enabled,true,same,,Supabase CLI 3.8.0
+Settings,,db.migrations.schema_paths,[],different,Declarative schemas are read by Supabase's db diff alone. The migrations it wrote are applied.,Supabase CLI 3.8.0
+Settings,,db.migrations.checks.rls_disabled_in_public,"""warn""",local,Checks of Supabase's db lint.,Supabase CLI 3.8.0
+Settings,,db.migrations.checks.rls_enabled_no_policy,"""warn""",local,Checks of Supabase's db lint.,Supabase CLI 3.8.0
+Settings,,db.migrations.checks.policy_exists_rls_disabled,"""warn""",local,Checks of Supabase's db lint.,Supabase CLI 3.8.0
+Settings,,db.migrations.checks.security_definer_view,"""warn""",local,Checks of Supabase's db lint.,Supabase CLI 3.8.0
+Settings,,db.migrations.checks.rls_policy_always_true,"""warn""",local,Checks of Supabase's db lint.,Supabase CLI 3.8.0
+Settings,,db.migrations.checks.sensitive_columns_exposed,"""warn""",local,Checks of Supabase's db lint.,Supabase CLI 3.8.0
+Settings,,db.migrations.checks.auth_users_exposed,"""warn""",local,Checks of Supabase's db lint.,Supabase CLI 3.8.0
+Settings,,db.migrations.checks.function_search_path_mutable,"""warn""",local,Checks of Supabase's db lint.,Supabase CLI 3.8.0
+Settings,,db.migrations.checks.rls_references_user_metadata,"""warn""",local,Checks of Supabase's db lint.,Supabase CLI 3.8.0
+Settings,,db.migrations.checks.*,,local,Checks of Supabase's db lint.,Supabase CLI 3.8.0
+Settings,,db.seed.enabled,true,same,,Supabase CLI 3.8.0
+Settings,,db.seed.sql_paths,"[""./seed.sql""]",same,,Supabase CLI 3.8.0
+Settings,,db.settings.*,,different,"Set it in your PostgreSQL : ALTER SYSTEM SET …, then a restart.",Supabase CLI 3.8.0
+Settings,,db.network_restrictions.enabled,false,different,"Who reaches your PostgreSQL is said at its server : pg_hba.conf, the firewall.",Supabase CLI 3.8.0
+Settings,,db.network_restrictions.allowed_cidrs,"[""0.0.0.0/0""]",different,"Who reaches your PostgreSQL is said at its server : pg_hba.conf, the firewall.",Supabase CLI 3.8.0
+Settings,,db.network_restrictions.allowed_cidrs_v6,"[""::/0""]",different,"Who reaches your PostgreSQL is said at its server : pg_hba.conf, the firewall.",Supabase CLI 3.8.0
+Settings,,db.ssl_enforcement.enabled,false,different,Whether your PostgreSQL asks for TLS is said at its server : pg_hba.conf.,Supabase CLI 3.8.0
+Settings,,db.vault.*,,same,,Supabase CLI 3.8.0
+Settings,,edge_runtime.enabled,true,different,The functions of supabase/functions are served all the same. [functions.] enabled = false stops one.,Supabase CLI 3.8.0
+Settings,,edge_runtime.policy,"""per_worker""",local,How Supabase's local runtime reloads. The engine starts a function again when its files change.,Supabase CLI 3.8.0
+Settings,,edge_runtime.inspector_port,8083,local,The debugger of Supabase's local runtime.,Supabase CLI 3.8.0
+Settings,,edge_runtime.deno_version,2,different,The functions run on Deno 2.,Supabase CLI 3.8.0
+Settings,,edge_runtime.secrets.*,,same,,Supabase CLI 3.8.0
+Settings,,functions.*.enabled,true,same,,Supabase CLI 3.8.0
+Settings,,functions.*.verify_jwt,true,same,,Supabase CLI 3.8.0
+Settings,,functions.*.import_map,"""""",same,,Supabase CLI 3.8.0
+Settings,,functions.*.entrypoint,"""""",same,,Supabase CLI 3.8.0
+Settings,,functions.*.static_files,[],same,,Supabase CLI 3.8.0
+Settings,,functions.*.env.*,,same,,Supabase CLI 3.8.0
+Settings,,local_smtp.enabled,true,local,The mail catcher of a developer's machine.,Supabase CLI 3.8.0
+Settings,,local_smtp.port,54324,same,,Supabase CLI 3.8.0
+Settings,,local_smtp.*,,local,The mail catcher of a developer's machine.,Supabase CLI 3.8.0
+Settings,,realtime.enabled,true,different,Realtime answers all the same.,Supabase CLI 3.8.0
+Settings,,realtime.ip_version,"""IPv4""",local,For the container of Supabase.,Supabase CLI 3.8.0
+Settings,,realtime.max_header_length,4096,local,For the container of Supabase.,Supabase CLI 3.8.0
+Settings,,storage.enabled,true,different,Storage answers all the same.,Supabase CLI 3.8.0
+Settings,,storage.file_size_limit,,same,,Supabase CLI 3.8.0
+Settings,,storage.image_transformation.enabled,false,same,,Supabase CLI 3.8.0
+Settings,,storage.buckets.*.public,false,same,,Supabase CLI 3.8.0
+Settings,,storage.buckets.*.file_size_limit,,same,,Supabase CLI 3.8.0
+Settings,,storage.buckets.*.allowed_mime_types,[],same,,Supabase CLI 3.8.0
+Settings,,storage.buckets.*.objects_path,"""""",same,,Supabase CLI 3.8.0
+Settings,,storage.buckets.*.objects_metadata_path,,same,,Supabase CLI 3.8.0
+Settings,,storage.s3_protocol.enabled,true,same,,Supabase CLI 3.8.0
+Settings,,storage.analytics.enabled,false,absent,There are no analytics buckets (Iceberg).,Supabase CLI 3.8.0
+Settings,,storage.analytics.max_namespaces,5,absent,There are no analytics buckets (Iceberg).,Supabase CLI 3.8.0
+Settings,,storage.analytics.max_tables,10,absent,There are no analytics buckets (Iceberg).,Supabase CLI 3.8.0
+Settings,,storage.analytics.max_catalogs,2,absent,There are no analytics buckets (Iceberg).,Supabase CLI 3.8.0
+Settings,,storage.analytics.*,,absent,There are no analytics buckets (Iceberg).,Supabase CLI 3.8.0
+Settings,,storage.vector.enabled,true,absent,There are no vector buckets. pgvector in the database works.,Supabase CLI 3.8.0
+Settings,,storage.vector.max_buckets,10,absent,There are no vector buckets. pgvector in the database works.,Supabase CLI 3.8.0
+Settings,,storage.vector.max_indexes,5,absent,There are no vector buckets. pgvector in the database works.,Supabase CLI 3.8.0
+Settings,,storage.vector.*,,absent,There are no vector buckets. pgvector in the database works.,Supabase CLI 3.8.0
+Settings,,studio.enabled,true,local,Supabase Studio. The admin panel of API Maker takes its place.,Supabase CLI 3.8.0
+Settings,,studio.port,54323,same,,Supabase CLI 3.8.0
+Settings,,studio.api_url,"""http://127.0.0.1""",local,Supabase Studio. The admin panel of API Maker takes its place.,Supabase CLI 3.8.0
+Settings,,studio.*,,local,Supabase Studio. The admin panel of API Maker takes its place.,Supabase CLI 3.8.0
+Settings,,compute.*,,absent,API Maker runs no containers of an app (supabase/compute). Run them beside it.,Supabase CLI 3.8.0
+Settings,,experimental.*,,local,For the command line and the containers of Supabase.,Supabase CLI 3.8.0
+Settings,,experimental.webhooks.enabled,false,same,,Supabase CLI 3.8.0
+Settings,,experimental.pgdelta.enabled,true,local,For the command line and the containers of Supabase.,Supabase CLI 3.8.0
+Settings,,local.*,,local,For the containers of Supabase.,Supabase CLI 3.8.0
+Settings,,local.services.database.plpgsql_check_preload,"""shared""",local,For the containers of Supabase.,Supabase CLI 3.8.0
+Settings,,remotes.*,,different,Settings of one branch or project of Supabase's platform. Write the ones you need in api_maker/config.toml.,Supabase CLI 3.8.0
+Settings,"Names of older versions of the command line, still in the files of older projects.",inbucket.port,,same,,Supabase CLI 3.8.0
+Settings,"Names of older versions of the command line, still in the files of older projects.",inbucket.*,,local,The mail catcher of a developer's machine.,Supabase CLI 3.8.0
+Settings,"Names of older versions of the command line, still in the files of older projects.",auth.external.fly.*,,same,,Supabase CLI 3.8.0
+Settings,"Names of older versions of the command line, still in the files of older projects.",auth.external.linkedin.*,,same,,Supabase CLI 3.8.0
+Settings,"Names of older versions of the command line, still in the files of older projects.",auth.external.slack.*,,same,,Supabase CLI 3.8.0
+Settings,"Names of older versions of the command line, still in the files of older projects.",auth.external.snapchat.*,,same,,Supabase CLI 3.8.0
+Settings,"Names of older versions of the command line, still in the files of older projects.",auth.external.vercel_marketplace.*,,same,,Supabase CLI 3.8.0
+Auth,,GET /health,,same,,GoTrue 2.200.0
+Auth,,GET /.well-known/jwks.json,,same,,GoTrue 2.200.0
+Auth,,GET /.well-known/openid-configuration,,same,,GoTrue 2.200.0
+Auth,,GET /.well-known/oauth-authorization-server,,same,,GoTrue 2.200.0
+Auth,,GET /callback,,same,,GoTrue 2.200.0
+Auth,,POST /callback,,same,,GoTrue 2.200.0
+Auth,,GET /settings,,same,,GoTrue 2.200.0
+Auth,,GET /authorize,,same,,GoTrue 2.200.0
+Auth,,POST /invite,,same,,GoTrue 2.200.0
+Auth,,POST /signup,,same,,GoTrue 2.200.0
+Auth,,POST /recover,,same,,GoTrue 2.200.0
+Auth,,POST /resend,,same,,GoTrue 2.200.0
+Auth,,POST /magiclink,,same,,GoTrue 2.200.0
+Auth,,POST /otp,,same,,GoTrue 2.200.0
+Auth,,GET /verify,,same,,GoTrue 2.200.0
+Auth,,POST /verify,,same,,GoTrue 2.200.0
+Auth,,POST /logout,,same,,GoTrue 2.200.0
+Auth,,GET /reauthenticate,,same,,GoTrue 2.200.0
+Auth,,GET /user,,same,,GoTrue 2.200.0
+Auth,,PUT /user,,same,,GoTrue 2.200.0
+Auth,,GET /user/identities/authorize,,same,,GoTrue 2.200.0
+Auth,,DELETE /user/identities/{identity_id},,same,,GoTrue 2.200.0
+Auth,,GET /user/oauth/grants,,same,,GoTrue 2.200.0
+Auth,,DELETE /user/oauth/grants,,same,,GoTrue 2.200.0
+Auth,,POST /factors,,same,,GoTrue 2.200.0
+Auth,,GET /factors/recovery-codes,,same,,GoTrue 2.200.0
+Auth,,POST /factors/recovery-codes,,same,,GoTrue 2.200.0
+Auth,,POST /factors/recovery-codes/verify,,same,,GoTrue 2.200.0
+Auth,,POST /factors/recovery-codes/regenerate,,same,,GoTrue 2.200.0
+Auth,,DELETE /factors/recovery-codes,,same,,GoTrue 2.200.0
+Auth,,POST /factors/{factor_id}/verify,,same,,GoTrue 2.200.0
+Auth,,POST /factors/{factor_id}/challenge,,same,,GoTrue 2.200.0
+Auth,,DELETE /factors/{factor_id},,same,,GoTrue 2.200.0
+Auth,,POST /passkeys/authentication/options,,same,,GoTrue 2.200.0
+Auth,,POST /passkeys/authentication/verify,,same,,GoTrue 2.200.0
+Auth,,POST /passkeys/registration/options,,same,,GoTrue 2.200.0
+Auth,,POST /passkeys/registration/verify,,same,,GoTrue 2.200.0
+Auth,,GET /passkeys,,same,,GoTrue 2.200.0
+Auth,,PATCH /passkeys/{passkey_id},,same,,GoTrue 2.200.0
+Auth,,DELETE /passkeys/{passkey_id},,same,,GoTrue 2.200.0
+Auth,,POST /sso,,same,,GoTrue 2.200.0
+Auth,,GET /sso/saml/metadata,,same,,GoTrue 2.200.0
+Auth,,POST /sso/saml/acs,,same,,GoTrue 2.200.0
+Auth,,GET /sso/{sso_provider_id}/saml/metadata,,same,,GoTrue 2.200.0
+Auth,,POST /sso/{sso_provider_id}/saml/acs,,same,,GoTrue 2.200.0
+Auth,,GET /admin/audit,,same,,GoTrue 2.200.0
+Auth,,GET /admin/users,,same,,GoTrue 2.200.0
+Auth,,POST /admin/users,,same,,GoTrue 2.200.0
+Auth,,GET /admin/users/{user_id}/factors,,same,,GoTrue 2.200.0
+Auth,,DELETE /admin/users/{user_id}/factors/{factor_id},,same,,GoTrue 2.200.0
+Auth,,PUT /admin/users/{user_id}/factors/{factor_id},,same,,GoTrue 2.200.0
+Auth,,GET /admin/users/{user_id}/passkeys,,same,,GoTrue 2.200.0
+Auth,,DELETE /admin/users/{user_id}/passkeys/{passkey_id},,same,,GoTrue 2.200.0
+Auth,,GET /admin/users/{user_id},,same,,GoTrue 2.200.0
+Auth,,PUT /admin/users/{user_id},,same,,GoTrue 2.200.0
+Auth,,DELETE /admin/users/{user_id},,same,,GoTrue 2.200.0
+Auth,,POST /admin/generate_link,,same,,GoTrue 2.200.0
+Auth,,GET /admin/sso/providers,,same,,GoTrue 2.200.0
+Auth,,POST /admin/sso/providers,,same,,GoTrue 2.200.0
+Auth,,GET /admin/sso/providers/{idp_id},,same,,GoTrue 2.200.0
+Auth,,PUT /admin/sso/providers/{idp_id},,same,,GoTrue 2.200.0
+Auth,,DELETE /admin/sso/providers/{idp_id},,same,,GoTrue 2.200.0
+Auth,,POST /admin/oauth/clients,,same,,GoTrue 2.200.0
+Auth,,GET /admin/oauth/clients,,same,,GoTrue 2.200.0
+Auth,,GET /admin/oauth/clients/{client_id},,same,,GoTrue 2.200.0
+Auth,,PUT /admin/oauth/clients/{client_id},,same,,GoTrue 2.200.0
+Auth,,DELETE /admin/oauth/clients/{client_id},,same,,GoTrue 2.200.0
+Auth,,POST /admin/oauth/clients/{client_id}/regenerate_secret,,same,,GoTrue 2.200.0
+Auth,,GET /admin/custom-providers,,same,,GoTrue 2.200.0
+Auth,,POST /admin/custom-providers,,same,,GoTrue 2.200.0
+Auth,,GET /admin/custom-providers/{identifier},,same,,GoTrue 2.200.0
+Auth,,PUT /admin/custom-providers/{identifier},,same,,GoTrue 2.200.0
+Auth,,DELETE /admin/custom-providers/{identifier},,same,,GoTrue 2.200.0
+Auth,,POST /oauth/clients/register,,same,,GoTrue 2.200.0
+Auth,,POST /oauth/token,,same,,GoTrue 2.200.0
+Auth,,GET /oauth/userinfo,,same,,GoTrue 2.200.0
+Auth,,GET /oauth/authorize,,same,,GoTrue 2.200.0
+Auth,,GET /oauth/authorizations/{authorization_id},,same,,GoTrue 2.200.0
+Auth,,POST /oauth/authorizations/{authorization_id}/consent,,same,,GoTrue 2.200.0
+Auth,,GET /scim/v2/ServiceProviderConfig,,same,,GoTrue 2.200.0
+Auth,,GET /scim/v2/ResourceTypes,,same,,GoTrue 2.200.0
+Auth,,GET /scim/v2/Schemas,,same,,GoTrue 2.200.0
+Auth,,POST /token?grant_type=password,,same,,GoTrue 2.200.0
+Auth,,POST /token?grant_type=refresh_token,,same,,GoTrue 2.200.0
+Auth,,POST /token?grant_type=id_token,,same,,GoTrue 2.200.0
+Auth,,POST /token?grant_type=pkce,,same,,GoTrue 2.200.0
+Auth,,POST /token?grant_type=web3,,absent,Nobody signs in with a wallet (Web3).,GoTrue 2.200.0
+Database REST,The addresses,GET /{table},,same,,PostgREST 16.8
+Database REST,The addresses,HEAD /{table},,same,,PostgREST 16.8
+Database REST,The addresses,POST /{table},,same,,PostgREST 16.8
+Database REST,The addresses,PATCH /{table},,same,,PostgREST 16.8
+Database REST,The addresses,PUT /{table},,same,,PostgREST 16.8
+Database REST,The addresses,DELETE /{table},,same,,PostgREST 16.8
+Database REST,The addresses,OPTIONS /{table},,same,,PostgREST 16.8
+Database REST,The addresses,GET /rpc/{function},,same,,PostgREST 16.8
+Database REST,The addresses,HEAD /rpc/{function},,same,,PostgREST 16.8
+Database REST,The addresses,POST /rpc/{function},,same,,PostgREST 16.8
+Database REST,The addresses,OPTIONS /rpc/{function},,same,,PostgREST 16.8
+Database REST,The addresses,GET /,,same,,PostgREST 16.8
+Database REST,The addresses,HEAD /,,same,,PostgREST 16.8
+Database REST,The addresses,OPTIONS /,,same,,PostgREST 16.8
+Database REST,The parameters of an address,select,,same,,PostgREST 16.8
+Database REST,The parameters of an address,order,,same,,PostgREST 16.8
+Database REST,The parameters of an address,limit,,same,,PostgREST 16.8
+Database REST,The parameters of an address,offset,,same,,PostgREST 16.8
+Database REST,The parameters of an address,columns,,same,,PostgREST 16.8
+Database REST,The parameters of an address,on_conflict,,same,,PostgREST 16.8
+Database REST,The parameters of an address,and,,same,,PostgREST 16.8
+Database REST,The parameters of an address,or,,same,,PostgREST 16.8
+Database REST,The parameters of an address,not.and,,same,,PostgREST 16.8
+Database REST,The parameters of an address,not.or,,same,,PostgREST 16.8
+Database REST,"The filters, each with and without not.",eq,,same,,PostgREST 16.8
+Database REST,"The filters, each with and without not.",neq,,same,,PostgREST 16.8
+Database REST,"The filters, each with and without not.",gt,,same,,PostgREST 16.8
+Database REST,"The filters, each with and without not.",gte,,same,,PostgREST 16.8
+Database REST,"The filters, each with and without not.",lt,,same,,PostgREST 16.8
+Database REST,"The filters, each with and without not.",lte,,same,,PostgREST 16.8
+Database REST,"The filters, each with and without not.",like,,same,,PostgREST 16.8
+Database REST,"The filters, each with and without not.",ilike,,same,,PostgREST 16.8
+Database REST,"The filters, each with and without not.",match,,same,,PostgREST 16.8
+Database REST,"The filters, each with and without not.",imatch,,same,,PostgREST 16.8
+Database REST,"The filters, each with and without not.",is,,same,,PostgREST 16.8
+Database REST,"The filters, each with and without not.",isdistinct,,same,,PostgREST 16.8
+Database REST,"The filters, each with and without not.",in,,same,,PostgREST 16.8
+Database REST,"The filters, each with and without not.",cs,,same,,PostgREST 16.8
+Database REST,"The filters, each with and without not.",cd,,same,,PostgREST 16.8
+Database REST,"The filters, each with and without not.",ov,,same,,PostgREST 16.8
+Database REST,"The filters, each with and without not.",sl,,same,,PostgREST 16.8
+Database REST,"The filters, each with and without not.",sr,,same,,PostgREST 16.8
+Database REST,"The filters, each with and without not.",nxl,,same,,PostgREST 16.8
+Database REST,"The filters, each with and without not.",nxr,,same,,PostgREST 16.8
+Database REST,"The filters, each with and without not.",adj,,same,,PostgREST 16.8
+Database REST,"The filters, each with and without not.",fts,,same,,PostgREST 16.8
+Database REST,"The filters, each with and without not.",plfts,,same,,PostgREST 16.8
+Database REST,"The filters, each with and without not.",phfts,,same,,PostgREST 16.8
+Database REST,"The filters, each with and without not.",wfts,,same,,PostgREST 16.8
+Database REST,"The filters, each with and without not.",eq(any),,same,,PostgREST 16.8
+Database REST,"The filters, each with and without not.",eq(all),,same,,PostgREST 16.8
+Database REST,"The filters, each with and without not.",gt(any),,same,,PostgREST 16.8
+Database REST,"The filters, each with and without not.",gt(all),,same,,PostgREST 16.8
+Database REST,"The filters, each with and without not.",gte(any),,same,,PostgREST 16.8
+Database REST,"The filters, each with and without not.",gte(all),,same,,PostgREST 16.8
+Database REST,"The filters, each with and without not.",lt(any),,same,,PostgREST 16.8
+Database REST,"The filters, each with and without not.",lt(all),,same,,PostgREST 16.8
+Database REST,"The filters, each with and without not.",lte(any),,same,,PostgREST 16.8
+Database REST,"The filters, each with and without not.",lte(all),,same,,PostgREST 16.8
+Database REST,"The filters, each with and without not.",like(any),,same,,PostgREST 16.8
+Database REST,"The filters, each with and without not.",like(all),,same,,PostgREST 16.8
+Database REST,"The filters, each with and without not.",ilike(any),,same,,PostgREST 16.8
+Database REST,"The filters, each with and without not.",ilike(all),,same,,PostgREST 16.8
+Database REST,"The filters, each with and without not.",match(any),,same,,PostgREST 16.8
+Database REST,"The filters, each with and without not.",match(all),,same,,PostgREST 16.8
+Database REST,"The filters, each with and without not.",imatch(any),,same,,PostgREST 16.8
+Database REST,"The filters, each with and without not.",imatch(all),,same,,PostgREST 16.8
+Database REST,"The filters, each with and without not.",is.null,,same,,PostgREST 16.8
+Database REST,"The filters, each with and without not.",is.not_null,,same,,PostgREST 16.8
+Database REST,"The filters, each with and without not.",is.true,,same,,PostgREST 16.8
+Database REST,"The filters, each with and without not.",is.false,,same,,PostgREST 16.8
+Database REST,"The filters, each with and without not.",is.unknown,,same,,PostgREST 16.8
+Database REST,The words of select,select a column,,same,,PostgREST 16.8
+Database REST,The words of select,select *,,same,,PostgREST 16.8
+Database REST,The words of select,select alias:column,,same,,PostgREST 16.8
+Database REST,The words of select,select column::type,,same,,PostgREST 16.8
+Database REST,The words of select,select column->json,,same,,PostgREST 16.8
+Database REST,The words of select,select column->>text,,same,,PostgREST 16.8
+Database REST,The words of select,select relation(…),,same,,PostgREST 16.8
+Database REST,The words of select,select alias:relation(…),,same,,PostgREST 16.8
+Database REST,The words of select,select relation!hint(…),,same,,PostgREST 16.8
+Database REST,The words of select,select relation!inner(…),,same,,PostgREST 16.8
+Database REST,The words of select,select relation!left(…),,same,,PostgREST 16.8
+Database REST,The words of select,select ...spread(…),,same,,PostgREST 16.8
+Database REST,The words of select,select count(),,same,,PostgREST 16.8
+Database REST,The words of select,select sum(),,same,,PostgREST 16.8
+Database REST,The words of select,select avg(),,same,,PostgREST 16.8
+Database REST,The words of select,select min(),,same,,PostgREST 16.8
+Database REST,The words of select,select max(),,same,,PostgREST 16.8
+Database REST,The words of select,select computed column,,same,,PostgREST 16.8
+Database REST,The words of select,select computed relation,,same,,PostgREST 16.8
+Database REST,The words of select,order asc,,same,,PostgREST 16.8
+Database REST,The words of select,order desc,,same,,PostgREST 16.8
+Database REST,The words of select,order nullsfirst,,same,,PostgREST 16.8
+Database REST,The words of select,order nullslast,,same,,PostgREST 16.8
+Database REST,The words of select,order relation(column),,same,,PostgREST 16.8
+Database REST,The words of select,order json path,,same,,PostgREST 16.8
+Database REST,The preferences,Prefer: resolution=merge-duplicates,,same,,PostgREST 16.8
+Database REST,The preferences,Prefer: resolution=ignore-duplicates,,same,,PostgREST 16.8
+Database REST,The preferences,Prefer: return=representation,,same,,PostgREST 16.8
+Database REST,The preferences,Prefer: return=minimal,,same,,PostgREST 16.8
+Database REST,The preferences,Prefer: return=headers-only,,same,,PostgREST 16.8
+Database REST,The preferences,Prefer: count=exact,,same,,PostgREST 16.8
+Database REST,The preferences,Prefer: count=planned,,same,,PostgREST 16.8
+Database REST,The preferences,Prefer: count=estimated,,same,,PostgREST 16.8
+Database REST,The preferences,Prefer: tx=commit,,same,,PostgREST 16.8
+Database REST,The preferences,Prefer: tx=rollback,,same,,PostgREST 16.8
+Database REST,The preferences,Prefer: missing=default,,same,,PostgREST 16.8
+Database REST,The preferences,Prefer: missing=null,,same,,PostgREST 16.8
+Database REST,The preferences,Prefer: handling=strict,,same,,PostgREST 16.8
+Database REST,The preferences,Prefer: handling=lenient,,same,,PostgREST 16.8
+Database REST,The preferences,Prefer: timezone,,same,,PostgREST 16.8
+Database REST,The preferences,Prefer: max-affected,,same,,PostgREST 16.8
+Database REST,The media types of an answer,Accept: application/json,,same,,PostgREST 16.8
+Database REST,The media types of an answer,Accept: */*,,same,,PostgREST 16.8
+Database REST,The media types of an answer,Accept: text/csv,,same,,PostgREST 16.8
+Database REST,The media types of an answer,Accept: application/vnd.pgrst.object+json,,same,,PostgREST 16.8
+Database REST,The media types of an answer,Accept: application/vnd.pgrst.object+json;nulls=stripped,,same,,PostgREST 16.8
+Database REST,The media types of an answer,Accept: application/vnd.pgrst.array+json;nulls=stripped,,same,,PostgREST 16.8
+Database REST,The media types of an answer,Accept: application/openapi+json,,same,,PostgREST 16.8
+Database REST,The media types of an answer,Accept: application/geo+json,,same,,PostgREST 16.8
+Database REST,The media types of an answer,Accept: application/vnd.pgrst.plan,,same,,PostgREST 16.8
+Database REST,The media types of an answer,Accept: a type of a function (domain),,same,,PostgREST 16.8
+Database REST,The media types of an answer,Accept: a type of an aggregate,,same,,PostgREST 16.8
+Database REST,The media types of a body,Content-Type: application/json,,same,,PostgREST 16.8
+Database REST,The media types of a body,Content-Type: text/csv,,same,,PostgREST 16.8
+Database REST,The media types of a body,Content-Type: application/x-www-form-urlencoded,,same,,PostgREST 16.8
+Database REST,The media types of a body,Content-Type: text/plain,,same,,PostgREST 16.8
+Database REST,The media types of a body,Content-Type: text/xml,,same,,PostgREST 16.8
+Database REST,The media types of a body,Content-Type: application/octet-stream,,same,,PostgREST 16.8
+Database REST,The other headers,Range,,same,,PostgREST 16.8
+Database REST,The other headers,Range-Unit,,same,,PostgREST 16.8
+Database REST,The other headers,Accept-Profile,,same,,PostgREST 16.8
+Database REST,The other headers,Content-Profile,,same,,PostgREST 16.8
+Database REST,The other headers,Authorization,,same,,PostgREST 16.8
+Database REST,The other headers,apikey,,same,,PostgREST 16.8
+Database REST,What a statement reads of its request,request.jwt.claims,,same,,PostgREST 16.8
+Database REST,What a statement reads of its request,request.headers,,same,,PostgREST 16.8
+Database REST,What a statement reads of its request,request.method,,same,,PostgREST 16.8
+Database REST,What a statement reads of its request,request.path,,same,,PostgREST 16.8
+Database REST,What a statement reads of its request,request.cookies,,same,,PostgREST 16.8
+Database REST,What a statement reads of its request,response.headers,,same,,PostgREST 16.8
+Database REST,What a statement reads of its request,response.status,,same,,PostgREST 16.8
+Database REST,What a statement reads of its request,role settings,,same,,PostgREST 16.8
+Database REST,The settings of the database (ALTER ROLE authenticator SET pgrst.…),pgrst.db_schemas,,same,,PostgREST 16.8
+Database REST,The settings of the database (ALTER ROLE authenticator SET pgrst.…),pgrst.db_extra_search_path,,same,,PostgREST 16.8
+Database REST,The settings of the database (ALTER ROLE authenticator SET pgrst.…),pgrst.db_max_rows,,same,,PostgREST 16.8
+Database REST,The settings of the database (ALTER ROLE authenticator SET pgrst.…),pgrst.db_aggregates_enabled,,same,,PostgREST 16.8
+Database REST,The settings of the database (ALTER ROLE authenticator SET pgrst.…),pgrst.db_pre_request,,same,,PostgREST 16.8
+Database REST,The settings of the database (ALTER ROLE authenticator SET pgrst.…),pgrst.db_root_spec,,same,,PostgREST 16.8
+Database REST,The settings of the database (ALTER ROLE authenticator SET pgrst.…),pgrst.db_plan_enabled,,same,,PostgREST 16.8
+Database REST,The settings of the database (ALTER ROLE authenticator SET pgrst.…),pgrst.db_tx_end,,same,,PostgREST 16.8
+Database REST,The settings of the database (ALTER ROLE authenticator SET pgrst.…),pgrst.openapi_mode,,same,,PostgREST 16.8
+Database REST,The settings of the database (ALTER ROLE authenticator SET pgrst.…),pgrst.server_timing_enabled,,same,,PostgREST 16.8
+Database REST,The settings of the database (ALTER ROLE authenticator SET pgrst.…),pgrst.jwt_role_claim_key,,same,,PostgREST 16.8
+Database REST,The codes of its errors,PGRST000,,same,,PostgREST 16.8
+Database REST,The codes of its errors,PGRST001,,same,,PostgREST 16.8
+Database REST,The codes of its errors,PGRST002,,same,Held by the engine's own tests : a database which can not be read when the engine starts can not be asked of a side which is up.,PostgREST 16.8
+Database REST,The codes of its errors,PGRST003,,absent,"A request waits until a connection is free, however long it takes : none is refused because all of them are taken.",PostgREST 16.8
+Database REST,The codes of its errors,PGRST100,,same,,PostgREST 16.8
+Database REST,The codes of its errors,PGRST101,,same,,PostgREST 16.8
+Database REST,The codes of its errors,PGRST102,,same,,PostgREST 16.8
+Database REST,The codes of its errors,PGRST103,,same,,PostgREST 16.8
+Database REST,The codes of its errors,PGRST105,,same,,PostgREST 16.8
+Database REST,The codes of its errors,PGRST106,,same,,PostgREST 16.8
+Database REST,The codes of its errors,PGRST107,,same,,PostgREST 16.8
+Database REST,The codes of its errors,PGRST108,,same,,PostgREST 16.8
+Database REST,The codes of its errors,PGRST111,,same,,PostgREST 16.8
+Database REST,The codes of its errors,PGRST112,,same,,PostgREST 16.8
+Database REST,The codes of its errors,PGRST114,,same,,PostgREST 16.8
+Database REST,The codes of its errors,PGRST115,,same,,PostgREST 16.8
+Database REST,The codes of its errors,PGRST116,,same,,PostgREST 16.8
+Database REST,The codes of its errors,PGRST117,,same,,PostgREST 16.8
+Database REST,The codes of its errors,PGRST118,,same,,PostgREST 16.8
+Database REST,The codes of its errors,PGRST120,,absent,"PostgREST 16 has the code, and says it nowhere.",PostgREST 16.8
+Database REST,The codes of its errors,PGRST121,,same,,PostgREST 16.8
+Database REST,The codes of its errors,PGRST122,,same,,PostgREST 16.8
+Database REST,The codes of its errors,PGRST123,,same,,PostgREST 16.8
+Database REST,The codes of its errors,PGRST124,,same,,PostgREST 16.8
+Database REST,The codes of its errors,PGRST125,,same,,PostgREST 16.8
+Database REST,The codes of its errors,PGRST126,,same,,PostgREST 16.8
+Database REST,The codes of its errors,PGRST127,,same,,PostgREST 16.8
+Database REST,The codes of its errors,PGRST128,,same,,PostgREST 16.8
+Database REST,The codes of its errors,PGRST129,,same,"Held by the engine's own tests : it is said of a PostgreSQL without the correction of CVE-2026-14669, and Supabase's image has it.",PostgREST 16.8
+Database REST,The codes of its errors,PGRST200,,same,,PostgREST 16.8
+Database REST,The codes of its errors,PGRST201,,same,,PostgREST 16.8
+Database REST,The codes of its errors,PGRST202,,same,,PostgREST 16.8
+Database REST,The codes of its errors,PGRST203,,same,,PostgREST 16.8
+Database REST,The codes of its errors,PGRST204,,same,,PostgREST 16.8
+Database REST,The codes of its errors,PGRST205,,same,,PostgREST 16.8
+Database REST,The codes of its errors,PGRST300,,absent,A project always has a secret which signs its tokens.,PostgREST 16.8
+Database REST,The codes of its errors,PGRST301,,same,,PostgREST 16.8
+Database REST,The codes of its errors,PGRST302,,absent,"Whoever comes without a token is anon, as in every project of Supabase.",PostgREST 16.8
+Database REST,The codes of its errors,PGRST303,,same,,PostgREST 16.8
+Database REST,The codes of its errors,PGRSTX00,,same,,PostgREST 16.8
+Storage,,GET /health,,same,,storage-api 1.112.34
+Storage,,GET /status,,same,,storage-api 1.112.34
+Storage,,GET /version,,same,,storage-api 1.112.34
+Storage,,GET /.well-known/jwks.json,,same,,storage-api 1.112.34
+Storage,,POST /bucket,,same,,storage-api 1.112.34
+Storage,,GET /bucket,,same,,storage-api 1.112.34
+Storage,,GET /bucket/{bucket},,same,,storage-api 1.112.34
+Storage,,PUT /bucket/{bucket},,same,,storage-api 1.112.34
+Storage,,DELETE /bucket/{bucket},,same,,storage-api 1.112.34
+Storage,,POST /bucket/{bucket}/empty,,same,,storage-api 1.112.34
+Storage,,GET /bucket/{bucket}/lifecycle,,different,No file goes by itself after some days : the answer is the one of a Supabase where this is off (FeatureNotEnabled).,storage-api 1.112.34
+Storage,,PUT /bucket/{bucket}/lifecycle,,different,No file goes by itself after some days : the answer is the one of a Supabase where this is off (FeatureNotEnabled).,storage-api 1.112.34
+Storage,,DELETE /bucket/{bucket}/lifecycle,,different,No file goes by itself after some days : the answer is the one of a Supabase where this is off (FeatureNotEnabled).,storage-api 1.112.34
+Storage,,POST /object/{bucket}/{name},,same,,storage-api 1.112.34
+Storage,,PUT /object/{bucket}/{name},,same,,storage-api 1.112.34
+Storage,,DELETE /object/{bucket}/{name},,same,,storage-api 1.112.34
+Storage,,DELETE /object/{bucket},,same,,storage-api 1.112.34
+Storage,,GET /object/{bucket}/{name},,same,,storage-api 1.112.34
+Storage,,HEAD /object/{bucket}/{name},,same,,storage-api 1.112.34
+Storage,,GET /object/authenticated/{bucket}/{name},,same,,storage-api 1.112.34
+Storage,,HEAD /object/authenticated/{bucket}/{name},,same,,storage-api 1.112.34
+Storage,,GET /object/public/{bucket}/{name},,same,,storage-api 1.112.34
+Storage,,HEAD /object/public/{bucket}/{name},,same,,storage-api 1.112.34
+Storage,,GET /object/info/{bucket}/{name},,same,,storage-api 1.112.34
+Storage,,GET /object/info/authenticated/{bucket}/{name},,same,,storage-api 1.112.34
+Storage,,GET /object/info/public/{bucket}/{name},,same,,storage-api 1.112.34
+Storage,,POST /object/list/{bucket},,same,,storage-api 1.112.34
+Storage,,POST /object/list-v2/{bucket},,same,,storage-api 1.112.34
+Storage,,POST /object/move,,same,,storage-api 1.112.34
+Storage,,POST /object/copy,,same,,storage-api 1.112.34
+Storage,,POST /object/sign/{bucket}/{name},,same,,storage-api 1.112.34
+Storage,,POST /object/sign/{bucket},,same,,storage-api 1.112.34
+Storage,,GET /object/sign/{bucket}/{name},,same,,storage-api 1.112.34
+Storage,,POST /object/upload/sign/{bucket}/{name},,same,,storage-api 1.112.34
+Storage,,PUT /object/upload/sign/{bucket}/{name},,same,,storage-api 1.112.34
+Storage,,GET /render/image/public/{bucket}/{name},,same,,storage-api 1.112.34
+Storage,,GET /render/image/authenticated/{bucket}/{name},,same,,storage-api 1.112.34
+Storage,,GET /render/image/sign/{bucket}/{name},,same,,storage-api 1.112.34
+Storage,,DELETE /cdn,,different,There is no CDN between the server and a browser : the answer is the one of a Supabase without one.,storage-api 1.112.34
+Storage,,DELETE /cdn/{bucket},,different,There is no CDN between the server and a browser : the answer is the one of a Supabase without one.,storage-api 1.112.34
+Storage,,DELETE /cdn/{bucket}/{name},,different,There is no CDN between the server and a browser : the answer is the one of a Supabase without one.,storage-api 1.112.34
+Storage,,OPTIONS /upload/resumable,,same,,storage-api 1.112.34
+Storage,,OPTIONS /upload/resumable/{id},,same,,storage-api 1.112.34
+Storage,,POST /upload/resumable,,same,,storage-api 1.112.34
+Storage,,HEAD /upload/resumable/{id},,same,,storage-api 1.112.34
+Storage,,PATCH /upload/resumable/{id},,same,,storage-api 1.112.34
+Storage,,DELETE /upload/resumable/{id},,same,,storage-api 1.112.34
+Storage,,PUT /upload/resumable/{id},,same,,storage-api 1.112.34
+Storage,,POST /upload/resumable/{id},,same,,storage-api 1.112.34
+Storage,,POST /upload/resumable/sign,,same,,storage-api 1.112.34
+Storage,,HEAD /upload/resumable/sign/{id},,same,,storage-api 1.112.34
+Storage,,PATCH /upload/resumable/sign/{id},,same,,storage-api 1.112.34
+Storage,,DELETE /upload/resumable/sign/{id},,same,,storage-api 1.112.34
+Storage,,S3 ListBuckets,,same,,storage-api 1.112.34
+Storage,,S3 CreateBucket,,same,,storage-api 1.112.34
+Storage,,S3 HeadBucket,,same,,storage-api 1.112.34
+Storage,,S3 DeleteBucket,,same,,storage-api 1.112.34
+Storage,,S3 GetBucketLocation,,same,,storage-api 1.112.34
+Storage,,S3 GetBucketVersioning,,same,,storage-api 1.112.34
+Storage,,S3 PutBucketVersioning,,different,"No older version of a file is kept, and no file goes by itself after some days : the answer is the one of a Supabase where this is off (FeatureNotEnabled).",storage-api 1.112.34
+Storage,,S3 GetBucketLifecycleConfiguration,,different,"No older version of a file is kept, and no file goes by itself after some days : the answer is the one of a Supabase where this is off (FeatureNotEnabled).",storage-api 1.112.34
+Storage,,S3 PutBucketLifecycleConfiguration,,different,"No older version of a file is kept, and no file goes by itself after some days : the answer is the one of a Supabase where this is off (FeatureNotEnabled).",storage-api 1.112.34
+Storage,,S3 DeleteBucketLifecycle,,different,"No older version of a file is kept, and no file goes by itself after some days : the answer is the one of a Supabase where this is off (FeatureNotEnabled).",storage-api 1.112.34
+Storage,,S3 ListObjects,,same,,storage-api 1.112.34
+Storage,,S3 ListObjectsV2,,same,,storage-api 1.112.34
+Storage,,S3 PutObject,,same,,storage-api 1.112.34
+Storage,,S3 PostObject,,same,,storage-api 1.112.34
+Storage,,S3 GetObject,,same,,storage-api 1.112.34
+Storage,,S3 HeadObject,,same,,storage-api 1.112.34
+Storage,,S3 GetObjectAttributes,,same,,storage-api 1.112.34
+Storage,,S3 GetObjectTagging,,same,,storage-api 1.112.34
+Storage,,S3 CopyObject,,same,,storage-api 1.112.34
+Storage,,S3 DeleteObject,,same,,storage-api 1.112.34
+Storage,,S3 DeleteObjects,,same,,storage-api 1.112.34
+Storage,,S3 CreateMultipartUpload,,same,,storage-api 1.112.34
+Storage,,S3 UploadPart,,same,,storage-api 1.112.34
+Storage,,S3 UploadPartCopy,,same,,storage-api 1.112.34
+Storage,,S3 CompleteMultipartUpload,,same,,storage-api 1.112.34
+Storage,,S3 AbortMultipartUpload,,same,,storage-api 1.112.34
+Storage,,S3 ListMultipartUploads,,same,,storage-api 1.112.34
+Storage,,S3 ListParts,,same,,storage-api 1.112.34
+Storage,,* /iceberg,,absent,There are no analytics buckets (Iceberg).,storage-api 1.112.34
+Storage,,* /vector,,absent,There are no vector buckets. pgvector in the database works.,storage-api 1.112.34
+Realtime,,GET /websocket,,same,,Realtime 2.194.4
+Realtime,,GET /websocket?vsn=1.0.0,,same,,Realtime 2.194.4
+Realtime,,GET /websocket?vsn=2.0.0,,same,,Realtime 2.194.4
+Realtime,,POST /api/broadcast,,same,,Realtime 2.194.4
+Realtime,,POST /api/broadcast/{topic}/events/{event},,same,,Realtime 2.194.4
+Realtime,,GET /api/ping,,same,,Realtime 2.194.4
+Realtime,,* /api/tenants,,absent,The projects of Supabase's platform : one server of API Maker runs one project.,Realtime 2.194.4
+Realtime,,message phx_join,,same,,Realtime 2.194.4
+Realtime,,message phx_leave,,same,,Realtime 2.194.4
+Realtime,,message heartbeat,,same,,Realtime 2.194.4
+Realtime,,message access_token,,same,,Realtime 2.194.4
+Realtime,,message broadcast,,same,,Realtime 2.194.4
+Realtime,,message broadcast (binary),,same,,Realtime 2.194.4
+Realtime,,message presence track,,same,,Realtime 2.194.4
+Realtime,,message presence untrack,,same,,Realtime 2.194.4
+Realtime,,config private,,same,,Realtime 2.194.4
+Realtime,,config broadcast.self,,same,,Realtime 2.194.4
+Realtime,,config broadcast.ack,,same,,Realtime 2.194.4
+Realtime,,config broadcast.replay,,same,,Realtime 2.194.4
+Realtime,,config broadcast.replication_ready,,same,,Realtime 2.194.4
+Realtime,,config presence.key,,same,,Realtime 2.194.4
+Realtime,,config presence.enabled,,same,,Realtime 2.194.4
+Realtime,,config postgres_changes,,same,,Realtime 2.194.4
+Realtime,,config postgres_changes_options.wait,,same,,Realtime 2.194.4
+Realtime,,config postgres_changes_options.timeout,,same,,Realtime 2.194.4
+Realtime,,changes event *,,same,,Realtime 2.194.4
+Realtime,,changes event INSERT,,same,,Realtime 2.194.4
+Realtime,,changes event UPDATE,,same,,Realtime 2.194.4
+Realtime,,changes event DELETE,,same,,Realtime 2.194.4
+Realtime,,changes filter eq,,same,,Realtime 2.194.4
+Realtime,,changes filter neq,,same,,Realtime 2.194.4
+Realtime,,changes filter gt,,same,,Realtime 2.194.4
+Realtime,,changes filter gte,,same,,Realtime 2.194.4
+Realtime,,changes filter lt,,same,,Realtime 2.194.4
+Realtime,,changes filter lte,,same,,Realtime 2.194.4
+Realtime,,changes filter in,,same,,Realtime 2.194.4
+Realtime,,changes filter like,,same,,Realtime 2.194.4
+Realtime,,changes filter ilike,,same,,Realtime 2.194.4
+Realtime,,changes filter match,,same,,Realtime 2.194.4
+Realtime,,changes filter imatch,,same,,Realtime 2.194.4
+Realtime,,changes filter is,,same,,Realtime 2.194.4
+Realtime,,changes filter isdistinct,,same,,Realtime 2.194.4
+Realtime,,changes filter not,,same,,Realtime 2.194.4
+Realtime,,sql realtime.send,,same,,Realtime 2.194.4
+Realtime,,sql realtime.send_binary,,same,,Realtime 2.194.4
+Realtime,,sql realtime.broadcast_changes,,same,,Realtime 2.194.4
+Realtime,,sql realtime.topic,,same,,Realtime 2.194.4
+Realtime,,sql realtime.messages,,same,,Realtime 2.194.4
+Edge Functions,,GET,,same,,Documentation of Supabase
+Edge Functions,,POST,,same,,Documentation of Supabase
+Edge Functions,,PUT,,same,,Documentation of Supabase
+Edge Functions,,PATCH,,same,,Documentation of Supabase
+Edge Functions,,DELETE,,same,,Documentation of Supabase
+Edge Functions,,OPTIONS,,same,,Documentation of Supabase
+Edge Functions,,a path below the function,,same,,Documentation of Supabase
+Edge Functions,,verify_jwt,,same,,Documentation of Supabase
+Edge Functions,,verify_jwt = false,,same,,Documentation of Supabase
+Edge Functions,,a WebSocket,,same,,Documentation of Supabase
+Edge Functions,,a stream,,same,,Documentation of Supabase
+Edge Functions,,Deno.serve,,same,,Documentation of Supabase
+Edge Functions,,export default { fetch },,same,,Documentation of Supabase
+Edge Functions,,EdgeRuntime.waitUntil,,same,,Documentation of Supabase
+Edge Functions,,beforeunload,,same,,Documentation of Supabase
+Edge Functions,,Supabase.ai.Session,,same,"Held by the engine's own tests : its model is 67 MB, which a story does not fetch.",Documentation of Supabase
+Edge Functions,,npm: packages,,same,,Documentation of Supabase
+Edge Functions,,jsr: packages,,same,,Documentation of Supabase
+Edge Functions,,https: modules,,same,,Documentation of Supabase
+Edge Functions,,"import maps, deno.json",,same,,Documentation of Supabase
+Edge Functions,,static_files,,same,,Documentation of Supabase
+Edge Functions,,header x-region,,different,There is one region : the server of the project. The header reaches the function.,Documentation of Supabase
+Edge Functions,,header x-sb-error-code,,same,,Documentation of Supabase
+Edge Functions,,env SUPABASE_URL,,same,,Documentation of Supabase
+Edge Functions,,env SUPABASE_ANON_KEY,,same,,Documentation of Supabase
+Edge Functions,,env SUPABASE_SERVICE_ROLE_KEY,,same,,Documentation of Supabase
+Edge Functions,,env SUPABASE_DB_URL,,same,,Documentation of Supabase
+Edge Functions,,env SUPABASE_PUBLISHABLE_KEYS,,same,,Documentation of Supabase
+Edge Functions,,env SUPABASE_SECRET_KEYS,,same,,Documentation of Supabase
+Edge Functions,,env SUPABASE_JWKS,,same,,Documentation of Supabase
+Edge Functions,,env SB_REGION,,different,"It says local, unless the project names one of its own ([edge_runtime.secrets] SB_REGION). A local Supabase does not set it.",Documentation of Supabase
+Edge Functions,,env SB_EXECUTION_ID,,same,,Documentation of Supabase
+Edge Functions,,env DENO_DEPLOYMENT_ID,,different,"The project, the function and which version of its code runs, made here. A local Supabase does not set it.",Documentation of Supabase
+supabase-js,,from,,same,,supabase-js 2.121.0
+supabase-js,,schema,,local,The client does it alone.,supabase-js 2.121.0
+supabase-js,,getOpenApiSpec,,same,,supabase-js 2.121.0
+supabase-js,,rpc,,same,,supabase-js 2.121.0
+supabase-js,,channel,,local,The client does it alone.,supabase-js 2.121.0
+supabase-js,,getChannels,,local,The client does it alone.,supabase-js 2.121.0
+supabase-js,,removeChannel,,same,,supabase-js 2.121.0
+supabase-js,,removeAllChannels,,same,,supabase-js 2.121.0
+supabase-js,,from().throwOnError,,local,The client does it alone.,supabase-js 2.121.0
+supabase-js,,from().stripNulls,,same,,supabase-js 2.121.0
+supabase-js,,from().setHeader,,local,The client does it alone.,supabase-js 2.121.0
+supabase-js,,from().retry,,local,The client does it alone.,supabase-js 2.121.0
+supabase-js,,from().then,,local,The client does it alone.,supabase-js 2.121.0
+supabase-js,,from().returns,,local,The client does it alone.,supabase-js 2.121.0
+supabase-js,,from().overrideTypes,,local,The client does it alone.,supabase-js 2.121.0
+supabase-js,,from().eq,,same,,supabase-js 2.121.0
+supabase-js,,from().neq,,same,,supabase-js 2.121.0
+supabase-js,,from().gt,,same,,supabase-js 2.121.0
+supabase-js,,from().gte,,same,,supabase-js 2.121.0
+supabase-js,,from().lt,,same,,supabase-js 2.121.0
+supabase-js,,from().lte,,same,,supabase-js 2.121.0
+supabase-js,,from().like,,same,,supabase-js 2.121.0
+supabase-js,,from().likeAllOf,,same,,supabase-js 2.121.0
+supabase-js,,from().likeAnyOf,,same,,supabase-js 2.121.0
+supabase-js,,from().ilike,,same,,supabase-js 2.121.0
+supabase-js,,from().ilikeAllOf,,same,,supabase-js 2.121.0
+supabase-js,,from().ilikeAnyOf,,same,,supabase-js 2.121.0
+supabase-js,,from().regexMatch,,same,,supabase-js 2.121.0
+supabase-js,,from().regexIMatch,,same,,supabase-js 2.121.0
+supabase-js,,from().is,,same,,supabase-js 2.121.0
+supabase-js,,from().isDistinct,,same,,supabase-js 2.121.0
+supabase-js,,from().in,,same,,supabase-js 2.121.0
+supabase-js,,from().notIn,,same,,supabase-js 2.121.0
+supabase-js,,from().contains,,same,,supabase-js 2.121.0
+supabase-js,,from().containedBy,,same,,supabase-js 2.121.0
+supabase-js,,from().rangeGt,,same,,supabase-js 2.121.0
+supabase-js,,from().rangeGte,,same,,supabase-js 2.121.0
+supabase-js,,from().rangeLt,,same,,supabase-js 2.121.0
+supabase-js,,from().rangeLte,,same,,supabase-js 2.121.0
+supabase-js,,from().rangeAdjacent,,same,,supabase-js 2.121.0
+supabase-js,,from().overlaps,,same,,supabase-js 2.121.0
+supabase-js,,from().textSearch,,same,,supabase-js 2.121.0
+supabase-js,,from().match,,same,,supabase-js 2.121.0
+supabase-js,,from().not,,same,,supabase-js 2.121.0
+supabase-js,,from().or,,same,,supabase-js 2.121.0
+supabase-js,,from().filter,,same,,supabase-js 2.121.0
+supabase-js,,from().select,,same,,supabase-js 2.121.0
+supabase-js,,from().insert,,same,,supabase-js 2.121.0
+supabase-js,,from().upsert,,same,,supabase-js 2.121.0
+supabase-js,,from().update,,same,,supabase-js 2.121.0
+supabase-js,,from().delete,,same,,supabase-js 2.121.0
+supabase-js,,from().order,,same,,supabase-js 2.121.0
+supabase-js,,from().limit,,same,,supabase-js 2.121.0
+supabase-js,,from().range,,same,,supabase-js 2.121.0
+supabase-js,,from().abortSignal,,local,The client does it alone.,supabase-js 2.121.0
+supabase-js,,from().single,,same,,supabase-js 2.121.0
+supabase-js,,from().maybeSingle,,same,,supabase-js 2.121.0
+supabase-js,,from().csv,,same,,supabase-js 2.121.0
+supabase-js,,from().geojson,,same,,supabase-js 2.121.0
+supabase-js,,from().explain,,same,,supabase-js 2.121.0
+supabase-js,,from().rollback,,same,,supabase-js 2.121.0
+supabase-js,,from().maxAffected,,same,,supabase-js 2.121.0
+supabase-js,,auth.admin.signOut,,same,,supabase-js 2.121.0
+supabase-js,,auth.admin.inviteUserByEmail,,same,,supabase-js 2.121.0
+supabase-js,,auth.admin.generateLink,,same,,supabase-js 2.121.0
+supabase-js,,auth.admin.createUser,,same,,supabase-js 2.121.0
+supabase-js,,auth.admin.listUsers,,same,,supabase-js 2.121.0
+supabase-js,,auth.admin.getUserById,,same,,supabase-js 2.121.0
+supabase-js,,auth.admin.updateUserById,,same,,supabase-js 2.121.0
+supabase-js,,auth.admin.deleteUser,,same,,supabase-js 2.121.0
+supabase-js,,auth.isThrowOnErrorEnabled,,local,The client does it alone.,supabase-js 2.121.0
+supabase-js,,auth.initialize,,local,The client does it alone.,supabase-js 2.121.0
+supabase-js,,auth.signInAnonymously,,same,,supabase-js 2.121.0
+supabase-js,,auth.signUp,,same,,supabase-js 2.121.0
+supabase-js,,auth.signInWithPassword,,same,,supabase-js 2.121.0
+supabase-js,,auth.signInWithOAuth,,same,,supabase-js 2.121.0
+supabase-js,,auth.exchangeCodeForSession,,same,,supabase-js 2.121.0
+supabase-js,,auth.signInWithWeb3,,absent,Nobody signs in with a wallet (Web3).,supabase-js 2.121.0
+supabase-js,,auth.signInWithIdToken,,same,,supabase-js 2.121.0
+supabase-js,,auth.signInWithOtp,,same,,supabase-js 2.121.0
+supabase-js,,auth.verifyOtp,,same,,supabase-js 2.121.0
+supabase-js,,auth.signInWithSSO,,same,,supabase-js 2.121.0
+supabase-js,,auth.reauthenticate,,same,,supabase-js 2.121.0
+supabase-js,,auth.resend,,same,,supabase-js 2.121.0
+supabase-js,,auth.getSession,,same,,supabase-js 2.121.0
+supabase-js,,auth.getUser,,same,,supabase-js 2.121.0
+supabase-js,,auth.updateUser,,same,,supabase-js 2.121.0
+supabase-js,,auth.setSession,,same,,supabase-js 2.121.0
+supabase-js,,auth.refreshSession,,same,,supabase-js 2.121.0
+supabase-js,,auth.signOut,,same,,supabase-js 2.121.0
+supabase-js,,auth.onAuthStateChange,,local,The client does it alone.,supabase-js 2.121.0
+supabase-js,,auth.resetPasswordForEmail,,same,,supabase-js 2.121.0
+supabase-js,,auth.getUserIdentities,,same,,supabase-js 2.121.0
+supabase-js,,auth.linkIdentity,,same,,supabase-js 2.121.0
+supabase-js,,auth.unlinkIdentity,,same,,supabase-js 2.121.0
+supabase-js,,auth.startAutoRefresh,,local,The client does it alone.,supabase-js 2.121.0
+supabase-js,,auth.stopAutoRefresh,,local,The client does it alone.,supabase-js 2.121.0
+supabase-js,,auth.dispose,,local,The client does it alone.,supabase-js 2.121.0
+supabase-js,,auth.getClaims,,same,,supabase-js 2.121.0
+supabase-js,,auth.signInWithPasskey,,same,,supabase-js 2.121.0
+supabase-js,,auth.registerPasskey,,same,,supabase-js 2.121.0
+supabase-js,,auth.mfa.recoveryCodes.getStatus,,same,,supabase-js 2.121.0
+supabase-js,,auth.mfa.recoveryCodes.generate,,same,,supabase-js 2.121.0
+supabase-js,,auth.mfa.recoveryCodes.verify,,same,,supabase-js 2.121.0
+supabase-js,,auth.mfa.recoveryCodes.regenerate,,same,,supabase-js 2.121.0
+supabase-js,,auth.mfa.recoveryCodes.unenroll,,same,,supabase-js 2.121.0
+supabase-js,,auth.mfa.enroll,,same,,supabase-js 2.121.0
+supabase-js,,auth.mfa.challenge,,same,,supabase-js 2.121.0
+supabase-js,,auth.mfa.verify,,same,,supabase-js 2.121.0
+supabase-js,,auth.mfa.unenroll,,same,,supabase-js 2.121.0
+supabase-js,,auth.mfa.challengeAndVerify,,same,,supabase-js 2.121.0
+supabase-js,,auth.mfa.listFactors,,same,,supabase-js 2.121.0
+supabase-js,,auth.mfa.getAuthenticatorAssuranceLevel,,local,The client does it alone.,supabase-js 2.121.0
+supabase-js,,auth.admin.mfa.listFactors,,same,,supabase-js 2.121.0
+supabase-js,,auth.admin.mfa.deleteFactor,,same,,supabase-js 2.121.0
+supabase-js,,auth.admin.oauth.listClients,,same,,supabase-js 2.121.0
+supabase-js,,auth.admin.oauth.createClient,,same,,supabase-js 2.121.0
+supabase-js,,auth.admin.oauth.getClient,,same,,supabase-js 2.121.0
+supabase-js,,auth.admin.oauth.updateClient,,same,,supabase-js 2.121.0
+supabase-js,,auth.admin.oauth.deleteClient,,same,,supabase-js 2.121.0
+supabase-js,,auth.admin.oauth.regenerateClientSecret,,same,,supabase-js 2.121.0
+supabase-js,,auth.admin.customProviders.listProviders,,same,,supabase-js 2.121.0
+supabase-js,,auth.admin.customProviders.createProvider,,same,,supabase-js 2.121.0
+supabase-js,,auth.admin.customProviders.getProvider,,same,,supabase-js 2.121.0
+supabase-js,,auth.admin.customProviders.updateProvider,,same,,supabase-js 2.121.0
+supabase-js,,auth.admin.customProviders.deleteProvider,,same,,supabase-js 2.121.0
+supabase-js,,auth.oauth.getAuthorizationDetails,,same,,supabase-js 2.121.0
+supabase-js,,auth.oauth.approveAuthorization,,same,,supabase-js 2.121.0
+supabase-js,,auth.oauth.denyAuthorization,,same,,supabase-js 2.121.0
+supabase-js,,auth.oauth.listGrants,,same,,supabase-js 2.121.0
+supabase-js,,auth.oauth.revokeGrant,,same,,supabase-js 2.121.0
+supabase-js,,auth.passkey.startRegistration,,same,,supabase-js 2.121.0
+supabase-js,,auth.passkey.verifyRegistration,,same,,supabase-js 2.121.0
+supabase-js,,auth.passkey.startAuthentication,,same,,supabase-js 2.121.0
+supabase-js,,auth.passkey.verifyAuthentication,,same,,supabase-js 2.121.0
+supabase-js,,auth.passkey.list,,same,,supabase-js 2.121.0
+supabase-js,,auth.passkey.update,,same,,supabase-js 2.121.0
+supabase-js,,auth.passkey.delete,,same,,supabase-js 2.121.0
+supabase-js,,auth.admin.passkey.listPasskeys,,same,,supabase-js 2.121.0
+supabase-js,,auth.admin.passkey.deletePasskey,,same,,supabase-js 2.121.0
+supabase-js,,storage.from,,local,The client does it alone.,supabase-js 2.121.0
+supabase-js,,storage.from().download().asStream,,local,The client does it alone.,supabase-js 2.121.0
+supabase-js,,storage.from().download().then,,local,The client does it alone.,supabase-js 2.121.0
+supabase-js,,storage.from().download().finally,,local,The client does it alone.,supabase-js 2.121.0
+supabase-js,,storage.analytics.createBucket,,absent,There are no analytics buckets (Iceberg).,supabase-js 2.121.0
+supabase-js,,storage.analytics.listBuckets,,absent,There are no analytics buckets (Iceberg).,supabase-js 2.121.0
+supabase-js,,storage.analytics.deleteBucket,,absent,There are no analytics buckets (Iceberg).,supabase-js 2.121.0
+supabase-js,,storage.analytics.from,,absent,There are no analytics buckets (Iceberg).,supabase-js 2.121.0
+supabase-js,,storage.listBuckets,,same,,supabase-js 2.121.0
+supabase-js,,storage.getBucket,,same,,supabase-js 2.121.0
+supabase-js,,storage.createBucket,,same,,supabase-js 2.121.0
+supabase-js,,storage.updateBucket,,same,,supabase-js 2.121.0
+supabase-js,,storage.emptyBucket,,same,,supabase-js 2.121.0
+supabase-js,,storage.deleteBucket,,same,,supabase-js 2.121.0
+supabase-js,,storage.getBucketLifecycle,,different,No file goes by itself after some days : the answer is the one of a Supabase where this is off (FeatureNotEnabled).,supabase-js 2.121.0
+supabase-js,,storage.updateBucketLifecycle,,different,No file goes by itself after some days : the answer is the one of a Supabase where this is off (FeatureNotEnabled).,supabase-js 2.121.0
+supabase-js,,storage.deleteBucketLifecycle,,different,No file goes by itself after some days : the answer is the one of a Supabase where this is off (FeatureNotEnabled).,supabase-js 2.121.0
+supabase-js,,storage.purgeBucketCache,,different,There is no CDN between the server and a browser : the answer is the one of a Supabase without one.,supabase-js 2.121.0
+supabase-js,,storage.from().upload,,same,,supabase-js 2.121.0
+supabase-js,,storage.from().uploadToSignedUrl,,same,,supabase-js 2.121.0
+supabase-js,,storage.from().createSignedUploadUrl,,same,,supabase-js 2.121.0
+supabase-js,,storage.from().update,,same,,supabase-js 2.121.0
+supabase-js,,storage.from().move,,same,,supabase-js 2.121.0
+supabase-js,,storage.from().copy,,same,,supabase-js 2.121.0
+supabase-js,,storage.from().createSignedUrl,,same,,supabase-js 2.121.0
+supabase-js,,storage.from().createSignedUrls,,same,,supabase-js 2.121.0
+supabase-js,,storage.from().download,,same,,supabase-js 2.121.0
+supabase-js,,storage.from().info,,same,,supabase-js 2.121.0
+supabase-js,,storage.from().exists,,same,,supabase-js 2.121.0
+supabase-js,,storage.from().getPublicUrl,,local,The client does it alone.,supabase-js 2.121.0
+supabase-js,,storage.from().remove,,same,,supabase-js 2.121.0
+supabase-js,,storage.from().purgeCache,,different,There is no CDN between the server and a browser : the answer is the one of a Supabase without one.,supabase-js 2.121.0
+supabase-js,,storage.from().list,,same,,supabase-js 2.121.0
+supabase-js,,storage.from().listV2,,same,,supabase-js 2.121.0
+supabase-js,,storage.from().toBase64,,local,The client does it alone.,supabase-js 2.121.0
+supabase-js,,storage.vectors.from,,absent,There are no vector buckets. pgvector in the database works.,supabase-js 2.121.0
+supabase-js,,storage.vectors.createBucket,,absent,There are no vector buckets. pgvector in the database works.,supabase-js 2.121.0
+supabase-js,,storage.vectors.getBucket,,absent,There are no vector buckets. pgvector in the database works.,supabase-js 2.121.0
+supabase-js,,storage.vectors.listBuckets,,absent,There are no vector buckets. pgvector in the database works.,supabase-js 2.121.0
+supabase-js,,storage.vectors.deleteBucket,,absent,There are no vector buckets. pgvector in the database works.,supabase-js 2.121.0
+supabase-js,,storage.vectors.from().createIndex,,absent,There are no vector buckets. pgvector in the database works.,supabase-js 2.121.0
+supabase-js,,storage.vectors.from().listIndexes,,absent,There are no vector buckets. pgvector in the database works.,supabase-js 2.121.0
+supabase-js,,storage.vectors.from().getIndex,,absent,There are no vector buckets. pgvector in the database works.,supabase-js 2.121.0
+supabase-js,,storage.vectors.from().deleteIndex,,absent,There are no vector buckets. pgvector in the database works.,supabase-js 2.121.0
+supabase-js,,storage.vectors.from().index,,absent,There are no vector buckets. pgvector in the database works.,supabase-js 2.121.0
+supabase-js,,storage.vectors.from().index().putVectors,,absent,There are no vector buckets. pgvector in the database works.,supabase-js 2.121.0
+supabase-js,,storage.vectors.from().index().getVectors,,absent,There are no vector buckets. pgvector in the database works.,supabase-js 2.121.0
+supabase-js,,storage.vectors.from().index().listVectors,,absent,There are no vector buckets. pgvector in the database works.,supabase-js 2.121.0
+supabase-js,,storage.vectors.from().index().queryVectors,,absent,There are no vector buckets. pgvector in the database works.,supabase-js 2.121.0
+supabase-js,,storage.vectors.from().index().deleteVectors,,absent,There are no vector buckets. pgvector in the database works.,supabase-js 2.121.0
+supabase-js,,channel().subscribe,,same,,supabase-js 2.121.0
+supabase-js,,channel().presenceState,,local,The client does it alone.,supabase-js 2.121.0
+supabase-js,,channel().track,,same,,supabase-js 2.121.0
+supabase-js,,channel().untrack,,same,,supabase-js 2.121.0
+supabase-js,,channel().on,,same,,supabase-js 2.121.0
+supabase-js,,channel().httpSend,,same,,supabase-js 2.121.0
+supabase-js,,channel().send,,same,,supabase-js 2.121.0
+supabase-js,,channel().updateJoinPayload,,local,The client does it alone.,supabase-js 2.121.0
+supabase-js,,channel().unsubscribe,,same,,supabase-js 2.121.0
+supabase-js,,channel().teardown,,local,The client does it alone.,supabase-js 2.121.0
+supabase-js,,channel().copyBindings,,local,The client does it alone.,supabase-js 2.121.0
+supabase-js,,realtime.accessToken,,local,The client does it alone.,supabase-js 2.121.0
+supabase-js,,realtime.connect,,same,,supabase-js 2.121.0
+supabase-js,,realtime.endpointURL,,local,The client does it alone.,supabase-js 2.121.0
+supabase-js,,realtime.disconnect,,same,,supabase-js 2.121.0
+supabase-js,,realtime.getChannels,,local,The client does it alone.,supabase-js 2.121.0
+supabase-js,,realtime.removeChannel,,same,,supabase-js 2.121.0
+supabase-js,,realtime.removeAllChannels,,same,,supabase-js 2.121.0
+supabase-js,,realtime.log,,local,The client does it alone.,supabase-js 2.121.0
+supabase-js,,realtime.hasLogger,,local,The client does it alone.,supabase-js 2.121.0
+supabase-js,,realtime.connectionState,,local,The client does it alone.,supabase-js 2.121.0
+supabase-js,,realtime.isConnected,,local,The client does it alone.,supabase-js 2.121.0
+supabase-js,,realtime.isConnecting,,local,The client does it alone.,supabase-js 2.121.0
+supabase-js,,realtime.isDisconnecting,,local,The client does it alone.,supabase-js 2.121.0
+supabase-js,,realtime.channel,,local,The client does it alone.,supabase-js 2.121.0
+supabase-js,,realtime.push,,local,The client does it alone.,supabase-js 2.121.0
+supabase-js,,realtime.setAuth,,same,,supabase-js 2.121.0
+supabase-js,,realtime.sendHeartbeat,,same,,supabase-js 2.121.0
+supabase-js,,realtime.onHeartbeat,,local,The client does it alone.,supabase-js 2.121.0
+supabase-js,,changes filter.eq,,same,,supabase-js 2.121.0
+supabase-js,,changes filter.neq,,same,,supabase-js 2.121.0
+supabase-js,,changes filter.gt,,same,,supabase-js 2.121.0
+supabase-js,,changes filter.gte,,same,,supabase-js 2.121.0
+supabase-js,,changes filter.lt,,same,,supabase-js 2.121.0
+supabase-js,,changes filter.lte,,same,,supabase-js 2.121.0
+supabase-js,,changes filter.in,,same,,supabase-js 2.121.0
+supabase-js,,changes filter.like,,same,,supabase-js 2.121.0
+supabase-js,,changes filter.ilike,,same,,supabase-js 2.121.0
+supabase-js,,changes filter.match,,same,,supabase-js 2.121.0
+supabase-js,,changes filter.imatch,,same,,supabase-js 2.121.0
+supabase-js,,changes filter.is,,same,,supabase-js 2.121.0
+supabase-js,,changes filter.isDistinct,,same,,supabase-js 2.121.0
+supabase-js,,changes filter.not,,same,,supabase-js 2.121.0
+supabase-js,,changes filter.build,,local,The client does it alone.,supabase-js 2.121.0
+supabase-js,,changes filter.toString,,local,The client does it alone.,supabase-js 2.121.0
+supabase-js,,functions.setAuth,,local,The client does it alone.,supabase-js 2.121.0
+supabase-js,,functions.invoke,,same,,supabase-js 2.121.0
+Command line,,backups list,,absent,"For a project at supabase.com, or the command line itself.",Supabase CLI 3.6.0
+Command line,,backups restore,,absent,"For a project at supabase.com, or the command line itself.",Supabase CLI 3.6.0
+Command line,,bootstrap,,absent,"For a project at supabase.com, or the command line itself.",Supabase CLI 3.6.0
+Command line,,branches create,,absent,"For a project at supabase.com, or the command line itself.",Supabase CLI 3.6.0
+Command line,,branches delete,,absent,"For a project at supabase.com, or the command line itself.",Supabase CLI 3.6.0
+Command line,,branches get,,absent,"For a project at supabase.com, or the command line itself.",Supabase CLI 3.6.0
+Command line,,branches list,,absent,"For a project at supabase.com, or the command line itself.",Supabase CLI 3.6.0
+Command line,,branches pause,,absent,"For a project at supabase.com, or the command line itself.",Supabase CLI 3.6.0
+Command line,,branches unpause,,absent,"For a project at supabase.com, or the command line itself.",Supabase CLI 3.6.0
+Command line,,branches update,,absent,"For a project at supabase.com, or the command line itself.",Supabase CLI 3.6.0
+Command line,,completion bash,,absent,"For a project at supabase.com, or the command line itself.",Supabase CLI 3.6.0
+Command line,,completion fish,,absent,"For a project at supabase.com, or the command line itself.",Supabase CLI 3.6.0
+Command line,,completion powershell,,absent,"For a project at supabase.com, or the command line itself.",Supabase CLI 3.6.0
+Command line,,completion zsh,,absent,"For a project at supabase.com, or the command line itself.",Supabase CLI 3.6.0
+Command line,,config convert,,same,Supabase's own command line does it.,Supabase CLI 3.6.0
+Command line,,config diff,,absent,"For a project at supabase.com, or the command line itself.",Supabase CLI 3.6.0
+Command line,,config pull,,absent,"For a project at supabase.com, or the command line itself.",Supabase CLI 3.6.0
+Command line,,config push,,absent,"For a project at supabase.com, or the command line itself.",Supabase CLI 3.6.0
+Command line,,config validate,,same,Supabase's own command line does it.,Supabase CLI 3.6.0
+Command line,,db advisors,,same,"Supabase's own command line does it (node_modules/.bin/supabase, or the one of the machine), told where the database of the project is.",Supabase CLI 3.6.0
+Command line,,db diff,,same,"Supabase's own command line does it (node_modules/.bin/supabase, or the one of the machine), told where the database of the project is.",Supabase CLI 3.6.0
+Command line,,db dump,,same,"Supabase's own command line does it (node_modules/.bin/supabase, or the one of the machine), told where the database of the project is.",Supabase CLI 3.6.0
+Command line,,db lint,,same,"Supabase's own command line does it (node_modules/.bin/supabase, or the one of the machine), told where the database of the project is.",Supabase CLI 3.6.0
+Command line,,db pull,,same,"Supabase's own command line does it (node_modules/.bin/supabase, or the one of the machine), told where the database of the project is.",Supabase CLI 3.6.0
+Command line,,db push,,same,,Supabase CLI 3.6.0
+Command line,,db query,,different,"A table and CSV hold the values as PostgreSQL writes them (2026-01-01 10:00:00+00, {1,2}), not in the words of a program.",Supabase CLI 3.6.0
+Command line,,db reset,,same,Only the database API Maker runs in Docker for the folder : never one of a server.,Supabase CLI 3.6.0
+Command line,,db schema declarative generate,,same,"Supabase's own command line does it (node_modules/.bin/supabase, or the one of the machine), told where the database of the project is.",Supabase CLI 3.6.0
+Command line,,db schema declarative sync,,same,"Supabase's own command line does it (node_modules/.bin/supabase, or the one of the machine), told where the database of the project is.",Supabase CLI 3.6.0
+Command line,,db start,,same,Without --from-backup.,Supabase CLI 3.6.0
+Command line,,domains activate,,absent,"For a project at supabase.com, or the command line itself.",Supabase CLI 3.6.0
+Command line,,domains create,,absent,"For a project at supabase.com, or the command line itself.",Supabase CLI 3.6.0
+Command line,,domains delete,,absent,"For a project at supabase.com, or the command line itself.",Supabase CLI 3.6.0
+Command line,,domains get,,absent,"For a project at supabase.com, or the command line itself.",Supabase CLI 3.6.0
+Command line,,domains reverify,,absent,"For a project at supabase.com, or the command line itself.",Supabase CLI 3.6.0
+Command line,,encryption get-root-key,,absent,"For a project at supabase.com, or the command line itself.",Supabase CLI 3.6.0
+Command line,,encryption update-root-key,,absent,"For a project at supabase.com, or the command line itself.",Supabase CLI 3.6.0
+Command line,,feedback add,,absent,"For a project at supabase.com, or the command line itself.",Supabase CLI 3.6.0
+Command line,,feedback delete,,absent,"For a project at supabase.com, or the command line itself.",Supabase CLI 3.6.0
+Command line,,functions delete,,different,The engine of this project serves it no longer.,Supabase CLI 3.6.0
+Command line,,functions deploy,,different,"The engine of this project serves them, not a project at supabase.com : supabase/functions is copied to api_maker/edge_functions.",Supabase CLI 3.6.0
+Command line,,functions download,,different,From api_maker/edge_functions back into supabase/functions.,Supabase CLI 3.6.0
+Command line,,functions list,,different,"The functions of this project, not of one at supabase.com.",Supabase CLI 3.6.0
+Command line,,functions new,,different,A function without a package. --auth=none lets everybody call it.,Supabase CLI 3.6.0
+Command line,,functions serve,,different,The engine serves every function : it runs in the foreground (api-maker dev).,Supabase CLI 3.6.0
+Command line,,gen bearer-jwt,,same,,Supabase CLI 3.6.0
+Command line,,gen signing-key,,different,A file which holds keys is not written again without --append or --yes.,Supabase CLI 3.6.0
+Command line,,gen types,,same,TypeScript is the engine's own work ; another language is Supabase's own command line's.,Supabase CLI 3.6.0
+Command line,,init,,different,It writes api_maker/ from supabase/. supabase init of Supabase makes a new supabase/.,Supabase CLI 3.6.0
+Command line,,inspect db bloat,,same,"Supabase's own command line does it (node_modules/.bin/supabase, or the one of the machine), told where the database of the project is.",Supabase CLI 3.6.0
+Command line,,inspect db blocking,,same,"Supabase's own command line does it (node_modules/.bin/supabase, or the one of the machine), told where the database of the project is.",Supabase CLI 3.6.0
+Command line,,inspect db cache-hit,,same,"Supabase's own command line does it (node_modules/.bin/supabase, or the one of the machine), told where the database of the project is.",Supabase CLI 3.6.0
+Command line,,inspect db calls,,same,"Supabase's own command line does it (node_modules/.bin/supabase, or the one of the machine), told where the database of the project is.",Supabase CLI 3.6.0
+Command line,,inspect db collation-drift,,same,"Supabase's own command line does it (node_modules/.bin/supabase, or the one of the machine), told where the database of the project is.",Supabase CLI 3.6.0
+Command line,,inspect db db-stats,,same,"Supabase's own command line does it (node_modules/.bin/supabase, or the one of the machine), told where the database of the project is.",Supabase CLI 3.6.0
+Command line,,inspect db index-sizes,,same,"Supabase's own command line does it (node_modules/.bin/supabase, or the one of the machine), told where the database of the project is.",Supabase CLI 3.6.0
+Command line,,inspect db index-stats,,same,"Supabase's own command line does it (node_modules/.bin/supabase, or the one of the machine), told where the database of the project is.",Supabase CLI 3.6.0
+Command line,,inspect db index-usage,,same,"Supabase's own command line does it (node_modules/.bin/supabase, or the one of the machine), told where the database of the project is.",Supabase CLI 3.6.0
+Command line,,inspect db locks,,same,"Supabase's own command line does it (node_modules/.bin/supabase, or the one of the machine), told where the database of the project is.",Supabase CLI 3.6.0
+Command line,,inspect db long-running-queries,,same,"Supabase's own command line does it (node_modules/.bin/supabase, or the one of the machine), told where the database of the project is.",Supabase CLI 3.6.0
+Command line,,inspect db outliers,,same,"Supabase's own command line does it (node_modules/.bin/supabase, or the one of the machine), told where the database of the project is.",Supabase CLI 3.6.0
+Command line,,inspect db replication-slots,,same,"Supabase's own command line does it (node_modules/.bin/supabase, or the one of the machine), told where the database of the project is.",Supabase CLI 3.6.0
+Command line,,inspect db role-configs,,same,"Supabase's own command line does it (node_modules/.bin/supabase, or the one of the machine), told where the database of the project is.",Supabase CLI 3.6.0
+Command line,,inspect db role-connections,,same,"Supabase's own command line does it (node_modules/.bin/supabase, or the one of the machine), told where the database of the project is.",Supabase CLI 3.6.0
+Command line,,inspect db role-stats,,same,"Supabase's own command line does it (node_modules/.bin/supabase, or the one of the machine), told where the database of the project is.",Supabase CLI 3.6.0
+Command line,,inspect db seq-scans,,same,"Supabase's own command line does it (node_modules/.bin/supabase, or the one of the machine), told where the database of the project is.",Supabase CLI 3.6.0
+Command line,,inspect db table-record-counts,,same,"Supabase's own command line does it (node_modules/.bin/supabase, or the one of the machine), told where the database of the project is.",Supabase CLI 3.6.0
+Command line,,inspect db table-sizes,,same,"Supabase's own command line does it (node_modules/.bin/supabase, or the one of the machine), told where the database of the project is.",Supabase CLI 3.6.0
+Command line,,inspect db table-stats,,same,"Supabase's own command line does it (node_modules/.bin/supabase, or the one of the machine), told where the database of the project is.",Supabase CLI 3.6.0
+Command line,,inspect db toast-sizes,,same,"Supabase's own command line does it (node_modules/.bin/supabase, or the one of the machine), told where the database of the project is.",Supabase CLI 3.6.0
+Command line,,inspect db traffic-profile,,same,"Supabase's own command line does it (node_modules/.bin/supabase, or the one of the machine), told where the database of the project is.",Supabase CLI 3.6.0
+Command line,,inspect db unused-indexes,,same,"Supabase's own command line does it (node_modules/.bin/supabase, or the one of the machine), told where the database of the project is.",Supabase CLI 3.6.0
+Command line,,inspect db vacuum-stats,,same,"Supabase's own command line does it (node_modules/.bin/supabase, or the one of the machine), told where the database of the project is.",Supabase CLI 3.6.0
+Command line,,inspect db xid-age,,same,"Supabase's own command line does it (node_modules/.bin/supabase, or the one of the machine), told where the database of the project is.",Supabase CLI 3.6.0
+Command line,,inspect report,,same,"Supabase's own command line does it (node_modules/.bin/supabase, or the one of the machine), told where the database of the project is.",Supabase CLI 3.6.0
+Command line,,issue bug,,absent,"For a project at supabase.com, or the command line itself.",Supabase CLI 3.6.0
+Command line,,issue docs,,absent,"For a project at supabase.com, or the command line itself.",Supabase CLI 3.6.0
+Command line,,issue feature,,absent,"For a project at supabase.com, or the command line itself.",Supabase CLI 3.6.0
+Command line,,issues,,same,"Supabase's own command line does it (node_modules/.bin/supabase, or the one of the machine), told where the database of the project is.",Supabase CLI 3.6.0
+Command line,,link,,absent,"For a project at supabase.com, or the command line itself.",Supabase CLI 3.6.0
+Command line,,login,,absent,"For a project at supabase.com, or the command line itself.",Supabase CLI 3.6.0
+Command line,,logout,,absent,"For a project at supabase.com, or the command line itself.",Supabase CLI 3.6.0
+Command line,,logs,,different,The end of the engine's log.,Supabase CLI 3.6.0
+Command line,,logs sources,,absent,One engine writes one log.,Supabase CLI 3.6.0
+Command line,,migration down,,same,,Supabase CLI 3.6.0
+Command line,,migration fetch,,same,,Supabase CLI 3.6.0
+Command line,,migration list,,same,,Supabase CLI 3.6.0
+Command line,,migration new,,same,,Supabase CLI 3.6.0
+Command line,,migration repair,,same,,Supabase CLI 3.6.0
+Command line,,migration squash,,same,"Supabase's own command line does it (node_modules/.bin/supabase, or the one of the machine), told where the database of the project is.",Supabase CLI 3.6.0
+Command line,,migration up,,different,"It applies a migration which is older than the last one the database ran too, and says so. db push asks for --include-all, as on Supabase.",Supabase CLI 3.6.0
+Command line,,network-bans get,,absent,"For a project at supabase.com, or the command line itself.",Supabase CLI 3.6.0
+Command line,,network-bans remove,,absent,"For a project at supabase.com, or the command line itself.",Supabase CLI 3.6.0
+Command line,,network-restrictions get,,absent,"For a project at supabase.com, or the command line itself.",Supabase CLI 3.6.0
+Command line,,network-restrictions update,,absent,"For a project at supabase.com, or the command line itself.",Supabase CLI 3.6.0
+Command line,,notebooks pull,,absent,"For a project at supabase.com, or the command line itself.",Supabase CLI 3.6.0
+Command line,,notebooks push,,absent,"For a project at supabase.com, or the command line itself.",Supabase CLI 3.6.0
+Command line,,orgs create,,absent,"For a project at supabase.com, or the command line itself.",Supabase CLI 3.6.0
+Command line,,orgs list,,absent,"For a project at supabase.com, or the command line itself.",Supabase CLI 3.6.0
+Command line,,postgres-config delete,,absent,"For a project at supabase.com, or the command line itself.",Supabase CLI 3.6.0
+Command line,,postgres-config get,,absent,"For a project at supabase.com, or the command line itself.",Supabase CLI 3.6.0
+Command line,,postgres-config update,,absent,"For a project at supabase.com, or the command line itself.",Supabase CLI 3.6.0
+Command line,,projects api-keys,,absent,"For a project at supabase.com, or the command line itself.",Supabase CLI 3.6.0
+Command line,,projects create,,absent,"For a project at supabase.com, or the command line itself.",Supabase CLI 3.6.0
+Command line,,projects delete,,absent,"For a project at supabase.com, or the command line itself.",Supabase CLI 3.6.0
+Command line,,projects list,,absent,"For a project at supabase.com, or the command line itself.",Supabase CLI 3.6.0
+Command line,,pull,,absent,"For a project at supabase.com, or the command line itself.",Supabase CLI 3.6.0
+Command line,,secrets list,,different,"The secrets of this project (api_maker/edge_functions/.env), not of one at supabase.com.",Supabase CLI 3.6.0
+Command line,,secrets set,,different,"The secrets of this project (api_maker/edge_functions/.env), not of one at supabase.com.",Supabase CLI 3.6.0
+Command line,,secrets unset,,different,"The secrets of this project (api_maker/edge_functions/.env), not of one at supabase.com.",Supabase CLI 3.6.0
+Command line,,seed buckets,,same,,Supabase CLI 3.6.0
+Command line,,services,,absent,One engine : its version is api_maker_be --version.,Supabase CLI 3.6.0
+Command line,,skill display,,absent,"For a project at supabase.com, or the command line itself.",Supabase CLI 3.6.0
+Command line,,snippets download,,absent,"For a project at supabase.com, or the command line itself.",Supabase CLI 3.6.0
+Command line,,snippets list,,absent,"For a project at supabase.com, or the command line itself.",Supabase CLI 3.6.0
+Command line,,ssl-enforcement get,,absent,"For a project at supabase.com, or the command line itself.",Supabase CLI 3.6.0
+Command line,,ssl-enforcement update,,absent,"For a project at supabase.com, or the command line itself.",Supabase CLI 3.6.0
+Command line,,sso add,,absent,"For a project at supabase.com, or the command line itself.",Supabase CLI 3.6.0
+Command line,,sso info,,absent,"For a project at supabase.com, or the command line itself.",Supabase CLI 3.6.0
+Command line,,sso list,,absent,"For a project at supabase.com, or the command line itself.",Supabase CLI 3.6.0
+Command line,,sso remove,,absent,"For a project at supabase.com, or the command line itself.",Supabase CLI 3.6.0
+Command line,,sso show,,absent,"For a project at supabase.com, or the command line itself.",Supabase CLI 3.6.0
+Command line,,sso update,,absent,"For a project at supabase.com, or the command line itself.",Supabase CLI 3.6.0
+Command line,,start,,different,"One engine starts, not a container for each service : there is none to leave out (--exclude).",Supabase CLI 3.6.0
+Command line,,status,,same,With INBUCKET_URL (the older name of MAILPIT_URL) and STUDIO_URL (the admin panel) besides.,Supabase CLI 3.6.0
+Command line,,stop,,different,"The engine stops, and the database is kept (--no-backup is not followed : db reset makes it again).",Supabase CLI 3.6.0
+Command line,,storage cp,,same,,Supabase CLI 3.6.0
+Command line,,storage ls,,same,,Supabase CLI 3.6.0
+Command line,,storage mv,,same,,Supabase CLI 3.6.0
+Command line,,storage rm,,same,,Supabase CLI 3.6.0
+Command line,,telemetry disable,,absent,"For a project at supabase.com, or the command line itself.",Supabase CLI 3.6.0
+Command line,,telemetry enable,,absent,"For a project at supabase.com, or the command line itself.",Supabase CLI 3.6.0
+Command line,,telemetry status,,absent,"For a project at supabase.com, or the command line itself.",Supabase CLI 3.6.0
+Command line,,test db,,same,,Supabase CLI 3.6.0
+Command line,,test new,,same,,Supabase CLI 3.6.0
+Command line,,unlink,,absent,"For a project at supabase.com, or the command line itself.",Supabase CLI 3.6.0
+Command line,,vanity-subdomains activate,,absent,"For a project at supabase.com, or the command line itself.",Supabase CLI 3.6.0
+Command line,,vanity-subdomains check-availability,,absent,"For a project at supabase.com, or the command line itself.",Supabase CLI 3.6.0
+Command line,,vanity-subdomains delete,,absent,"For a project at supabase.com, or the command line itself.",Supabase CLI 3.6.0
+Command line,,vanity-subdomains get,,absent,"For a project at supabase.com, or the command line itself.",Supabase CLI 3.6.0
+Command line,,whoami,,absent,"For a project at supabase.com, or the command line itself.",Supabase CLI 3.6.0

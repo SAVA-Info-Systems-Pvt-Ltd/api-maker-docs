@@ -240,4 +240,5 @@ Server=myserver.database.windows.net,1433;Database=inventory;User Id=app;Passwor
 
 ## Related
 
+- [The string for every driver, tried](/v4/docs/Database-connection-string/index.html#sql-server) · [Database error codes compared](/v4/docs/databases/error-codes.html#rights) · [SQL Server to PostgreSQL data types](/v4/docs/databases/sql-server-to-postgresql-data-types.html)
 - [REST API for SQL Server](https://apimaker.dev/rest-api/sql-server) · [Secret Management](/v4/docs/secrets/secrets.html) · [Execute plain query](/v4/docs/apis-all/system-apis/system-generated-execute-plain-query-api.html) · [Connection strings of SQL Server](https://learn.microsoft.com/sql/connect/ado-net/connection-string-syntax)

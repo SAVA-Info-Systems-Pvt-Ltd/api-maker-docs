@@ -347,4 +347,5 @@ Before a change runs, API Maker looks on the server for what it makes, renames o
 
 ## Related
 
+- Moving to another kind of database ? [Column types compared, with a converter](/v4/docs/databases/data-types.html) · [What the error codes of each database mean](/v4/docs/databases/error-codes.html)
 - [Git integration](/v4/docs/Git/git.html) · [Execute plain query](/v4/docs/apis-all/system-apis/system-generated-execute-plain-query-api.html) · [Create indexes](/v4/docs/apis-all/system-apis/system-generated-create-indexes-api.html) · [Table designer](/v4/docs/schema/table-designer.html) · [Database migrations in TypeScript, Python and more](https://apimaker.dev/database-migrations)

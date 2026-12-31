@@ -1,0 +1,41 @@
+group,operator,example,rows_returned,on_sql_databases,sql
+Comparison,a value,"{ ""customer_id"": 2 }",equal to the value,yes,=
+Comparison,$eq,"{ ""customer_id"": { ""$eq"": 2 } }",equal,yes,=
+Comparison,$ne,"{ ""customer_id"": { ""$ne"": 2 } }",not equal,yes,!=
+Comparison,$gt,"{ ""customer_id"": { ""$gt"": 2 } }",greater than,yes,>
+Comparison,$gte,"{ ""customer_id"": { ""$gte"": 2 } }",greater or equal,yes,>=
+Comparison,$lt,"{ ""customer_id"": { ""$lt"": 2 } }",less than,yes,<
+Comparison,$lte,"{ ""customer_id"": { ""$lte"": 2 } }",less or equal,yes,<=
+Comparison,$in,"{ ""customer_id"": { ""$in"": [ 1, 2 ] } }",one of the values,yes,IN (...)
+Comparison,$nin,"{ ""customer_id"": { ""$nin"": [ 2, 3, 4 ] } }",none of the values,yes,NOT IN (...)
+Logical,$and,"{ ""$and"": [ { ""customer_id"": 1 }, { ""pincode"": 382345 } ] }",every condition,yes,a AND b
+Logical,$or,"{ ""$or"": [ { ""customer_id"": 1 }, { ""pincode"": 382345 } ] }",any condition,yes,(a OR b)
+Logical,$nor,"{ ""$nor"": [ { ""customer_id"": 1 }, { ""pincode"": 382345 } ] }",none of the conditions,yes,NOT (a OR b)
+Logical,$not,"{ ""customer_id"": { ""$not"": { ""$gt"": 3 } } }",the opposite of the operators,yes,"NOT (a > ?), NOT IN, NOT LIKE"
+Element,$exists,"{ ""last_update"": { ""$exists"": true } }","with the field, or without it (false)",yes,"IS NOT NULL, IS NULL"
+Element,$type,"{ ""pincode"": { ""$type"": ""string"" } }",whose value is of a BSON type,no,
+Evaluation,$regex,"{ ""first_name"": { ""$regex"": ""^ma"", ""$options"": ""i"" } }",matching the regular expression,yes,"MySQL, MariaDB : `first_name` REGEXP '(?i)^ma' ; PostgreSQL : ""first_name"" ~ '(?i)^ma' ; Oracle : REGEXP_LIKE(""first_name"", '^ma', 'i') ; SQL Server : [first_name] LIKE 'ma%'"
+Evaluation,$options,"{ ""first_name"": { ""$regex"": ""^ma"", ""$options"": ""i"" } }",matching the regular expression,yes,"MySQL, MariaDB : `first_name` REGEXP '(?i)^ma' ; PostgreSQL : ""first_name"" ~ '(?i)^ma' ; Oracle : REGEXP_LIKE(""first_name"", '^ma', 'i') ; SQL Server : [first_name] LIKE 'ma%'"
+Evaluation,$mod,"{ ""customer_id"": { ""$mod"": [ 2, 0 ] } }","whose value divided by 2 leaves 0. What stands behind the point does not count : 5.7 is read as 5, on every database. A divisor of 0 is refused",yes,"MOD(a, 2) = 0, a % 2 = 0"
+Evaluation,$expr,"{ ""$expr"": { ""$gt"": [ ""$spent"", ""$budget"" ] } }",for which the expression is true : it compares fields,yes,comparisons and arithmetic
+Evaluation,$text,"{ ""$text"": { ""$search"": ""coffee"" } }",found by the text index,no,
+Evaluation,$where,"{ ""$where"": ""this.a > this.b"" }",for which the JavaScript is true,no,
+Evaluation,$jsonSchema,"{ ""$jsonSchema"": { ""required"": [ ""name"" ] } }",valid against the schema,no,
+Evaluation,$comment,"{ ""$comment"": ""nightly report"", ""isActive"": 1 }","a note next to the conditions, it filters nothing",yes,left out
+Array,a value,"{ ""tags"": ""red"" }",whose array holds the value,no,
+Array,an operator,"{ ""scores"": { ""$gt"": 80 } }",whose array holds a value which meets it,no,
+Array,$all,"{ ""tags"": { ""$all"": [ ""red"", ""blue"" ] } }",whose array holds every value,no,
+Array,$elemMatch,"{ ""orders"": { ""$elemMatch"": { ""qty"": { ""$gt"": 5 }, ""status"": ""PAID"" } } }",with one item which meets every condition,no,
+Array,$elemMatch,"{ ""scores"": { ""$elemMatch"": { ""$gt"": 80, ""$lt"": 90 } } }",with one value which meets every operator,no,
+Array,$size,"{ ""tags"": { ""$size"": 2 } }",whose array has that many items,no,
+Array,a position,"{ ""orders.0.qty"": { ""$gt"": 5 } }",whose first item meets the condition,no,
+Bitwise,$bitsAllSet,"{ ""flags"": { ""$bitsAllSet"": [ 1, 5 ] } }",with every one of the bits set,yes,(a & 34) = 34
+Bitwise,$bitsAnySet,"{ ""flags"": { ""$bitsAnySet"": 34 } }",with one of the bits set,yes,(a & 34) <> 0
+Bitwise,$bitsAllClear,"{ ""flags"": { ""$bitsAllClear"": [ 1, 5 ] } }",with none of the bits set,yes,(a & 34) = 0
+Bitwise,$bitsAnyClear,"{ ""flags"": { ""$bitsAnyClear"": 34 } }",with one of the bits not set,yes,(a & 34) <> 34
+Geospatial,$geoWithin,"{ ""place"": { ""$geoWithin"": { ""$centerSphere"": [ [ 72.5, 23.0 ], 0.01 ] } } }",whose place lies inside the area,no,
+Geospatial,$geoIntersects,"{ ""place"": { ""$geoIntersects"": { ""$geometry"": { ""type"": ""Point"", ""coordinates"": [ 72.5, 23.0 ] } } } }",whose place has a point in common with the shape,no,
+Geospatial,$near,"{ ""place"": { ""$near"": { ""$geometry"": { ""type"": ""Point"", ""coordinates"": [ 72.5, 23.0 ] }, ""$maxDistance"": 500 } } }",around the point : the nearest first,no,
+Geospatial,$nearSphere,"{ ""place"": { ""$nearSphere"": { ""$geometry"": { ""type"": ""Point"", ""coordinates"": [ 72.5, 23.0 ] }, ""$maxDistance"": 500 } } }",around the point : the nearest first,no,
+API Maker,$like,"{ ""first_name"": { ""$like"": ""Bob%"" } }","SQL pattern, % any text, _ one character, on every database",yes,LIKE 'Bob%'
+API Maker,$isNull,"{ ""last_update"": { ""$isNull"": true } }","null, or not null with false (SQL databases)",yes,"IS NULL, IS NOT NULL"

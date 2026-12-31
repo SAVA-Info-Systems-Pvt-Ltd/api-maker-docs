@@ -210,6 +210,7 @@ If the server stops during a clone, the job is marked failed when the server sta
 
 ## Related
 
+- To another kind of database : [column types compared](/v4/docs/databases/data-types.html), with what happens to the values
 - [Import & Export](/v4/docs/features/import-export.html) : copy a database into a file, and into another server.
 - [Team work](/v4/docs/features/team-work.html#mask-database-names) : masked database names.
 - [Table designer](/v4/docs/schema/table-designer.html) : change the tables of the clone.

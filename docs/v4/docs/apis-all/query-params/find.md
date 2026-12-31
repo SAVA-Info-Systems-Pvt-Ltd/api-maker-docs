@@ -136,10 +136,11 @@ The bits are a number, or the array of their positions (the first one is 0). Ora
 
 For MongoDB instances, on a field with a `2dsphere` or `2d` index.
 
-| Operator | Example |
-|---|---|
-| `$geoWithin`, `$geoIntersects` | `{ "place": { "$geoWithin": { "$centerSphere": [ [ 72.5, 23.0 ], 0.01 ] } } }` |
-| `$near`, `$nearSphere` | `{ "place": { "$near": { "$geometry": { "type": "Point", "coordinates": [ 72.5, 23.0 ] }, "$maxDistance": 500 } } }` |
+| Operator | Example | Rows returned |
+|---|---|---|
+| `$geoWithin` | `{ "place": { "$geoWithin": { "$centerSphere": [ [ 72.5, 23.0 ], 0.01 ] } } }` | whose place lies inside the area |
+| `$geoIntersects` | `{ "place": { "$geoIntersects": { "$geometry": { "type": "Point", "coordinates": [ 72.5, 23.0 ] } } } }` | whose place has a point in common with the shape |
+| `$near`, `$nearSphere` | `{ "place": { "$near": { "$geometry": { "type": "Point", "coordinates": [ 72.5, 23.0 ] }, "$maxDistance": 500 } } }` | around the point : the nearest first |
 
 ### Of API Maker
 
@@ -342,6 +343,10 @@ On get all, get all by stream and distinct, a column name in the URL is a filter
             .find(mapOf("total" to mapOf("\$gte" to 500), "customer_id.loyalty_tier" to "GOLD")),
     )
     ```
+
+## As data { #data }
+
+Every operator of this page, with its example and its SQL : [JSON](/data/mongodb_operators_to_sql.json) or [CSV](/data/mongodb_operators_to_sql.csv). Use it freely, with a link to this page ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). [All our datasets](https://apimaker.dev/datasets).
 
 ## Security
 

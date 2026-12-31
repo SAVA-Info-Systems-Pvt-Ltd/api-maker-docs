@@ -150,4 +150,5 @@ For Oracle, the form asks for three keys of the secret, the connect string, the 
 
 ## Related
 
+- [The string for every driver, tried](/v4/docs/Database-connection-string/index.html#oracle) · [Database error codes compared](/v4/docs/databases/error-codes.html#rights) · [Oracle to PostgreSQL data types](/v4/docs/databases/oracle-to-postgresql-data-types.html)
 - [REST API for Oracle](https://apimaker.dev/rest-api/oracle) · [Secret Management](/v4/docs/secrets/secrets.html) · [Execute plain query](/v4/docs/apis-all/system-apis/system-generated-execute-plain-query-api.html) · [Easy Connect in the Oracle manual](https://docs.oracle.com/en/database/oracle/oracle-database/23/netag/configuring-naming-methods.html)

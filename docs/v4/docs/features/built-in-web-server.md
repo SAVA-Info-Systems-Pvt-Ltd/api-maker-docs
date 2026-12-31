@@ -33,7 +33,8 @@ request and the answer from one connection to the other. The built-in web server
   decrypts with the instructions of the processor (AES-GCM). API Maker reads and writes a plain socket, so HTTPS costs
   almost what plain HTTP costs.
 - **Restarts refuse no client.** A restart from the admin panel, or a new version deployed, keeps the listening
-  sockets. The clients that connect meanwhile wait a moment and are served.
+  sockets. The clients that connect meanwhile wait a moment and are served. A restart by systemd does the same when
+  [systemd holds the ports](#systemd).
 
 Measured on one Linode Nanode (1 shared vCPU, 1 GB), with clients on another Nanode :
 
@@ -74,13 +75,17 @@ HTTP on port 80 goes to HTTPS (308), except the challenges of the certificate au
   shortens its default to 64 days from 10 February 2027 and 45 days from 16 February 2028 : API Maker follows, nothing
   to change.
 - Before it orders a certificate, API Maker checks that the domain points to this server. A domain that does not yet
-  waits, and no failed order counts against the limits of the authority.
+  waits, and no failed order counts against the limits of the authority. API Maker looks at its DNS again every 15
+  seconds for the first 10 minutes, every minute for the first hour, then every 10 minutes.
 - They renew by themselves, when the authority says (ARI), else at two thirds of their lifetime : a certificate of 90
   days renews when 30 days are left.
 - They are kept in the MongoDB of API Maker, their keys encrypted. **Every server of the installation shares them** :
   one server orders, the others load the certificate.
 - **Your own certificates** : paste a PEM chain and its key on the Web Server page, or list the files in `tls.own`.
   Wildcard certificates are fine. API Maker warns 30 days and 7 days before they expire.
+- **A folder of certificates** : put a `.pem` file with the chain and its key into `certificates/`, next to `edge.json`.
+  API Maker shows it within two seconds, for the names it is made for, and stops when the file is gone. A program that
+  renews your certificates only has to write the file. This came with API Maker 4.8.2.
 - **Coming from Caddy** : the valid certificates of Caddy are taken over (`tls.importCertificates`). No new order, no
   wait. Launchpad does it for you.
 - A certificate that fails to renew, or has less than 7 days left, shows on the Web Server page and in the log. The
@@ -109,9 +114,49 @@ The built-in web server of one server can share the **connections** with the oth
   the addresses listed in `acceptProxyProtocolFrom`.
 - Every server is checked every 10 seconds (`/ping`). A server that does not answer gets no new connection.
 
-!!! note
-    A gateway that shares connections keeps a connection on its server while it lasts. Clients that keep a connection
-    open for long (web sockets, HTTP keep-alive) stay where they are when a server is added.
+What is shared is your choice (`gateway.share`) :
+
+| `share` | What goes to a server | When |
+|---|---|---|
+| `connections` (the default) | A whole connection. Its bytes are not read, so it costs the least. | Many clients with a connection each : browsers, apps. |
+| `requests` | Each request of a connection. The servers read the address of the client from `X-Forwarded-For`. | A few clients that send many requests over one connection : your backend, a CDN, HTTP/2. |
+
+With `connections`, a client that keeps its connection open for long (web sockets, HTTP keep-alive) stays where it is
+when a server is added. A web socket stays on its server with both.
+
+## The web server alone { #alone }
+
+The built-in web server also runs **without API Maker**, on a server of its own in front of your API Maker servers. It
+does HTTPS, certificates, the gateway and sites. It needs no database, no password and no license : who breaks into it
+finds none.
+
+```bash
+api_maker_be edge check --alone --folder=/etc/edge
+api_maker_be edge serve --folder=/etc/edge
+```
+
+The folder holds the same files as below. `apiMaker.gateway` names the servers API Maker is on, with `thisServer` off :
+
+```json5 title="/etc/edge/edge.json"
+{
+  "enabled": true,
+  "apiMaker": {
+    "mode": "domains",
+    "adminDomain": "admin.example.com",
+    "apiDomain": "api.example.com",
+    "wsDomain": "api.example.com",
+    "gateway": { "servers": ["10.0.0.2", "10.0.0.3"], "thisServer": false, "share": "requests" }
+  },
+  "tls": { "email": "ops@example.com" }
+}
+```
+
+- Its certificates are files in `store/` of that folder, readable by the user of the program alone. They hold private
+  keys : back the folder up as you back up passwords.
+- `adminDomain` serves the admin panel from the files next to the program. It has to be the version of your API Maker
+  servers.
+- An SSR website is answered by API Maker itself. Send its domain to the servers with a site of type `proxy`.
+- It came with API Maker 4.8.2 and takes about 8 MB of memory.
 
 ## Sites
 
@@ -120,6 +165,7 @@ Next to API Maker, the built-in web server serves sites : one file each in `site
 | Type | What it serves |
 |---|---|
 | `static` | the files of a folder, single page apps too, ranges, ETag, compressed files |
+| `bucket` | the files of a [folder of a bucket](#bucket) at an S3 provider |
 | `proxy` | other programs (`http://127.0.0.1:3000`), with health checks and web sockets; asked over HTTP/1.1 whatever the browser speaks |
 | `ssr` | an SSR website of API Maker at the root of a domain or a port |
 | `redirect` | every request to another address |
@@ -149,6 +195,36 @@ A route can change the path before the request goes on : `stripPrefix` takes a p
 }
 ```
 
+### A website from a bucket { #bucket }
+
+A site of type `bucket` serves files that live at an S3 provider : Amazon S3, Cloudflare R2, Akamai (Linode) Object
+Storage, MinIO and others. The bucket stays private : API Maker reads it with a key, and the visitor sees your domain.
+
+```json title="sites/docs.json"
+{
+  "name": "Docs",
+  "type": "bucket",
+  "domains": ["docs.example.com"],
+  "bucket": {
+    "endpoint": "https://s3.eu-central-1.amazonaws.com",
+    "region": "eu-central-1",
+    "name": "my-bucket",
+    "folder": "docs",
+    "accessKeyId": "…",
+    "secretAccessKey": "…"
+  }
+}
+```
+
+- The key needs to list and to read the bucket, nothing else. Give it no right to write.
+- `pathStyle` : `true` for a provider that has the bucket in the path (`https://endpoint/bucket/file`), and for a
+  bucket with a dot in its name.
+- API Maker knows the names of the files, so a page that does not exist costs no call to the provider. It reads the
+  names again every 60 seconds while somebody visits the site (`refreshSeconds`) : a new file is seen after that.
+- Small files stay in memory. Ranges, ETag, compression, `index.html`, `404.html` and single page apps work as with
+  `static`. A folder without `index.html` lists nothing.
+- It came with API Maker 4.8.2.
+
 ## The folder of its settings
 
 The setting `edge.folder` names it. Empty, it is `edge` next to the `.env` file (`/root/config/edge` on a server
@@ -158,6 +234,7 @@ of Launchpad).
 edge/
   edge.json          how API Maker is reached, TLS, the gateway, the access log
   sites/<slug>.json  one site per file
+  certificates/      your own certificates, a .pem file with the chain and its key each
   edge.status.json   written by API Maker : what runs, its ports, kernel TLS, certificates, errors
   backups/           earlier versions of the files
 ```
@@ -167,7 +244,7 @@ can not apply is not applied : the settings that ran go on, and the status file 
 
 New settings apply to new connections. An open connection keeps the settings it started with. A port the new
 settings close answers its request in flight, then closes its connections. So does every port when the built-in web
-server is turned off.
+server is turned off. A connection of HTTP/2 that nobody uses is closed after 5 minutes.
 
 ```json5
 {
@@ -189,6 +266,50 @@ Check a folder without changing anything, and read what runs (in words; `--json`
 ```bash
 api_maker_be edge check --envPath=/root/config/.env
 api_maker_be edge status --envPath=/root/config/.env
+```
+
+## Ports held by systemd { #systemd }
+
+Let systemd hold the ports, and no client is refused however API Maker ends : a restart, an update, a crash. systemd
+keeps the sockets open, new connections wait in the kernel, and the next start of API Maker takes them.
+
+The socket unit has the name of the service, here `api_maker_be.service` :
+
+```ini title="/etc/systemd/system/api_maker_be.socket"
+[Unit]
+Description=The ports 80 and 443 of API Maker
+
+[Socket]
+ListenStream=80
+ListenStream=443
+Backlog=4096
+
+[Install]
+WantedBy=sockets.target
+```
+
+```ini title="In [Unit] of the service"
+Requires=api_maker_be.socket
+```
+
+```bash
+systemctl daemon-reload
+systemctl stop api_maker_be.service
+systemctl enable --now api_maker_be.socket
+systemctl start api_maker_be.service
+```
+
+API Maker finds each socket by its port. It can then also run as a user that is not root, who may not open port 80.
+
+## Port 38246
+
+API Maker listens on port 38246 next to 80 and 443. Linux may give this port to an outgoing connection of any program
+while API Maker is down for a moment, and API Maker could not start then. So API Maker keeps the port for itself from its
+first start on (`net.ipv4.ip_local_reserved_ports`), when it runs as root. As another user, say it once yourself :
+
+```bash
+echo 'net.ipv4.ip_local_reserved_ports = 38246,38248' > /etc/sysctl.d/90-api-maker.conf
+sysctl --system
 ```
 
 ## Who keeps the settings

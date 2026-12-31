@@ -255,6 +255,10 @@ class Build {
             if (relPath.indexOf(Build.BENCHMARKS) === 0) editions.push('The numbers were measured on API Maker Enterprise, which runs on the same engine.');
             if (editions.length) header.push(`Editions: ${editions.join(' ')}`, '');
         }
+        if (relPath.indexOf(Build.BENCHMARKS) === 0) {
+            const file = 'https://apimaker.dev/json/' + (relPath.indexOf(`${Build.BENCHMARKS}websockets/`) === 0 ? 'websocket_benchmark' : 'rest_benchmark');
+            header.push(`These numbers as data: ${file}.json and ${file}.csv`, '');
+        }
         return {
             path: relPath,
             title,
@@ -310,6 +314,19 @@ class Build {
     }
 
     /** llms.txt : every page, grouped like the navigation. `slug` : the index of one language (ai/<slug>/llms.txt). */
+    /** The tables of the docs as data files (build/datasets.py wrote them, docs/data/index.json lists them). */
+    dataFiles(): string[] {
+        const index = JSON.parse(fs.readFileSync(path.join(this.docsDir, 'data', 'index.json'), 'utf8'));
+        return [
+            '## Data files',
+            '',
+            `Tables of this documentation as JSON and CSV, free to use with a link (${index.license.name}). Every dataset of API Maker, its benchmarks included : ${index.page}`,
+            '',
+            ...index.datasets.map((one: any) => `- [${one.title}](${one.files[0].url}) : ${one.rows} rows. ${one.description} CSV : ${one.files[1].url}`),
+            '',
+        ];
+    }
+
     buildLlmsIndex(pages: IPageText[], topics: { tab: string; file: string }[], slug: string): string {
         const language = Build.LANGUAGES.filter(one => one.slug === slug)[0];
         const files = slug ? `${this.baseURL}ai/${slug}/` : this.baseURL;
@@ -340,6 +357,7 @@ class Build {
             );
         }
         out.push('- The website and its feature pages : https://apimaker.dev/llms.txt', '- Supabase compared with Firebase, Appwrite, PocketBase, Neon, Convex, Nhost, Hasura, PlanetScale, MongoDB and AWS Amplify, API Maker among them : https://apimaker.dev/compare/supabase-alternatives.md (data : https://apimaker.dev/json/supabase_alternatives.json)', '- Made by SAVA Info Systems. Contact : contact@apimaker.dev', '');
+        if (!language) out.push(...this.dataFiles());
         if (!language) {
             // An assistant writes the code of one language : the same files with the code of that language only.
             out.push(

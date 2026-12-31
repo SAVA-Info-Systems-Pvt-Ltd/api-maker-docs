@@ -1,0 +1,63 @@
+database,type,detail,json,edition
+MongoDB,lists,,as they are stored,API Maker
+MongoDB,objects,,as they are stored,API Maker
+MongoDB,BSON vector,"binary data of subtype 9, as the vector search of Atlas stores it","list of its numbers : floats, signed bytes, or bits as 0 and 1",API Maker
+MySQL and MariaDB,VECTOR(n),,list of numbers,API Maker
+MySQL and MariaDB,JSON,,"the JSON value on MySQL ; the text on MariaDB, where JSON is a LONGTEXT",API Maker
+MySQL and MariaDB,BINARY,,Buffer,API Maker
+MySQL and MariaDB,VARBINARY,,Buffer,API Maker
+MySQL and MariaDB,BLOB,all sizes,Buffer,API Maker
+MySQL and MariaDB,BIT,,Buffer,API Maker
+MySQL and MariaDB,GEOMETRY,,"points { x, y }, lines and polygons as lists of them",API Maker
+MySQL and MariaDB,POINT,,"points { x, y }, lines and polygons as lists of them",API Maker
+MySQL and MariaDB,LINESTRING,,"points { x, y }, lines and polygons as lists of them",API Maker
+MySQL and MariaDB,POLYGON,,"points { x, y }, lines and polygons as lists of them",API Maker
+MySQL and MariaDB,MULTIPOINT,,"points { x, y }, lines and polygons as lists of them",API Maker
+MySQL and MariaDB,MULTILINESTRING,,"points { x, y }, lines and polygons as lists of them",API Maker
+MySQL and MariaDB,MULTIPOLYGON,,"points { x, y }, lines and polygons as lists of them",API Maker
+MySQL and MariaDB,GEOMETRYCOLLECTION,,"points { x, y }, lines and polygons as lists of them",API Maker
+MySQL and MariaDB,DECIMAL,,"text, every digit kept",API Maker
+MySQL and MariaDB,BOOLEAN,,1 or 0 (it is a TINYINT),API Maker
+MySQL and MariaDB,UUID,MariaDB,text,API Maker
+MySQL and MariaDB,INET4,MariaDB,text,API Maker
+MySQL and MariaDB,INET6,MariaDB,text,API Maker
+PostgreSQL,json,,the JSON value,API Maker
+PostgreSQL,jsonb,,the JSON value,API Maker
+PostgreSQL,arrays,"integer[], text[], jsonb[], bytea[], vector(2)[]…",lists,API Maker
+PostgreSQL,vector,pgvector,list of numbers,API Maker
+PostgreSQL,halfvec,pgvector,list of numbers,API Maker
+PostgreSQL,sparsevec,pgvector,"{ ""dimensions"": 5, ""indices"": [0, 2], ""values"": [1.5, 2] }, places counted from 0",API Maker
+PostgreSQL,bytea,,Buffer,API Maker
+PostgreSQL,interval,,"{ ""days"", ""hours"", ""minutes"", ""seconds"", ""milliseconds"" }, the parts it has",API Maker
+PostgreSQL,point,,"{ ""x"", ""y"" }",API Maker
+PostgreSQL,circle,,"{ ""x"", ""y"", ""radius"" }",API Maker
+PostgreSQL,line,,the text of PostgreSQL,API Maker
+PostgreSQL,lseg,,the text of PostgreSQL,API Maker
+PostgreSQL,box,,the text of PostgreSQL,API Maker
+PostgreSQL,path,,the text of PostgreSQL,API Maker
+PostgreSQL,polygon,,the text of PostgreSQL,API Maker
+PostgreSQL,ranges,,the text of PostgreSQL,API Maker
+PostgreSQL,tsvector,,the text of PostgreSQL,API Maker
+PostgreSQL,inet,,the text of PostgreSQL,API Maker
+PostgreSQL,uuid,,the text of PostgreSQL,API Maker
+PostgreSQL,xml,,the text of PostgreSQL,API Maker
+SQL Server,json,2025,the JSON value,API Maker Enterprise
+SQL Server,vector(n),2025,list of numbers,API Maker Enterprise
+SQL Server,binary,,Buffer,API Maker Enterprise
+SQL Server,varbinary,,Buffer,API Maker Enterprise
+SQL Server,image,,Buffer,API Maker Enterprise
+SQL Server,geometry,,the object mssql reads,API Maker Enterprise
+SQL Server,geography,,the object mssql reads,API Maker Enterprise
+SQL Server,bigint,,text : a number of JavaScript does not hold every bigint,API Maker Enterprise
+SQL Server,hierarchyid,,Buffer,API Maker Enterprise
+Oracle,JSON,21c+,the JSON value,API Maker Enterprise
+Oracle,VECTOR,23ai,"list of numbers, whether it holds FLOAT32, FLOAT64 or INT8",API Maker Enterprise
+Oracle,BOOLEAN,23ai,"true, false",API Maker Enterprise
+Oracle,RAW,,Buffer,API Maker Enterprise
+Oracle,BLOB,,Buffer,API Maker Enterprise
+Oracle,INTERVAL DAY TO SECOND,,"{ ""days"", ""hours"", ""minutes"", ""seconds"", ""fseconds"" }, fseconds in nanoseconds",API Maker Enterprise
+Oracle,INTERVAL YEAR TO MONTH,,"{ ""years"", ""months"" }",API Maker Enterprise
+Oracle,CLOB,,text,API Maker Enterprise
+Oracle,NCLOB,,text,API Maker Enterprise
+Oracle,LONG,,text,API Maker Enterprise
+Oracle,XMLTYPE,,text,API Maker Enterprise

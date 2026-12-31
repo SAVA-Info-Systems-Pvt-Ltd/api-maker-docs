@@ -85,7 +85,7 @@ app:password@tcp(10.0.0.5:3306)/inventory?parseTime=true
 DATABASE_URL="mysql://app:password@10.0.0.5:3306/inventory"
 ```
 
-Most of these know MariaDB by the name of MySQL : write `mysql://` there. MariaDB Connector/J is the other way round and takes `jdbc:mariadb:` only.
+Most of these know MariaDB by the name of MySQL : write `mysql://` there. MariaDB Connector/J is the other way round and takes `jdbc:mariadb:` only. It does not decode its URL either : write the password in it as it is.
 
 ## Check it before you use it { #check }
 
@@ -129,7 +129,7 @@ The host is the address **as the program which connects sees it**. The same data
 ## Percent-encode special characters in the password { #special-characters-in-the-password }
 
 - **In API Maker** write the password as it is, even with `@` or `:` in it : API Maker encodes it before it connects. Do not encode it yourself.
-- **In other tools which read a connection URL**, percent-encode the characters which have a meaning in a URL.
+- **In other tools which read a connection URL**, percent-encode the characters which have a meaning in a URL. One does not want it : the JDBC driver of MariaDB refuses an encoded password.
 
 | Character | In the URL |
 |---|---|
@@ -163,4 +163,5 @@ An API in front keeps a few connections and lends them. API Maker answered 10,00
 
 ## Related
 
+- [The string for every driver, tried](/v4/docs/Database-connection-string/index.html#mariadb) · [Database error codes compared](/v4/docs/databases/error-codes.html#rights) · [MySQL and MariaDB to PostgreSQL data types](/v4/docs/databases/mysql-to-postgresql-data-types.html)
 - [REST API for MariaDB](https://apimaker.dev/rest-api/mariadb) · [Secret Management](/v4/docs/secrets/secrets.html) · [MySQL connection strings](/v4/docs/Database-connection-string/mysql-connection-strings.html) · [Execute plain query](/v4/docs/apis-all/system-apis/system-generated-execute-plain-query-api.html) · [Install MariaDB in Docker, in one click](https://apimaker.dev/database-installer)

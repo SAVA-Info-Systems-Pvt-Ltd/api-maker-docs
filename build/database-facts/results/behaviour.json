@@ -1,0 +1,76 @@
+{
+ "measured": "2026-12-31",
+ "versions": {
+  "mysql": "MySQL 9.4.0",
+  "mariadb": "MariaDB 12.1.2",
+  "postgresql": "PostgreSQL 18.7",
+  "sqlserver": "SQL Server 2025 (17.0.5075.4)",
+  "oracle": "Oracle 23.26.4.0.0"
+ },
+ "rows": [
+  {
+   "question": "'ANA' = 'ana'",
+   "mysql": "yes",
+   "mariadb": "yes",
+   "postgresql": "no",
+   "sqlserver": "yes",
+   "oracle": "no"
+  },
+  {
+   "question": "'é' = 'e'",
+   "mysql": "yes",
+   "mariadb": "yes",
+   "postgresql": "no",
+   "sqlserver": "no",
+   "oracle": "no"
+  },
+  {
+   "question": "'a' = 'a ', with a space at the end",
+   "mysql": "no",
+   "mariadb": "yes",
+   "postgresql": "no",
+   "sqlserver": "yes",
+   "oracle": "no"
+  },
+  {
+   "question": "'' is NULL",
+   "mysql": "no",
+   "mariadb": "no",
+   "postgresql": "no",
+   "sqlserver": "no",
+   "oracle": "yes"
+  },
+  {
+   "question": "5 / 2",
+   "mysql": "2.5",
+   "mariadb": "2.5",
+   "postgresql": "2",
+   "sqlserver": "2",
+   "oracle": "2.5"
+  },
+  {
+   "question": "NULL in ORDER BY v",
+   "mysql": "first",
+   "mariadb": "first",
+   "postgresql": "last",
+   "sqlserver": "first",
+   "oracle": "last"
+  },
+  {
+   "question": "Two rows with NULL in a UNIQUE column",
+   "mysql": "allowed",
+   "mariadb": "allowed",
+   "postgresql": "allowed",
+   "sqlserver": "refused",
+   "oracle": "allowed"
+  },
+  {
+   "question": "A name in capitals, CREATE TABLE Orders",
+   "mysql": "Orders",
+   "mariadb": "Orders",
+   "postgresql": "orders",
+   "sqlserver": "Orders",
+   "oracle": "ORDERS"
+  }
+ ]
+}

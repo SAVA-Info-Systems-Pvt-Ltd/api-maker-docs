@@ -130,6 +130,28 @@ New words on the way ? [Words to know](/v4/docs/getting-started/glossary.html) e
     </a>
 </div>
 
+## About your database { #databases }
+
+Reference pages which help with or without API Maker. What they say was tried on real servers.
+
+<div class="am-cards">
+    <a class="am-card am-card--green" href="/v4/docs/databases/data-types.html">
+        <span class="am-card__icon">⇄</span>
+        <span class="am-card__title">Data types compared</span>
+        <span class="am-card__text">Six databases side by side. Paste a CREATE TABLE and get it for another one.</span>
+    </a>
+    <a class="am-card am-card--red" href="/v4/docs/databases/error-codes.html">
+        <span class="am-card__icon">!</span>
+        <span class="am-card__title">Database error codes</span>
+        <span class="am-card__text">1062, 23505, 2627, ORA-00001 : paste an error, see what it means.</span>
+    </a>
+    <a class="am-card am-card--purple" href="/v4/docs/Database-connection-string/index.html">
+        <span class="am-card__icon">⛁</span>
+        <span class="am-card__title">Connection strings</span>
+        <span class="am-card__text">For 73 drivers and tools, each one opened with a hard password.</span>
+    </a>
+</div>
+
 ## Watch
 
 What API Maker does, in ninety seconds. Then the whole product in one demo, and your first API. The videos show API Maker Enterprise, which has every feature.

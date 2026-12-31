@@ -223,7 +223,18 @@ nav:
                 - Where API Maker keeps its data: v4/docs/features/where-api-maker-keeps-its-data.md
                 - Team work: v4/docs/features/team-work.md
                 - Operate API Maker using its API: v4/docs/am-resources/operate-api-maker-using-api.md
+          # About the databases themselves, API Maker or not : measured on real servers (build/database-facts/)
+          - Database reference:
+                - Data types compared: v4/docs/databases/data-types.md
+                - MySQL to PostgreSQL types: v4/docs/databases/mysql-to-postgresql-data-types.md
+                - SQL Server to PostgreSQL types: v4/docs/databases/sql-server-to-postgresql-data-types.md
+                - Oracle to PostgreSQL types: v4/docs/databases/oracle-to-postgresql-data-types.md
+                - MongoDB to PostgreSQL types: v4/docs/databases/mongodb-to-postgresql-data-types.md
+                - PostgreSQL to MySQL types: v4/docs/databases/postgresql-to-mysql-data-types.md
+                - Database error codes: v4/docs/databases/error-codes.md
+                - PostgreSQL error codes: v4/docs/databases/postgresql-error-codes.md
                 - Connection strings:
+                      - v4/docs/Database-connection-string/index.md
                       - MongoDB: v4/docs/Database-connection-string/mongodb-connection-strings.md
                       - MySQL: v4/docs/Database-connection-string/mysql-connection-strings.md
                       - MariaDB: v4/docs/Database-connection-string/mariadb-connection-strings.md
@@ -274,6 +285,7 @@ nav:
                 - SQL Server connection strings: v4/docs/Database-connection-string/sqlserver-connection-strings.md
                 - Oracle connection strings: v4/docs/Database-connection-string/oracledb-connection-strings.md
           - Operations:
+                - Account Guardrails: v4/docs/features/account-guardrails.md
                 - Rate limiting: v4/docs/features/rate-limiting.md
                 - Index Maker: v4/extensions/index_maker/introduction.md
                 - Automatic indexes: v4/extensions/index_maker/automatic_indexes.md

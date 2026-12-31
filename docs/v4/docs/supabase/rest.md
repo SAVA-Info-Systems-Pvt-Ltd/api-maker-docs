@@ -146,6 +146,7 @@ The `apikey` header (or `Authorization`) names the key : the anon or publishable
 
 ## Related
 
+- [Every error code of PostgreSQL, with the status this API answers](/v4/docs/databases/postgresql-error-codes.html)
 - [supabase-js cheat sheet](supabase-js-cheat-sheet.md) : selects, joins, filters and writes, ready to copy.
 - [Supabase error codes](error-codes.md) : `PGRST116`, `42501`, `23505`… and their fix.
 - [Row Level Security](policies.md) : who reads which row.

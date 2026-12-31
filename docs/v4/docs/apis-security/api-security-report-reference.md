@@ -175,6 +175,10 @@ The scan follows the calls of a custom API into your utility classes, in every l
 - **Each call is read for what it hands over** : a helper which leaves without an id (`if (!shop.id) return;`) does nothing for an object without one, and is told for one with an id of the request.
 - Columns which hold secrets are known by the schema (hashing), by their names (`api_token`, `reset_code`), or by [`publicAccess`](/v4/docs/settings/customApiSettings.html#public-access).
 
+## As data { #data }
+
+Every finding of this page, one row for each rule : [JSON](/data/api_security_checks.json) or [CSV](/data/api_security_checks.csv). Use it freely, with a link to this page ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). [All our datasets](https://apimaker.dev/datasets).
+
 ## Related
 
 - [APIs Security Report & Actions](/v4/docs/apis-security/api-security-report.html) · [Pre hooks](/v4/docs/apis-all/hooks/preHook-api.html) · [Handle role based permissions](/v4/docs/authorization/handle-role-based-permissions.html)

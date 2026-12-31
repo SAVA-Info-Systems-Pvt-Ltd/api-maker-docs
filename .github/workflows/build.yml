@@ -37,6 +37,7 @@ jobs:
 
       - run: pip install -r requirements.txt
       - run: npm ci
+      - run: npm run test-datasets
       - run: mkdocs build
       - run: npm run build
       - run: npm run test-skills

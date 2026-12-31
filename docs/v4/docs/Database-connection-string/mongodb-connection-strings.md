@@ -175,4 +175,5 @@ There the password `p@ss:w0rd` is written `p%40ss%3Aw0rd`.
 
 ## Related
 
+- [The string for every driver, tried](/v4/docs/Database-connection-string/index.html#mongodb) · [Database error codes compared](/v4/docs/databases/error-codes.html#rights) · [MongoDB to PostgreSQL data types](/v4/docs/databases/mongodb-to-postgresql-data-types.html)
 - [REST API for MongoDB](https://apimaker.dev/rest-api/mongodb) · [Secret Management](/v4/docs/secrets/secrets.html) · [Your first API](/v4/docs/getting-started/first-api.html) · [Connection strings in the MongoDB manual](https://www.mongodb.com/docs/manual/reference/connection-string/) · [Install MongoDB in Docker, in one click](https://apimaker.dev/database-installer)

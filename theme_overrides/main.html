@@ -570,6 +570,10 @@ function amAttribute(config, live, fromPanel) {
             ]
         }
         {%- endif %}
+        {#- The tables of the page which are data files too (build/datasets.py) -#}
+        {%- for dataset in page.meta.am_datasets or [] %},
+        {{ dataset | tojson }}
+        {%- endfor %}
     ]
 }
 </script>

@@ -159,4 +159,5 @@ An API in front keeps a few connections and lends them. Set **Max Pool Connectio
 
 ## Related
 
+- [The string for every driver, tried](/v4/docs/Database-connection-string/index.html#mysql) · [Database error codes compared](/v4/docs/databases/error-codes.html#rights) · [MySQL to PostgreSQL data types](/v4/docs/databases/mysql-to-postgresql-data-types.html)
 - [REST API for MySQL](https://apimaker.dev/rest-api/mysql) · [REST API for TiDB](https://apimaker.dev/rest-api/tidb) · [Secret Management](/v4/docs/secrets/secrets.html) · [MariaDB connection strings](/v4/docs/Database-connection-string/mariadb-connection-strings.html) · [Execute plain query](/v4/docs/apis-all/system-apis/system-generated-execute-plain-query-api.html) · [Install MySQL in Docker, in one click](https://apimaker.dev/database-installer)

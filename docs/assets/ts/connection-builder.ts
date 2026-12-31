@@ -72,7 +72,9 @@ function amConnectionForms(db: AmConnDatabase, v: IAmConnValues): IAmConnForm[] 
             { id: 'url', label: 'URL', code: url, note: encoded },
             { id: 'env', label: '.env', code: `DATABASE_URL="${forNode}"`, note: db === 'mariadb' ? 'Prisma and most libraries want mysql://, for MariaDB too.' : undefined },
             { id: 'client', label: client, code: `${client} -h ${amShell(v.host)} -P ${v.port || '3306'} -u ${amShell(v.user)} -p ${amShell(v.database)}`.trim(), note: 'A capital P for the port. -p asks for the password.' },
-            { id: 'jdbc', label: 'JDBC', code: `jdbc:${db}://${at}/${amUrl(v.database)}?user=${user}&password=${pass}` },
+            // Connector/J of MariaDB does not decode its URL, the one of MySQL does (both were tried)
+            db === 'mariadb' ? { id: 'jdbc', label: 'JDBC', code: `jdbc:mariadb://${at}/${v.database}?user=${v.user}&password=${v.password}`, note: v.password.indexOf('&') < 0 ? 'The password as it is : this driver does not decode it.' : 'A password with an & does not fit into this URL : give it to getConnection() apart.' }
+                : { id: 'jdbc', label: 'JDBC', code: `jdbc:mysql://${at}/${amUrl(v.database)}?user=${user}&password=${pass}` },
             { id: 'net', label: '.NET', code: `Server=${v.host};Port=${v.port || '3306'};Database=${amPair(v.database)};User ID=${amPair(v.user)};Password=${amPair(v.password)};` },
             { id: 'node', label: 'Node.js', code: `import mysql from 'mysql2/promise';\n\nconst pool = mysql.createPool(process.env.DATABASE_URL);`, note: 'DATABASE_URL is the line of the tab .env.' },
             { id: 'python', label: 'Python', code: `# SQLAlchemy, with PyMySQL\ncreate_engine(${amText(forNode.replace('mysql://', 'mysql+pymysql://'))})` },

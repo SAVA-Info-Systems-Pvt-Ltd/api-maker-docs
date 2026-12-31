@@ -1,0 +1,101 @@
+code,area,message,when
+AM_00001,Data and schema,Please provide valid '{field}' field with type '{type}'.,"A required field is missing or empty, in a new row."
+AM_00002,Data and schema,Please provide minimum '{value}' for '{field}' field.,validations.min
+AM_00003,Data and schema,Please provide maximum '{value}' for '{field}' field.,validations.max
+AM_00004,Data and schema,Property '{field}' should have minimum length of '{value}'.,validations.minLength
+AM_00005,Data and schema,Property '{field}' should have maximum length of '{value}'.,validations.maxLength
+AM_00006,Data and schema,Please provide unique value '{value}' for key '{field}' in data index '{dataIndex}'.,"validations.unique : the value is already in the table, or twice in the rows you send."
+AM_00007,Data and schema,Please provide unique combination for keys ['{validationPath}'] in data index '{dataIndex}'.,"A unique combination of columns, already there or twice in the rows you send."
+AM_00008,Data and schema,Please provide unique combination for keys ['{validationPath}'] in data index '{dataIndex}'.,"A unique combination of columns, already there or twice in the rows you send."
+AM_00009,Queries,{field} should be array as it is logical operator.,"$and, $or or $nor with something that is not a list."
+AM_00010,Data and schema,{field} should be array in schema as data is in array.,A list sent for a column that holds one value.
+AM_00011,Data and schema,'{value}' is not a valid number for key '{field}'.,A value that can not become the number the schema asks for.
+AM_00012,Queries,Please provide id param value,"Get by id, update by id or remove by id, without an id."
+AM_00013,Queries,"Invalid value in '{field}' field, expected number… / Invalid number in '{field}' field.",A find value that can not become the number of the column.
+AM_00014,Queries,"Invalid value in '{field}' field, expected number… / Invalid number in '{field}' field.",A find value that can not become the number of the column.
+AM_00015,Data and schema,Invalid date in '{field}' field.,A value that can not become a date.
+AM_00017,Data and schema,Can not convert object / array to objectId in '{field}' field. Invalid objectId in '{field}' field.,A value that can not become an ObjectId.
+AM_00018,Data and schema,Can not convert object / array to objectId in '{field}' field. Invalid objectId in '{field}' field.,A value that can not become an ObjectId.
+AM_00019,Data and schema,Can not convert object / array to objectId in '{field}' field. Invalid objectId in '{field}' field.,A value that can not become an ObjectId.
+AM_00020,Queries,{field} should be array as it is logical operator.,"$and, $or or $nor with something that is not a list."
+AM_00021,Data and schema,Invalid date in min / max field in schema validation for '{field}' field.,The schema itself has a bad min or max date.
+AM_00022,Data and schema,Invalid date in min / max field in schema validation for '{field}' field.,The schema itself has a bad min or max date.
+AM_00023,Queries,Array is expected in key '{field}'. / … and it's length is zero.,"An operator like $in without a list, or with an empty one where a value is needed."
+AM_00024,Queries,Array is expected in key '{field}'. / … and it's length is zero.,"An operator like $in without a list, or with an empty one where a value is needed."
+AM_00025,Secrets and encryption,A default secret is required because of encryption used in key '{field}'.,"A column with encryption or hashing, and the account has no active default secret."
+AM_00026,Secrets and encryption,"Unable to find valid algorithm named '{algorithm}' for '{field}' field. These are valid encryption algorithms ['AES', 'RC4', 'TRIPLEDES'].",The secret names an algorithm API Maker does not have.
+AM_00027,Secrets and encryption,Unable to find encryption algorithm / secret for '{field}' field…,The default secret lacks common.encryptionAlgorithm or common.secret.
+AM_00028,Secrets and encryption,Unable to find hashing algorithm / nonce for '{field}' field…,The default secret lacks the keys of hashing.
+AM_00029,Secrets and encryption,Unable to find encryption algorithm / secret for '{field}' field…,The default secret lacks common.encryptionAlgorithm or common.secret.
+AM_00030,Secrets and encryption,Unable to find hashing algorithm / nonce for '{field}' field…,The default secret lacks the keys of hashing.
+AM_00031,"Instances, custom APIs and files",Instance with name '{instanceName}' does not exist.,The instance of the URL or of the call is not there.
+AM_00032,Tokens and access,Invalid request origin. You can give access to this host '{origin}' from settings.,"A token that the admin panel made for API Testing, used outside the admin panel."
+AM_00034,Tokens and access,User '{name}' with username '{username}' is not having access to this API '{url}'.,"A good token, but no group of the API user allows this API : 403."
+AM_00035,Tokens and access,Authorization header 'x-am-authorization' is not valid.,"No token of an API user, or a token that does not verify : 401."
+AM_00036,Deep and find and join,Please provide t_col value.,A find and join on a column whose schema names no related table.
+AM_00037,Deep and find and join,"Unable to find collection for s_key:'{field}', You can provide it in schema or deep by 't_col' property.","A deep item without t_col, and no relation in the schema for its s_key."
+AM_00039,Deep and find and join,Unable to find collection with name '{collectionName}' on path '{instanceName} -> {databaseName} -> {collectionName}'.,The related table does not exist.
+AM_00040,Deep and find and join,Unable to find primary key for target collection '{collectionName}'…,"The related table has no primary key, and the item has no t_key."
+AM_00042,Queries,This API is only supported for mongodb. / Replace by id API is not supported for instance type '{type}'.,"Aggregate, array operations or replace by id on an SQL table."
+AM_00044,Queries,Please provide array for aggregate body.,The aggregate API needs a pipeline : a list.
+AM_00045,Queries,Please provide field for distinct API. You can also provide multiple fields separated by comma.,Distinct without a column.
+AM_00046,Queries,Invalid column ['{field}'] found in your field list.,Distinct with a column the schema does not have.
+AM_00047,Queries,Please provide field for distinct API. You can also provide multiple fields separated by comma.,Distinct without a column.
+AM_00048,Queries,Invalid column ['{field}'] found in your field list.,Distinct with a column the schema does not have.
+AM_00049,Queries,Please provide 'find' property having query to remove data.,Remove by query without a find. Nothing is ever deleted without a filter.
+AM_00050,Tokens and access,User '{name}' does not have access to fields [{field}].,The groups of the API user do not allow these columns.
+AM_00051,Queries,Primary key '{field}' not found in schema.,The primaryKey part of the URL names a column the schema does not have.
+AM_00052,Queries,Unable to convert '{value}' to number / objectId based on your schema type.,An id that does not fit the type of the key.
+AM_00053,Queries,Unable to convert '{value}' to number / objectId based on your schema type.,An id that does not fit the type of the key.
+AM_00054,Queries,Invalid primary key type '{type}' found for '{field}'. / Primary key not found in …,The table has no primary key API Maker can use.
+AM_00055,Queries,Invalid primary key type '{type}' found for '{field}'. / Primary key not found in …,The table has no primary key API Maker can use.
+AM_00056,Queries,Schema is not defined for this collection '{collectionName}'. You can define schema or please try /api/gen version of the api.,A schema API on a table without a schema.
+AM_00057,"Instances, custom APIs and files",Path '{url}' does not exist.,No custom API with this path and method : 404.
+AM_00058,Data and schema,Found empty schema to validate.,The schema of the table has no columns.
+AM_00059,Secrets and encryption,Default secret is not present in the system.,"Get secret, and the account has no active default secret."
+AM_00060,Queries,find property should be string of valid JSON/JSON5.,A find query param that does not parse.
+AM_00061,Data and schema,Invalid data found for saving. Please provide data in JSON object format to save.,The body of a save is not an object or a list of objects.
+AM_00062,Data and schema,Type of '{field}' should be array in schema.,Array operations on a column that is not a list in the schema.
+AM_00063,Deep and find and join,Unable to find schema … / Unable to find property '{field}' in schema of …,"The related table, or its column, has no schema."
+AM_00065,Queries,Unsupported value found for parameter '{field}',SQL Server got a value of a kind it has no type for.
+AM_00066,Deep and find and join,Unable to find schema … / Unable to find property '{field}' in schema of …,"The related table, or its column, has no schema."
+AM_00067,Deep and find and join,Unable to find schema … / Unable to find property '{field}' in schema of …,"The related table, or its column, has no schema."
+AM_00068,"Instances, custom APIs and files",Invalid request. Please provide valid value for header x-am-code-hash. / Migration script does not found with id '{apiId}'.,"Code tried from the admin panel, without the item it belongs to."
+AM_00069,"Instances, custom APIs and files",Invalid request. Please provide valid value for header x-am-code-hash. / Migration script does not found with id '{apiId}'.,"Code tried from the admin panel, without the item it belongs to."
+AM_00073,"Instances, custom APIs and files",Unable to find custom API with name '{name}'.,Is valid data for custom API or reset custom API cache names a custom API that is not there.
+AM_00084,Tokens and access,Invalid access token.,"A token of an API user made before its password changed, or of another account : 401."
+AM_00085,Deep and find and join,$in/$nin operator value must be non empty array.,A find and join with $in or $nin on something that is not a list.
+AM_00086,Deep and find and join,"$gt/$gte/$lt/$lte value should be valid [string, number, date (iso format)].","A find and join that compares with something that is not a text, a number or a date."
+AM_00087,Data and schema,Please provide valid value in {field}.,A validatorFun returned false.
+AM_00090,Tokens and access,"Please provide token request with ['u', 'p'] or ['refresh_token'].",The body of the token API lacks the username and password.
+AM_00092,Tokens and access,Please provide '{name}' token in request headers.,"The API asks for the token of a person, and the header is missing."
+AM_00093,Tokens and access,Invalid token provided in '{name}' header.,The token of a person does not verify.
+AM_00094,Tokens and access,Token user not found in '{instanceName}' -> '{databaseName}' -> '{collectionName}'.,The person of the token is no longer in the users table.
+AM_00095,Queries,This API is only supported for mongodb. / Replace by id API is not supported for instance type '{type}'.,"Aggregate, array operations or replace by id on an SQL table."
+AM_00096,"Instances, custom APIs and files",Unable to find system API with name '{name}'.,Reset system API cache names a system API that is not there.
+AM_00097,Queries,Please provide 'path' property.,An item of array operations without its path.
+AM_00098,Queries,Please provide request body.,A write without a body.
+AM_00099,"Instances, custom APIs and files",Please provide valid API path. Can not find any user with path '{value}'.,No account has the user path of the URL.
+AM_00100,"Instances, custom APIs and files",WebSocket event not found with name '{name}'. You can create this event in API Info → WebSocket Events.,Emit WebSocket event with an unknown event.
+AM_00101,Data and schema,{message},"The text your code threw : a validatorFun, a conversionFun…"
+AM_00103,Secrets and encryption,Unable to decrypt data of 'dataEncFE' field.,The body does not decrypt with the transfer key.
+AM_00104,Secrets and encryption,Please provide value of 'encryptionAlgorithmFETransfer' and 'secretFETransfer' in secret.,"An encrypted body, and the secret has no transfer key."
+AM_00105,Tokens and access,Multiple entries exists for this username '{value}' in database collection|table.,The users table has the username twice.
+AM_00106,Secrets and encryption,Payload expired.,The body is older than feTransferDataValidityInSeconds.
+AM_00108,Secrets and encryption,Please provide field 'createdAt' with current time in ISO format…,The encrypted body has no createdAt.
+AM_00109,Tokens and access,Access groups not assigned to user.,The person has no group in the groups column.
+AM_00111,Data and schema,Property '{field}' should be valid email address.,validations.email
+AM_00112,Queries,Please provide valid value in '{field}'. It should be array in schema.,A find value for a list column that is not a list.
+AM_00113,Tokens and access,You are not authorized to access this API.,The API is closed to callers from outside (NO_ACCESS) : 401.
+AM_00114,Data and schema,[{field}] is duplicate having value [{value}].,A unique index of the database refused the row.
+AM_00115,Tokens and access,Invalid JWT token provided.,"A token of a person, made before the password of that person changed."
+AM_00116,Data and schema,Property '{field}' should have any value from {value}.,validations.enum
+AM_00117,Data and schema,Concurrency version mismatch in '{field}'. This row/document is already updated.,"The version you sent is old, or missing : someone saved the row since. See optimistic concurrency control."
+AM_00118,Deep and find and join,Virtual field can not be used in find join feature. '{field}' is virtual field.,A find and join on a virtual field.
+AM_00119,Queries,Record not found.,throwErrorIfRecordNotFound=true and no row has the id : 404.
+AM_00120,"Instances, custom APIs and files",File upload is not supported in [{name}] API.,A file sent to a custom API whose settings do not take files.
+AM_00121,"Instances, custom APIs and files",Minimum / Maximum file size supported is '{value}' bytes and you provided [{name}] file with '{value2}' bytes in '{field}' field.,A file too small or too big for the settings of the custom API.
+AM_00122,"Instances, custom APIs and files",Minimum / Maximum file size supported is '{value}' bytes and you provided [{name}] file with '{value2}' bytes in '{field}' field.,A file too small or too big for the settings of the custom API.
+AM_00123,"Instances, custom APIs and files",Allowed extensions are [{value}] and you provided file '{name}' with extension '{value2}'.,A file of a kind the settings do not allow.
+AM_00124,"Instances, custom APIs and files",Allowed fields are [{value}] and you have provided value in field '{field}'.,A file under a field name the settings do not allow.
+AM_00125,"Instances, custom APIs and files","Please provide ['oracleDBUsername', 'oracleDBPassword', 'oracleDBPrivilege'].","Is valid connection string for Oracle, without its user."

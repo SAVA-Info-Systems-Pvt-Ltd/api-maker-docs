@@ -1,8 +1,9 @@
 /**
- * « Paste the error you see » on the page of the error codes (docs/v4/docs/supabase/error-codes.md) : it reads the headings and the
- * tables of the page itself, so a row added to the page is found too. Nothing is sent and nothing is kept.
+ * « Paste the error you see » on the pages of error codes (docs/v4/docs/supabase/error-codes.md, docs/v4/docs/databases/) : it reads the
+ * headings and the tables of the page itself, so a row added to the page is found too. Nothing is sent and nothing is kept.
  *
- * The box is in docs/v4/common/error-finder.html, which loads this script. After a change : npm run tsc-error-finder
+ * The box is in docs/v4/common/error-finder*.html, which load this script. The tables in <div class="am-codes"> are the ones of the
+ * databases : a heading for each error, a row for each database (build/database_facts.py). After a change : npm run tsc-error-finder
  */
 interface IAmFinding {
     title: string;
@@ -32,8 +33,33 @@ const amCodeTexts = (el: Element) => Array.from(el.querySelectorAll('code')).map
 const amCodesOf = (texts: string[]) => texts.map(amPlainError).filter(text => /^[a-z0-9_]{5,}$/.test(text));
 const amLine = (text: string | null) => (text || '').replace(/\s+/g, ' ').trim();
 
-function amReadErrors(page: HTMLElement): IAmFinding[] {
+// The rows of <div class="am-codes"> : the code stands in one of the first two cells, a message in the last one when it is in `code`
+function amReadCodes(page: HTMLElement): IAmFinding[] {
     const found: IAmFinding[] = [];
+    page.querySelectorAll<HTMLElement>('.am-codes h3[id]').forEach(h => {
+        const title = amLine((h.textContent || '').replace('¶', '')).replace(/ : [^:]*$/, '');
+        let table: Element | null = h, text = '';
+        while ((table = table.nextElementSibling) && !/^H[23]$/.test(table.tagName)) {
+            if (table.tagName === 'P' && !text) text = amLine(table.textContent);
+            table.querySelectorAll<HTMLTableRowElement>('tbody tr').forEach(row => {
+                const cells = Array.from(row.cells), last = cells[cells.length - 1], coded = cells[0].querySelector('code') ? cells[0] : cells[1];
+                const codes = amCodeTexts(coded), says = cells[0] === coded ? [] : amCodeTexts(last);
+                found.push({
+                    title: says.length ? `${title}, ${amLine(cells[0].textContent)} : ${codes[0]}` : codes.join(' : '), text: says.length ? text : amLine(last.textContent), target: row,
+                    codes: codes.map(amPlainError).filter(code => /^[a-z0-9_-]+$/.test(code)), messages: amMessagesOf(says.concat(says.map(message => message.split('. ')[0]))),       // SQL Server says three sentences : the first is enough
+                });
+            });
+        }
+    });
+    return found;
+}
+
+// A number of three digits is a code only behind a word which says so : « Msg 547 », « error 2 », « code: 48 »
+const amHasCode = (words: string, text: string, code: string) => (code.length > 3 || !/^\d+$/.test(code) ? words.indexOf(` ${code.replace(/-/g, ' ')} `) >= 0 : new RegExp(`(?:error|errno|msg|code|number)\\W{0,4}${code}\\b`).test(text));
+
+function amReadErrors(page: HTMLElement): IAmFinding[] {
+    const found: IAmFinding[] = amReadCodes(page);
+    if (found.length) return found;
     page.querySelectorAll<HTMLElement>('h3[id]').forEach(h => {
         const title = amLine((h.textContent || '').replace('¶', ''));
         const code = /^(PGRST\d+|\d\w{4})\b/.exec(title), name = /\((\w+)\)$/.exec(title);
@@ -68,7 +94,7 @@ function amFindError(errors: IAmFinding[], pasted: string): IAmFinding[] {
     return errors
         .map(error => ({
             error,
-            score: (error.codes.some(code => words.indexOf(` ${code} `) >= 0) ? 100 : 0)
+            score: (error.codes.some(code => amHasCode(words, text, code)) ? 100 : 0)
                 + Math.max(0, ...error.messages.map(message => (message.pattern.test(text) ? message.size : 0))),
         }))
         .filter(hit => hit.score > 0)
@@ -103,7 +129,7 @@ function amErrorFinder(box: HTMLElement) {
         }
         if (!hits.length && input.value.trim().length > 8) {
             const item = document.createElement('li');
-            item.textContent = 'Not on this page. Try the code alone, such as PGRST116, or a few words of the message.';
+            item.textContent = 'Not on this page. Try the code alone, or a few words of the message.';
             list.appendChild(item);
         }
     });

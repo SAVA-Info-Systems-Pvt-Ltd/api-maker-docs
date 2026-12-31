@@ -145,6 +145,12 @@ The [default secret](/v4/docs/secrets/secrets.html) lacks a key, or an [encrypte
 | AM_00124 | Allowed fields are [{value}] and you have provided value in field '{field}'. | A file under a field name the settings do not allow. |
 | AM_00125 | Please provide ['oracleDBUsername', 'oracleDBPassword', 'oracleDBPrivilege']. | [Is valid connection string](/v4/docs/apis-all/system-apis/system-generated-is-valid-connection-string-api.html) for Oracle, without its user. |
 
+## As data { #data }
+
+Every message of this page, one row for each code : [JSON](/data/api_maker_error_messages.json) or [CSV](/data/api_maker_error_messages.csv). Use it freely, with a link to this page ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). [All our datasets](https://apimaker.dev/datasets).
+
+The error of a database itself, such as `ER_DUP_ENTRY` or `23505`, is not in this list : [database error codes compared](/v4/docs/databases/error-codes.html).
+
 ## Messages API Maker 4 never sends
 
 i18N Management lists these templates too, but API Maker 4 does not answer them : AM_00016, AM_00064, AM_00070, AM_00071, AM_00072, AM_00074, AM_00075, AM_00076, AM_00077, AM_00078, AM_00079, AM_00081, AM_00082, AM_00107, AM_00110.

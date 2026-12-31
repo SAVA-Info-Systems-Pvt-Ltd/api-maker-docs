@@ -72,4 +72,5 @@ What the designer, the editor of scripts, **Delete**, the form of a database and
 
 ## Related
 
+- [Every column type of the six databases, and its twin on the others](/v4/docs/databases/data-types.html#all)
 - [Table schema](/v4/docs/schema/schema.html) · [Database migration](/v4/docs/features/database-migration.html) · [All APIs at a glance](/v4/docs/apis-all/overview.html)

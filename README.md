@@ -232,6 +232,7 @@ npm run build-v1
 | `npm run tsc-watch` | Compiles `docs/assets/ts/utils.ts` (the behaviour of the pages) on every change. |
 | `npm run tsc-analytics` | Compiles `docs/assets/ts/analytics.ts`. |
 | `npm run test-skills` | Tests the pack of skills (`build/SkillsPack.ts`). |
+| `npm run test-datasets` | Tests the data files (`build/datasets.py`). |
 | `python3 build/release_notes_summary.py` | Writes the summary page of the release notes. `mkdocs build` and `mkdocs serve` run it too. |
 
 > [!CAUTION]
@@ -247,6 +248,7 @@ npm run build-v1
 | `docs/v4/docs/supabase/` | The **Supabase** tab: moving a Supabase app, and a page for each of its APIs. |
 | `docs/v4/common/` | Parts that several pages include (`--8<--`): snippets, diagrams and screenshots. Not pages of their own. |
 | `docs/v4/examples/`, `docs/v4/extensions/` | Examples of code and pages about extensions. |
+| `docs/data/` | The tables of some pages as JSON and CSV files, written by `build/datasets.py`. Do not edit them by hand. |
 | `docs/assets/` | CSS, the scripts of the pages, fonts, images and video thumbnails. |
 | `theme_overrides/` | Templates that change or extend the Material theme. |
 | `skills/` | The skill for AI agents that call the APIs of an API Maker backend. |
@@ -282,6 +284,17 @@ the page, its description, its `keywords` meta tag and its cards for social netw
 A page is about API Maker Enterprise when its Markdown holds the sentence "This page is about [API Maker Enterprise]".
 `build/mkdocs_hooks.py` and `build/Build.ts` then mark the links to it on the other pages by themselves.
 
+### Data files
+
+The tables of some pages are also published as data, `docs/data/<name>.json` and `<name>.csv`: the error codes of Supabase,
+the MongoDB operators and their SQL, and others. Change the table in the Markdown page: `mkdocs build` and `mkdocs serve`
+write the files again. Commit them with the page. `build/datasets.py` lists them all, and gives their pages the schema.org
+`Dataset` that search engines read.
+
+Five datasets are about databases themselves: column types, their conversions, error codes and connection strings. They were measured on
+real servers by the programs of `build/database-facts/`, whose README tells how to do it again. `build/database_facts.py` makes the
+tables of those pages out of the results, into `docs/v4/common/data/`: change the lists of `build/database-facts/`, not these files.
+
 ### Screenshots
 
 Pages show real screens of Launchpad and of the admin panel, with numbered boxes on what to look at. A page includes
@@ -300,6 +313,8 @@ its boxes and the line under each box.
 - The skills pack also takes the skills of the API Maker engines, when their repositories are next to this one, or a copy of
   them in `engine-skills/enterprise/` and `engine-skills/open-source/`. Without them, `npm run build` says so and the pack has
   the skills of this repository only.
+- `npm run generate-datasets` also reads the lists of everything Supabase has (`crates/am-supabase/surface` of the engine) into
+  `docs/data/supabase_api_surface.json`, when the engine is next to this repository. Run it for each release of API Maker.
 - `build/page_speed.py` is used by the hooks to keep the pages fast; it needs no setup.
 
 ## Help the project grow
@@ -319,6 +334,9 @@ its boxes and the line under each box.
 ## License
 
 The text and the code of this repository are licensed under the [Apache License 2.0](LICENSE).
+
+The data files of `docs/data/` may also be used under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/): credit API Maker
+with a link to https://apimaker.dev.
 
 The API Maker® name and logo, the other logos and marks, and the images of this repository are **not** covered by that
 license: [NOTICE](NOTICE) lists them, together with the third-party software in this repository and its license.

@@ -1,0 +1,15 @@
+<div class="am-types" markdown="0" data-twin="On the page, a box turns the columns of a pasted CREATE TABLE into the ones of another database. In this text, look each type up in the table, or in https://docs.apimaker.dev/data/database_type_conversions.json.">
+<div class="am-types__pick">
+<label class="am-conn__field"><span>From</span><select name="from"><option>MySQL</option><option>MariaDB</option><option>PostgreSQL</option><option selected>SQL Server</option><option>Oracle</option></select></label>
+<label class="am-conn__field"><span>To</span><select name="to"><option>MySQL</option><option>MariaDB</option><option selected>PostgreSQL</option><option>SQL Server</option><option>Oracle</option><option>MongoDB</option></select></label>
+</div>
+<label class="am-find__label" for="am-types-sql">Your CREATE TABLE</label>
+<textarea id="am-types-sql" name="sql" rows="9" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>
+<div class="am-types__out" hidden>
+<div class="am-types__scroll"><table class="am-types__table"><thead><tr><th>Column</th><th>Now</th><th>Becomes</th><th>What to know</th></tr></thead><tbody></tbody></table></div>
+<div class="am-conn__out"><div class="am-conn__code"><code></code></div><button type="button" class="am-conn__copy">Copy</button></div>
+<p class="am-types__left" aria-live="polite"></p>
+</div>
+<p class="am-conn__safe">Made in your browser. Nothing you paste is sent or kept.</p>
+</div>
+<script src="/assets/ts/type-converter.js" defer></script>

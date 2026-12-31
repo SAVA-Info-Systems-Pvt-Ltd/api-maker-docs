@@ -170,6 +170,7 @@ docker volume rm am-db-my-app      # the volume which [db] docker names there
 
 ## Related
 
+- Your data comes from MySQL, SQL Server, Oracle or MongoDB ? [Its types on PostgreSQL](/v4/docs/databases/data-types.html)
 - [On your own server](production.md) : keys, HTTPS, start at boot, backups.
 - [Compatibility](compatibility.md) : what works, and what is not done yet.
 - Supabase's own guide for its side : [Restore a Platform Project to Self-Hosted](https://supabase.com/docs/guides/self-hosting/restore-from-platform).

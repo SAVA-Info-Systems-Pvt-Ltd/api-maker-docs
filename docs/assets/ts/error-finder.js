@@ -10,8 +10,33 @@ const amMessagesOf = (texts) => texts.map(amMessageOf).filter(message => message
 const amCodeTexts = (el) => Array.from(el.querySelectorAll('code')).map(code => code.textContent || '');
 const amCodesOf = (texts) => texts.map(amPlainError).filter(text => /^[a-z0-9_]{5,}$/.test(text));
 const amLine = (text) => (text || '').replace(/\s+/g, ' ').trim();
-function amReadErrors(page) {
+// The rows of <div class="am-codes"> : the code stands in one of the first two cells, a message in the last one when it is in `code`
+function amReadCodes(page) {
     const found = [];
+    page.querySelectorAll('.am-codes h3[id]').forEach(h => {
+        const title = amLine((h.textContent || '').replace('¶', '')).replace(/ : [^:]*$/, '');
+        let table = h, text = '';
+        while ((table = table.nextElementSibling) && !/^H[23]$/.test(table.tagName)) {
+            if (table.tagName === 'P' && !text)
+                text = amLine(table.textContent);
+            table.querySelectorAll('tbody tr').forEach(row => {
+                const cells = Array.from(row.cells), last = cells[cells.length - 1], coded = cells[0].querySelector('code') ? cells[0] : cells[1];
+                const codes = amCodeTexts(coded), says = cells[0] === coded ? [] : amCodeTexts(last);
+                found.push({
+                    title: says.length ? `${title}, ${amLine(cells[0].textContent)} : ${codes[0]}` : codes.join(' : '), text: says.length ? text : amLine(last.textContent), target: row,
+                    codes: codes.map(amPlainError).filter(code => /^[a-z0-9_-]+$/.test(code)), messages: amMessagesOf(says.concat(says.map(message => message.split('. ')[0]))), // SQL Server says three sentences : the first is enough
+                });
+            });
+        }
+    });
+    return found;
+}
+// A number of three digits is a code only behind a word which says so : « Msg 547 », « error 2 », « code: 48 »
+const amHasCode = (words, text, code) => (code.length > 3 || !/^\d+$/.test(code) ? words.indexOf(` ${code.replace(/-/g, ' ')} `) >= 0 : new RegExp(`(?:error|errno|msg|code|number)\\W{0,4}${code}\\b`).test(text));
+function amReadErrors(page) {
+    const found = amReadCodes(page);
+    if (found.length)
+        return found;
     page.querySelectorAll('h3[id]').forEach(h => {
         const title = amLine((h.textContent || '').replace('¶', ''));
         const code = /^(PGRST\d+|\d\w{4})\b/.exec(title), name = /\((\w+)\)$/.exec(title);
@@ -48,7 +73,7 @@ function amFindError(errors, pasted) {
     return errors
         .map(error => ({
         error,
-        score: (error.codes.some(code => words.indexOf(` ${code} `) >= 0) ? 100 : 0)
+        score: (error.codes.some(code => amHasCode(words, text, code)) ? 100 : 0)
             + Math.max(0, ...error.messages.map(message => (message.pattern.test(text) ? message.size : 0))),
     }))
         .filter(hit => hit.score > 0)
@@ -81,7 +106,7 @@ function amErrorFinder(box) {
         }
         if (!hits.length && input.value.trim().length > 8) {
             const item = document.createElement('li');
-            item.textContent = 'Not on this page. Try the code alone, such as PGRST116, or a few words of the message.';
+            item.textContent = 'Not on this page. Try the code alone, or a few words of the message.';
             list.appendChild(item);
         }
     });

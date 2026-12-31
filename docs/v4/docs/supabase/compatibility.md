@@ -115,3 +115,12 @@ We do not trust our reading of the docs. Supabase itself is asked, and API Maker
 The comparison is part of the open repository (`tools/supabase_compat`). It runs on your computer too, against your own Supabase.
 
 Something answers differently in your app ? [Shadow mode](client.md#shadow-mode) finds it, and we want to know : [{{ am.contact }}](mailto:{{ am.contact }}).
+
+## As data { #data }
+
+This page, and the lists behind it, as files :
+
+- **Every setting, endpoint, operator, method and command of Supabase** : [JSON](/data/supabase_api_surface.json) · [CSV](/data/supabase_api_surface.csv)
+- **The tables of this page** : [JSON](/data/supabase_compatibility.json) · [CSV](/data/supabase_compatibility.csv)
+
+The first one has a row for each of the 1,191 lines, with its state : `same`, `local` (only for a program on your own computer, or done by the client), `different` or `absent`. Use them freely, with a link to this page ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). [All our datasets](https://apimaker.dev/datasets).

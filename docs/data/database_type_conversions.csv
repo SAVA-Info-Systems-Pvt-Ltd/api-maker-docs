@@ -1,0 +1,1166 @@
+from_database,from_type,to_database,to_type,result,what_changes,note
+MySQL,TINYINT,MariaDB,TINYINT,same,,
+MySQL,TINYINT,PostgreSQL,smallint,same,,PostgreSQL has no whole number of one byte.
+MySQL,TINYINT,SQL Server,smallint,same,,tinyint of SQL Server starts at 0 : it refuses negative numbers.
+MySQL,TINYINT,Oracle,NUMBER(3),same,,
+MySQL,TINYINT,MongoDB,int,same,,
+MySQL,TINYINT UNSIGNED,MariaDB,TINYINT UNSIGNED,same,,
+MySQL,TINYINT UNSIGNED,PostgreSQL,smallint,same,,
+MySQL,TINYINT UNSIGNED,SQL Server,tinyint,same,,
+MySQL,TINYINT UNSIGNED,Oracle,NUMBER(3),same,,
+MySQL,TINYINT UNSIGNED,MongoDB,int,same,,
+MySQL,SMALLINT,MariaDB,SMALLINT,same,,
+MySQL,SMALLINT,PostgreSQL,smallint,same,,
+MySQL,SMALLINT,SQL Server,smallint,same,,
+MySQL,SMALLINT,Oracle,NUMBER(5),same,,
+MySQL,SMALLINT,MongoDB,int,same,,
+MySQL,SMALLINT UNSIGNED,MariaDB,SMALLINT UNSIGNED,same,,
+MySQL,SMALLINT UNSIGNED,PostgreSQL,integer,same,,No unsigned types : one size up.
+MySQL,SMALLINT UNSIGNED,SQL Server,int,same,,No unsigned types : one size up.
+MySQL,SMALLINT UNSIGNED,Oracle,NUMBER(5),same,,
+MySQL,SMALLINT UNSIGNED,MongoDB,int,same,,
+MySQL,MEDIUMINT,MariaDB,MEDIUMINT,same,,
+MySQL,MEDIUMINT,PostgreSQL,integer,same,,
+MySQL,MEDIUMINT,SQL Server,int,same,,
+MySQL,MEDIUMINT,Oracle,NUMBER(7),same,,
+MySQL,MEDIUMINT,MongoDB,int,same,,
+MySQL,MEDIUMINT UNSIGNED,MariaDB,MEDIUMINT UNSIGNED,same,,
+MySQL,MEDIUMINT UNSIGNED,PostgreSQL,integer,same,,
+MySQL,MEDIUMINT UNSIGNED,SQL Server,int,same,,
+MySQL,MEDIUMINT UNSIGNED,Oracle,NUMBER(8),same,,
+MySQL,MEDIUMINT UNSIGNED,MongoDB,int,same,,
+MySQL,INT,MariaDB,INT,same,,
+MySQL,INT,PostgreSQL,integer,same,,
+MySQL,INT,SQL Server,int,same,,
+MySQL,INT,Oracle,NUMBER(10),same,,
+MySQL,INT,MongoDB,int,same,,
+MySQL,INT UNSIGNED,MariaDB,INT UNSIGNED,same,,
+MySQL,INT UNSIGNED,PostgreSQL,bigint,same,,"No unsigned types : integer ends at 2,147,483,647."
+MySQL,INT UNSIGNED,SQL Server,bigint,same,,"No unsigned types : int ends at 2,147,483,647."
+MySQL,INT UNSIGNED,Oracle,NUMBER(10),same,,
+MySQL,INT UNSIGNED,MongoDB,long,same,,
+MySQL,BIGINT,MariaDB,BIGINT,same,,
+MySQL,BIGINT,PostgreSQL,bigint,same,,
+MySQL,BIGINT,SQL Server,bigint,same,,
+MySQL,BIGINT,Oracle,NUMBER(19),same,,
+MySQL,BIGINT,MongoDB,long,same,,A driver of JavaScript gives a long as a number : digits after 2^53 are lost unless it is told to keep Long.
+MySQL,BIGINT UNSIGNED,MariaDB,BIGINT UNSIGNED,same,,bigint ends at half of it.
+MySQL,BIGINT UNSIGNED,PostgreSQL,"numeric(20,0)",same,,bigint ends at half of it.
+MySQL,BIGINT UNSIGNED,SQL Server,"decimal(20,0)",same,,bigint ends at half of it.
+MySQL,BIGINT UNSIGNED,Oracle,NUMBER(20),same,,bigint ends at half of it.
+MySQL,BIGINT UNSIGNED,MongoDB,decimal,same,,bigint ends at half of it.
+MySQL,BIT(n),MariaDB,BIT(n),same,,Up to 64 bits.
+MySQL,BIT(n),PostgreSQL,bit(n),same,,
+MySQL,BIT(n),SQL Server,bigint,same,,bit of SQL Server is a boolean. Over 63 bits : varbinary(n).
+MySQL,BIT(n),Oracle,NUMBER(20),same,,
+MySQL,BIT(n),MongoDB,long,same,,
+MySQL,BOOLEAN,MariaDB,BOOLEAN,same,,It is a TINYINT(1) : look for values other than 0 and 1 first.
+MySQL,BOOLEAN,PostgreSQL,boolean,same,2 becomes true,It is a TINYINT(1) : look for values other than 0 and 1 first.
+MySQL,BOOLEAN,SQL Server,bit,same,2 becomes true,It is a TINYINT(1) : look for values other than 0 and 1 first.
+MySQL,BOOLEAN,Oracle,BOOLEAN,same,2 becomes true,"It is a TINYINT(1) : look for values other than 0 and 1 first. BOOLEAN is there since Oracle 23ai, before : NUMBER(1)."
+MySQL,BOOLEAN,MongoDB,bool,same,2 becomes true,It is a TINYINT(1) : look for values other than 0 and 1 first.
+MySQL,"DECIMAL(p,s)",MariaDB,"DECIMAL(p,s)",same,,"Up to 65 digits, 30 after the point."
+MySQL,"DECIMAL(p,s)",PostgreSQL,"numeric(p,s)",same,,
+MySQL,"DECIMAL(p,s)",SQL Server,"decimal(p,s)",same,,Holds up to 38 digits.
+MySQL,"DECIMAL(p,s)",Oracle,"NUMBER(p,s)",same,,Holds up to 38 digits.
+MySQL,"DECIMAL(p,s)",MongoDB,decimal,same,,Holds 34 digits.
+MySQL,FLOAT,MariaDB,FLOAT,same,,No NaN and no Infinity.
+MySQL,FLOAT,PostgreSQL,real,same,,
+MySQL,FLOAT,SQL Server,real,same,,No NaN and no Infinity.
+MySQL,FLOAT,Oracle,BINARY_FLOAT,same,,
+MySQL,FLOAT,MongoDB,double,same,,BSON has floats of 8 bytes only.
+MySQL,DOUBLE,MariaDB,DOUBLE,same,,No NaN and no Infinity.
+MySQL,DOUBLE,PostgreSQL,double precision,same,,
+MySQL,DOUBLE,SQL Server,float,same,,No NaN and no Infinity.
+MySQL,DOUBLE,Oracle,BINARY_DOUBLE,same,,
+MySQL,DOUBLE,MongoDB,double,same,,
+MySQL,DATE,MariaDB,DATE,same,,
+MySQL,DATE,PostgreSQL,date,same,0000-00-00 : refused ; 2026-00-00 : refused,
+MySQL,DATE,SQL Server,date,same,0000-00-00 : refused ; 2026-00-00 : refused,
+MySQL,DATE,Oracle,DATE,same,0000-00-00 : refused ; 2026-00-00 : refused,DATE of Oracle has a time too : it is midnight.
+MySQL,DATE,MongoDB,date,same,0000-00-00 : refused ; 2026-00-00 : refused,A moment at midnight UTC : a browser west of London shows the day before.
+MySQL,DATETIME(p),MariaDB,DATETIME(6),same,,Keeps 6 digits of a second : more are rounded. Write the (6) : DATETIME alone keeps whole seconds.
+MySQL,DATETIME(p),PostgreSQL,timestamp,same,0000-00-00 00:00:00 : refused,Keeps 6 digits of a second : more are rounded.
+MySQL,DATETIME(p),SQL Server,datetime2,same,0000-00-00 00:00:00 : refused,Not datetime : that one starts in 1753 and rounds to 3 milliseconds.
+MySQL,DATETIME(p),Oracle,TIMESTAMP(p),same,0000-00-00 00:00:00 : refused,
+MySQL,DATETIME(p),MongoDB,date,changed,9999-12-31 23:59:59.499999 becomes 9999-12-31 23:59:59.499 ; 2026-12-31 23:59:59.123456 becomes 2026-12-31 23:59:59.123 ; 0000-00-00 00:00:00 : refused,Keeps milliseconds : finer digits are cut. It is a moment in UTC.
+MySQL,TIMESTAMP(p),MariaDB,TIMESTAMP(6),same,,"Read the rows with time_zone = '+00:00', so no hour is moved."
+MySQL,TIMESTAMP(p),PostgreSQL,timestamp with time zone,same,,"Read the rows with time_zone = '+00:00', so no hour is moved."
+MySQL,TIMESTAMP(p),SQL Server,datetimeoffset,same,,"Read the rows with time_zone = '+00:00', so no hour is moved."
+MySQL,TIMESTAMP(p),Oracle,TIMESTAMP(6) WITH TIME ZONE,same,,"Read the rows with time_zone = '+00:00', so no hour is moved."
+MySQL,TIMESTAMP(p),MongoDB,date,changed,2026-12-31 23:59:59.123456+00:00 becomes 2026-12-31 23:59:59.123+00:00,Keeps milliseconds : finer digits are cut.
+MySQL,TIME(p),MariaDB,TIME(6),same,,Keeps 6 digits of a second : more are rounded.
+MySQL,TIME(p),PostgreSQL,time,same,838:59:59 : refused ; -01:00:00 : refused,Keeps 6 digits of a second : more are rounded.
+MySQL,TIME(p),SQL Server,time,same,838:59:59 : refused ; -01:00:00 : refused,
+MySQL,TIME(p),Oracle,INTERVAL DAY TO SECOND,as an interval,,"No type for a time of day : an interval since midnight, or the text."
+MySQL,TIME(p),MongoDB,string,as text,,No type for a time of day : the text sorts right.
+MySQL,YEAR,MariaDB,YEAR,same,,
+MySQL,YEAR,PostgreSQL,smallint,same,,
+MySQL,YEAR,SQL Server,smallint,same,,
+MySQL,YEAR,Oracle,NUMBER(4),same,,
+MySQL,YEAR,MongoDB,int,same,,
+MySQL,CHAR(n),MariaDB,CHAR(n),same,,"Reads without the spaces at its end. Up to 255, then VARCHAR."
+MySQL,CHAR(n),PostgreSQL,character(n),padded,Grüße 你好 : padded : 8 characters are 40 ; the empty text : padded : 0 characters are 40 ; the character U+0000 : refused,Padded with spaces to n. text takes no more room.
+MySQL,CHAR(n),SQL Server,nchar(n),padded,Grüße 你好 : padded : 8 characters are 40 ; the empty text : padded : 0 characters are 40 ; 40 emoji : refused ; the character U+0000 : padded : 3 characters are 40,"Padded with spaces to n. n counts UTF-16 units : an emoji takes two. Up to 4,000, then nvarchar(max)."
+MySQL,CHAR(n),Oracle,CHAR(n CHAR),padded,Grüße 你好 : padded : 8 characters are 40 ; the empty text becomes NULL ; the character U+0000 : padded : 3 characters are 40,Padded with spaces to n. The empty text '' becomes NULL.
+MySQL,CHAR(n),MongoDB,string,same,,
+MySQL,VARCHAR(n),MariaDB,VARCHAR(n),same,,
+MySQL,VARCHAR(n),PostgreSQL,character varying(n),same,the character U+0000 : refused,n counts characters.
+MySQL,VARCHAR(n),SQL Server,nvarchar(n),same,40 emoji : refused,"n counts UTF-16 units : an emoji takes two. Up to 4,000, then nvarchar(max)."
+MySQL,VARCHAR(n),Oracle,VARCHAR2(n CHAR),same,the empty text becomes NULL,"Write CHAR after the length, or it counts bytes. Up to 4,000 bytes, then CLOB. The empty text '' becomes NULL."
+MySQL,VARCHAR(n),MongoDB,string,same,,
+MySQL,TINYTEXT,MariaDB,TINYTEXT,same,,
+MySQL,TINYTEXT,PostgreSQL,character varying(255),same,the character U+0000 : refused,
+MySQL,TINYTEXT,SQL Server,nvarchar(255),same,,
+MySQL,TINYTEXT,Oracle,VARCHAR2(255 CHAR),same,the empty text becomes NULL,Oracle keeps the empty text '' as NULL.
+MySQL,TINYTEXT,MongoDB,string,same,,
+MySQL,TEXT,MariaDB,LONGTEXT,same,,An index needs the length of the start of the text.
+MySQL,TEXT,PostgreSQL,text,same,the character U+0000 : refused,
+MySQL,TEXT,SQL Server,nvarchar(max),same,,"No index on it : nvarchar(n) up to 4,000 can have one."
+MySQL,TEXT,Oracle,CLOB,same,the empty text becomes NULL,"CLOB takes no plain index and no DISTINCT. Up to 4,000 bytes a VARCHAR2 is easier. Oracle keeps the empty text '' as NULL."
+MySQL,TEXT,MongoDB,string,same,,A document ends at 16 MB.
+MySQL,MEDIUMTEXT,MariaDB,LONGTEXT,same,,An index needs the length of the start of the text.
+MySQL,MEDIUMTEXT,PostgreSQL,text,same,the character U+0000 : refused,
+MySQL,MEDIUMTEXT,SQL Server,nvarchar(max),same,,"No index on it : nvarchar(n) up to 4,000 can have one."
+MySQL,MEDIUMTEXT,Oracle,CLOB,same,the empty text becomes NULL,"CLOB takes no plain index and no DISTINCT. Up to 4,000 bytes a VARCHAR2 is easier. Oracle keeps the empty text '' as NULL."
+MySQL,MEDIUMTEXT,MongoDB,string,same,,A document ends at 16 MB.
+MySQL,LONGTEXT,MariaDB,LONGTEXT,same,,An index needs the length of the start of the text.
+MySQL,LONGTEXT,PostgreSQL,text,same,the character U+0000 : refused,
+MySQL,LONGTEXT,SQL Server,nvarchar(max),same,,"No index on it : nvarchar(n) up to 4,000 can have one."
+MySQL,LONGTEXT,Oracle,CLOB,same,the empty text becomes NULL,"CLOB takes no plain index and no DISTINCT. Up to 4,000 bytes a VARCHAR2 is easier. Oracle keeps the empty text '' as NULL."
+MySQL,LONGTEXT,MongoDB,string,same,,A document ends at 16 MB.
+MySQL,ENUM(…),MariaDB,"ENUM('red', …)",same,the empty text : refused,Sorts by the order of the list.
+MySQL,ENUM(…),PostgreSQL,CREATE TYPE … AS ENUM,same,the empty text : refused,Sorts by the order of the list. A text with a CHECK is easier to change later.
+MySQL,ENUM(…),SQL Server,nvarchar(n),same,,Add a CHECK for the list of values.
+MySQL,ENUM(…),Oracle,VARCHAR2(n CHAR),same,the empty text becomes NULL,Add a CHECK for the list of values.
+MySQL,ENUM(…),MongoDB,string,same,,Add enum to the $jsonSchema of the collection.
+MySQL,SET(…),MariaDB,"SET('red', …)",same,,"A table of its own, a row for each value, lets you search."
+MySQL,SET(…),PostgreSQL,text[],as a list,,"string_to_array(v, ',') makes the list."
+MySQL,SET(…),SQL Server,nvarchar(n),same,,"A table of its own, a row for each value, lets you search."
+MySQL,SET(…),Oracle,VARCHAR2(n CHAR),same,the empty text becomes NULL,"A table of its own, a row for each value, lets you search."
+MySQL,SET(…),MongoDB,array,as a list,,"A table of its own, a row for each value, lets you search."
+MySQL,BINARY(n),MariaDB,BINARY(n),same,,
+MySQL,BINARY(n),PostgreSQL,bytea,same,,bytea has no length : add CHECK (length(v) = n) when it matters.
+MySQL,BINARY(n),SQL Server,binary(n),same,,
+MySQL,BINARY(n),Oracle,RAW(n),same,,
+MySQL,BINARY(n),MongoDB,binData,same,,
+MySQL,VARBINARY(n),MariaDB,VARBINARY(n),same,,
+MySQL,VARBINARY(n),PostgreSQL,bytea,same,,
+MySQL,VARBINARY(n),SQL Server,varbinary(n),same,,
+MySQL,VARBINARY(n),Oracle,RAW(n),same,no bytes at all becomes NULL,"Up to 2,000 bytes, then BLOB. No bytes at all become NULL."
+MySQL,VARBINARY(n),MongoDB,binData,same,,
+MySQL,TINYBLOB,MariaDB,LONGBLOB,same,,BLOB alone ends at 64 KB.
+MySQL,TINYBLOB,PostgreSQL,bytea,same,,Up to 1 GB.
+MySQL,TINYBLOB,SQL Server,varbinary(max),same,,
+MySQL,TINYBLOB,Oracle,BLOB,same,no bytes at all becomes NULL,
+MySQL,TINYBLOB,MongoDB,binData,same,,A document ends at 16 MB : GridFS holds larger files.
+MySQL,BLOB,MariaDB,LONGBLOB,same,,BLOB alone ends at 64 KB.
+MySQL,BLOB,PostgreSQL,bytea,same,,Up to 1 GB.
+MySQL,BLOB,SQL Server,varbinary(max),same,,
+MySQL,BLOB,Oracle,BLOB,same,no bytes at all becomes NULL,
+MySQL,BLOB,MongoDB,binData,same,,A document ends at 16 MB : GridFS holds larger files.
+MySQL,MEDIUMBLOB,MariaDB,LONGBLOB,same,,BLOB alone ends at 64 KB.
+MySQL,MEDIUMBLOB,PostgreSQL,bytea,same,,Up to 1 GB.
+MySQL,MEDIUMBLOB,SQL Server,varbinary(max),same,,
+MySQL,MEDIUMBLOB,Oracle,BLOB,same,no bytes at all becomes NULL,
+MySQL,MEDIUMBLOB,MongoDB,binData,same,,A document ends at 16 MB : GridFS holds larger files.
+MySQL,LONGBLOB,MariaDB,LONGBLOB,same,,BLOB alone ends at 64 KB.
+MySQL,LONGBLOB,PostgreSQL,bytea,same,,Up to 1 GB.
+MySQL,LONGBLOB,SQL Server,varbinary(max),same,,
+MySQL,LONGBLOB,Oracle,BLOB,same,no bytes at all becomes NULL,
+MySQL,LONGBLOB,MongoDB,binData,same,,A document ends at 16 MB : GridFS holds larger files.
+MySQL,JSON,MariaDB,JSON,same,,
+MySQL,JSON,PostgreSQL,jsonb,same,,"jsonb can have a GIN index. It keeps the last of two equal keys, and not the order of the keys."
+MySQL,JSON,SQL Server,json,same,"""text"" : refused",Since SQL Server 2025. Before : nvarchar(max) with CHECK (ISJSON(v) = 1).
+MySQL,JSON,Oracle,JSON,same,,Since Oracle 21c. Before : CLOB with CHECK (v IS JSON).
+MySQL,JSON,MongoDB,object,same,"""text"" becomes a value of the type string",A list or a plain value is a type of its own there. A document ends at 16 MB.
+MySQL,VECTOR(n),MariaDB,VECTOR(n),same,,
+MySQL,VECTOR(n),PostgreSQL,vector(n),same,,vector comes with the extension pgvector.
+MySQL,VECTOR(n),SQL Server,vector(n),same,,"Since SQL Server 2025 : up to 1,998 numbers."
+MySQL,VECTOR(n),Oracle,"VECTOR(n, FLOAT32)",same,,Since Oracle 23ai.
+MySQL,VECTOR(n),MongoDB,array,same,,"A list of doubles, or binData of the subtype 9."
+MySQL,GEOMETRY,MariaDB,GEOMETRY,same,,
+MySQL,GEOMETRY,PostgreSQL,geometry,same,,geometry comes with the extension PostGIS. The own point and polygon of PostgreSQL know no maps.
+MySQL,GEOMETRY,SQL Server,geometry,same,,geography for places on the earth.
+MySQL,GEOMETRY,Oracle,SDO_GEOMETRY,not tried,,Needs Oracle Spatial.
+MySQL,GEOMETRY,MongoDB,object,as GeoJSON,,"As GeoJSON, for a 2dsphere index. That index wants longitude and latitude."
+MySQL,POINT,MariaDB,GEOMETRY,same,,
+MySQL,POINT,PostgreSQL,geometry,same,,geometry comes with the extension PostGIS. The own point and polygon of PostgreSQL know no maps.
+MySQL,POINT,SQL Server,geometry,same,,geography for places on the earth.
+MySQL,POINT,Oracle,SDO_GEOMETRY,not tried,,Needs Oracle Spatial.
+MySQL,POINT,MongoDB,object,as GeoJSON,,"As GeoJSON, for a 2dsphere index. That index wants longitude and latitude."
+MySQL,LINESTRING,MariaDB,GEOMETRY,same,,
+MySQL,LINESTRING,PostgreSQL,geometry,same,,geometry comes with the extension PostGIS. The own point and polygon of PostgreSQL know no maps.
+MySQL,LINESTRING,SQL Server,geometry,same,,geography for places on the earth.
+MySQL,LINESTRING,Oracle,SDO_GEOMETRY,not tried,,Needs Oracle Spatial.
+MySQL,LINESTRING,MongoDB,object,as GeoJSON,,"As GeoJSON, for a 2dsphere index. That index wants longitude and latitude."
+MySQL,POLYGON,MariaDB,GEOMETRY,same,,
+MySQL,POLYGON,PostgreSQL,geometry,same,,geometry comes with the extension PostGIS. The own point and polygon of PostgreSQL know no maps.
+MySQL,POLYGON,SQL Server,geometry,same,,geography for places on the earth.
+MySQL,POLYGON,Oracle,SDO_GEOMETRY,not tried,,Needs Oracle Spatial.
+MySQL,POLYGON,MongoDB,object,as GeoJSON,,"As GeoJSON, for a 2dsphere index. That index wants longitude and latitude."
+MySQL,MULTIPOINT,MariaDB,GEOMETRY,same,,
+MySQL,MULTIPOINT,PostgreSQL,geometry,same,,geometry comes with the extension PostGIS. The own point and polygon of PostgreSQL know no maps.
+MySQL,MULTIPOINT,SQL Server,geometry,same,,geography for places on the earth.
+MySQL,MULTIPOINT,Oracle,SDO_GEOMETRY,not tried,,Needs Oracle Spatial.
+MySQL,MULTIPOINT,MongoDB,object,as GeoJSON,,"As GeoJSON, for a 2dsphere index. That index wants longitude and latitude."
+MySQL,MULTILINESTRING,MariaDB,GEOMETRY,same,,
+MySQL,MULTILINESTRING,PostgreSQL,geometry,same,,geometry comes with the extension PostGIS. The own point and polygon of PostgreSQL know no maps.
+MySQL,MULTILINESTRING,SQL Server,geometry,same,,geography for places on the earth.
+MySQL,MULTILINESTRING,Oracle,SDO_GEOMETRY,not tried,,Needs Oracle Spatial.
+MySQL,MULTILINESTRING,MongoDB,object,as GeoJSON,,"As GeoJSON, for a 2dsphere index. That index wants longitude and latitude."
+MySQL,MULTIPOLYGON,MariaDB,GEOMETRY,same,,
+MySQL,MULTIPOLYGON,PostgreSQL,geometry,same,,geometry comes with the extension PostGIS. The own point and polygon of PostgreSQL know no maps.
+MySQL,MULTIPOLYGON,SQL Server,geometry,same,,geography for places on the earth.
+MySQL,MULTIPOLYGON,Oracle,SDO_GEOMETRY,not tried,,Needs Oracle Spatial.
+MySQL,MULTIPOLYGON,MongoDB,object,as GeoJSON,,"As GeoJSON, for a 2dsphere index. That index wants longitude and latitude."
+MySQL,GEOMETRYCOLLECTION,MariaDB,GEOMETRY,same,,
+MySQL,GEOMETRYCOLLECTION,PostgreSQL,geometry,same,,geometry comes with the extension PostGIS. The own point and polygon of PostgreSQL know no maps.
+MySQL,GEOMETRYCOLLECTION,SQL Server,geometry,same,,geography for places on the earth.
+MySQL,GEOMETRYCOLLECTION,Oracle,SDO_GEOMETRY,not tried,,Needs Oracle Spatial.
+MySQL,GEOMETRYCOLLECTION,MongoDB,object,as GeoJSON,,"As GeoJSON, for a 2dsphere index. That index wants longitude and latitude."
+MariaDB,TINYINT,MySQL,TINYINT,same,,
+MariaDB,TINYINT,PostgreSQL,smallint,same,,PostgreSQL has no whole number of one byte.
+MariaDB,TINYINT,SQL Server,smallint,same,,tinyint of SQL Server starts at 0 : it refuses negative numbers.
+MariaDB,TINYINT,Oracle,NUMBER(3),same,,
+MariaDB,TINYINT,MongoDB,int,same,,
+MariaDB,TINYINT UNSIGNED,MySQL,TINYINT UNSIGNED,same,,
+MariaDB,TINYINT UNSIGNED,PostgreSQL,smallint,same,,
+MariaDB,TINYINT UNSIGNED,SQL Server,tinyint,same,,
+MariaDB,TINYINT UNSIGNED,Oracle,NUMBER(3),same,,
+MariaDB,TINYINT UNSIGNED,MongoDB,int,same,,
+MariaDB,SMALLINT,MySQL,SMALLINT,same,,
+MariaDB,SMALLINT,PostgreSQL,smallint,same,,
+MariaDB,SMALLINT,SQL Server,smallint,same,,
+MariaDB,SMALLINT,Oracle,NUMBER(5),same,,
+MariaDB,SMALLINT,MongoDB,int,same,,
+MariaDB,SMALLINT UNSIGNED,MySQL,SMALLINT UNSIGNED,same,,
+MariaDB,SMALLINT UNSIGNED,PostgreSQL,integer,same,,No unsigned types : one size up.
+MariaDB,SMALLINT UNSIGNED,SQL Server,int,same,,No unsigned types : one size up.
+MariaDB,SMALLINT UNSIGNED,Oracle,NUMBER(5),same,,
+MariaDB,SMALLINT UNSIGNED,MongoDB,int,same,,
+MariaDB,MEDIUMINT,MySQL,MEDIUMINT,same,,
+MariaDB,MEDIUMINT,PostgreSQL,integer,same,,
+MariaDB,MEDIUMINT,SQL Server,int,same,,
+MariaDB,MEDIUMINT,Oracle,NUMBER(7),same,,
+MariaDB,MEDIUMINT,MongoDB,int,same,,
+MariaDB,MEDIUMINT UNSIGNED,MySQL,MEDIUMINT UNSIGNED,same,,
+MariaDB,MEDIUMINT UNSIGNED,PostgreSQL,integer,same,,
+MariaDB,MEDIUMINT UNSIGNED,SQL Server,int,same,,
+MariaDB,MEDIUMINT UNSIGNED,Oracle,NUMBER(8),same,,
+MariaDB,MEDIUMINT UNSIGNED,MongoDB,int,same,,
+MariaDB,INT,MySQL,INT,same,,
+MariaDB,INT,PostgreSQL,integer,same,,
+MariaDB,INT,SQL Server,int,same,,
+MariaDB,INT,Oracle,NUMBER(10),same,,
+MariaDB,INT,MongoDB,int,same,,
+MariaDB,INT UNSIGNED,MySQL,INT UNSIGNED,same,,
+MariaDB,INT UNSIGNED,PostgreSQL,bigint,same,,"No unsigned types : integer ends at 2,147,483,647."
+MariaDB,INT UNSIGNED,SQL Server,bigint,same,,"No unsigned types : int ends at 2,147,483,647."
+MariaDB,INT UNSIGNED,Oracle,NUMBER(10),same,,
+MariaDB,INT UNSIGNED,MongoDB,long,same,,
+MariaDB,BIGINT,MySQL,BIGINT,same,,
+MariaDB,BIGINT,PostgreSQL,bigint,same,,
+MariaDB,BIGINT,SQL Server,bigint,same,,
+MariaDB,BIGINT,Oracle,NUMBER(19),same,,
+MariaDB,BIGINT,MongoDB,long,same,,A driver of JavaScript gives a long as a number : digits after 2^53 are lost unless it is told to keep Long.
+MariaDB,BIGINT UNSIGNED,MySQL,BIGINT UNSIGNED,same,,bigint ends at half of it.
+MariaDB,BIGINT UNSIGNED,PostgreSQL,"numeric(20,0)",same,,bigint ends at half of it.
+MariaDB,BIGINT UNSIGNED,SQL Server,"decimal(20,0)",same,,bigint ends at half of it.
+MariaDB,BIGINT UNSIGNED,Oracle,NUMBER(20),same,,bigint ends at half of it.
+MariaDB,BIGINT UNSIGNED,MongoDB,decimal,same,,bigint ends at half of it.
+MariaDB,BIT(n),MySQL,BIT(n),same,,Up to 64 bits.
+MariaDB,BIT(n),PostgreSQL,bit(n),same,,
+MariaDB,BIT(n),SQL Server,bigint,same,,bit of SQL Server is a boolean. Over 63 bits : varbinary(n).
+MariaDB,BIT(n),Oracle,NUMBER(20),same,,
+MariaDB,BIT(n),MongoDB,long,same,,
+MariaDB,BOOLEAN,MySQL,BOOLEAN,same,,It is a TINYINT(1) : look for values other than 0 and 1 first.
+MariaDB,BOOLEAN,PostgreSQL,boolean,same,2 becomes true,It is a TINYINT(1) : look for values other than 0 and 1 first.
+MariaDB,BOOLEAN,SQL Server,bit,same,2 becomes true,It is a TINYINT(1) : look for values other than 0 and 1 first.
+MariaDB,BOOLEAN,Oracle,BOOLEAN,same,2 becomes true,"It is a TINYINT(1) : look for values other than 0 and 1 first. BOOLEAN is there since Oracle 23ai, before : NUMBER(1)."
+MariaDB,BOOLEAN,MongoDB,bool,same,2 becomes true,It is a TINYINT(1) : look for values other than 0 and 1 first.
+MariaDB,"DECIMAL(p,s)",MySQL,"DECIMAL(p,s)",same,,"Up to 65 digits, 30 after the point."
+MariaDB,"DECIMAL(p,s)",PostgreSQL,"numeric(p,s)",same,,
+MariaDB,"DECIMAL(p,s)",SQL Server,"decimal(p,s)",same,,Holds up to 38 digits.
+MariaDB,"DECIMAL(p,s)",Oracle,"NUMBER(p,s)",same,,Holds up to 38 digits.
+MariaDB,"DECIMAL(p,s)",MongoDB,decimal,same,,Holds 34 digits.
+MariaDB,FLOAT,MySQL,FLOAT,same,,No NaN and no Infinity.
+MariaDB,FLOAT,PostgreSQL,real,same,,
+MariaDB,FLOAT,SQL Server,real,same,,No NaN and no Infinity.
+MariaDB,FLOAT,Oracle,BINARY_FLOAT,same,,
+MariaDB,FLOAT,MongoDB,double,same,,BSON has floats of 8 bytes only.
+MariaDB,DOUBLE,MySQL,DOUBLE,same,,No NaN and no Infinity.
+MariaDB,DOUBLE,PostgreSQL,double precision,same,,
+MariaDB,DOUBLE,SQL Server,float,same,,No NaN and no Infinity.
+MariaDB,DOUBLE,Oracle,BINARY_DOUBLE,same,,
+MariaDB,DOUBLE,MongoDB,double,same,,
+MariaDB,DATE,MySQL,DATE,same,0000-00-00 : refused ; 2026-00-00 : refused,
+MariaDB,DATE,PostgreSQL,date,same,0000-00-00 : refused ; 2026-00-00 : refused,
+MariaDB,DATE,SQL Server,date,same,0000-00-00 : refused ; 2026-00-00 : refused,
+MariaDB,DATE,Oracle,DATE,same,0000-00-00 : refused ; 2026-00-00 : refused,DATE of Oracle has a time too : it is midnight.
+MariaDB,DATE,MongoDB,date,same,0000-00-00 : refused ; 2026-00-00 : refused,A moment at midnight UTC : a browser west of London shows the day before.
+MariaDB,DATETIME(p),MySQL,DATETIME(6),same,0000-00-00 00:00:00 : refused,Keeps 6 digits of a second : more are rounded. Write the (6) : DATETIME alone keeps whole seconds.
+MariaDB,DATETIME(p),PostgreSQL,timestamp,same,0000-00-00 00:00:00 : refused,Keeps 6 digits of a second : more are rounded.
+MariaDB,DATETIME(p),SQL Server,datetime2,same,0000-00-00 00:00:00 : refused,Not datetime : that one starts in 1753 and rounds to 3 milliseconds.
+MariaDB,DATETIME(p),Oracle,TIMESTAMP(p),same,0000-00-00 00:00:00 : refused,
+MariaDB,DATETIME(p),MongoDB,date,changed,9999-12-31 23:59:59.499999 becomes 9999-12-31 23:59:59.499 ; 2026-12-31 23:59:59.123456 becomes 2026-12-31 23:59:59.123 ; 0000-00-00 00:00:00 : refused,Keeps milliseconds : finer digits are cut. It is a moment in UTC.
+MariaDB,TIMESTAMP(p),MySQL,TIMESTAMP(6),same,,"Read the rows with time_zone = '+00:00', so no hour is moved."
+MariaDB,TIMESTAMP(p),PostgreSQL,timestamp with time zone,same,,"Read the rows with time_zone = '+00:00', so no hour is moved."
+MariaDB,TIMESTAMP(p),SQL Server,datetimeoffset,same,,"Read the rows with time_zone = '+00:00', so no hour is moved."
+MariaDB,TIMESTAMP(p),Oracle,TIMESTAMP(6) WITH TIME ZONE,same,,"Read the rows with time_zone = '+00:00', so no hour is moved."
+MariaDB,TIMESTAMP(p),MongoDB,date,changed,2026-12-31 23:59:59.123456+00:00 becomes 2026-12-31 23:59:59.123+00:00,Keeps milliseconds : finer digits are cut.
+MariaDB,TIME(p),MySQL,TIME(6),same,,Keeps 6 digits of a second : more are rounded.
+MariaDB,TIME(p),PostgreSQL,time,same,838:59:59 : refused ; -01:00:00 : refused,Keeps 6 digits of a second : more are rounded.
+MariaDB,TIME(p),SQL Server,time,same,838:59:59 : refused ; -01:00:00 : refused,
+MariaDB,TIME(p),Oracle,INTERVAL DAY TO SECOND,as an interval,,"No type for a time of day : an interval since midnight, or the text."
+MariaDB,TIME(p),MongoDB,string,as text,,No type for a time of day : the text sorts right.
+MariaDB,YEAR,MySQL,YEAR,same,,
+MariaDB,YEAR,PostgreSQL,smallint,same,,
+MariaDB,YEAR,SQL Server,smallint,same,,
+MariaDB,YEAR,Oracle,NUMBER(4),same,,
+MariaDB,YEAR,MongoDB,int,same,,
+MariaDB,CHAR(n),MySQL,CHAR(n),same,,"Reads without the spaces at its end. Up to 255, then VARCHAR."
+MariaDB,CHAR(n),PostgreSQL,character(n),padded,Grüße 你好 : padded : 8 characters are 40 ; the empty text : padded : 0 characters are 40 ; the character U+0000 : refused,Padded with spaces to n. text takes no more room.
+MariaDB,CHAR(n),SQL Server,nchar(n),padded,Grüße 你好 : padded : 8 characters are 40 ; the empty text : padded : 0 characters are 40 ; 40 emoji : refused ; the character U+0000 : padded : 3 characters are 40,"Padded with spaces to n. n counts UTF-16 units : an emoji takes two. Up to 4,000, then nvarchar(max)."
+MariaDB,CHAR(n),Oracle,CHAR(n CHAR),padded,Grüße 你好 : padded : 8 characters are 40 ; the empty text becomes NULL ; the character U+0000 : padded : 3 characters are 40,Padded with spaces to n. The empty text '' becomes NULL.
+MariaDB,CHAR(n),MongoDB,string,same,,
+MariaDB,VARCHAR(n),MySQL,VARCHAR(n),same,,
+MariaDB,VARCHAR(n),PostgreSQL,character varying(n),same,the character U+0000 : refused,n counts characters.
+MariaDB,VARCHAR(n),SQL Server,nvarchar(n),same,40 emoji : refused,"n counts UTF-16 units : an emoji takes two. Up to 4,000, then nvarchar(max)."
+MariaDB,VARCHAR(n),Oracle,VARCHAR2(n CHAR),same,the empty text becomes NULL,"Write CHAR after the length, or it counts bytes. Up to 4,000 bytes, then CLOB. The empty text '' becomes NULL."
+MariaDB,VARCHAR(n),MongoDB,string,same,,
+MariaDB,TINYTEXT,MySQL,TINYTEXT,same,,
+MariaDB,TINYTEXT,PostgreSQL,character varying(255),same,the character U+0000 : refused,
+MariaDB,TINYTEXT,SQL Server,nvarchar(255),same,,
+MariaDB,TINYTEXT,Oracle,VARCHAR2(255 CHAR),same,the empty text becomes NULL,Oracle keeps the empty text '' as NULL.
+MariaDB,TINYTEXT,MongoDB,string,same,,
+MariaDB,TEXT,MySQL,LONGTEXT,same,,An index needs the length of the start of the text.
+MariaDB,TEXT,PostgreSQL,text,same,the character U+0000 : refused,
+MariaDB,TEXT,SQL Server,nvarchar(max),same,,"No index on it : nvarchar(n) up to 4,000 can have one."
+MariaDB,TEXT,Oracle,CLOB,same,the empty text becomes NULL,"CLOB takes no plain index and no DISTINCT. Up to 4,000 bytes a VARCHAR2 is easier. Oracle keeps the empty text '' as NULL."
+MariaDB,TEXT,MongoDB,string,same,,A document ends at 16 MB.
+MariaDB,MEDIUMTEXT,MySQL,LONGTEXT,same,,An index needs the length of the start of the text.
+MariaDB,MEDIUMTEXT,PostgreSQL,text,same,the character U+0000 : refused,
+MariaDB,MEDIUMTEXT,SQL Server,nvarchar(max),same,,"No index on it : nvarchar(n) up to 4,000 can have one."
+MariaDB,MEDIUMTEXT,Oracle,CLOB,same,the empty text becomes NULL,"CLOB takes no plain index and no DISTINCT. Up to 4,000 bytes a VARCHAR2 is easier. Oracle keeps the empty text '' as NULL."
+MariaDB,MEDIUMTEXT,MongoDB,string,same,,A document ends at 16 MB.
+MariaDB,LONGTEXT,MySQL,LONGTEXT,same,,An index needs the length of the start of the text.
+MariaDB,LONGTEXT,PostgreSQL,text,same,the character U+0000 : refused,
+MariaDB,LONGTEXT,SQL Server,nvarchar(max),same,,"No index on it : nvarchar(n) up to 4,000 can have one."
+MariaDB,LONGTEXT,Oracle,CLOB,same,the empty text becomes NULL,"CLOB takes no plain index and no DISTINCT. Up to 4,000 bytes a VARCHAR2 is easier. Oracle keeps the empty text '' as NULL."
+MariaDB,LONGTEXT,MongoDB,string,same,,A document ends at 16 MB.
+MariaDB,ENUM(…),MySQL,"ENUM('red', …)",same,the empty text : refused,Sorts by the order of the list.
+MariaDB,ENUM(…),PostgreSQL,CREATE TYPE … AS ENUM,same,the empty text : refused,Sorts by the order of the list. A text with a CHECK is easier to change later.
+MariaDB,ENUM(…),SQL Server,nvarchar(n),same,,Add a CHECK for the list of values.
+MariaDB,ENUM(…),Oracle,VARCHAR2(n CHAR),same,the empty text becomes NULL,Add a CHECK for the list of values.
+MariaDB,ENUM(…),MongoDB,string,same,,Add enum to the $jsonSchema of the collection.
+MariaDB,SET(…),MySQL,"SET('red', …)",same,,"A table of its own, a row for each value, lets you search."
+MariaDB,SET(…),PostgreSQL,text[],as a list,,"string_to_array(v, ',') makes the list."
+MariaDB,SET(…),SQL Server,nvarchar(n),same,,"A table of its own, a row for each value, lets you search."
+MariaDB,SET(…),Oracle,VARCHAR2(n CHAR),same,the empty text becomes NULL,"A table of its own, a row for each value, lets you search."
+MariaDB,SET(…),MongoDB,array,as a list,,"A table of its own, a row for each value, lets you search."
+MariaDB,BINARY(n),MySQL,BINARY(n),same,,
+MariaDB,BINARY(n),PostgreSQL,bytea,same,,bytea has no length : add CHECK (length(v) = n) when it matters.
+MariaDB,BINARY(n),SQL Server,binary(n),same,,
+MariaDB,BINARY(n),Oracle,RAW(n),same,,
+MariaDB,BINARY(n),MongoDB,binData,same,,
+MariaDB,VARBINARY(n),MySQL,VARBINARY(n),same,,
+MariaDB,VARBINARY(n),PostgreSQL,bytea,same,,
+MariaDB,VARBINARY(n),SQL Server,varbinary(n),same,,
+MariaDB,VARBINARY(n),Oracle,RAW(n),same,no bytes at all becomes NULL,"Up to 2,000 bytes, then BLOB. No bytes at all become NULL."
+MariaDB,VARBINARY(n),MongoDB,binData,same,,
+MariaDB,TINYBLOB,MySQL,LONGBLOB,same,,BLOB alone ends at 64 KB.
+MariaDB,TINYBLOB,PostgreSQL,bytea,same,,Up to 1 GB.
+MariaDB,TINYBLOB,SQL Server,varbinary(max),same,,
+MariaDB,TINYBLOB,Oracle,BLOB,same,no bytes at all becomes NULL,
+MariaDB,TINYBLOB,MongoDB,binData,same,,A document ends at 16 MB : GridFS holds larger files.
+MariaDB,BLOB,MySQL,LONGBLOB,same,,BLOB alone ends at 64 KB.
+MariaDB,BLOB,PostgreSQL,bytea,same,,Up to 1 GB.
+MariaDB,BLOB,SQL Server,varbinary(max),same,,
+MariaDB,BLOB,Oracle,BLOB,same,no bytes at all becomes NULL,
+MariaDB,BLOB,MongoDB,binData,same,,A document ends at 16 MB : GridFS holds larger files.
+MariaDB,MEDIUMBLOB,MySQL,LONGBLOB,same,,BLOB alone ends at 64 KB.
+MariaDB,MEDIUMBLOB,PostgreSQL,bytea,same,,Up to 1 GB.
+MariaDB,MEDIUMBLOB,SQL Server,varbinary(max),same,,
+MariaDB,MEDIUMBLOB,Oracle,BLOB,same,no bytes at all becomes NULL,
+MariaDB,MEDIUMBLOB,MongoDB,binData,same,,A document ends at 16 MB : GridFS holds larger files.
+MariaDB,LONGBLOB,MySQL,LONGBLOB,same,,BLOB alone ends at 64 KB.
+MariaDB,LONGBLOB,PostgreSQL,bytea,same,,Up to 1 GB.
+MariaDB,LONGBLOB,SQL Server,varbinary(max),same,,
+MariaDB,LONGBLOB,Oracle,BLOB,same,no bytes at all becomes NULL,
+MariaDB,LONGBLOB,MongoDB,binData,same,,A document ends at 16 MB : GridFS holds larger files.
+MariaDB,JSON,MySQL,JSON,same,"{""a"": 1, ""a"": 2} becomes {""a"": 2} ; {""n"": 12345678901234567890123} becomes {""n"": 12345678901234568000000}",MariaDB keeps JSON as the text you wrote.
+MariaDB,JSON,PostgreSQL,jsonb,same,"{""a"": 1, ""a"": 2} becomes {""a"": 2}","jsonb can have a GIN index. It keeps the last of two equal keys, and not the order of the keys."
+MariaDB,JSON,SQL Server,json,same,"{""a"": 1, ""a"": 2} becomes {""a"": 1} ; ""text"" : refused",Since SQL Server 2025. Before : nvarchar(max) with CHECK (ISJSON(v) = 1).
+MariaDB,JSON,Oracle,JSON,same,"{""a"": 1, ""a"": 2} : refused",Since Oracle 21c. Before : CLOB with CHECK (v IS JSON).
+MariaDB,JSON,MongoDB,object,same,"{""a"": 1, ""a"": 2} becomes {""a"": 2} ; {""n"": 12345678901234567890123} : refused ; ""text"" becomes a value of the type string",A document ends at 16 MB.
+MariaDB,VECTOR(n),MySQL,VECTOR(n),same,,"Since MySQL 9.0 : up to 16,383 numbers."
+MariaDB,VECTOR(n),PostgreSQL,vector(n),same,,vector comes with the extension pgvector.
+MariaDB,VECTOR(n),SQL Server,vector(n),same,,"Since SQL Server 2025 : up to 1,998 numbers."
+MariaDB,VECTOR(n),Oracle,"VECTOR(n, FLOAT32)",same,,Since Oracle 23ai.
+MariaDB,VECTOR(n),MongoDB,array,same,,"A list of doubles, or binData of the subtype 9."
+MariaDB,GEOMETRY,MySQL,GEOMETRY,same,,
+MariaDB,GEOMETRY,PostgreSQL,geometry,same,,geometry comes with the extension PostGIS. The own point and polygon of PostgreSQL know no maps.
+MariaDB,GEOMETRY,SQL Server,geometry,same,,geography for places on the earth.
+MariaDB,GEOMETRY,Oracle,SDO_GEOMETRY,not tried,,Needs Oracle Spatial.
+MariaDB,GEOMETRY,MongoDB,object,as GeoJSON,,"As GeoJSON, for a 2dsphere index. That index wants longitude and latitude."
+MariaDB,POINT,MySQL,GEOMETRY,same,,
+MariaDB,POINT,PostgreSQL,geometry,same,,geometry comes with the extension PostGIS. The own point and polygon of PostgreSQL know no maps.
+MariaDB,POINT,SQL Server,geometry,same,,geography for places on the earth.
+MariaDB,POINT,Oracle,SDO_GEOMETRY,not tried,,Needs Oracle Spatial.
+MariaDB,POINT,MongoDB,object,as GeoJSON,,"As GeoJSON, for a 2dsphere index. That index wants longitude and latitude."
+MariaDB,LINESTRING,MySQL,GEOMETRY,same,,
+MariaDB,LINESTRING,PostgreSQL,geometry,same,,geometry comes with the extension PostGIS. The own point and polygon of PostgreSQL know no maps.
+MariaDB,LINESTRING,SQL Server,geometry,same,,geography for places on the earth.
+MariaDB,LINESTRING,Oracle,SDO_GEOMETRY,not tried,,Needs Oracle Spatial.
+MariaDB,LINESTRING,MongoDB,object,as GeoJSON,,"As GeoJSON, for a 2dsphere index. That index wants longitude and latitude."
+MariaDB,POLYGON,MySQL,GEOMETRY,same,,
+MariaDB,POLYGON,PostgreSQL,geometry,same,,geometry comes with the extension PostGIS. The own point and polygon of PostgreSQL know no maps.
+MariaDB,POLYGON,SQL Server,geometry,same,,geography for places on the earth.
+MariaDB,POLYGON,Oracle,SDO_GEOMETRY,not tried,,Needs Oracle Spatial.
+MariaDB,POLYGON,MongoDB,object,as GeoJSON,,"As GeoJSON, for a 2dsphere index. That index wants longitude and latitude."
+MariaDB,MULTIPOINT,MySQL,GEOMETRY,same,,
+MariaDB,MULTIPOINT,PostgreSQL,geometry,same,,geometry comes with the extension PostGIS. The own point and polygon of PostgreSQL know no maps.
+MariaDB,MULTIPOINT,SQL Server,geometry,same,,geography for places on the earth.
+MariaDB,MULTIPOINT,Oracle,SDO_GEOMETRY,not tried,,Needs Oracle Spatial.
+MariaDB,MULTIPOINT,MongoDB,object,as GeoJSON,,"As GeoJSON, for a 2dsphere index. That index wants longitude and latitude."
+MariaDB,MULTILINESTRING,MySQL,GEOMETRY,same,,
+MariaDB,MULTILINESTRING,PostgreSQL,geometry,same,,geometry comes with the extension PostGIS. The own point and polygon of PostgreSQL know no maps.
+MariaDB,MULTILINESTRING,SQL Server,geometry,same,,geography for places on the earth.
+MariaDB,MULTILINESTRING,Oracle,SDO_GEOMETRY,not tried,,Needs Oracle Spatial.
+MariaDB,MULTILINESTRING,MongoDB,object,as GeoJSON,,"As GeoJSON, for a 2dsphere index. That index wants longitude and latitude."
+MariaDB,MULTIPOLYGON,MySQL,GEOMETRY,same,,
+MariaDB,MULTIPOLYGON,PostgreSQL,geometry,same,,geometry comes with the extension PostGIS. The own point and polygon of PostgreSQL know no maps.
+MariaDB,MULTIPOLYGON,SQL Server,geometry,same,,geography for places on the earth.
+MariaDB,MULTIPOLYGON,Oracle,SDO_GEOMETRY,not tried,,Needs Oracle Spatial.
+MariaDB,MULTIPOLYGON,MongoDB,object,as GeoJSON,,"As GeoJSON, for a 2dsphere index. That index wants longitude and latitude."
+MariaDB,GEOMETRYCOLLECTION,MySQL,GEOMETRY,same,,
+MariaDB,GEOMETRYCOLLECTION,PostgreSQL,geometry,same,,geometry comes with the extension PostGIS. The own point and polygon of PostgreSQL know no maps.
+MariaDB,GEOMETRYCOLLECTION,SQL Server,geometry,same,,geography for places on the earth.
+MariaDB,GEOMETRYCOLLECTION,Oracle,SDO_GEOMETRY,not tried,,Needs Oracle Spatial.
+MariaDB,GEOMETRYCOLLECTION,MongoDB,object,as GeoJSON,,"As GeoJSON, for a 2dsphere index. That index wants longitude and latitude."
+MariaDB,UUID,MySQL,CHAR(36),as text,,"Or BINARY(16) with UUID_TO_BIN(), less than half the size."
+MariaDB,UUID,PostgreSQL,uuid,same,,
+MariaDB,UUID,SQL Server,uniqueidentifier,same,,Sorts by its last 6 bytes first. As raw bytes its first three groups are turned around.
+MariaDB,UUID,Oracle,RAW(16),same,,"HEXTORAW(REPLACE(v, '-'))."
+MariaDB,UUID,MongoDB,binData,same,,Bytes of the subtype 4.
+MariaDB,INET4,MySQL,VARCHAR(43),same,,As text it no longer sorts or matches by network.
+MariaDB,INET4,PostgreSQL,inet,same,,Knows networks : v << '10.0.0.0/8'.
+MariaDB,INET4,SQL Server,varchar(43),same,,As text it no longer sorts or matches by network.
+MariaDB,INET4,Oracle,VARCHAR2(43),same,,As text it no longer sorts or matches by network.
+MariaDB,INET4,MongoDB,string,same,,As text it no longer sorts or matches by network.
+MariaDB,INET6,MySQL,VARCHAR(43),same,,As text it no longer sorts or matches by network.
+MariaDB,INET6,PostgreSQL,inet,same,,Knows networks : v << '10.0.0.0/8'.
+MariaDB,INET6,SQL Server,varchar(43),same,,As text it no longer sorts or matches by network.
+MariaDB,INET6,Oracle,VARCHAR2(43),same,,As text it no longer sorts or matches by network.
+MariaDB,INET6,MongoDB,string,same,,As text it no longer sorts or matches by network.
+PostgreSQL,smallint,MySQL,SMALLINT,same,,
+PostgreSQL,smallint,MariaDB,SMALLINT,same,,
+PostgreSQL,smallint,SQL Server,smallint,same,,
+PostgreSQL,smallint,Oracle,NUMBER(5),same,,
+PostgreSQL,smallint,MongoDB,int,same,,
+PostgreSQL,integer,MySQL,INT,same,,
+PostgreSQL,integer,MariaDB,INT,same,,
+PostgreSQL,integer,SQL Server,int,same,,
+PostgreSQL,integer,Oracle,NUMBER(10),same,,
+PostgreSQL,integer,MongoDB,int,same,,
+PostgreSQL,bigint,MySQL,BIGINT,same,,
+PostgreSQL,bigint,MariaDB,BIGINT,same,,
+PostgreSQL,bigint,SQL Server,bigint,same,,
+PostgreSQL,bigint,Oracle,NUMBER(19),same,,
+PostgreSQL,bigint,MongoDB,long,same,,A driver of JavaScript gives a long as a number : digits after 2^53 are lost unless it is told to keep Long.
+PostgreSQL,smallserial,MySQL,SMALLINT AUTO_INCREMENT,same,,Set the counter to the largest value after the rows are in.
+PostgreSQL,smallserial,MariaDB,SMALLINT AUTO_INCREMENT,same,,Set the counter to the largest value after the rows are in.
+PostgreSQL,smallserial,SQL Server,smallint IDENTITY,same,,Set the counter to the largest value after the rows are in.
+PostgreSQL,smallserial,Oracle,NUMBER(5) GENERATED BY DEFAULT AS IDENTITY,same,,Set the counter to the largest value after the rows are in.
+PostgreSQL,smallserial,MongoDB,int,same,,MongoDB has no counter of its own : its _id is an ObjectId.
+PostgreSQL,serial,MySQL,INT AUTO_INCREMENT,same,,Set the counter to the largest value after the rows are in.
+PostgreSQL,serial,MariaDB,INT AUTO_INCREMENT,same,,Set the counter to the largest value after the rows are in.
+PostgreSQL,serial,SQL Server,int IDENTITY,same,,Set the counter to the largest value after the rows are in.
+PostgreSQL,serial,Oracle,NUMBER(10) GENERATED BY DEFAULT AS IDENTITY,same,,Set the counter to the largest value after the rows are in.
+PostgreSQL,serial,MongoDB,int,same,,MongoDB has no counter of its own : its _id is an ObjectId.
+PostgreSQL,bigserial,MySQL,BIGINT AUTO_INCREMENT,same,,Set the counter to the largest value after the rows are in.
+PostgreSQL,bigserial,MariaDB,BIGINT AUTO_INCREMENT,same,,Set the counter to the largest value after the rows are in.
+PostgreSQL,bigserial,SQL Server,bigint IDENTITY,same,,Set the counter to the largest value after the rows are in.
+PostgreSQL,bigserial,Oracle,NUMBER(19) GENERATED BY DEFAULT AS IDENTITY,same,,Set the counter to the largest value after the rows are in.
+PostgreSQL,bigserial,MongoDB,long,same,,MongoDB has no counter of its own : its _id is an ObjectId.
+PostgreSQL,"numeric(p,s)",MySQL,"DECIMAL(p,s)",same,NaN : refused,"Up to 65 digits, 30 after the point."
+PostgreSQL,"numeric(p,s)",MariaDB,"DECIMAL(p,s)",same,NaN : refused,"Up to 65 digits, 30 after the point."
+PostgreSQL,"numeric(p,s)",SQL Server,"decimal(p,s)",same,NaN : refused,Holds up to 38 digits.
+PostgreSQL,"numeric(p,s)",Oracle,"NUMBER(p,s)",same,NaN : refused,Holds up to 38 digits.
+PostgreSQL,"numeric(p,s)",MongoDB,decimal,same,,Holds 34 digits.
+PostgreSQL,numeric,MySQL,"DECIMAL(65,30)",same,45 digits : refused ; 40 digits after the point becomes 30 digits after the point ; NaN : refused ; Infinity : refused,"A number without a size has no twin : look at the largest one, then choose the size."
+PostgreSQL,numeric,MariaDB,"DECIMAL(65,30)",same,45 digits : refused ; 40 digits after the point becomes 30 digits after the point ; NaN : refused ; Infinity : refused,"A number without a size has no twin : look at the largest one, then choose the size."
+PostgreSQL,numeric,SQL Server,"decimal(38,s)",same,45 digits : refused ; 40 digits after the point becomes 0.1111111111 ; NaN : refused ; Infinity : refused,"A number without a size has no twin : 38 digits, and you choose how many stand after the point."
+PostgreSQL,numeric,Oracle,NUMBER,same,45 digits : refused ; NaN : refused ; Infinity : refused,Keeps about 38 digits.
+PostgreSQL,numeric,MongoDB,decimal,same,45 digits : refused ; 40 digits after the point : refused,Holds 34 digits.
+PostgreSQL,money,MySQL,"DECIMAL(19,2)",same,,Cast it to numeric first : its text carries the sign of the currency.
+PostgreSQL,money,MariaDB,"DECIMAL(19,2)",same,,Cast it to numeric first : its text carries the sign of the currency.
+PostgreSQL,money,SQL Server,"decimal(19,2)",same,,"Not money : the one of SQL Server ends a hundred times earlier. Cast it to numeric first, its text carries the sign of the currency."
+PostgreSQL,money,Oracle,"NUMBER(19,2)",same,,Cast it to numeric first : its text carries the sign of the currency.
+PostgreSQL,money,MongoDB,decimal,same,,Cast it to numeric first : its text carries the sign of the currency.
+PostgreSQL,real,MySQL,FLOAT,same,NaN : refused ; Infinity : refused,No NaN and no Infinity.
+PostgreSQL,real,MariaDB,FLOAT,same,NaN : refused ; Infinity : refused,No NaN and no Infinity.
+PostgreSQL,real,SQL Server,real,same,NaN : refused ; Infinity : refused,No NaN and no Infinity.
+PostgreSQL,real,Oracle,BINARY_FLOAT,same,,
+PostgreSQL,real,MongoDB,double,same,,BSON has floats of 8 bytes only.
+PostgreSQL,double precision,MySQL,DOUBLE,same,NaN : refused ; Infinity : refused,No NaN and no Infinity.
+PostgreSQL,double precision,MariaDB,DOUBLE,same,NaN : refused ; Infinity : refused,No NaN and no Infinity.
+PostgreSQL,double precision,SQL Server,float,same,NaN : refused ; Infinity : refused,No NaN and no Infinity.
+PostgreSQL,double precision,Oracle,BINARY_DOUBLE,same,,
+PostgreSQL,double precision,MongoDB,double,same,,
+PostgreSQL,boolean,MySQL,BOOLEAN,same,,"A TINYINT(1) : it reads as 1 and 0, not true and false."
+PostgreSQL,boolean,MariaDB,BOOLEAN,same,,"A TINYINT(1) : it reads as 1 and 0, not true and false."
+PostgreSQL,boolean,SQL Server,bit,same,,Reads as 1 and 0. There is no literal TRUE.
+PostgreSQL,boolean,Oracle,BOOLEAN,same,,Since Oracle 23ai. Before : NUMBER(1).
+PostgreSQL,boolean,MongoDB,bool,same,,
+PostgreSQL,character varying(n),MySQL,VARCHAR(n),same,,
+PostgreSQL,character varying(n),MariaDB,VARCHAR(n),same,,
+PostgreSQL,character varying(n),SQL Server,nvarchar(n),same,40 emoji : refused,"n counts UTF-16 units : an emoji takes two. Up to 4,000, then nvarchar(max)."
+PostgreSQL,character varying(n),Oracle,VARCHAR2(n CHAR),same,the empty text becomes NULL,"Write CHAR after the length, or it counts bytes. Up to 4,000 bytes, then CLOB. The empty text '' becomes NULL."
+PostgreSQL,character varying(n),MongoDB,string,same,,
+PostgreSQL,character(n),MySQL,CHAR(n),trimmed,Grüße 你好                                 : trimmed : 40 characters are 8,"Reads without the spaces at its end. Up to 255, then VARCHAR."
+PostgreSQL,character(n),MariaDB,CHAR(n),trimmed,Grüße 你好                                 : trimmed : 40 characters are 8,"Reads without the spaces at its end. Up to 255, then VARCHAR."
+PostgreSQL,character(n),SQL Server,nchar(n),same,40 emoji : refused,"Padded with spaces to n. n counts UTF-16 units : an emoji takes two. Up to 4,000, then nvarchar(max)."
+PostgreSQL,character(n),Oracle,CHAR(n CHAR),same,,Padded with spaces to n. The empty text '' becomes NULL.
+PostgreSQL,character(n),MongoDB,string,same,,
+PostgreSQL,text,MySQL,LONGTEXT,same,,An index needs the length of the start of the text.
+PostgreSQL,text,MariaDB,LONGTEXT,same,,An index needs the length of the start of the text.
+PostgreSQL,text,SQL Server,nvarchar(max),same,,"No index on it : nvarchar(n) up to 4,000 can have one."
+PostgreSQL,text,Oracle,CLOB,same,the empty text becomes NULL,"CLOB takes no plain index and no DISTINCT. Up to 4,000 bytes a VARCHAR2 is easier. Oracle keeps the empty text '' as NULL."
+PostgreSQL,text,MongoDB,string,same,,A document ends at 16 MB.
+PostgreSQL,bytea,MySQL,LONGBLOB,same,,BLOB alone ends at 64 KB.
+PostgreSQL,bytea,MariaDB,LONGBLOB,same,,BLOB alone ends at 64 KB.
+PostgreSQL,bytea,SQL Server,varbinary(max),same,,
+PostgreSQL,bytea,Oracle,BLOB,same,no bytes at all becomes NULL,
+PostgreSQL,bytea,MongoDB,binData,same,,A document ends at 16 MB : GridFS holds larger files.
+PostgreSQL,bit(n),MySQL,BIT(n),same,,Up to 64 bits.
+PostgreSQL,bit(n),MariaDB,BIT(n),same,,Up to 64 bits.
+PostgreSQL,bit(n),SQL Server,bigint,same,,bit of SQL Server is a boolean. Over 63 bits : varbinary(n).
+PostgreSQL,bit(n),Oracle,NUMBER(20),same,,
+PostgreSQL,bit(n),MongoDB,long,same,,
+PostgreSQL,bit varying(n),MySQL,VARCHAR(n),as text,,No type with a changing number of bits : keep them as the text of 0 and 1.
+PostgreSQL,bit varying(n),MariaDB,VARCHAR(n),as text,,No type with a changing number of bits : keep them as the text of 0 and 1.
+PostgreSQL,bit varying(n),SQL Server,varchar(n),as text,,No type with a changing number of bits : keep them as the text of 0 and 1.
+PostgreSQL,bit varying(n),Oracle,VARCHAR2(n),as text,,No type with a changing number of bits : keep them as the text of 0 and 1.
+PostgreSQL,bit varying(n),MongoDB,string,as text,,No type with a changing number of bits : keep them as the text of 0 and 1.
+PostgreSQL,date,MySQL,DATE,same,infinity : refused ; 0044-03-15 BC : refused,
+PostgreSQL,date,MariaDB,DATE,same,infinity : refused ; 0044-03-15 BC : refused,
+PostgreSQL,date,SQL Server,date,same,infinity : refused ; 0044-03-15 BC : refused,
+PostgreSQL,date,Oracle,DATE,same,infinity : refused,DATE of Oracle has a time too : it is midnight.
+PostgreSQL,date,MongoDB,date,same,infinity : refused ; 0044-03-15 BC : refused,A moment at midnight UTC : a browser west of London shows the day before.
+PostgreSQL,time(p),MySQL,TIME(6),same,,Keeps 6 digits of a second : more are rounded.
+PostgreSQL,time(p),MariaDB,TIME(6),same,,Keeps 6 digits of a second : more are rounded.
+PostgreSQL,time(p),SQL Server,time,same,24:00:00 : refused,
+PostgreSQL,time(p),Oracle,INTERVAL DAY TO SECOND,as an interval,,"No type for a time of day : an interval since midnight, or the text."
+PostgreSQL,time(p),MongoDB,string,as text,,No type for a time of day : the text sorts right.
+PostgreSQL,time(p) with time zone,MySQL,VARCHAR(21),as text,,"Nobody else has a time with an offset. Most of these columns want a moment, timestamp with time zone."
+PostgreSQL,time(p) with time zone,MariaDB,VARCHAR(21),as text,,"Nobody else has a time with an offset. Most of these columns want a moment, timestamp with time zone."
+PostgreSQL,time(p) with time zone,SQL Server,varchar(21),as text,,"Nobody else has a time with an offset. Most of these columns want a moment, timestamp with time zone."
+PostgreSQL,time(p) with time zone,Oracle,VARCHAR2(21),as text,,"Nobody else has a time with an offset. Most of these columns want a moment, timestamp with time zone."
+PostgreSQL,time(p) with time zone,MongoDB,string,as text,,"Nobody else has a time with an offset. Most of these columns want a moment, timestamp with time zone."
+PostgreSQL,timestamp(p),MySQL,DATETIME(6),same,infinity : refused ; 0044-03-15 12:00:00 BC : refused,Keeps 6 digits of a second : more are rounded. Write the (6) : DATETIME alone keeps whole seconds.
+PostgreSQL,timestamp(p),MariaDB,DATETIME(6),same,infinity : refused ; 0044-03-15 12:00:00 BC : refused,Keeps 6 digits of a second : more are rounded. Write the (6) : DATETIME alone keeps whole seconds.
+PostgreSQL,timestamp(p),SQL Server,datetime2,same,infinity : refused ; 0044-03-15 12:00:00 BC : refused,Not datetime : that one starts in 1753 and rounds to 3 milliseconds.
+PostgreSQL,timestamp(p),Oracle,TIMESTAMP(p),same,infinity : refused,
+PostgreSQL,timestamp(p),MongoDB,date,changed,9999-12-31 23:59:59.499999 becomes 9999-12-31 23:59:59.499 ; 2026-12-31 23:59:59.123456 becomes 2026-12-31 23:59:59.123 ; infinity : refused ; 0044-03-15 12:00:00 BC : refused,Keeps milliseconds : finer digits are cut. It is a moment in UTC.
+PostgreSQL,timestamp(p) with time zone,MySQL,DATETIME(6),same,infinity : refused,"Has no time zone : write the time in UTC. TIMESTAMP keeps a moment too, but ends in January 2038."
+PostgreSQL,timestamp(p) with time zone,MariaDB,DATETIME(6),same,infinity : refused,"Has no time zone : write the time in UTC. TIMESTAMP keeps a moment too, but ends in January 2038."
+PostgreSQL,timestamp(p) with time zone,SQL Server,datetimeoffset,same,infinity : refused,
+PostgreSQL,timestamp(p) with time zone,Oracle,TIMESTAMP(p) WITH TIME ZONE,same,infinity : refused,
+PostgreSQL,timestamp(p) with time zone,MongoDB,date,changed,2026-12-31 23:59:59.123456+00:00 becomes 2026-12-31 23:59:59.123+00:00 ; infinity : refused,"Keeps the moment, not the offset. Keeps milliseconds : finer digits are cut."
+PostgreSQL,interval,MySQL,VARCHAR(n),same,,"No type for a duration : the text, or a whole number of seconds when you calculate with it."
+PostgreSQL,interval,MariaDB,VARCHAR(n),same,,"No type for a duration : the text, or a whole number of seconds when you calculate with it."
+PostgreSQL,interval,SQL Server,varchar(n),same,,"No type for a duration : the text, or a whole number of seconds when you calculate with it."
+PostgreSQL,interval,Oracle,INTERVAL DAY TO SECOND,as an interval,1 year 2 mons 3 days : refused,Months do not fit beside days : a second column INTERVAL YEAR TO MONTH holds them.
+PostgreSQL,interval,MongoDB,string,same,,"No type for a duration : the text, or a whole number of seconds when you calculate with it."
+PostgreSQL,json,MySQL,JSON,same,"{""a"": 1, ""a"": 2} becomes {""a"": 2} ; {""n"": 12345678901234567890123} becomes {""n"": 12345678901234568000000}",Checked when it is written. Large whole numbers become floats.
+PostgreSQL,json,MariaDB,JSON,same,,
+PostgreSQL,json,SQL Server,json,same,"{""a"": 1, ""a"": 2} becomes {""a"": 1} ; ""text"" : refused",Since SQL Server 2025. Before : nvarchar(max) with CHECK (ISJSON(v) = 1).
+PostgreSQL,json,Oracle,JSON,same,"{""a"": 1, ""a"": 2} : refused",Since Oracle 21c. Before : CLOB with CHECK (v IS JSON).
+PostgreSQL,json,MongoDB,object,same,"{""a"": 1, ""a"": 2} becomes {""a"": 2} ; {""n"": 12345678901234567890123} : refused ; ""text"" becomes a value of the type string",A list or a plain value is a type of its own there. A document ends at 16 MB.
+PostgreSQL,jsonb,MySQL,JSON,same,"{""n"": 12345678901234567890123} becomes {""n"": 12345678901234568000000}",Checked when it is written. Large whole numbers become floats.
+PostgreSQL,jsonb,MariaDB,JSON,same,,
+PostgreSQL,jsonb,SQL Server,json,same,"""text"" : refused",Since SQL Server 2025. Before : nvarchar(max) with CHECK (ISJSON(v) = 1).
+PostgreSQL,jsonb,Oracle,JSON,same,,Since Oracle 21c. Before : CLOB with CHECK (v IS JSON).
+PostgreSQL,jsonb,MongoDB,object,same,"{""n"": 12345678901234567890123} : refused ; ""text"" becomes a value of the type string",A list or a plain value is a type of its own there. A document ends at 16 MB.
+PostgreSQL,xml,MySQL,LONGTEXT,as text,,The text : ExtractValue() and UpdateXML() read it.
+PostgreSQL,xml,MariaDB,LONGTEXT,as text,,The text : ExtractValue() and UpdateXML() read it.
+PostgreSQL,xml,SQL Server,xml,same,,Has XML indexes and XQuery.
+PostgreSQL,xml,Oracle,XMLTYPE,same,,Has XMLIndex and XQuery.
+PostgreSQL,xml,MongoDB,string,as text,,The text.
+PostgreSQL,uuid,MySQL,CHAR(36),as text,,"Or BINARY(16) with UUID_TO_BIN(), less than half the size."
+PostgreSQL,uuid,MariaDB,UUID,same,,
+PostgreSQL,uuid,SQL Server,uniqueidentifier,same,,Sorts by its last 6 bytes first. As raw bytes its first three groups are turned around.
+PostgreSQL,uuid,Oracle,RAW(16),same,,"HEXTORAW(REPLACE(v, '-'))."
+PostgreSQL,uuid,MongoDB,binData,same,,Bytes of the subtype 4.
+PostgreSQL,inet,MySQL,VARCHAR(43),same,,As text it no longer sorts or matches by network.
+PostgreSQL,inet,MariaDB,VARCHAR(43),same,,As text it no longer sorts or matches by network.
+PostgreSQL,inet,SQL Server,varchar(43),same,,As text it no longer sorts or matches by network.
+PostgreSQL,inet,Oracle,VARCHAR2(43),same,,As text it no longer sorts or matches by network.
+PostgreSQL,inet,MongoDB,string,same,,As text it no longer sorts or matches by network.
+PostgreSQL,cidr,MySQL,VARCHAR(43),same,,As text it no longer sorts or matches by network.
+PostgreSQL,cidr,MariaDB,VARCHAR(43),same,,As text it no longer sorts or matches by network.
+PostgreSQL,cidr,SQL Server,varchar(43),same,,As text it no longer sorts or matches by network.
+PostgreSQL,cidr,Oracle,VARCHAR2(43),same,,As text it no longer sorts or matches by network.
+PostgreSQL,cidr,MongoDB,string,same,,As text it no longer sorts or matches by network.
+PostgreSQL,macaddr,MySQL,CHAR(23),same,,
+PostgreSQL,macaddr,MariaDB,CHAR(23),same,,
+PostgreSQL,macaddr,SQL Server,varchar(23),same,,
+PostgreSQL,macaddr,Oracle,VARCHAR2(23),same,,
+PostgreSQL,macaddr,MongoDB,string,same,,
+PostgreSQL,macaddr8,MySQL,CHAR(23),same,,
+PostgreSQL,macaddr8,MariaDB,CHAR(23),same,,
+PostgreSQL,macaddr8,SQL Server,varchar(23),same,,
+PostgreSQL,macaddr8,Oracle,VARCHAR2(23),same,,
+PostgreSQL,macaddr8,MongoDB,string,same,,
+PostgreSQL,point,MySQL,POINT,same,,
+PostgreSQL,point,MariaDB,POINT,same,,
+PostgreSQL,point,SQL Server,geometry,same,,
+PostgreSQL,point,Oracle,SDO_GEOMETRY,not tried,,Needs Oracle Spatial.
+PostgreSQL,point,MongoDB,object,as GeoJSON,,"As GeoJSON, for a 2dsphere index. That index wants longitude and latitude."
+PostgreSQL,line,MySQL,VARCHAR(n),same,,A line without ends : nobody else has it.
+PostgreSQL,line,MariaDB,VARCHAR(n),same,,A line without ends : nobody else has it.
+PostgreSQL,line,SQL Server,varchar(n),same,,A line without ends : nobody else has it.
+PostgreSQL,line,Oracle,VARCHAR2(n),same,,A line without ends : nobody else has it.
+PostgreSQL,line,MongoDB,string,same,,A line without ends : nobody else has it.
+PostgreSQL,lseg,MySQL,LINESTRING,same,,
+PostgreSQL,lseg,MariaDB,LINESTRING,same,,
+PostgreSQL,lseg,SQL Server,geometry,same,,
+PostgreSQL,lseg,Oracle,SDO_GEOMETRY,not tried,,Needs Oracle Spatial.
+PostgreSQL,lseg,MongoDB,object,as GeoJSON,,"As GeoJSON, for a 2dsphere index. That index wants longitude and latitude."
+PostgreSQL,box,MySQL,POLYGON,same,,
+PostgreSQL,box,MariaDB,POLYGON,same,,
+PostgreSQL,box,SQL Server,geometry,same,,
+PostgreSQL,box,Oracle,SDO_GEOMETRY,not tried,,Needs Oracle Spatial.
+PostgreSQL,box,MongoDB,object,as GeoJSON,,"As GeoJSON, for a 2dsphere index. That index wants longitude and latitude."
+PostgreSQL,path,MySQL,LINESTRING,same,,
+PostgreSQL,path,MariaDB,LINESTRING,same,,
+PostgreSQL,path,SQL Server,geometry,same,,
+PostgreSQL,path,Oracle,SDO_GEOMETRY,not tried,,Needs Oracle Spatial.
+PostgreSQL,path,MongoDB,object,as GeoJSON,,"As GeoJSON, for a 2dsphere index. That index wants longitude and latitude."
+PostgreSQL,polygon,MySQL,POLYGON,same,,The first point has to stand at the end again.
+PostgreSQL,polygon,MariaDB,POLYGON,same,,The first point has to stand at the end again.
+PostgreSQL,polygon,SQL Server,geometry,same,,The first point has to stand at the end again.
+PostgreSQL,polygon,Oracle,SDO_GEOMETRY,not tried,,Needs Oracle Spatial.
+PostgreSQL,polygon,MongoDB,object,as GeoJSON,,"As GeoJSON, for a 2dsphere index. That index wants longitude and latitude."
+PostgreSQL,circle,MySQL,VARCHAR(n),same,,"Or a point and a radius, in two columns : a distance then finds what is inside."
+PostgreSQL,circle,MariaDB,VARCHAR(n),same,,"Or a point and a radius, in two columns : a distance then finds what is inside."
+PostgreSQL,circle,SQL Server,varchar(n),same,,"Or a point and a radius, in two columns : a distance then finds what is inside."
+PostgreSQL,circle,Oracle,VARCHAR2(n),same,,"Or a point and a radius, in two columns : a distance then finds what is inside."
+PostgreSQL,circle,MongoDB,string,same,,"Or a point and a radius, in two columns : a distance then finds what is inside."
+PostgreSQL,int4range,MySQL,VARCHAR(n),same,,"Better : two columns, start and end. An EXCLUDE constraint needs a trigger then."
+PostgreSQL,int4range,MariaDB,VARCHAR(n),same,,"Better : two columns, start and end. An EXCLUDE constraint needs a trigger then."
+PostgreSQL,int4range,SQL Server,varchar(n),same,,"Better : two columns, start and end. An EXCLUDE constraint needs a trigger then."
+PostgreSQL,int4range,Oracle,VARCHAR2(n),same,,"Better : two columns, start and end. An EXCLUDE constraint needs a trigger then."
+PostgreSQL,int4range,MongoDB,string,same,,"Better : two columns, start and end. An EXCLUDE constraint needs a trigger then."
+PostgreSQL,int8range,MySQL,VARCHAR(n),same,,"Better : two columns, start and end. An EXCLUDE constraint needs a trigger then."
+PostgreSQL,int8range,MariaDB,VARCHAR(n),same,,"Better : two columns, start and end. An EXCLUDE constraint needs a trigger then."
+PostgreSQL,int8range,SQL Server,varchar(n),same,,"Better : two columns, start and end. An EXCLUDE constraint needs a trigger then."
+PostgreSQL,int8range,Oracle,VARCHAR2(n),same,,"Better : two columns, start and end. An EXCLUDE constraint needs a trigger then."
+PostgreSQL,int8range,MongoDB,string,same,,"Better : two columns, start and end. An EXCLUDE constraint needs a trigger then."
+PostgreSQL,numrange,MySQL,VARCHAR(n),same,,"Better : two columns, start and end. An EXCLUDE constraint needs a trigger then."
+PostgreSQL,numrange,MariaDB,VARCHAR(n),same,,"Better : two columns, start and end. An EXCLUDE constraint needs a trigger then."
+PostgreSQL,numrange,SQL Server,varchar(n),same,,"Better : two columns, start and end. An EXCLUDE constraint needs a trigger then."
+PostgreSQL,numrange,Oracle,VARCHAR2(n),same,,"Better : two columns, start and end. An EXCLUDE constraint needs a trigger then."
+PostgreSQL,numrange,MongoDB,string,same,,"Better : two columns, start and end. An EXCLUDE constraint needs a trigger then."
+PostgreSQL,tsrange,MySQL,VARCHAR(n),same,,"Better : two columns, start and end. An EXCLUDE constraint needs a trigger then."
+PostgreSQL,tsrange,MariaDB,VARCHAR(n),same,,"Better : two columns, start and end. An EXCLUDE constraint needs a trigger then."
+PostgreSQL,tsrange,SQL Server,varchar(n),same,,"Better : two columns, start and end. An EXCLUDE constraint needs a trigger then."
+PostgreSQL,tsrange,Oracle,VARCHAR2(n),same,,"Better : two columns, start and end. An EXCLUDE constraint needs a trigger then."
+PostgreSQL,tsrange,MongoDB,string,same,,"Better : two columns, start and end. An EXCLUDE constraint needs a trigger then."
+PostgreSQL,tstzrange,MySQL,VARCHAR(n),same,,"Better : two columns, start and end. An EXCLUDE constraint needs a trigger then."
+PostgreSQL,tstzrange,MariaDB,VARCHAR(n),same,,"Better : two columns, start and end. An EXCLUDE constraint needs a trigger then."
+PostgreSQL,tstzrange,SQL Server,varchar(n),same,,"Better : two columns, start and end. An EXCLUDE constraint needs a trigger then."
+PostgreSQL,tstzrange,Oracle,VARCHAR2(n),same,,"Better : two columns, start and end. An EXCLUDE constraint needs a trigger then."
+PostgreSQL,tstzrange,MongoDB,string,same,,"Better : two columns, start and end. An EXCLUDE constraint needs a trigger then."
+PostgreSQL,daterange,MySQL,VARCHAR(n),same,,"Better : two columns, start and end. An EXCLUDE constraint needs a trigger then."
+PostgreSQL,daterange,MariaDB,VARCHAR(n),same,,"Better : two columns, start and end. An EXCLUDE constraint needs a trigger then."
+PostgreSQL,daterange,SQL Server,varchar(n),same,,"Better : two columns, start and end. An EXCLUDE constraint needs a trigger then."
+PostgreSQL,daterange,Oracle,VARCHAR2(n),same,,"Better : two columns, start and end. An EXCLUDE constraint needs a trigger then."
+PostgreSQL,daterange,MongoDB,string,same,,"Better : two columns, start and end. An EXCLUDE constraint needs a trigger then."
+PostgreSQL,int4multirange,MySQL,VARCHAR(n),same,,"Better : a table of its own, a row for each range."
+PostgreSQL,int4multirange,MariaDB,VARCHAR(n),same,,"Better : a table of its own, a row for each range."
+PostgreSQL,int4multirange,SQL Server,varchar(n),same,,"Better : a table of its own, a row for each range."
+PostgreSQL,int4multirange,Oracle,VARCHAR2(n),same,,"Better : a table of its own, a row for each range."
+PostgreSQL,int4multirange,MongoDB,string,same,,"Better : a table of its own, a row for each range."
+PostgreSQL,int8multirange,MySQL,VARCHAR(n),same,,"Better : a table of its own, a row for each range."
+PostgreSQL,int8multirange,MariaDB,VARCHAR(n),same,,"Better : a table of its own, a row for each range."
+PostgreSQL,int8multirange,SQL Server,varchar(n),same,,"Better : a table of its own, a row for each range."
+PostgreSQL,int8multirange,Oracle,VARCHAR2(n),same,,"Better : a table of its own, a row for each range."
+PostgreSQL,int8multirange,MongoDB,string,same,,"Better : a table of its own, a row for each range."
+PostgreSQL,nummultirange,MySQL,VARCHAR(n),same,,"Better : a table of its own, a row for each range."
+PostgreSQL,nummultirange,MariaDB,VARCHAR(n),same,,"Better : a table of its own, a row for each range."
+PostgreSQL,nummultirange,SQL Server,varchar(n),same,,"Better : a table of its own, a row for each range."
+PostgreSQL,nummultirange,Oracle,VARCHAR2(n),same,,"Better : a table of its own, a row for each range."
+PostgreSQL,nummultirange,MongoDB,string,same,,"Better : a table of its own, a row for each range."
+PostgreSQL,tsmultirange,MySQL,VARCHAR(n),same,,"Better : a table of its own, a row for each range."
+PostgreSQL,tsmultirange,MariaDB,VARCHAR(n),same,,"Better : a table of its own, a row for each range."
+PostgreSQL,tsmultirange,SQL Server,varchar(n),same,,"Better : a table of its own, a row for each range."
+PostgreSQL,tsmultirange,Oracle,VARCHAR2(n),same,,"Better : a table of its own, a row for each range."
+PostgreSQL,tsmultirange,MongoDB,string,same,,"Better : a table of its own, a row for each range."
+PostgreSQL,tstzmultirange,MySQL,VARCHAR(n),same,,"Better : a table of its own, a row for each range."
+PostgreSQL,tstzmultirange,MariaDB,VARCHAR(n),same,,"Better : a table of its own, a row for each range."
+PostgreSQL,tstzmultirange,SQL Server,varchar(n),same,,"Better : a table of its own, a row for each range."
+PostgreSQL,tstzmultirange,Oracle,VARCHAR2(n),same,,"Better : a table of its own, a row for each range."
+PostgreSQL,tstzmultirange,MongoDB,string,same,,"Better : a table of its own, a row for each range."
+PostgreSQL,datemultirange,MySQL,VARCHAR(n),same,,"Better : a table of its own, a row for each range."
+PostgreSQL,datemultirange,MariaDB,VARCHAR(n),same,,"Better : a table of its own, a row for each range."
+PostgreSQL,datemultirange,SQL Server,varchar(n),same,,"Better : a table of its own, a row for each range."
+PostgreSQL,datemultirange,Oracle,VARCHAR2(n),same,,"Better : a table of its own, a row for each range."
+PostgreSQL,datemultirange,MongoDB,string,same,,"Better : a table of its own, a row for each range."
+PostgreSQL,tsvector,MySQL,LONGTEXT,same,,Do not move it : make the full text index of the new database on the text itself.
+PostgreSQL,tsvector,MariaDB,LONGTEXT,same,,Do not move it : make the full text index of the new database on the text itself.
+PostgreSQL,tsvector,SQL Server,nvarchar(max),same,,Do not move it : make the full text index of the new database on the text itself.
+PostgreSQL,tsvector,Oracle,CLOB,same,,Do not move it : make the full text index of the new database on the text itself.
+PostgreSQL,tsvector,MongoDB,string,same,,Do not move it : make the full text index of the new database on the text itself.
+PostgreSQL,tsquery,MySQL,LONGTEXT,same,,Do not move it : make the full text index of the new database on the text itself.
+PostgreSQL,tsquery,MariaDB,LONGTEXT,same,,Do not move it : make the full text index of the new database on the text itself.
+PostgreSQL,tsquery,SQL Server,nvarchar(max),same,,Do not move it : make the full text index of the new database on the text itself.
+PostgreSQL,tsquery,Oracle,CLOB,same,,Do not move it : make the full text index of the new database on the text itself.
+PostgreSQL,tsquery,MongoDB,string,same,,Do not move it : make the full text index of the new database on the text itself.
+PostgreSQL,pg_lsn,MySQL,VARCHAR(n),same,,It says something about its own server only : there is seldom a reason to move it.
+PostgreSQL,pg_lsn,MariaDB,VARCHAR(n),same,,It says something about its own server only : there is seldom a reason to move it.
+PostgreSQL,pg_lsn,SQL Server,varchar(n),same,,It says something about its own server only : there is seldom a reason to move it.
+PostgreSQL,pg_lsn,Oracle,VARCHAR2(n),same,,It says something about its own server only : there is seldom a reason to move it.
+PostgreSQL,pg_lsn,MongoDB,string,same,,It says something about its own server only : there is seldom a reason to move it.
+PostgreSQL,pg_snapshot,MySQL,VARCHAR(n),same,,It says something about its own server only : there is seldom a reason to move it.
+PostgreSQL,pg_snapshot,MariaDB,VARCHAR(n),same,,It says something about its own server only : there is seldom a reason to move it.
+PostgreSQL,pg_snapshot,SQL Server,varchar(n),same,,It says something about its own server only : there is seldom a reason to move it.
+PostgreSQL,pg_snapshot,Oracle,VARCHAR2(n),same,,It says something about its own server only : there is seldom a reason to move it.
+PostgreSQL,pg_snapshot,MongoDB,string,same,,It says something about its own server only : there is seldom a reason to move it.
+PostgreSQL,enum type,MySQL,"ENUM('red', …)",same,,Sorts by the order of the list.
+PostgreSQL,enum type,MariaDB,"ENUM('red', …)",same,,Sorts by the order of the list.
+PostgreSQL,enum type,SQL Server,nvarchar(n),same,,Add a CHECK for the list of values.
+PostgreSQL,enum type,Oracle,VARCHAR2(n CHAR),same,,Add a CHECK for the list of values.
+PostgreSQL,enum type,MongoDB,string,same,,Add enum to the $jsonSchema of the collection.
+PostgreSQL,integer[],MySQL,JSON,as JSON,,"Or a table of its own, a row for each value."
+PostgreSQL,integer[],MariaDB,JSON,as JSON,,"Or a table of its own, a row for each value."
+PostgreSQL,integer[],SQL Server,json,as JSON,,"Or a table of its own, a row for each value. Since SQL Server 2025. Before : nvarchar(max) with CHECK (ISJSON(v) = 1)."
+PostgreSQL,integer[],Oracle,JSON,as JSON,,"Or a table of its own, a row for each value."
+PostgreSQL,integer[],MongoDB,array,same,,"Or a table of its own, a row for each value."
+PostgreSQL,text[],MySQL,JSON,as JSON,,"Or a table of its own, a row for each value."
+PostgreSQL,text[],MariaDB,JSON,as JSON,,"Or a table of its own, a row for each value."
+PostgreSQL,text[],SQL Server,json,as JSON,,"Or a table of its own, a row for each value. Since SQL Server 2025. Before : nvarchar(max) with CHECK (ISJSON(v) = 1)."
+PostgreSQL,text[],Oracle,JSON,as JSON,,"Or a table of its own, a row for each value."
+PostgreSQL,text[],MongoDB,array,same,,"Or a table of its own, a row for each value."
+PostgreSQL,vector(n),MySQL,VECTOR(n),same,,"Since MySQL 9.0 : up to 16,383 numbers."
+PostgreSQL,vector(n),MariaDB,VECTOR(n),same,,
+PostgreSQL,vector(n),SQL Server,vector(n),same,,"Since SQL Server 2025 : up to 1,998 numbers."
+PostgreSQL,vector(n),Oracle,"VECTOR(n, FLOAT32)",same,,Since Oracle 23ai.
+PostgreSQL,vector(n),MongoDB,array,same,,"A list of doubles, or binData of the subtype 9."
+PostgreSQL,geometry,MySQL,GEOMETRY,same,,
+PostgreSQL,geometry,MariaDB,GEOMETRY,same,,
+PostgreSQL,geometry,SQL Server,geometry,same,,geography for places on the earth.
+PostgreSQL,geometry,Oracle,SDO_GEOMETRY,not tried,,Needs Oracle Spatial.
+PostgreSQL,geometry,MongoDB,object,as GeoJSON,,"As GeoJSON, for a 2dsphere index. That index wants longitude and latitude."
+SQL Server,tinyint,MySQL,TINYINT UNSIGNED,same,,
+SQL Server,tinyint,MariaDB,TINYINT UNSIGNED,same,,
+SQL Server,tinyint,PostgreSQL,smallint,same,,
+SQL Server,tinyint,Oracle,NUMBER(3),same,,
+SQL Server,tinyint,MongoDB,int,same,,
+SQL Server,smallint,MySQL,SMALLINT,same,,
+SQL Server,smallint,MariaDB,SMALLINT,same,,
+SQL Server,smallint,PostgreSQL,smallint,same,,
+SQL Server,smallint,Oracle,NUMBER(5),same,,
+SQL Server,smallint,MongoDB,int,same,,
+SQL Server,int,MySQL,INT,same,,
+SQL Server,int,MariaDB,INT,same,,
+SQL Server,int,PostgreSQL,integer,same,,
+SQL Server,int,Oracle,NUMBER(10),same,,
+SQL Server,int,MongoDB,int,same,,
+SQL Server,bigint,MySQL,BIGINT,same,,
+SQL Server,bigint,MariaDB,BIGINT,same,,
+SQL Server,bigint,PostgreSQL,bigint,same,,
+SQL Server,bigint,Oracle,NUMBER(19),same,,
+SQL Server,bigint,MongoDB,long,same,,A driver of JavaScript gives a long as a number : digits after 2^53 are lost unless it is told to keep Long.
+SQL Server,bit,MySQL,BOOLEAN,same,,"A TINYINT(1) : it reads as 1 and 0, not true and false."
+SQL Server,bit,MariaDB,BOOLEAN,same,,"A TINYINT(1) : it reads as 1 and 0, not true and false."
+SQL Server,bit,PostgreSQL,boolean,same,,
+SQL Server,bit,Oracle,BOOLEAN,same,,Since Oracle 23ai. Before : NUMBER(1).
+SQL Server,bit,MongoDB,bool,same,,
+SQL Server,"decimal(p,s)",MySQL,"DECIMAL(p,s)",same,,"Up to 65 digits, 30 after the point."
+SQL Server,"decimal(p,s)",MariaDB,"DECIMAL(p,s)",same,,"Up to 65 digits, 30 after the point."
+SQL Server,"decimal(p,s)",PostgreSQL,"numeric(p,s)",same,,
+SQL Server,"decimal(p,s)",Oracle,"NUMBER(p,s)",same,,Holds up to 38 digits.
+SQL Server,"decimal(p,s)",MongoDB,decimal,same,,Holds 34 digits.
+SQL Server,"numeric(p,s)",MySQL,"DECIMAL(p,s)",same,,"Up to 65 digits, 30 after the point."
+SQL Server,"numeric(p,s)",MariaDB,"DECIMAL(p,s)",same,,"Up to 65 digits, 30 after the point."
+SQL Server,"numeric(p,s)",PostgreSQL,"numeric(p,s)",same,,
+SQL Server,"numeric(p,s)",Oracle,"NUMBER(p,s)",same,,Holds up to 38 digits.
+SQL Server,"numeric(p,s)",MongoDB,decimal,same,,Holds 34 digits.
+SQL Server,money,MySQL,"DECIMAL(19,4)",same,,
+SQL Server,money,MariaDB,"DECIMAL(19,4)",same,,
+SQL Server,money,PostgreSQL,"numeric(19,4)",same,,Not money : the one of PostgreSQL keeps 2 decimals.
+SQL Server,money,Oracle,"NUMBER(19,4)",same,,
+SQL Server,money,MongoDB,decimal,same,,
+SQL Server,smallmoney,MySQL,"DECIMAL(10,4)",same,,
+SQL Server,smallmoney,MariaDB,"DECIMAL(10,4)",same,,
+SQL Server,smallmoney,PostgreSQL,"numeric(10,4)",same,,Not money : the one of PostgreSQL keeps 2 decimals.
+SQL Server,smallmoney,Oracle,"NUMBER(10,4)",same,,
+SQL Server,smallmoney,MongoDB,decimal,same,,
+SQL Server,float,MySQL,DOUBLE,same,,No NaN and no Infinity.
+SQL Server,float,MariaDB,DOUBLE,same,,No NaN and no Infinity.
+SQL Server,float,PostgreSQL,double precision,same,,
+SQL Server,float,Oracle,BINARY_DOUBLE,same,,
+SQL Server,float,MongoDB,double,same,,
+SQL Server,real,MySQL,FLOAT,same,,No NaN and no Infinity.
+SQL Server,real,MariaDB,FLOAT,same,,No NaN and no Infinity.
+SQL Server,real,PostgreSQL,real,same,,
+SQL Server,real,Oracle,BINARY_FLOAT,same,,
+SQL Server,real,MongoDB,double,same,,BSON has floats of 8 bytes only.
+SQL Server,date,MySQL,DATE,same,,
+SQL Server,date,MariaDB,DATE,same,,
+SQL Server,date,PostgreSQL,date,same,,
+SQL Server,date,Oracle,DATE,same,,DATE of Oracle has a time too : it is midnight.
+SQL Server,date,MongoDB,date,same,,A moment at midnight UTC : a browser west of London shows the day before.
+SQL Server,time(p),MySQL,TIME(6),same,23:59:59.9999999 becomes 24:00:00,Keeps 6 digits of a second : more are rounded.
+SQL Server,time(p),MariaDB,TIME(6),same,23:59:59.9999999 becomes 23:59:59.999999,Keeps 6 digits of a second : more are rounded.
+SQL Server,time(p),PostgreSQL,time,same,23:59:59.9999999 becomes 24:00:00,Keeps 6 digits of a second : more are rounded.
+SQL Server,time(p),Oracle,INTERVAL DAY TO SECOND,as an interval,,"No type for a time of day : an interval since midnight, or the text."
+SQL Server,time(p),MongoDB,string,as text,,No type for a time of day : the text sorts right.
+SQL Server,datetime2(p),MySQL,DATETIME(6),same,2026-12-31 23:59:59.1234567 becomes 2026-12-31 23:59:59.123457 ; 2026-12-31 23:59:59.9999999 becomes 2027-01-01 00:00:00,Keeps 6 digits of a second : more are rounded. Write the (6) : DATETIME alone keeps whole seconds.
+SQL Server,datetime2(p),MariaDB,DATETIME(6),same,2026-12-31 23:59:59.1234567 becomes 2026-12-31 23:59:59.123456 ; 2026-12-31 23:59:59.9999999 becomes 2026-12-31 23:59:59.999999,Keeps 6 digits of a second : more are rounded. Write the (6) : DATETIME alone keeps whole seconds.
+SQL Server,datetime2(p),PostgreSQL,timestamp,same,2026-12-31 23:59:59.1234567 becomes 2026-12-31 23:59:59.123457 ; 2026-12-31 23:59:59.9999999 becomes 2027-01-01 00:00:00,Keeps 6 digits of a second : more are rounded.
+SQL Server,datetime2(p),Oracle,TIMESTAMP(p),same,,
+SQL Server,datetime2(p),MongoDB,date,changed,2026-12-31 23:59:59.123456 becomes 2026-12-31 23:59:59.123 ; 2026-12-31 23:59:59.1234567 becomes 2026-12-31 23:59:59.123 ; 2026-12-31 23:59:59.9999999 becomes 2026-12-31 23:59:59.999,Keeps milliseconds : finer digits are cut. It is a moment in UTC.
+SQL Server,datetimeoffset(p),MySQL,DATETIME(6),same,2026-12-31 23:59:59.5+05:30 becomes 2026-12-31 18:29:59.5+00:00 ; 2026-12-31 23:59:59.1234567+00:00 becomes 2026-12-31 23:59:59.123457+00:00,"Has no time zone : write the time in UTC. TIMESTAMP keeps a moment too, but ends in January 2038."
+SQL Server,datetimeoffset(p),MariaDB,DATETIME(6),same,2026-12-31 23:59:59.5+05:30 becomes 2026-12-31 18:29:59.5+00:00 ; 2026-12-31 23:59:59.1234567+00:00 becomes 2026-12-31 23:59:59.123456+00:00,"Has no time zone : write the time in UTC. TIMESTAMP keeps a moment too, but ends in January 2038."
+SQL Server,datetimeoffset(p),PostgreSQL,timestamp with time zone,same,2026-12-31 23:59:59.5+05:30 becomes 2026-12-31 18:29:59.5+00:00 ; 2026-12-31 23:59:59.1234567+00:00 becomes 2026-12-31 23:59:59.123457+00:00,"Keeps the moment, not the offset it was written with. Keeps 6 digits of a second : more are rounded."
+SQL Server,datetimeoffset(p),Oracle,TIMESTAMP(p) WITH TIME ZONE,same,,
+SQL Server,datetimeoffset(p),MongoDB,date,changed,2026-12-31 23:59:59.123456+00:00 becomes 2026-12-31 23:59:59.123+00:00 ; 2026-12-31 23:59:59.5+05:30 becomes 2026-12-31 18:29:59.5+00:00 ; 2026-12-31 23:59:59.1234567+00:00 becomes 2026-12-31 23:59:59.123+00:00,"Keeps the moment, not the offset. Keeps milliseconds : finer digits are cut."
+SQL Server,datetime,MySQL,DATETIME(3),same,,
+SQL Server,datetime,MariaDB,DATETIME(3),same,,
+SQL Server,datetime,PostgreSQL,timestamp(3),same,,
+SQL Server,datetime,Oracle,TIMESTAMP(3),same,,
+SQL Server,datetime,MongoDB,date,same,,
+SQL Server,smalldatetime,MySQL,DATETIME,same,,
+SQL Server,smalldatetime,MariaDB,DATETIME,same,,
+SQL Server,smalldatetime,PostgreSQL,timestamp(0),same,,
+SQL Server,smalldatetime,Oracle,TIMESTAMP(0),same,,
+SQL Server,smalldatetime,MongoDB,date,same,,
+SQL Server,char(n),MySQL,CHAR(n),trimmed,Grüße                                    : trimmed : 40 characters are 5,"Reads without the spaces at its end. Up to 255, then VARCHAR."
+SQL Server,char(n),MariaDB,CHAR(n),trimmed,Grüße                                    : trimmed : 40 characters are 5,"Reads without the spaces at its end. Up to 255, then VARCHAR."
+SQL Server,char(n),PostgreSQL,character(n),same,,Padded with spaces to n. text takes no more room.
+SQL Server,char(n),Oracle,CHAR(n CHAR),same,,Padded with spaces to n. The empty text '' becomes NULL.
+SQL Server,char(n),MongoDB,string,same,,
+SQL Server,varchar(n),MySQL,VARCHAR(n),same,,
+SQL Server,varchar(n),MariaDB,VARCHAR(n),same,,
+SQL Server,varchar(n),PostgreSQL,character varying(n),same,the character U+0000 : refused,n counts characters.
+SQL Server,varchar(n),Oracle,VARCHAR2(n CHAR),same,the empty text becomes NULL,"Write CHAR after the length, or it counts bytes. Up to 4,000 bytes, then CLOB. The empty text '' becomes NULL."
+SQL Server,varchar(n),MongoDB,string,same,,
+SQL Server,varchar(max),MySQL,LONGTEXT,same,,An index needs the length of the start of the text.
+SQL Server,varchar(max),MariaDB,LONGTEXT,same,,An index needs the length of the start of the text.
+SQL Server,varchar(max),PostgreSQL,text,same,the character U+0000 : refused,
+SQL Server,varchar(max),Oracle,CLOB,same,the empty text becomes NULL,"CLOB takes no plain index and no DISTINCT. Up to 4,000 bytes a VARCHAR2 is easier. Oracle keeps the empty text '' as NULL."
+SQL Server,varchar(max),MongoDB,string,same,,A document ends at 16 MB.
+SQL Server,nchar(n),MySQL,CHAR(n),trimmed,Grüße 你好                                 : trimmed : 40 characters are 8,"Reads without the spaces at its end. Up to 255, then VARCHAR."
+SQL Server,nchar(n),MariaDB,CHAR(n),trimmed,Grüße 你好                                 : trimmed : 40 characters are 8,"Reads without the spaces at its end. Up to 255, then VARCHAR."
+SQL Server,nchar(n),PostgreSQL,character(n),same,,Padded with spaces to n. text takes no more room.
+SQL Server,nchar(n),Oracle,CHAR(n CHAR),same,,Padded with spaces to n. The empty text '' becomes NULL.
+SQL Server,nchar(n),MongoDB,string,same,,
+SQL Server,nvarchar(n),MySQL,VARCHAR(n),same,,
+SQL Server,nvarchar(n),MariaDB,VARCHAR(n),same,,
+SQL Server,nvarchar(n),PostgreSQL,character varying(n),same,the character U+0000 : refused,n counts characters.
+SQL Server,nvarchar(n),Oracle,VARCHAR2(n CHAR),same,the empty text becomes NULL,"Write CHAR after the length, or it counts bytes. Up to 4,000 bytes, then CLOB. The empty text '' becomes NULL."
+SQL Server,nvarchar(n),MongoDB,string,same,,
+SQL Server,nvarchar(max),MySQL,LONGTEXT,same,,An index needs the length of the start of the text.
+SQL Server,nvarchar(max),MariaDB,LONGTEXT,same,,An index needs the length of the start of the text.
+SQL Server,nvarchar(max),PostgreSQL,text,same,the character U+0000 : refused,
+SQL Server,nvarchar(max),Oracle,CLOB,same,the empty text becomes NULL,"CLOB takes no plain index and no DISTINCT. Up to 4,000 bytes a VARCHAR2 is easier. Oracle keeps the empty text '' as NULL."
+SQL Server,nvarchar(max),MongoDB,string,same,,A document ends at 16 MB.
+SQL Server,text,MySQL,LONGTEXT,same,,An index needs the length of the start of the text.
+SQL Server,text,MariaDB,LONGTEXT,same,,An index needs the length of the start of the text.
+SQL Server,text,PostgreSQL,text,same,,
+SQL Server,text,Oracle,CLOB,same,the empty text becomes NULL,"CLOB takes no plain index and no DISTINCT. Up to 4,000 bytes a VARCHAR2 is easier. Oracle keeps the empty text '' as NULL."
+SQL Server,text,MongoDB,string,same,,A document ends at 16 MB.
+SQL Server,ntext,MySQL,LONGTEXT,same,,An index needs the length of the start of the text.
+SQL Server,ntext,MariaDB,LONGTEXT,same,,An index needs the length of the start of the text.
+SQL Server,ntext,PostgreSQL,text,same,,
+SQL Server,ntext,Oracle,CLOB,same,the empty text becomes NULL,"CLOB takes no plain index and no DISTINCT. Up to 4,000 bytes a VARCHAR2 is easier. Oracle keeps the empty text '' as NULL."
+SQL Server,ntext,MongoDB,string,same,,A document ends at 16 MB.
+SQL Server,binary(n),MySQL,BINARY(n),same,,
+SQL Server,binary(n),MariaDB,BINARY(n),same,,
+SQL Server,binary(n),PostgreSQL,bytea,same,,bytea has no length : add CHECK (length(v) = n) when it matters.
+SQL Server,binary(n),Oracle,RAW(n),same,,
+SQL Server,binary(n),MongoDB,binData,same,,
+SQL Server,varbinary(n),MySQL,VARBINARY(n),same,,
+SQL Server,varbinary(n),MariaDB,VARBINARY(n),same,,
+SQL Server,varbinary(n),PostgreSQL,bytea,same,,
+SQL Server,varbinary(n),Oracle,RAW(n),same,no bytes at all becomes NULL,"Up to 2,000 bytes, then BLOB. No bytes at all become NULL."
+SQL Server,varbinary(n),MongoDB,binData,same,,
+SQL Server,varbinary(max),MySQL,LONGBLOB,same,,BLOB alone ends at 64 KB.
+SQL Server,varbinary(max),MariaDB,LONGBLOB,same,,BLOB alone ends at 64 KB.
+SQL Server,varbinary(max),PostgreSQL,bytea,same,,Up to 1 GB.
+SQL Server,varbinary(max),Oracle,BLOB,same,no bytes at all becomes NULL,
+SQL Server,varbinary(max),MongoDB,binData,same,,A document ends at 16 MB : GridFS holds larger files.
+SQL Server,image,MySQL,LONGBLOB,same,,BLOB alone ends at 64 KB.
+SQL Server,image,MariaDB,LONGBLOB,same,,BLOB alone ends at 64 KB.
+SQL Server,image,PostgreSQL,bytea,same,,Up to 1 GB.
+SQL Server,image,Oracle,BLOB,same,no bytes at all becomes NULL,
+SQL Server,image,MongoDB,binData,same,,A document ends at 16 MB : GridFS holds larger files.
+SQL Server,rowversion,MySQL,BINARY(8),same,,"Only the bytes move. A new value on each change needs a trigger, or a column updated_at."
+SQL Server,rowversion,MariaDB,BINARY(8),same,,"Only the bytes move. A new value on each change needs a trigger, or a column updated_at."
+SQL Server,rowversion,PostgreSQL,bytea,same,,Only the bytes move. The hidden column xmin changes with every update.
+SQL Server,rowversion,Oracle,RAW(8),same,,"Only the bytes move. A new value on each change needs a trigger, or a column updated_at."
+SQL Server,rowversion,MongoDB,binData,same,,"Only the bytes move. A new value on each change needs a trigger, or a column updated_at."
+SQL Server,uniqueidentifier,MySQL,CHAR(36),as text,,"Or BINARY(16) with UUID_TO_BIN(), less than half the size."
+SQL Server,uniqueidentifier,MariaDB,UUID,same,,
+SQL Server,uniqueidentifier,PostgreSQL,uuid,same,,
+SQL Server,uniqueidentifier,Oracle,RAW(16),same,,"HEXTORAW(REPLACE(v, '-'))."
+SQL Server,uniqueidentifier,MongoDB,binData,same,,Bytes of the subtype 4.
+SQL Server,json,MySQL,JSON,same,"{""n"": 12345678901234567890123} becomes {""n"": 12345678901234568000000}",Checked when it is written. Large whole numbers become floats.
+SQL Server,json,MariaDB,JSON,same,,
+SQL Server,json,PostgreSQL,jsonb,same,,"jsonb can have a GIN index. It keeps the last of two equal keys, and not the order of the keys."
+SQL Server,json,Oracle,JSON,same,,Since Oracle 21c. Before : CLOB with CHECK (v IS JSON).
+SQL Server,json,MongoDB,object,same,"{""n"": 12345678901234567890123} : refused",A list or a plain value is a type of its own there. A document ends at 16 MB.
+SQL Server,xml,MySQL,LONGTEXT,as text,,The text : ExtractValue() and UpdateXML() read it.
+SQL Server,xml,MariaDB,LONGTEXT,as text,,The text : ExtractValue() and UpdateXML() read it.
+SQL Server,xml,PostgreSQL,xml,same,,xpath() reads it. It has no index of its own.
+SQL Server,xml,Oracle,XMLTYPE,same,,Has XMLIndex and XQuery.
+SQL Server,xml,MongoDB,string,as text,,The text.
+SQL Server,geometry,MySQL,GEOMETRY,same,,
+SQL Server,geometry,MariaDB,GEOMETRY,same,,
+SQL Server,geometry,PostgreSQL,geometry,same,,geometry comes with the extension PostGIS. The own point and polygon of PostgreSQL know no maps.
+SQL Server,geometry,Oracle,SDO_GEOMETRY,not tried,,Needs Oracle Spatial.
+SQL Server,geometry,MongoDB,object,as GeoJSON,,"As GeoJSON, for a 2dsphere index. That index wants longitude and latitude."
+SQL Server,geography,MySQL,GEOMETRY,same,,With SRID 4326 a point is written latitude first in MySQL.
+SQL Server,geography,MariaDB,GEOMETRY,same,,With SRID 4326 a point is written latitude first in MySQL.
+SQL Server,geography,PostgreSQL,geography,same,,geography comes with the extension PostGIS.
+SQL Server,geography,Oracle,SDO_GEOMETRY,not tried,,Needs Oracle Spatial.
+SQL Server,geography,MongoDB,object,as GeoJSON,,"As GeoJSON, for a 2dsphere index. That index wants longitude and latitude."
+SQL Server,hierarchyid,MySQL,VARCHAR(n),same,,"v.ToString() gives the path, /1/2/. A column parent_id does the same work everywhere."
+SQL Server,hierarchyid,MariaDB,VARCHAR(n),same,,"v.ToString() gives the path, /1/2/. A column parent_id does the same work everywhere."
+SQL Server,hierarchyid,PostgreSQL,text,same,,"v.ToString() gives the path, /1/2/. The extension ltree has paths of its own, 1.2."
+SQL Server,hierarchyid,Oracle,VARCHAR2(n),same,,"v.ToString() gives the path, /1/2/. A column parent_id does the same work everywhere."
+SQL Server,hierarchyid,MongoDB,string,same,,"v.ToString() gives the path, /1/2/. A column parent_id does the same work everywhere."
+SQL Server,sql_variant,MySQL,VARCHAR(n),same,,"The text loses the type inside : keep SQL_VARIANT_PROPERTY(v, 'BaseType') beside it."
+SQL Server,sql_variant,MariaDB,VARCHAR(n),same,,"The text loses the type inside : keep SQL_VARIANT_PROPERTY(v, 'BaseType') beside it."
+SQL Server,sql_variant,PostgreSQL,text,same,,"The text loses the type inside : keep SQL_VARIANT_PROPERTY(v, 'BaseType') beside it."
+SQL Server,sql_variant,Oracle,VARCHAR2(n),same,,"The text loses the type inside : keep SQL_VARIANT_PROPERTY(v, 'BaseType') beside it."
+SQL Server,sql_variant,MongoDB,string,same,,"The text loses the type inside : keep SQL_VARIANT_PROPERTY(v, 'BaseType') beside it."
+SQL Server,vector(n),MySQL,VECTOR(n),same,,"Since MySQL 9.0 : up to 16,383 numbers."
+SQL Server,vector(n),MariaDB,VECTOR(n),same,,
+SQL Server,vector(n),PostgreSQL,vector(n),same,,vector comes with the extension pgvector.
+SQL Server,vector(n),Oracle,"VECTOR(n, FLOAT32)",same,,Since Oracle 23ai.
+SQL Server,vector(n),MongoDB,array,same,,"A list of doubles, or binData of the subtype 9."
+Oracle,"NUMBER(p,s)",MySQL,"DECIMAL(p,s)",same,,"Up to 65 digits, 30 after the point."
+Oracle,"NUMBER(p,s)",MariaDB,"DECIMAL(p,s)",same,,"Up to 65 digits, 30 after the point."
+Oracle,"NUMBER(p,s)",PostgreSQL,"numeric(p,s)",same,,
+Oracle,"NUMBER(p,s)",SQL Server,"decimal(p,s)",same,,Holds up to 38 digits.
+Oracle,"NUMBER(p,s)",MongoDB,decimal,same,,Holds 34 digits.
+Oracle,NUMBER,MySQL,"DECIMAL(65,30)",same,38 digits : refused ; 38 digits after the point becomes 30 digits after the point ; 1E+100 : refused,"A number without a size has no twin : look at the largest one, then choose the size."
+Oracle,NUMBER,MariaDB,"DECIMAL(65,30)",same,38 digits : refused ; 38 digits after the point becomes 30 digits after the point ; 1E+100 : refused,"A number without a size has no twin : look at the largest one, then choose the size."
+Oracle,NUMBER,PostgreSQL,numeric,same,,
+Oracle,NUMBER,SQL Server,"decimal(38,s)",same,38 digits : refused ; 38 digits after the point becomes 0.1111111111 ; 1E+100 : refused,"A number without a size has no twin : 38 digits, and you choose how many stand after the point."
+Oracle,NUMBER,MongoDB,decimal,same,38 digits : refused ; 38 digits after the point : refused,Holds 34 digits.
+Oracle,INTEGER,MySQL,"DECIMAL(38,0)",same,,Most columns need no 38 digits : take bigint when the largest value fits.
+Oracle,INTEGER,MariaDB,"DECIMAL(38,0)",same,,Most columns need no 38 digits : take bigint when the largest value fits.
+Oracle,INTEGER,PostgreSQL,"numeric(38,0)",same,,Most columns need no 38 digits : take bigint when the largest value fits.
+Oracle,INTEGER,SQL Server,"decimal(38,0)",same,,Most columns need no 38 digits : take bigint when the largest value fits.
+Oracle,INTEGER,MongoDB,decimal,changed,-99999999999999999999999999999999999999 : refused ; 38 digits : refused,decimal holds 34 digits : a longer number is refused.
+Oracle,FLOAT,MySQL,DOUBLE,as a float,29 digits after the point becomes 0.12345678901234568,FLOAT of Oracle is a decimal number with up to 38 digits : a double keeps about 15 of them.
+Oracle,FLOAT,MariaDB,DOUBLE,as a float,29 digits after the point becomes 0.12345678901234568,FLOAT of Oracle is a decimal number with up to 38 digits : a double keeps about 15 of them.
+Oracle,FLOAT,PostgreSQL,numeric,same,,"FLOAT of Oracle is a decimal number, not a binary one : numeric keeps every digit."
+Oracle,FLOAT,SQL Server,float,as a float,29 digits after the point becomes 0.12345678901234568,FLOAT of Oracle is a decimal number with up to 38 digits : a double keeps about 15 of them.
+Oracle,FLOAT,MongoDB,double,as a float,29 digits after the point becomes 0.12345678901234568,FLOAT of Oracle is a decimal number with up to 38 digits : a double keeps about 15 of them.
+Oracle,BINARY_FLOAT,MySQL,FLOAT,same,NaN : refused ; Infinity : refused,No NaN and no Infinity.
+Oracle,BINARY_FLOAT,MariaDB,FLOAT,same,NaN : refused ; Infinity : refused,No NaN and no Infinity.
+Oracle,BINARY_FLOAT,PostgreSQL,real,same,,
+Oracle,BINARY_FLOAT,SQL Server,real,same,NaN : refused ; Infinity : refused,No NaN and no Infinity.
+Oracle,BINARY_FLOAT,MongoDB,double,same,,BSON has floats of 8 bytes only.
+Oracle,BINARY_DOUBLE,MySQL,DOUBLE,same,NaN : refused ; Infinity : refused,No NaN and no Infinity.
+Oracle,BINARY_DOUBLE,MariaDB,DOUBLE,same,NaN : refused ; Infinity : refused,No NaN and no Infinity.
+Oracle,BINARY_DOUBLE,PostgreSQL,double precision,same,,
+Oracle,BINARY_DOUBLE,SQL Server,float,same,NaN : refused ; Infinity : refused,No NaN and no Infinity.
+Oracle,BINARY_DOUBLE,MongoDB,double,same,,
+Oracle,BOOLEAN,MySQL,BOOLEAN,same,,"A TINYINT(1) : it reads as 1 and 0, not true and false."
+Oracle,BOOLEAN,MariaDB,BOOLEAN,same,,"A TINYINT(1) : it reads as 1 and 0, not true and false."
+Oracle,BOOLEAN,PostgreSQL,boolean,same,,
+Oracle,BOOLEAN,SQL Server,bit,same,,Reads as 1 and 0. There is no literal TRUE.
+Oracle,BOOLEAN,MongoDB,bool,same,,
+Oracle,VARCHAR2(n),MySQL,VARCHAR(n),same,,"A length without CHAR counts bytes on Oracle, and characters elsewhere. An empty text is NULL on Oracle : decide what those rows become."
+Oracle,VARCHAR2(n),MariaDB,VARCHAR(n),same,,"A length without CHAR counts bytes on Oracle, and characters elsewhere. An empty text is NULL on Oracle : decide what those rows become."
+Oracle,VARCHAR2(n),PostgreSQL,character varying(n),same,the character U+0000 : refused,"A length without CHAR counts bytes on Oracle, and characters elsewhere. An empty text is NULL on Oracle : decide what those rows become."
+Oracle,VARCHAR2(n),SQL Server,nvarchar(n),same,,"n counts UTF-16 units : an emoji takes two. Up to 4,000, then nvarchar(max)."
+Oracle,VARCHAR2(n),MongoDB,string,same,,"A length without CHAR counts bytes on Oracle, and characters elsewhere. An empty text is NULL on Oracle : decide what those rows become."
+Oracle,NVARCHAR2(n),MySQL,VARCHAR(n),same,,An empty text is NULL on Oracle : decide what those rows become.
+Oracle,NVARCHAR2(n),MariaDB,VARCHAR(n),same,,An empty text is NULL on Oracle : decide what those rows become.
+Oracle,NVARCHAR2(n),PostgreSQL,character varying(n),same,the character U+0000 : refused,An empty text is NULL on Oracle : decide what those rows become.
+Oracle,NVARCHAR2(n),SQL Server,nvarchar(n),same,,An empty text is NULL on Oracle : decide what those rows become.
+Oracle,NVARCHAR2(n),MongoDB,string,same,,An empty text is NULL on Oracle : decide what those rows become.
+Oracle,CHAR(n),MySQL,CHAR(n),trimmed,Grüße 你好                                 : trimmed : 40 characters are 8,"Reads without the spaces at its end. Up to 255, then VARCHAR."
+Oracle,CHAR(n),MariaDB,CHAR(n),trimmed,Grüße 你好                                 : trimmed : 40 characters are 8,"Reads without the spaces at its end. Up to 255, then VARCHAR."
+Oracle,CHAR(n),PostgreSQL,character(n),same,,Padded with spaces to n. text takes no more room.
+Oracle,CHAR(n),SQL Server,nchar(n),same,,"Padded with spaces to n. n counts UTF-16 units : an emoji takes two. Up to 4,000, then nvarchar(max)."
+Oracle,CHAR(n),MongoDB,string,same,,
+Oracle,NCHAR(n),MySQL,CHAR(n),trimmed,Grüße 你好                                 : trimmed : 40 characters are 8,"Reads without the spaces at its end. Up to 255, then VARCHAR."
+Oracle,NCHAR(n),MariaDB,CHAR(n),trimmed,Grüße 你好                                 : trimmed : 40 characters are 8,"Reads without the spaces at its end. Up to 255, then VARCHAR."
+Oracle,NCHAR(n),PostgreSQL,character(n),same,,Padded with spaces to n. text takes no more room.
+Oracle,NCHAR(n),SQL Server,nchar(n),same,,"Padded with spaces to n. n counts UTF-16 units : an emoji takes two. Up to 4,000, then nvarchar(max)."
+Oracle,NCHAR(n),MongoDB,string,same,,
+Oracle,CLOB,MySQL,LONGTEXT,same,,An index needs the length of the start of the text.
+Oracle,CLOB,MariaDB,LONGTEXT,same,,An index needs the length of the start of the text.
+Oracle,CLOB,PostgreSQL,text,same,the character U+0000 : refused,
+Oracle,CLOB,SQL Server,nvarchar(max),same,,"No index on it : nvarchar(n) up to 4,000 can have one."
+Oracle,CLOB,MongoDB,string,same,,A document ends at 16 MB.
+Oracle,NCLOB,MySQL,LONGTEXT,same,,An index needs the length of the start of the text.
+Oracle,NCLOB,MariaDB,LONGTEXT,same,,An index needs the length of the start of the text.
+Oracle,NCLOB,PostgreSQL,text,same,the character U+0000 : refused,
+Oracle,NCLOB,SQL Server,nvarchar(max),same,,"No index on it : nvarchar(n) up to 4,000 can have one."
+Oracle,NCLOB,MongoDB,string,same,,A document ends at 16 MB.
+Oracle,LONG,MySQL,LONGTEXT,same,,An index needs the length of the start of the text.
+Oracle,LONG,MariaDB,LONGTEXT,same,,An index needs the length of the start of the text.
+Oracle,LONG,PostgreSQL,text,same,,
+Oracle,LONG,SQL Server,nvarchar(max),same,,"No index on it : nvarchar(n) up to 4,000 can have one."
+Oracle,LONG,MongoDB,string,same,,A document ends at 16 MB.
+Oracle,RAW(n),MySQL,VARBINARY(n),same,,
+Oracle,RAW(n),MariaDB,VARBINARY(n),same,,
+Oracle,RAW(n),PostgreSQL,bytea,same,,
+Oracle,RAW(n),SQL Server,varbinary(n),same,,
+Oracle,RAW(n),MongoDB,binData,same,,
+Oracle,BLOB,MySQL,LONGBLOB,same,,BLOB alone ends at 64 KB.
+Oracle,BLOB,MariaDB,LONGBLOB,same,,BLOB alone ends at 64 KB.
+Oracle,BLOB,PostgreSQL,bytea,same,,Up to 1 GB.
+Oracle,BLOB,SQL Server,varbinary(max),same,,
+Oracle,BLOB,MongoDB,binData,same,,A document ends at 16 MB : GridFS holds larger files.
+Oracle,BFILE,MySQL,LONGBLOB,same,,"It points at a file on the server of Oracle : read the file and store its bytes, or its path."
+Oracle,BFILE,MariaDB,LONGBLOB,same,,"It points at a file on the server of Oracle : read the file and store its bytes, or its path."
+Oracle,BFILE,PostgreSQL,bytea,same,,"It points at a file on the server of Oracle : read the file and store its bytes, or its path."
+Oracle,BFILE,SQL Server,varbinary(max),same,,"It points at a file on the server of Oracle : read the file and store its bytes, or its path."
+Oracle,BFILE,MongoDB,binData,same,,"It points at a file on the server of Oracle : read the file and store its bytes, or its path."
+Oracle,LONG RAW,MySQL,LONGBLOB,same,,BLOB alone ends at 64 KB.
+Oracle,LONG RAW,MariaDB,LONGBLOB,same,,BLOB alone ends at 64 KB.
+Oracle,LONG RAW,PostgreSQL,bytea,same,,Up to 1 GB.
+Oracle,LONG RAW,SQL Server,varbinary(max),same,,
+Oracle,LONG RAW,MongoDB,binData,same,,A document ends at 16 MB : GridFS holds larger files.
+Oracle,DATE,MySQL,DATETIME,same,,DATE of Oracle has a time : a date elsewhere would lose it.
+Oracle,DATE,MariaDB,DATETIME,same,,DATE of Oracle has a time : a date elsewhere would lose it.
+Oracle,DATE,PostgreSQL,timestamp(0),same,,DATE of Oracle has a time : a date elsewhere would lose it.
+Oracle,DATE,SQL Server,datetime2(0),same,,DATE of Oracle has a time : a date elsewhere would lose it.
+Oracle,DATE,MongoDB,date,same,,A moment in UTC.
+Oracle,TIMESTAMP(p),MySQL,DATETIME(6),same,2026-12-31 23:59:59.123456789 becomes 2026-12-31 23:59:59.123457 ; 2026-12-31 23:59:59.999999999 becomes 2027-01-01 00:00:00,Keeps 6 digits of a second : more are rounded. Write the (6) : DATETIME alone keeps whole seconds.
+Oracle,TIMESTAMP(p),MariaDB,DATETIME(6),same,2026-12-31 23:59:59.123456789 becomes 2026-12-31 23:59:59.123456 ; 2026-12-31 23:59:59.999999999 becomes 2026-12-31 23:59:59.999999,Keeps 6 digits of a second : more are rounded. Write the (6) : DATETIME alone keeps whole seconds.
+Oracle,TIMESTAMP(p),PostgreSQL,timestamp,same,2026-12-31 23:59:59.123456789 becomes 2026-12-31 23:59:59.123457 ; 2026-12-31 23:59:59.999999999 becomes 2027-01-01 00:00:00,Keeps 6 digits of a second : more are rounded.
+Oracle,TIMESTAMP(p),SQL Server,datetime2,same,2026-12-31 23:59:59.123456789 becomes 2026-12-31 23:59:59.1234568 ; 2026-12-31 23:59:59.999999999 becomes 2027-01-01 00:00:00,Not datetime : that one starts in 1753 and rounds to 3 milliseconds.
+Oracle,TIMESTAMP(p),MongoDB,date,changed,2026-12-31 23:59:59.123456 becomes 2026-12-31 23:59:59.123 ; 2026-12-31 23:59:59.123456789 becomes 2026-12-31 23:59:59.123 ; 2026-12-31 23:59:59.999999999 becomes 2026-12-31 23:59:59.999,Keeps milliseconds : finer digits are cut. It is a moment in UTC.
+Oracle,TIMESTAMP(p) WITH TIME ZONE,MySQL,DATETIME(6),same,2026-12-31 23:59:59.5+05:30 becomes 2026-12-31 18:29:59.5+00:00 ; 2026-12-31 23:59:59.123456789+00:00 becomes 2026-12-31 23:59:59.123457+00:00,"Has no time zone : write the time in UTC. TIMESTAMP keeps a moment too, but ends in January 2038."
+Oracle,TIMESTAMP(p) WITH TIME ZONE,MariaDB,DATETIME(6),same,2026-12-31 23:59:59.5+05:30 becomes 2026-12-31 18:29:59.5+00:00 ; 2026-12-31 23:59:59.123456789+00:00 becomes 2026-12-31 23:59:59.123456+00:00,"Has no time zone : write the time in UTC. TIMESTAMP keeps a moment too, but ends in January 2038."
+Oracle,TIMESTAMP(p) WITH TIME ZONE,PostgreSQL,timestamp with time zone,same,2026-12-31 23:59:59.5+05:30 becomes 2026-12-31 18:29:59.5+00:00 ; 2026-12-31 23:59:59.123456789+00:00 becomes 2026-12-31 23:59:59.123457+00:00,"Keeps the moment, not the offset it was written with. Keeps 6 digits of a second : more are rounded."
+Oracle,TIMESTAMP(p) WITH TIME ZONE,SQL Server,datetimeoffset,same,2026-12-31 23:59:59.123456789+00:00 becomes 2026-12-31 23:59:59.1234568+00:00,
+Oracle,TIMESTAMP(p) WITH TIME ZONE,MongoDB,date,changed,2026-12-31 23:59:59.123456+00:00 becomes 2026-12-31 23:59:59.123+00:00 ; 2026-12-31 23:59:59.5+05:30 becomes 2026-12-31 18:29:59.5+00:00 ; 2026-12-31 23:59:59.123456789+00:00 becomes 2026-12-31 23:59:59.123+00:00,"Keeps the moment, not the offset. Keeps milliseconds : finer digits are cut."
+Oracle,TIMESTAMP(p) WITH LOCAL TIME ZONE,MySQL,DATETIME(6),same,2026-12-31 23:59:59.123456789+00:00 becomes 2026-12-31 23:59:59.123457+00:00,"Has no time zone : write the time in UTC. TIMESTAMP keeps a moment too, but ends in January 2038."
+Oracle,TIMESTAMP(p) WITH LOCAL TIME ZONE,MariaDB,DATETIME(6),same,2026-12-31 23:59:59.123456789+00:00 becomes 2026-12-31 23:59:59.123456+00:00,"Has no time zone : write the time in UTC. TIMESTAMP keeps a moment too, but ends in January 2038."
+Oracle,TIMESTAMP(p) WITH LOCAL TIME ZONE,PostgreSQL,timestamp with time zone,same,2026-12-31 23:59:59.123456789+00:00 becomes 2026-12-31 23:59:59.123457+00:00,"Keeps the moment, not the offset it was written with. Keeps 6 digits of a second : more are rounded."
+Oracle,TIMESTAMP(p) WITH LOCAL TIME ZONE,SQL Server,datetimeoffset,same,2026-12-31 23:59:59.123456789+00:00 becomes 2026-12-31 23:59:59.1234568+00:00,
+Oracle,TIMESTAMP(p) WITH LOCAL TIME ZONE,MongoDB,date,changed,2026-12-31 23:59:59.123456+00:00 becomes 2026-12-31 23:59:59.123+00:00 ; 2026-12-31 23:59:59.123456789+00:00 becomes 2026-12-31 23:59:59.123+00:00,"Keeps the moment, not the offset. Keeps milliseconds : finer digits are cut."
+Oracle,INTERVAL YEAR TO MONTH,MySQL,INT,as a number,,No type for a duration : the number of months.
+Oracle,INTERVAL YEAR TO MONTH,MariaDB,INT,as a number,,No type for a duration : the number of months.
+Oracle,INTERVAL YEAR TO MONTH,PostgreSQL,interval,same,,make_interval(months => v) makes it of a number of months.
+Oracle,INTERVAL YEAR TO MONTH,SQL Server,int,as a number,,No type for a duration : the number of months.
+Oracle,INTERVAL YEAR TO MONTH,MongoDB,int,as a number,,No type for a duration : the number of months.
+Oracle,INTERVAL DAY TO SECOND,MySQL,"DECIMAL(p,s)",as a number,,No type for a duration : the number of seconds. TIME of MySQL ends at 838 hours.
+Oracle,INTERVAL DAY TO SECOND,MariaDB,"DECIMAL(p,s)",as a number,,No type for a duration : the number of seconds. TIME of MySQL ends at 838 hours.
+Oracle,INTERVAL DAY TO SECOND,PostgreSQL,interval,same,,make_interval(secs => v) makes it of a number of seconds.
+Oracle,INTERVAL DAY TO SECOND,SQL Server,"decimal(p,s)",as a number,,No type for a duration : the number of seconds.
+Oracle,INTERVAL DAY TO SECOND,MongoDB,decimal,as a number,,No type for a duration : the number of seconds.
+Oracle,JSON,MySQL,JSON,same,"{""n"": 12345678901234567890123} becomes {""n"": 12345678901234568000000}",Checked when it is written. Large whole numbers become floats.
+Oracle,JSON,MariaDB,JSON,same,,
+Oracle,JSON,PostgreSQL,jsonb,same,,"jsonb can have a GIN index. It keeps the last of two equal keys, and not the order of the keys."
+Oracle,JSON,SQL Server,json,same,"""text"" : refused",Since SQL Server 2025. Before : nvarchar(max) with CHECK (ISJSON(v) = 1).
+Oracle,JSON,MongoDB,object,same,"{""n"": 12345678901234567890123} : refused ; ""text"" becomes a value of the type string",A list or a plain value is a type of its own there. A document ends at 16 MB.
+Oracle,XMLTYPE,MySQL,LONGTEXT,as text,,The text : ExtractValue() and UpdateXML() read it.
+Oracle,XMLTYPE,MariaDB,LONGTEXT,as text,,The text : ExtractValue() and UpdateXML() read it.
+Oracle,XMLTYPE,PostgreSQL,xml,same,,xpath() reads it. It has no index of its own.
+Oracle,XMLTYPE,SQL Server,xml,same,,Has XML indexes and XQuery.
+Oracle,XMLTYPE,MongoDB,string,as text,,The text.
+Oracle,ROWID,MySQL,VARCHAR(18),same,,The address of a row in Oracle : it points at nothing elsewhere. Use the primary key.
+Oracle,ROWID,MariaDB,VARCHAR(18),same,,The address of a row in Oracle : it points at nothing elsewhere. Use the primary key.
+Oracle,ROWID,PostgreSQL,varchar(18),same,,The address of a row in Oracle : it points at nothing elsewhere. Use the primary key.
+Oracle,ROWID,SQL Server,varchar(18),same,,The address of a row in Oracle : it points at nothing elsewhere. Use the primary key.
+Oracle,ROWID,MongoDB,string,same,,The address of a row in Oracle : it points at nothing elsewhere. Use the primary key.
+Oracle,UROWID,MySQL,VARCHAR(18),same,,The address of a row in Oracle : it points at nothing elsewhere. Use the primary key.
+Oracle,UROWID,MariaDB,VARCHAR(18),same,,The address of a row in Oracle : it points at nothing elsewhere. Use the primary key.
+Oracle,UROWID,PostgreSQL,varchar(18),same,,The address of a row in Oracle : it points at nothing elsewhere. Use the primary key.
+Oracle,UROWID,SQL Server,varchar(18),same,,The address of a row in Oracle : it points at nothing elsewhere. Use the primary key.
+Oracle,UROWID,MongoDB,string,same,,The address of a row in Oracle : it points at nothing elsewhere. Use the primary key.
+Oracle,SDO_GEOMETRY,MySQL,GEOMETRY,same,,
+Oracle,SDO_GEOMETRY,MariaDB,GEOMETRY,same,,
+Oracle,SDO_GEOMETRY,PostgreSQL,geometry,same,,geometry comes with the extension PostGIS. The own point and polygon of PostgreSQL know no maps.
+Oracle,SDO_GEOMETRY,SQL Server,geometry,same,,geography for places on the earth.
+Oracle,SDO_GEOMETRY,MongoDB,object,as GeoJSON,,"As GeoJSON, for a 2dsphere index. That index wants longitude and latitude."
+Oracle,VECTOR(n),MySQL,VECTOR(n),same,,"Since MySQL 9.0 : up to 16,383 numbers."
+Oracle,VECTOR(n),MariaDB,VECTOR(n),same,,
+Oracle,VECTOR(n),PostgreSQL,vector(n),same,,vector comes with the extension pgvector.
+Oracle,VECTOR(n),SQL Server,vector(n),same,,"Since SQL Server 2025 : up to 1,998 numbers."
+Oracle,VECTOR(n),MongoDB,array,same,,"A list of doubles, or binData of the subtype 9."
+MongoDB,string,MySQL,LONGTEXT,same,,An index needs the length of the start of the text.
+MongoDB,string,MariaDB,LONGTEXT,same,,An index needs the length of the start of the text.
+MongoDB,string,PostgreSQL,text,same,the character U+0000 : refused,
+MongoDB,string,SQL Server,nvarchar(max),same,,"No index on it : nvarchar(n) up to 4,000 can have one."
+MongoDB,string,Oracle,CLOB,same,the empty text becomes NULL,"CLOB takes no plain index and no DISTINCT. Up to 4,000 bytes a VARCHAR2 is easier. Oracle keeps the empty text '' as NULL."
+MongoDB,int,MySQL,INT,same,,
+MongoDB,int,MariaDB,INT,same,,
+MongoDB,int,PostgreSQL,integer,same,,
+MongoDB,int,SQL Server,int,same,,
+MongoDB,int,Oracle,NUMBER(10),same,,
+MongoDB,long,MySQL,BIGINT,same,,
+MongoDB,long,MariaDB,BIGINT,same,,
+MongoDB,long,PostgreSQL,bigint,same,,
+MongoDB,long,SQL Server,bigint,same,,
+MongoDB,long,Oracle,NUMBER(19),same,,
+MongoDB,double,MySQL,DOUBLE,same,NaN : refused ; Infinity : refused,No NaN and no Infinity.
+MongoDB,double,MariaDB,DOUBLE,same,NaN : refused ; Infinity : refused,No NaN and no Infinity.
+MongoDB,double,PostgreSQL,double precision,same,,
+MongoDB,double,SQL Server,float,same,NaN : refused ; Infinity : refused,No NaN and no Infinity.
+MongoDB,double,Oracle,BINARY_DOUBLE,same,,
+MongoDB,decimal,MySQL,"DECIMAL(65,30)",same,34 digits after the point becomes 30 digits after the point ; 1E+100 : refused ; NaN : refused,"A number without a size has no twin : look at the largest one, then choose the size."
+MongoDB,decimal,MariaDB,"DECIMAL(65,30)",same,34 digits after the point becomes 30 digits after the point ; 1E+100 : refused ; NaN : refused,"A number without a size has no twin : look at the largest one, then choose the size."
+MongoDB,decimal,PostgreSQL,numeric,same,,
+MongoDB,decimal,SQL Server,"decimal(38,s)",same,34 digits after the point becomes 0.1111111111 ; 1E+100 : refused ; NaN : refused,"A number without a size has no twin : 38 digits, and you choose how many stand after the point."
+MongoDB,decimal,Oracle,NUMBER,same,NaN : refused,Keeps about 38 digits.
+MongoDB,bool,MySQL,BOOLEAN,same,,"A TINYINT(1) : it reads as 1 and 0, not true and false."
+MongoDB,bool,MariaDB,BOOLEAN,same,,"A TINYINT(1) : it reads as 1 and 0, not true and false."
+MongoDB,bool,PostgreSQL,boolean,same,,
+MongoDB,bool,SQL Server,bit,same,,Reads as 1 and 0. There is no literal TRUE.
+MongoDB,bool,Oracle,BOOLEAN,same,,Since Oracle 23ai. Before : NUMBER(1).
+MongoDB,date,MySQL,DATETIME(3),same,,Has no time zone : write the time in UTC.
+MongoDB,date,MariaDB,DATETIME(3),same,,Has no time zone : write the time in UTC.
+MongoDB,date,PostgreSQL,timestamp(3) with time zone,same,,
+MongoDB,date,SQL Server,datetimeoffset(3),same,,
+MongoDB,date,Oracle,TIMESTAMP(3) WITH TIME ZONE,same,,
+MongoDB,timestamp,MySQL,BIGINT,same,,"A value MongoDB makes for its own log : seconds in the upper 32 bits, a counter in the lower."
+MongoDB,timestamp,MariaDB,BIGINT,same,,"A value MongoDB makes for its own log : seconds in the upper 32 bits, a counter in the lower."
+MongoDB,timestamp,PostgreSQL,bigint,same,,"A value MongoDB makes for its own log : seconds in the upper 32 bits, a counter in the lower."
+MongoDB,timestamp,SQL Server,bigint,same,,"A value MongoDB makes for its own log : seconds in the upper 32 bits, a counter in the lower."
+MongoDB,timestamp,Oracle,NUMBER(20),same,,"A value MongoDB makes for its own log : seconds in the upper 32 bits, a counter in the lower."
+MongoDB,objectId,MySQL,CHAR(24),same,,The 24 letters sort like the ObjectId. BINARY(12) is half as long.
+MongoDB,objectId,MariaDB,CHAR(24),same,,The 24 letters sort like the ObjectId. BINARY(12) is half as long.
+MongoDB,objectId,PostgreSQL,char(24),same,,The 24 letters sort like the ObjectId. bytea is half as long.
+MongoDB,objectId,SQL Server,char(24),same,,The 24 letters sort like the ObjectId. binary(12) is half as long.
+MongoDB,objectId,Oracle,CHAR(24),same,,The 24 letters sort like the ObjectId. RAW(12) is half as long.
+MongoDB,binData,MySQL,LONGBLOB,same,,BLOB alone ends at 64 KB.
+MongoDB,binData,MariaDB,LONGBLOB,same,,BLOB alone ends at 64 KB.
+MongoDB,binData,PostgreSQL,bytea,same,,Up to 1 GB.
+MongoDB,binData,SQL Server,varbinary(max),same,,
+MongoDB,binData,Oracle,BLOB,same,no bytes at all becomes NULL,
+MongoDB,object,MySQL,JSON,same,,Checked when it is written. Large whole numbers become floats.
+MongoDB,object,MariaDB,JSON,same,,
+MongoDB,object,PostgreSQL,jsonb,same,,"jsonb can have a GIN index. It keeps the last of two equal keys, and not the order of the keys."
+MongoDB,object,SQL Server,json,same,,Since SQL Server 2025. Before : nvarchar(max) with CHECK (ISJSON(v) = 1).
+MongoDB,object,Oracle,JSON,same,,Since Oracle 21c. Before : CLOB with CHECK (v IS JSON).
+MongoDB,array,MySQL,JSON,same,,Checked when it is written. Large whole numbers become floats.
+MongoDB,array,MariaDB,JSON,same,,
+MongoDB,array,PostgreSQL,jsonb,same,,"jsonb can have a GIN index. It keeps the last of two equal keys, and not the order of the keys."
+MongoDB,array,SQL Server,json,same,,Since SQL Server 2025. Before : nvarchar(max) with CHECK (ISJSON(v) = 1).
+MongoDB,array,Oracle,JSON,same,,Since Oracle 21c. Before : CLOB with CHECK (v IS JSON).
+MongoDB,regex,MySQL,LONGTEXT,same,,Only the text : nothing runs it there.
+MongoDB,regex,MariaDB,LONGTEXT,same,,Only the text : nothing runs it there.
+MongoDB,regex,PostgreSQL,text,same,,Only the text : nothing runs it there.
+MongoDB,regex,SQL Server,nvarchar(max),same,,Only the text : nothing runs it there.
+MongoDB,regex,Oracle,CLOB,same,,Only the text : nothing runs it there.
+MongoDB,javascript,MySQL,LONGTEXT,same,,Only the text : nothing runs it there.
+MongoDB,javascript,MariaDB,LONGTEXT,same,,Only the text : nothing runs it there.
+MongoDB,javascript,PostgreSQL,text,same,,Only the text : nothing runs it there.
+MongoDB,javascript,SQL Server,nvarchar(max),same,,Only the text : nothing runs it there.
+MongoDB,javascript,Oracle,CLOB,same,,Only the text : nothing runs it there.

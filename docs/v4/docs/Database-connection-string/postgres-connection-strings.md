@@ -237,4 +237,5 @@ An API in front keeps a few connections and lends them. API Maker answered 10,00
 
 ## Related
 
+- [The string for every driver, tried](/v4/docs/Database-connection-string/index.html#postgresql) · [Database error codes compared](/v4/docs/databases/error-codes.html#rights) · [MySQL to PostgreSQL data types](/v4/docs/databases/mysql-to-postgresql-data-types.html)
 - [Run a Supabase app on API Maker](/v4/docs/supabase/index.html) · [REST API for PostgreSQL](https://apimaker.dev/rest-api/postgresql) · [Secret Management](/v4/docs/secrets/secrets.html) · [Execute plain query](/v4/docs/apis-all/system-apis/system-generated-execute-plain-query-api.html) · [Connection strings in the PostgreSQL manual](https://www.postgresql.org/docs/current/libpq-connect.html#LIBPQ-CONNSTRING) · [Install PostgreSQL in Docker, in one click](https://apimaker.dev/database-installer)

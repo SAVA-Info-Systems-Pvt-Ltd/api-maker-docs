@@ -1,0 +1,234 @@
+database,type,also_called,group,holds,since,deprecated,tried_as,catalog_says,on_mysql,on_mariadb,on_postgresql,on_sqlserver,on_oracle,on_mongodb
+MySQL,TINYINT,,Whole numbers,-128 to 127,,,TINYINT,tinyint,TINYINT,TINYINT,smallint,smallint,NUMBER(3),int
+MySQL,TINYINT UNSIGNED,,Whole numbers,0 to 255,,,TINYINT UNSIGNED,tinyint unsigned,TINYINT UNSIGNED,TINYINT UNSIGNED,smallint,tinyint,NUMBER(3),int
+MySQL,SMALLINT,,Whole numbers,"-32,768 to 32,767",,,SMALLINT,smallint,SMALLINT,SMALLINT,smallint,smallint,NUMBER(5),int
+MySQL,SMALLINT UNSIGNED,,Whole numbers,"0 to 65,535",,,SMALLINT UNSIGNED,smallint unsigned,SMALLINT UNSIGNED,SMALLINT UNSIGNED,integer,int,NUMBER(5),int
+MySQL,MEDIUMINT,,Whole numbers,"-8,388,608 to 8,388,607",,,MEDIUMINT,mediumint,MEDIUMINT,MEDIUMINT,integer,int,NUMBER(7),int
+MySQL,MEDIUMINT UNSIGNED,,Whole numbers,"0 to 16,777,215",,,MEDIUMINT UNSIGNED,mediumint unsigned,MEDIUMINT UNSIGNED,MEDIUMINT UNSIGNED,integer,int,NUMBER(8),int
+MySQL,INT,INTEGER,Whole numbers,"-2,147,483,648 to 2,147,483,647",,,INT,int,INT,INT,integer,int,NUMBER(10),int
+MySQL,INT UNSIGNED,,Whole numbers,"0 to 4,294,967,295",,,INT UNSIGNED,int unsigned,INT UNSIGNED,INT UNSIGNED,bigint,bigint,NUMBER(10),long
+MySQL,BIGINT,,Whole numbers,About ±9.2 × 10¹⁸,,,BIGINT,bigint,BIGINT,BIGINT,bigint,bigint,NUMBER(19),long
+MySQL,BIGINT UNSIGNED,,Whole numbers,0 to 1.8 × 10¹⁹,,,BIGINT UNSIGNED,bigint unsigned,BIGINT UNSIGNED,BIGINT UNSIGNED,"numeric(20,0)","decimal(20,0)",NUMBER(20),decimal
+MySQL,BIT(n),,Whole numbers,A field of 1 to 64 bits,,,BIT(8),bit(8),BIT(n),BIT(n),bit(n),bigint,NUMBER(20),long
+MySQL,BOOLEAN,BOOL,Yes or no,"TINYINT(1) : 0 is false, anything else true",,,BOOLEAN,tinyint(1),BOOLEAN,BOOLEAN,boolean,bit,BOOLEAN,bool
+MySQL,"DECIMAL(p,s)","NUMERIC, DEC",Exact numbers,"Exact : up to 65 digits, 30 of them after the point",,,"DECIMAL(30,4)","decimal(30,4)","DECIMAL(p,s)","DECIMAL(p,s)","numeric(p,s)","decimal(p,s)","NUMBER(p,s)",decimal
+MySQL,FLOAT,,Floating point,"4 bytes, about 7 significant digits",,,FLOAT,float,FLOAT,FLOAT,real,real,BINARY_FLOAT,double
+MySQL,DOUBLE,"REAL, DOUBLE PRECISION",Floating point,"8 bytes, about 15 significant digits",,,DOUBLE,double,DOUBLE,DOUBLE,double precision,float,BINARY_DOUBLE,double
+MySQL,DATE,,Dates and times,A day : 1000-01-01 to 9999-12-31,,,DATE,date,DATE,DATE,date,date,DATE,date
+MySQL,DATETIME(p),,Dates and times,"A day and a time, without a time zone",,,DATETIME(6),datetime(6),DATETIME(p),DATETIME(6),timestamp,datetime2,TIMESTAMP(p),date
+MySQL,TIMESTAMP(p),,Dates and times,"A moment, kept in UTC : 1970 to 2038",,,TIMESTAMP(6),timestamp(6),TIMESTAMP(p),TIMESTAMP(6),timestamp with time zone,datetimeoffset,TIMESTAMP(6) WITH TIME ZONE,date
+MySQL,TIME(p),,Dates and times,"A time of day, or a duration up to ±838 hours",,,TIME(6),time(6),TIME(p),TIME(6),time,time,INTERVAL DAY TO SECOND,string
+MySQL,YEAR,,Dates and times,A year : 1901 to 2155,,,YEAR,year,YEAR,YEAR,smallint,smallint,NUMBER(4),int
+MySQL,CHAR(n),,Text,"A text of a fixed length, padded with spaces",,,CHAR(40),char(40),CHAR(n),CHAR(n),character(n),nchar(n),CHAR(n CHAR),string
+MySQL,VARCHAR(n),,Text,"A text up to a length, 65,535 bytes for the whole row",,,VARCHAR(40),varchar(40),VARCHAR(n),VARCHAR(n),character varying(n),nvarchar(n),VARCHAR2(n CHAR),string
+MySQL,TINYTEXT,,Text,A text up to 255 bytes,,,TINYTEXT,tinytext,TINYTEXT,TINYTEXT,character varying(255),nvarchar(255),VARCHAR2(255 CHAR),string
+MySQL,TEXT,,Text,A text up to 64 KB,,,TEXT,text,TEXT,LONGTEXT,text,nvarchar(max),CLOB,string
+MySQL,MEDIUMTEXT,,Text,A text up to 16 MB,,,MEDIUMTEXT,mediumtext,MEDIUMTEXT,LONGTEXT,text,nvarchar(max),CLOB,string
+MySQL,LONGTEXT,,Text,A text up to 4 GB,,,LONGTEXT,longtext,LONGTEXT,LONGTEXT,text,nvarchar(max),CLOB,string
+MySQL,ENUM(…),,Text,One value of a list,,,"ENUM('red','green','blue')","enum('red','green','blue')",ENUM(…),"ENUM('red', …)",CREATE TYPE … AS ENUM,nvarchar(n),VARCHAR2(n CHAR),string
+MySQL,SET(…),,Text,Any of the values of a list of up to 64,,,"SET('red','green','blue')","set('red','green','blue')",SET(…),"SET('red', …)",text[],nvarchar(n),VARCHAR2(n CHAR),array
+MySQL,BINARY(n),,Bytes,Bytes of a fixed length,,,BINARY(16),binary(16),BINARY(n),BINARY(n),bytea,binary(n),RAW(n),binData
+MySQL,VARBINARY(n),,Bytes,Bytes up to a length,,,VARBINARY(16),varbinary(16),VARBINARY(n),VARBINARY(n),bytea,varbinary(n),RAW(n),binData
+MySQL,TINYBLOB,,Bytes,Up to 255 bytes,,,TINYBLOB,tinyblob,TINYBLOB,LONGBLOB,bytea,varbinary(max),BLOB,binData
+MySQL,BLOB,,Bytes,Up to 64 KB,,,BLOB,blob,BLOB,LONGBLOB,bytea,varbinary(max),BLOB,binData
+MySQL,MEDIUMBLOB,,Bytes,Up to 16 MB,,,MEDIUMBLOB,mediumblob,MEDIUMBLOB,LONGBLOB,bytea,varbinary(max),BLOB,binData
+MySQL,LONGBLOB,,Bytes,Up to 4 GB,,,LONGBLOB,longblob,LONGBLOB,LONGBLOB,bytea,varbinary(max),BLOB,binData
+MySQL,JSON,,JSON and XML,"A JSON document, checked and kept in a binary form",,,JSON,json,JSON,JSON,jsonb,json,JSON,object
+MySQL,VECTOR(n),,Others,"A list of 4-byte floats, for searches by similarity",MySQL 9.0,,VECTOR(3),vector(3),VECTOR(n),VECTOR(n),vector(n),vector(n),"VECTOR(n, FLOAT32)",array
+MySQL,GEOMETRY,,Shapes,Any shape,,,GEOMETRY,geometry,GEOMETRY,GEOMETRY,geometry,geometry,SDO_GEOMETRY,object
+MySQL,POINT,,Shapes,A point,,,POINT,point,POINT,GEOMETRY,geometry,geometry,SDO_GEOMETRY,object
+MySQL,LINESTRING,,Shapes,A line of points,,,LINESTRING,linestring,LINESTRING,GEOMETRY,geometry,geometry,SDO_GEOMETRY,object
+MySQL,POLYGON,,Shapes,A closed shape,,,POLYGON,polygon,POLYGON,GEOMETRY,geometry,geometry,SDO_GEOMETRY,object
+MySQL,MULTIPOINT,,Shapes,Several points,,,MULTIPOINT,multipoint,MULTIPOINT,GEOMETRY,geometry,geometry,SDO_GEOMETRY,object
+MySQL,MULTILINESTRING,,Shapes,Several lines,,,MULTILINESTRING,multilinestring,MULTILINESTRING,GEOMETRY,geometry,geometry,SDO_GEOMETRY,object
+MySQL,MULTIPOLYGON,,Shapes,Several shapes,,,MULTIPOLYGON,multipolygon,MULTIPOLYGON,GEOMETRY,geometry,geometry,SDO_GEOMETRY,object
+MySQL,GEOMETRYCOLLECTION,,Shapes,Shapes of any kind,,,GEOMETRYCOLLECTION,geomcollection,GEOMETRYCOLLECTION,GEOMETRY,geometry,geometry,SDO_GEOMETRY,object
+MariaDB,TINYINT,,Whole numbers,-128 to 127,,,TINYINT,tinyint(4),TINYINT,TINYINT,smallint,smallint,NUMBER(3),int
+MariaDB,TINYINT UNSIGNED,,Whole numbers,0 to 255,,,TINYINT UNSIGNED,tinyint(3) unsigned,TINYINT UNSIGNED,TINYINT UNSIGNED,smallint,tinyint,NUMBER(3),int
+MariaDB,SMALLINT,,Whole numbers,"-32,768 to 32,767",,,SMALLINT,smallint(6),SMALLINT,SMALLINT,smallint,smallint,NUMBER(5),int
+MariaDB,SMALLINT UNSIGNED,,Whole numbers,"0 to 65,535",,,SMALLINT UNSIGNED,smallint(5) unsigned,SMALLINT UNSIGNED,SMALLINT UNSIGNED,integer,int,NUMBER(5),int
+MariaDB,MEDIUMINT,,Whole numbers,"-8,388,608 to 8,388,607",,,MEDIUMINT,mediumint(9),MEDIUMINT,MEDIUMINT,integer,int,NUMBER(7),int
+MariaDB,MEDIUMINT UNSIGNED,,Whole numbers,"0 to 16,777,215",,,MEDIUMINT UNSIGNED,mediumint(8) unsigned,MEDIUMINT UNSIGNED,MEDIUMINT UNSIGNED,integer,int,NUMBER(8),int
+MariaDB,INT,INTEGER,Whole numbers,"-2,147,483,648 to 2,147,483,647",,,INT,int(11),INT,INT,integer,int,NUMBER(10),int
+MariaDB,INT UNSIGNED,,Whole numbers,"0 to 4,294,967,295",,,INT UNSIGNED,int(10) unsigned,INT UNSIGNED,INT UNSIGNED,bigint,bigint,NUMBER(10),long
+MariaDB,BIGINT,,Whole numbers,About ±9.2 × 10¹⁸,,,BIGINT,bigint(20),BIGINT,BIGINT,bigint,bigint,NUMBER(19),long
+MariaDB,BIGINT UNSIGNED,,Whole numbers,0 to 1.8 × 10¹⁹,,,BIGINT UNSIGNED,bigint(20) unsigned,BIGINT UNSIGNED,BIGINT UNSIGNED,"numeric(20,0)","decimal(20,0)",NUMBER(20),decimal
+MariaDB,BIT(n),,Whole numbers,A field of 1 to 64 bits,,,BIT(8),bit(8),BIT(n),BIT(n),bit(n),bigint,NUMBER(20),long
+MariaDB,BOOLEAN,BOOL,Yes or no,"TINYINT(1) : 0 is false, anything else true",,,BOOLEAN,tinyint(1),BOOLEAN,BOOLEAN,boolean,bit,BOOLEAN,bool
+MariaDB,"DECIMAL(p,s)","NUMERIC, DEC",Exact numbers,"Exact : up to 65 digits, 30 of them after the point",,,"DECIMAL(30,4)","decimal(30,4)","DECIMAL(p,s)","DECIMAL(p,s)","numeric(p,s)","decimal(p,s)","NUMBER(p,s)",decimal
+MariaDB,FLOAT,,Floating point,"4 bytes, about 7 significant digits",,,FLOAT,float,FLOAT,FLOAT,real,real,BINARY_FLOAT,double
+MariaDB,DOUBLE,"REAL, DOUBLE PRECISION",Floating point,"8 bytes, about 15 significant digits",,,DOUBLE,double,DOUBLE,DOUBLE,double precision,float,BINARY_DOUBLE,double
+MariaDB,DATE,,Dates and times,A day : 1000-01-01 to 9999-12-31,,,DATE,date,DATE,DATE,date,date,DATE,date
+MariaDB,DATETIME(p),,Dates and times,"A day and a time, without a time zone",,,DATETIME(6),datetime(6),DATETIME(6),DATETIME(p),timestamp,datetime2,TIMESTAMP(p),date
+MariaDB,TIMESTAMP(p),,Dates and times,"A moment, kept in UTC : 1970 to 2038",,,TIMESTAMP(6),timestamp(6),TIMESTAMP(6),TIMESTAMP(p),timestamp with time zone,datetimeoffset,TIMESTAMP(6) WITH TIME ZONE,date
+MariaDB,TIME(p),,Dates and times,"A time of day, or a duration up to ±838 hours",,,TIME(6),time(6),TIME(6),TIME(p),time,time,INTERVAL DAY TO SECOND,string
+MariaDB,YEAR,,Dates and times,A year : 1901 to 2155,,,YEAR,year(4),YEAR,YEAR,smallint,smallint,NUMBER(4),int
+MariaDB,CHAR(n),,Text,"A text of a fixed length, padded with spaces",,,CHAR(40),char(40),CHAR(n),CHAR(n),character(n),nchar(n),CHAR(n CHAR),string
+MariaDB,VARCHAR(n),,Text,"A text up to a length, 65,535 bytes for the whole row",,,VARCHAR(40),varchar(40),VARCHAR(n),VARCHAR(n),character varying(n),nvarchar(n),VARCHAR2(n CHAR),string
+MariaDB,TINYTEXT,,Text,A text up to 255 bytes,,,TINYTEXT,tinytext,TINYTEXT,TINYTEXT,character varying(255),nvarchar(255),VARCHAR2(255 CHAR),string
+MariaDB,TEXT,,Text,A text up to 64 KB,,,TEXT,text,LONGTEXT,TEXT,text,nvarchar(max),CLOB,string
+MariaDB,MEDIUMTEXT,,Text,A text up to 16 MB,,,MEDIUMTEXT,mediumtext,LONGTEXT,MEDIUMTEXT,text,nvarchar(max),CLOB,string
+MariaDB,LONGTEXT,,Text,A text up to 4 GB,,,LONGTEXT,longtext,LONGTEXT,LONGTEXT,text,nvarchar(max),CLOB,string
+MariaDB,ENUM(…),,Text,One value of a list,,,"ENUM('red','green','blue')","enum('red','green','blue')","ENUM('red', …)",ENUM(…),CREATE TYPE … AS ENUM,nvarchar(n),VARCHAR2(n CHAR),string
+MariaDB,SET(…),,Text,Any of the values of a list of up to 64,,,"SET('red','green','blue')","set('red','green','blue')","SET('red', …)",SET(…),text[],nvarchar(n),VARCHAR2(n CHAR),array
+MariaDB,BINARY(n),,Bytes,Bytes of a fixed length,,,BINARY(16),binary(16),BINARY(n),BINARY(n),bytea,binary(n),RAW(n),binData
+MariaDB,VARBINARY(n),,Bytes,Bytes up to a length,,,VARBINARY(16),varbinary(16),VARBINARY(n),VARBINARY(n),bytea,varbinary(n),RAW(n),binData
+MariaDB,TINYBLOB,,Bytes,Up to 255 bytes,,,TINYBLOB,tinyblob,LONGBLOB,TINYBLOB,bytea,varbinary(max),BLOB,binData
+MariaDB,BLOB,,Bytes,Up to 64 KB,,,BLOB,blob,LONGBLOB,BLOB,bytea,varbinary(max),BLOB,binData
+MariaDB,MEDIUMBLOB,,Bytes,Up to 16 MB,,,MEDIUMBLOB,mediumblob,LONGBLOB,MEDIUMBLOB,bytea,varbinary(max),BLOB,binData
+MariaDB,LONGBLOB,,Bytes,Up to 4 GB,,,LONGBLOB,longblob,LONGBLOB,LONGBLOB,bytea,varbinary(max),BLOB,binData
+MariaDB,JSON,,JSON and XML,A LONGTEXT checked to hold JSON,,,JSON,longtext,JSON,JSON,jsonb,json,JSON,object
+MariaDB,VECTOR(n),,Others,"A list of floats, for searches by similarity",MariaDB 11.7,,VECTOR(3),vector(3),VECTOR(n),VECTOR(n),vector(n),vector(n),"VECTOR(n, FLOAT32)",array
+MariaDB,GEOMETRY,,Shapes,Any shape,,,GEOMETRY,geometry,GEOMETRY,GEOMETRY,geometry,geometry,SDO_GEOMETRY,object
+MariaDB,POINT,,Shapes,A point,,,POINT,point,GEOMETRY,POINT,geometry,geometry,SDO_GEOMETRY,object
+MariaDB,LINESTRING,,Shapes,A line of points,,,LINESTRING,linestring,GEOMETRY,LINESTRING,geometry,geometry,SDO_GEOMETRY,object
+MariaDB,POLYGON,,Shapes,A closed shape,,,POLYGON,polygon,GEOMETRY,POLYGON,geometry,geometry,SDO_GEOMETRY,object
+MariaDB,MULTIPOINT,,Shapes,Several points,,,MULTIPOINT,multipoint,GEOMETRY,MULTIPOINT,geometry,geometry,SDO_GEOMETRY,object
+MariaDB,MULTILINESTRING,,Shapes,Several lines,,,MULTILINESTRING,multilinestring,GEOMETRY,MULTILINESTRING,geometry,geometry,SDO_GEOMETRY,object
+MariaDB,MULTIPOLYGON,,Shapes,Several shapes,,,MULTIPOLYGON,multipolygon,GEOMETRY,MULTIPOLYGON,geometry,geometry,SDO_GEOMETRY,object
+MariaDB,GEOMETRYCOLLECTION,,Shapes,Shapes of any kind,,,GEOMETRYCOLLECTION,geometrycollection,GEOMETRY,GEOMETRYCOLLECTION,geometry,geometry,SDO_GEOMETRY,object
+MariaDB,UUID,,Ids,"A UUID, kept in 16 bytes",MariaDB 10.7,,UUID,uuid,CHAR(36),UUID,uuid,uniqueidentifier,RAW(16),binData
+MariaDB,INET4,,Network addresses,An IPv4 address,MariaDB 10.10,,INET4,inet4,VARCHAR(43),INET4,inet,varchar(43),VARCHAR2(43),string
+MariaDB,INET6,,Network addresses,"An IPv6 address, or an IPv4 one",MariaDB 10.5,,INET6,inet6,VARCHAR(43),INET6,inet,varchar(43),VARCHAR2(43),string
+PostgreSQL,smallint,int2,Whole numbers,"-32,768 to 32,767",,,smallint,smallint,SMALLINT,SMALLINT,smallint,smallint,NUMBER(5),int
+PostgreSQL,integer,"int, int4",Whole numbers,"-2,147,483,648 to 2,147,483,647",,,integer,integer,INT,INT,integer,int,NUMBER(10),int
+PostgreSQL,bigint,int8,Whole numbers,About ±9.2 × 10¹⁸,,,bigint,bigint,BIGINT,BIGINT,bigint,bigint,NUMBER(19),long
+PostgreSQL,smallserial,serial2,Whole numbers,A smallint the database numbers itself,,,smallserial,smallint,SMALLINT AUTO_INCREMENT,SMALLINT AUTO_INCREMENT,smallserial,smallint IDENTITY,NUMBER(5) GENERATED BY DEFAULT AS IDENTITY,int
+PostgreSQL,serial,serial4,Whole numbers,An integer the database numbers itself,,,serial,integer,INT AUTO_INCREMENT,INT AUTO_INCREMENT,serial,int IDENTITY,NUMBER(10) GENERATED BY DEFAULT AS IDENTITY,int
+PostgreSQL,bigserial,serial8,Whole numbers,A bigint the database numbers itself,,,bigserial,bigint,BIGINT AUTO_INCREMENT,BIGINT AUTO_INCREMENT,bigserial,bigint IDENTITY,NUMBER(19) GENERATED BY DEFAULT AS IDENTITY,long
+PostgreSQL,"numeric(p,s)",decimal,Exact numbers,"Exact : up to 131,072 digits before the point",,,"numeric(30,4)","numeric(30,4)","DECIMAL(p,s)","DECIMAL(p,s)","numeric(p,s)","decimal(p,s)","NUMBER(p,s)",decimal
+PostgreSQL,numeric,,Exact numbers,"Exact, of any size",,,numeric,numeric,"DECIMAL(65,30)","DECIMAL(65,30)",numeric,"decimal(38,s)",NUMBER,decimal
+PostgreSQL,money,,Exact numbers,"An amount of money, written with the currency of the server",,,money,money,"DECIMAL(19,2)","DECIMAL(19,2)",money,"decimal(19,2)","NUMBER(19,2)",decimal
+PostgreSQL,real,float4,Floating point,"4 bytes, 6 significant digits",,,real,real,FLOAT,FLOAT,real,real,BINARY_FLOAT,double
+PostgreSQL,double precision,float8,Floating point,"8 bytes, 15 significant digits",,,double precision,double precision,DOUBLE,DOUBLE,double precision,float,BINARY_DOUBLE,double
+PostgreSQL,boolean,bool,Yes or no,"true, false or null",,,boolean,boolean,BOOLEAN,BOOLEAN,boolean,bit,BOOLEAN,bool
+PostgreSQL,character varying(n),varchar,Text,"A text up to a length, of any length without one",,,character varying(40),character varying(40),VARCHAR(n),VARCHAR(n),character varying(n),nvarchar(n),VARCHAR2(n CHAR),string
+PostgreSQL,character(n),char,Text,"A text of a fixed length, padded with spaces",,,character(40),character(40),CHAR(n),CHAR(n),character(n),nchar(n),CHAR(n CHAR),string
+PostgreSQL,text,,Text,A text of any length,,,text,text,LONGTEXT,LONGTEXT,text,nvarchar(max),CLOB,string
+PostgreSQL,bytea,,Bytes,Bytes of any length,,,bytea,bytea,LONGBLOB,LONGBLOB,bytea,varbinary(max),BLOB,binData
+PostgreSQL,bit(n),,Bytes,A fixed number of bits,,,bit(8),bit(8),BIT(n),BIT(n),bit(n),bigint,NUMBER(20),long
+PostgreSQL,bit varying(n),varbit,Bytes,Bits up to a number,,,bit varying(8),bit varying(8),VARCHAR(n),VARCHAR(n),bit varying(n),varchar(n),VARCHAR2(n),string
+PostgreSQL,date,,Dates and times,A day,,,date,date,DATE,DATE,date,date,DATE,date
+PostgreSQL,time(p),time without time zone,Dates and times,"A time of day, without a time zone",,,time,time without time zone,TIME(6),TIME(6),time(p),time,INTERVAL DAY TO SECOND,string
+PostgreSQL,time(p) with time zone,timetz,Dates and times,A time of day with a time zone,,,time with time zone,time with time zone,VARCHAR(21),VARCHAR(21),time(p) with time zone,varchar(21),VARCHAR2(21),string
+PostgreSQL,timestamp(p),timestamp without time zone,Dates and times,"A day and a time, without a time zone",,,timestamp,timestamp without time zone,DATETIME(6),DATETIME(6),timestamp(p),datetime2,TIMESTAMP(p),date
+PostgreSQL,timestamp(p) with time zone,timestamptz,Dates and times,"A moment, kept in UTC (timestamptz)",,,timestamp with time zone,timestamp with time zone,DATETIME(6),DATETIME(6),timestamp(p) with time zone,datetimeoffset,TIMESTAMP(p) WITH TIME ZONE,date
+PostgreSQL,interval,,Dates and times,A duration,,,interval,interval,VARCHAR(n),VARCHAR(n),interval,varchar(n),INTERVAL DAY TO SECOND,string
+PostgreSQL,json,,JSON and XML,"A JSON document, kept as it was written",,,json,json,JSON,JSON,json,json,JSON,object
+PostgreSQL,jsonb,,JSON and XML,"A JSON document in a binary form, which GIN indexes",,,jsonb,jsonb,JSON,JSON,jsonb,json,JSON,object
+PostgreSQL,xml,,JSON and XML,An XML document,,,xml,xml,LONGTEXT,LONGTEXT,xml,xml,XMLTYPE,string
+PostgreSQL,uuid,,Ids,A UUID,,,uuid,uuid,CHAR(36),UUID,uuid,uniqueidentifier,RAW(16),binData
+PostgreSQL,inet,,Network addresses,"An IPv4 or IPv6 host, with its network",,,inet,inet,VARCHAR(43),VARCHAR(43),inet,varchar(43),VARCHAR2(43),string
+PostgreSQL,cidr,,Network addresses,An IPv4 or IPv6 network,,,cidr,cidr,VARCHAR(43),VARCHAR(43),cidr,varchar(43),VARCHAR2(43),string
+PostgreSQL,macaddr,,Network addresses,A MAC address,,,macaddr,macaddr,CHAR(23),CHAR(23),macaddr,varchar(23),VARCHAR2(23),string
+PostgreSQL,macaddr8,,Network addresses,A MAC address in EUI-64 form,,,macaddr8,macaddr8,CHAR(23),CHAR(23),macaddr8,varchar(23),VARCHAR2(23),string
+PostgreSQL,point,,Shapes,A point of a plane,,,point,point,POINT,POINT,point,geometry,SDO_GEOMETRY,object
+PostgreSQL,line,,Shapes,An infinite line,,,line,line,VARCHAR(n),VARCHAR(n),line,varchar(n),VARCHAR2(n),string
+PostgreSQL,lseg,,Shapes,A segment of a line,,,lseg,lseg,LINESTRING,LINESTRING,lseg,geometry,SDO_GEOMETRY,object
+PostgreSQL,box,,Shapes,A rectangle,,,box,box,POLYGON,POLYGON,box,geometry,SDO_GEOMETRY,object
+PostgreSQL,path,,Shapes,An open or closed path,,,path,path,LINESTRING,LINESTRING,path,geometry,SDO_GEOMETRY,object
+PostgreSQL,polygon,,Shapes,A polygon,,,polygon,polygon,POLYGON,POLYGON,polygon,geometry,SDO_GEOMETRY,object
+PostgreSQL,circle,,Shapes,A circle,,,circle,circle,VARCHAR(n),VARCHAR(n),circle,varchar(n),VARCHAR2(n),string
+PostgreSQL,int4range,,Ranges,A range of integer,,,int4range,int4range,VARCHAR(n),VARCHAR(n),int4range,varchar(n),VARCHAR2(n),string
+PostgreSQL,int8range,,Ranges,A range of bigint,,,int8range,int8range,VARCHAR(n),VARCHAR(n),int8range,varchar(n),VARCHAR2(n),string
+PostgreSQL,numrange,,Ranges,A range of numeric,,,numrange,numrange,VARCHAR(n),VARCHAR(n),numrange,varchar(n),VARCHAR2(n),string
+PostgreSQL,tsrange,,Ranges,A range of timestamp,,,tsrange,tsrange,VARCHAR(n),VARCHAR(n),tsrange,varchar(n),VARCHAR2(n),string
+PostgreSQL,tstzrange,,Ranges,A range of timestamp with time zone,,,tstzrange,tstzrange,VARCHAR(n),VARCHAR(n),tstzrange,varchar(n),VARCHAR2(n),string
+PostgreSQL,daterange,,Ranges,A range of date,,,daterange,daterange,VARCHAR(n),VARCHAR(n),daterange,varchar(n),VARCHAR2(n),string
+PostgreSQL,int4multirange,,Ranges,Ranges of integer,PostgreSQL 14,,int4multirange,int4multirange,VARCHAR(n),VARCHAR(n),int4multirange,varchar(n),VARCHAR2(n),string
+PostgreSQL,int8multirange,,Ranges,Ranges of bigint,PostgreSQL 14,,int8multirange,int8multirange,VARCHAR(n),VARCHAR(n),int8multirange,varchar(n),VARCHAR2(n),string
+PostgreSQL,nummultirange,,Ranges,Ranges of numeric,PostgreSQL 14,,nummultirange,nummultirange,VARCHAR(n),VARCHAR(n),nummultirange,varchar(n),VARCHAR2(n),string
+PostgreSQL,tsmultirange,,Ranges,Ranges of timestamp,PostgreSQL 14,,tsmultirange,tsmultirange,VARCHAR(n),VARCHAR(n),tsmultirange,varchar(n),VARCHAR2(n),string
+PostgreSQL,tstzmultirange,,Ranges,Ranges of timestamp with time zone,PostgreSQL 14,,tstzmultirange,tstzmultirange,VARCHAR(n),VARCHAR(n),tstzmultirange,varchar(n),VARCHAR2(n),string
+PostgreSQL,datemultirange,,Ranges,Ranges of date,PostgreSQL 14,,datemultirange,datemultirange,VARCHAR(n),VARCHAR(n),datemultirange,varchar(n),VARCHAR2(n),string
+PostgreSQL,tsvector,,Others,A document prepared for a full text search,,,tsvector,tsvector,LONGTEXT,LONGTEXT,tsvector,nvarchar(max),CLOB,string
+PostgreSQL,tsquery,,Others,A query of a full text search,,,tsquery,tsquery,LONGTEXT,LONGTEXT,tsquery,nvarchar(max),CLOB,string
+PostgreSQL,pg_lsn,,Others,A position in the write-ahead log,,,pg_lsn,pg_lsn,VARCHAR(n),VARCHAR(n),pg_lsn,varchar(n),VARCHAR2(n),string
+PostgreSQL,pg_snapshot,,Others,A snapshot of the ids of transactions,PostgreSQL 13,,pg_snapshot,pg_snapshot,VARCHAR(n),VARCHAR(n),pg_snapshot,varchar(n),VARCHAR2(n),string
+PostgreSQL,enum type,,Text,One value of a list you name with CREATE TYPE,,,color,color,"ENUM('red', …)","ENUM('red', …)",enum type,nvarchar(n),VARCHAR2(n CHAR),string
+PostgreSQL,integer[],,JSON and XML,A list of integers. Every type has a list like it,,,integer[],integer[],JSON,JSON,integer[],json,JSON,array
+PostgreSQL,text[],,JSON and XML,A list of texts,,,text[],text[],JSON,JSON,text[],json,JSON,array
+PostgreSQL,vector(n),,Others,"A list of floats, for searches by similarity",extension pgvector,,vector(3),vector(3),VECTOR(n),VECTOR(n),vector(n),vector(n),"VECTOR(n, FLOAT32)",array
+PostgreSQL,geometry,,Shapes,A shape of a plane,extension PostGIS,,geometry,geometry,GEOMETRY,GEOMETRY,geometry,geometry,SDO_GEOMETRY,object
+SQL Server,tinyint,,Whole numbers,0 to 255,,,tinyint,tinyint,TINYINT UNSIGNED,TINYINT UNSIGNED,smallint,tinyint,NUMBER(3),int
+SQL Server,smallint,,Whole numbers,"-32,768 to 32,767",,,smallint,smallint,SMALLINT,SMALLINT,smallint,smallint,NUMBER(5),int
+SQL Server,int,integer,Whole numbers,"-2,147,483,648 to 2,147,483,647",,,int,int,INT,INT,integer,int,NUMBER(10),int
+SQL Server,bigint,,Whole numbers,About ±9.2 × 10¹⁸,,,bigint,bigint,BIGINT,BIGINT,bigint,bigint,NUMBER(19),long
+SQL Server,bit,,Yes or no,"0, 1 or NULL",,,bit,bit,BOOLEAN,BOOLEAN,boolean,bit,BOOLEAN,bool
+SQL Server,"decimal(p,s)",dec,Exact numbers,Exact : up to 38 digits,,,"decimal(30,4)","decimal(30,4)","DECIMAL(p,s)","DECIMAL(p,s)","numeric(p,s)","decimal(p,s)","NUMBER(p,s)",decimal
+SQL Server,"numeric(p,s)",,Exact numbers,"Exact : up to 38 digits, the same as decimal",,,"numeric(30,4)","numeric(30,4)","DECIMAL(p,s)","DECIMAL(p,s)","numeric(p,s)","numeric(p,s)","NUMBER(p,s)",decimal
+SQL Server,money,,Exact numbers,"An amount of money, 4 decimals",,,money,money,"DECIMAL(19,4)","DECIMAL(19,4)","numeric(19,4)",money,"NUMBER(19,4)",decimal
+SQL Server,smallmoney,,Exact numbers,"A small amount of money, 4 decimals",,,smallmoney,smallmoney,"DECIMAL(10,4)","DECIMAL(10,4)","numeric(10,4)",smallmoney,"NUMBER(10,4)",decimal
+SQL Server,float,,Floating point,Floating point : 1 to 53 bits of mantissa,,,float,float,DOUBLE,DOUBLE,double precision,float,BINARY_DOUBLE,double
+SQL Server,real,,Floating point,"4 bytes, 7 significant digits",,,real,real,FLOAT,FLOAT,real,real,BINARY_FLOAT,double
+SQL Server,date,,Dates and times,A day : 0001-01-01 to 9999-12-31,,,date,date,DATE,DATE,date,date,DATE,date
+SQL Server,time(p),,Dates and times,"A time of day, up to 100 nanoseconds",,,time(7),time(7),TIME(6),TIME(6),time,time(p),INTERVAL DAY TO SECOND,string
+SQL Server,datetime2(p),,Dates and times,"A day and a time, up to 100 nanoseconds",,,datetime2(7),datetime2(7),DATETIME(6),DATETIME(6),timestamp,datetime2(p),TIMESTAMP(p),date
+SQL Server,datetimeoffset(p),,Dates and times,A day and a time with its offset from UTC,,,datetimeoffset(7),datetimeoffset(7),DATETIME(6),DATETIME(6),timestamp with time zone,datetimeoffset(p),TIMESTAMP(p) WITH TIME ZONE,date
+SQL Server,datetime,,Dates and times,"A day and a time, to 3.33 milliseconds",,,datetime,datetime,DATETIME(3),DATETIME(3),timestamp(3),datetime,TIMESTAMP(3),date
+SQL Server,smalldatetime,,Dates and times,"A day and a time, to the minute",,,smalldatetime,smalldatetime,DATETIME,DATETIME,timestamp(0),smalldatetime,TIMESTAMP(0),date
+SQL Server,char(n),,Text,"A text of a fixed length, one byte per character",,,char(40),char(40),CHAR(n),CHAR(n),character(n),char(n),CHAR(n CHAR),string
+SQL Server,varchar(n),,Text,"A text up to a length, MAX for up to 2 GB",,,varchar(40),varchar(40),VARCHAR(n),VARCHAR(n),character varying(n),varchar(n),VARCHAR2(n CHAR),string
+SQL Server,varchar(max),,Text,A text up to 2 GB,,,varchar(max),varchar(max),LONGTEXT,LONGTEXT,text,varchar(max),CLOB,string
+SQL Server,nchar(n),,Text,A Unicode text of a fixed length,,,nchar(40),nchar(40),CHAR(n),CHAR(n),character(n),nchar(n),CHAR(n CHAR),string
+SQL Server,nvarchar(n),,Text,"A Unicode text up to a length, MAX for up to 2 GB",,,nvarchar(40),nvarchar(40),VARCHAR(n),VARCHAR(n),character varying(n),nvarchar(n),VARCHAR2(n CHAR),string
+SQL Server,nvarchar(max),,Text,A Unicode text up to 2 GB,,,nvarchar(max),nvarchar(max),LONGTEXT,LONGTEXT,text,nvarchar(max),CLOB,string
+SQL Server,text,,Text,A text up to 2 GB : use varchar(MAX). A database of a UTF-8 collation (_SC_UTF8) refuses it,,yes,text,text,LONGTEXT,LONGTEXT,text,text,CLOB,string
+SQL Server,ntext,,Text,A Unicode text up to 2 GB : use nvarchar(MAX). A database of a UTF-8 collation (_SC_UTF8) refuses it,,yes,ntext,ntext,LONGTEXT,LONGTEXT,text,ntext,CLOB,string
+SQL Server,binary(n),,Bytes,Bytes of a fixed length,,,binary(16),binary(16),BINARY(n),BINARY(n),bytea,binary(n),RAW(n),binData
+SQL Server,varbinary(n),,Bytes,"Bytes up to a length, MAX for up to 2 GB",,,varbinary(16),varbinary(16),VARBINARY(n),VARBINARY(n),bytea,varbinary(n),RAW(n),binData
+SQL Server,varbinary(max),,Bytes,Bytes up to 2 GB,,,varbinary(max),varbinary(max),LONGBLOB,LONGBLOB,bytea,varbinary(max),BLOB,binData
+SQL Server,image,,Bytes,Bytes up to 2 GB : use varbinary(MAX),,yes,image,image,LONGBLOB,LONGBLOB,bytea,image,BLOB,binData
+SQL Server,rowversion,,Bytes,A number the server changes on every change of the row,,,,,BINARY(8),BINARY(8),bytea,rowversion,RAW(8),binData
+SQL Server,uniqueidentifier,,Ids,A GUID,,,uniqueidentifier,uniqueidentifier,CHAR(36),UUID,uuid,uniqueidentifier,RAW(16),binData
+SQL Server,json,,JSON and XML,A JSON document in a binary form,SQL Server 2025,,json,json,JSON,JSON,jsonb,json,JSON,object
+SQL Server,xml,,JSON and XML,An XML document,,,xml,xml,LONGTEXT,LONGTEXT,xml,xml,XMLTYPE,string
+SQL Server,geometry,,Shapes,A shape of a plane,,,geometry,geometry,GEOMETRY,GEOMETRY,geometry,geometry,SDO_GEOMETRY,object
+SQL Server,geography,,Shapes,A shape on the earth,,,,,GEOMETRY,GEOMETRY,geography,geography,SDO_GEOMETRY,object
+SQL Server,hierarchyid,,Others,A place in a tree,,,hierarchyid,hierarchyid,VARCHAR(n),VARCHAR(n),text,hierarchyid,VARCHAR2(n),string
+SQL Server,sql_variant,,Others,A value of almost any type,,,sql_variant,sql_variant,VARCHAR(n),VARCHAR(n),text,sql_variant,VARCHAR2(n),string
+SQL Server,vector(n),,Others,"A list of floats, for searches by similarity",SQL Server 2025,,vector(3),vector,VECTOR(n),VECTOR(n),vector(n),vector(n),"VECTOR(n, FLOAT32)",array
+Oracle,"NUMBER(p,s)","DECIMAL, NUMERIC",Exact numbers,"A number : up to 38 digits, the scale from -84 to 127",,,"NUMBER(30,4)","NUMBER(30,4)","DECIMAL(p,s)","DECIMAL(p,s)","numeric(p,s)","decimal(p,s)","NUMBER(p,s)",decimal
+Oracle,NUMBER,,Exact numbers,"A number of up to 38 digits, the point anywhere",,,NUMBER,NUMBER,"DECIMAL(65,30)","DECIMAL(65,30)",numeric,"decimal(38,s)",NUMBER,decimal
+Oracle,INTEGER,"INT, SMALLINT",Whole numbers,NUMBER(38) : a whole number,,,INTEGER,"NUMBER(*,0)","DECIMAL(38,0)","DECIMAL(38,0)","numeric(38,0)","decimal(38,0)",INTEGER,decimal
+Oracle,FLOAT,"DOUBLE PRECISION, REAL",Floating point,A NUMBER of 1 to 126 binary digits,,,FLOAT,FLOAT(126),DOUBLE,DOUBLE,numeric,float,FLOAT,double
+Oracle,BINARY_FLOAT,,Floating point,"4 bytes, IEEE floating point",,,BINARY_FLOAT,BINARY_FLOAT,FLOAT,FLOAT,real,real,BINARY_FLOAT,double
+Oracle,BINARY_DOUBLE,,Floating point,"8 bytes, IEEE floating point",,,BINARY_DOUBLE,BINARY_DOUBLE,DOUBLE,DOUBLE,double precision,float,BINARY_DOUBLE,double
+Oracle,BOOLEAN,,Yes or no,"TRUE, FALSE or NULL",Oracle 23ai,,BOOLEAN,BOOLEAN,BOOLEAN,BOOLEAN,boolean,bit,BOOLEAN,bool
+Oracle,VARCHAR2(n),VARCHAR,Text,"A text up to 4,000 bytes (32,767 with extended sizes)",,,VARCHAR2(160 CHAR),VARCHAR2(160 CHAR),VARCHAR(n),VARCHAR(n),character varying(n),nvarchar(n),VARCHAR2(n),string
+Oracle,NVARCHAR2(n),,Text,A Unicode text up to a length,,,NVARCHAR2(80),NVARCHAR2(80),VARCHAR(n),VARCHAR(n),character varying(n),nvarchar(n),NVARCHAR2(n),string
+Oracle,CHAR(n),,Text,"A text of a fixed length, up to 2,000 bytes",,,CHAR(40 CHAR),CHAR(40 CHAR),CHAR(n),CHAR(n),character(n),nchar(n),CHAR(n),string
+Oracle,NCHAR(n),,Text,A Unicode text of a fixed length,,,NCHAR(40),NCHAR(40),CHAR(n),CHAR(n),character(n),nchar(n),NCHAR(n),string
+Oracle,CLOB,,Text,A text up to 128 TB,,,CLOB,CLOB,LONGTEXT,LONGTEXT,text,nvarchar(max),CLOB,string
+Oracle,NCLOB,,Text,A Unicode text up to 128 TB,,,NCLOB,NCLOB,LONGTEXT,LONGTEXT,text,nvarchar(max),NCLOB,string
+Oracle,LONG,,Text,A text up to 2 GB : use CLOB,,yes,LONG,LONG,LONGTEXT,LONGTEXT,text,nvarchar(max),LONG,string
+Oracle,RAW(n),,Bytes,"Bytes up to 2,000 (32,767 with extended sizes)",,,RAW(16),RAW(16),VARBINARY(n),VARBINARY(n),bytea,varbinary(n),RAW(n),binData
+Oracle,BLOB,,Bytes,Bytes up to 128 TB,,,BLOB,BLOB,LONGBLOB,LONGBLOB,bytea,varbinary(max),BLOB,binData
+Oracle,BFILE,,Bytes,A file outside the database,,,,,LONGBLOB,LONGBLOB,bytea,varbinary(max),BFILE,binData
+Oracle,LONG RAW,,Bytes,Bytes up to 2 GB : use BLOB,,yes,LONG RAW,LONG RAW,LONGBLOB,LONGBLOB,bytea,varbinary(max),LONG RAW,binData
+Oracle,DATE,,Dates and times,A day and a time to the second,,,DATE,DATE,DATETIME,DATETIME,timestamp(0),datetime2(0),DATE,date
+Oracle,TIMESTAMP(p),,Dates and times,"A day and a time, up to nanoseconds",,,TIMESTAMP(9),TIMESTAMP(9),DATETIME(6),DATETIME(6),timestamp,datetime2,TIMESTAMP(p),date
+Oracle,TIMESTAMP(p) WITH TIME ZONE,,Dates and times,A moment with its time zone,,,TIMESTAMP(9) WITH TIME ZONE,TIMESTAMP(9) WITH TIME ZONE,DATETIME(6),DATETIME(6),timestamp with time zone,datetimeoffset,TIMESTAMP(p) WITH TIME ZONE,date
+Oracle,TIMESTAMP(p) WITH LOCAL TIME ZONE,,Dates and times,"A moment, shown in the time zone of the session",,,TIMESTAMP(9) WITH LOCAL TIME ZONE,TIMESTAMP(9) WITH LOCAL TIME ZONE,DATETIME(6),DATETIME(6),timestamp with time zone,datetimeoffset,TIMESTAMP(p) WITH LOCAL TIME ZONE,date
+Oracle,INTERVAL YEAR TO MONTH,,Dates and times,A duration in years and months,,,INTERVAL YEAR(4) TO MONTH,INTERVAL YEAR(4) TO MONTH,INT,INT,interval,int,INTERVAL YEAR TO MONTH,int
+Oracle,INTERVAL DAY TO SECOND,,Dates and times,"A duration in days, hours, minutes and seconds",,,INTERVAL DAY(4) TO SECOND(6),INTERVAL DAY(4) TO SECOND(6),"DECIMAL(p,s)","DECIMAL(p,s)",interval,"decimal(p,s)",INTERVAL DAY TO SECOND,decimal
+Oracle,JSON,,JSON and XML,A JSON document in a binary form,Oracle 21c,,JSON,JSON,JSON,JSON,jsonb,json,JSON,object
+Oracle,XMLTYPE,,JSON and XML,An XML document,,,XMLTYPE,XMLTYPE,LONGTEXT,LONGTEXT,xml,xml,XMLTYPE,string
+Oracle,ROWID,,Ids,The address of a row,,,,,VARCHAR(18),VARCHAR(18),varchar(18),varchar(18),ROWID,string
+Oracle,UROWID,,Ids,The address of a row of any kind of table,,,,,VARCHAR(18),VARCHAR(18),varchar(18),varchar(18),UROWID,string
+Oracle,SDO_GEOMETRY,,Shapes,A shape : needs Oracle Spatial (MDSYS) installed,Oracle Spatial,,,,GEOMETRY,GEOMETRY,geometry,geometry,SDO_GEOMETRY,object
+Oracle,VECTOR(n),,Others,"A list of numbers, for searches by similarity",Oracle 23ai,,"VECTOR(3, FLOAT32)",VECTOR,VECTOR(n),VECTOR(n),vector(n),vector(n),VECTOR(n),array
+MongoDB,string,,Text,A text,,,string,,LONGTEXT,LONGTEXT,text,nvarchar(max),CLOB,string
+MongoDB,int,,Whole numbers,A 32-bit whole number,,,int,,INT,INT,integer,int,NUMBER(10),int
+MongoDB,long,,Whole numbers,A 64-bit whole number,,,long,,BIGINT,BIGINT,bigint,bigint,NUMBER(19),long
+MongoDB,double,,Floating point,A floating point number,,,double,,DOUBLE,DOUBLE,double precision,float,BINARY_DOUBLE,double
+MongoDB,decimal,,Exact numbers,"A 128-bit decimal number, exact",,,decimal,,"DECIMAL(65,30)","DECIMAL(65,30)",numeric,"decimal(38,s)",NUMBER,decimal
+MongoDB,bool,boolean,Yes or no,true or false,,,bool,,BOOLEAN,BOOLEAN,boolean,bit,BOOLEAN,bool
+MongoDB,date,,Dates and times,"A moment, to the millisecond",,,date,,DATETIME(3),DATETIME(3),timestamp(3) with time zone,datetimeoffset(3),TIMESTAMP(3) WITH TIME ZONE,date
+MongoDB,timestamp,,Dates and times,A timestamp of MongoDB itself,,,,,BIGINT,BIGINT,bigint,bigint,NUMBER(20),timestamp
+MongoDB,objectId,objectid,Ids,An ObjectId,,,,,CHAR(24),CHAR(24),char(24),char(24),CHAR(24),objectId
+MongoDB,binData,bindata,Bytes,"Bytes, or a UUID",,,binData,,LONGBLOB,LONGBLOB,bytea,varbinary(max),BLOB,binData
+MongoDB,object,,JSON and XML,An embedded document,,,object,,JSON,JSON,jsonb,json,JSON,object
+MongoDB,array,,JSON and XML,A list,,,array,,JSON,JSON,jsonb,json,JSON,array
+MongoDB,regex,,Others,A regular expression,,,,,LONGTEXT,LONGTEXT,text,nvarchar(max),CLOB,regex
+MongoDB,javascript,,Others,Code of JavaScript,,,,,LONGTEXT,LONGTEXT,text,nvarchar(max),CLOB,javascript
