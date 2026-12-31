@@ -36,7 +36,7 @@ So here :
    start ("This page in TypeScript") : utils.ts wrote it after the load, and the buttons after it moved ;
 6. in the code, the spans of Pygments which no stylesheet colours become plain text : the browser has fewer elements to
    style each time a script of the page changes it (a page of examples had 17 000 spans, 7 000 of them for nothing) ;
-7. the stylesheets and scripts of the site (extra_css, extra_javascript) are linked with ?v=<the hash of their file> :
+7. the stylesheets and scripts of the site (extra_css, extra_javascript, assets/ts) are linked with ?v=<the hash of their file> :
    Cloudflare and the browsers keep them for hours, and a new page must not get the stylesheet of before. Material's
    own files have the hash in their name ;
 8. the pictures of the article (![](...) of Markdown) get their width and height, read from their file, so the page
