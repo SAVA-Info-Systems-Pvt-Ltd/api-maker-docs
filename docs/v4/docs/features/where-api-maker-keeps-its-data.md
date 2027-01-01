@@ -95,6 +95,8 @@ The server program has the tools of the store. Launchpad runs them for you over 
 
 `--store=URL` works on another store than the one of `.env`. `--logs` works on the store of the logs. Add `--json` to read the answer from a script.
 
+The address of a MongoDB has its password in it, and everybody on a machine can read the command lines of its programs. So write `env:NAME` in place of a URL : the command then reads the variable `NAME` of the environment, for example `store copy --from=sqlite:data/api_maker.db --to=env:NEW_STORE`.
+
 ## Move the data
 
 [API Maker Launchpad](/v4/docs/getting-started/install-on-server.html) moves the data between the stores in one operation, with a progress bar and a way back :
