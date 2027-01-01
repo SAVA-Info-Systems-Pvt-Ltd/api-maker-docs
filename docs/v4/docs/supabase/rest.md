@@ -113,7 +113,7 @@ Some questions need more than `select` : a window function, a `with` query, a re
 **In the database : a SQL function.** The browser and the server call it with `rpc()`, as on Supabase :
 
 ```ts
-await supabase.rpc('sales_by_month', { year: 2026 })
+await supabase.rpc('sales_by_month', { year: 2027 })
 ```
 
 **In your server code : the SQL itself.** API Maker runs any SQL with [Execute plain query](/v4/docs/apis-all/system-apis/system-generated-execute-plain-query-api.html). In a [custom API](/v4/docs/apis-all/custom-apis/user-created-custom-api.html) of the project's account :
@@ -126,7 +126,7 @@ const rows = await g.sys.system.executeQuery({
     query: {
         text: `select date_trunc('month', created_at) as month, sum(amount) as total
                from public.orders where created_at >= $1 group by 1 order by 1`,
-        values: ['2026-01-01'],
+        values: ['2027-01-01'],
     },
 })
 ```

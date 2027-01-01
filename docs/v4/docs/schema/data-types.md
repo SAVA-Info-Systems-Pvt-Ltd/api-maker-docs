@@ -140,7 +140,7 @@ GET /api/schema/admin/mysql_8/inventory/products/get-by-id/1
     "photo": { "type": "Buffer", "data": [137, 80, 78, 71] } }
 
 PUT /api/schema/admin/mysql_8/inventory/products/update-by-id/1
-{ "embedding": [0.2, 0.1, 0.9], "details": ["clearance", 2026] }
+{ "embedding": [0.2, 0.1, 0.9], "details": ["clearance", 2027] }
 ```
 
 The [generated APIs](/v4/docs/apis-all/schema-apis/auto-generated-schema-based-save-single-or-multiple-api.html#without-a-schema) take the same body at `/api/gen/admin/mysql_8/inventory/products/…`.

@@ -143,12 +143,12 @@ INSERT INTO rate_limit_plans (plan_name, apis, count_by, max_calls, window_secon
 | `action` | `plan`, `limit`, `block`, `allow` | What happens. |
 | `plan_name` | `enterprise` | `plan` : the plan the caller gets. |
 | `apis`, `count_by`, `max_calls`, `window_seconds`, `algorithm`, `burst` | | `limit` : one more limit for this caller, besides its plan. |
-| `ends_at` | `2026-12-01 00:00` | When the row ends : a trial, a ban for the night. Empty is never. |
+| `ends_at` | `2027-12-01 00:00` | When the row ends : a trial, a ban for the night. Empty is never. |
 | `active`, `note` | | As for the plans. |
 
 ```sql title="Acme is on pro until December ; a network is blocked for an hour (PostgreSQL)"
 INSERT INTO rate_limit_rules (match_type, match_value, action, plan_name, ends_at) VALUES
-    ('tenant', 'acme', 'plan', 'pro', '2026-12-01 00:00:00+00');
+    ('tenant', 'acme', 'plan', 'pro', '2027-12-01 00:00:00+00');
 INSERT INTO rate_limit_rules (match_type, match_value, action, ends_at, note) VALUES
     ('ip', '198.51.100.0/24', 'block', now() + interval '1 hour', 'scraper');
 ```

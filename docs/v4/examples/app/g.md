@@ -243,7 +243,7 @@ A table made by a migration has no schema of API Maker : its calls are the ones 
     }
     ```
 
-`find` takes MongoDB's operators on every database : `{ created_at: { $gte: '2026-12-01' } }`, `{ text: { $regex: 'invoice' } }`, `{ $or: [...] }`.
+`find` takes MongoDB's operators on every database : `{ created_at: { $gte: '2027-01-01' } }`, `{ text: { $regex: 'invoice' } }`, `{ $or: [...] }`.
 
 ## One row, and a count { #one }
 
@@ -899,7 +899,7 @@ An event the project has not made is an error : `WebSocket event not found`.
     ```typescript linenums="1"
     const rows = await g.sys.system.executeQuery({
         instance: 'supabase', database: 'postgres',
-        query: { text: 'select done, count(*)::int as count from public.notes where created_at > $1 group by done', values: ['2026-12-01'] },
+        query: { text: 'select done, count(*)::int as count from public.notes where created_at > $1 group by done', values: ['2027-01-01'] },
     })
     ```
 
@@ -908,7 +908,7 @@ An event the project has not made is an error : `WebSocket event not found`.
     ```python linenums="1"
     rows = g.sys.system.execute_query(
         "supabase",
-        {"text": "select done, count(*)::int as count from public.notes where created_at > $1 group by done", "values": ["2026-12-01"]},
+        {"text": "select done, count(*)::int as count from public.notes where created_at > $1 group by done", "values": ["2027-01-01"]},
         database="postgres",
     )
     ```
@@ -918,7 +918,7 @@ An event the project has not made is an error : `WebSocket event not found`.
     ```php linenums="1"
     $rows = $g->sys->system->executeQuery('supabase', [
         'text' => 'select done, count(*)::int as count from public.notes where created_at > $1 group by done',
-        'values' => ['2026-12-01'],
+        'values' => ['2027-01-01'],
     ], database: 'postgres');
     ```
 
@@ -928,7 +928,7 @@ An event the project has not made is an error : `WebSocket event not found`.
     var rows = await g.Sys.System.ExecuteQuery(new ExecuteQuery("supabase", new JsonObject
     {
         ["text"] = "select done, count(*)::int as count from public.notes where created_at > $1 group by done",
-        ["values"] = new JsonArray("2026-12-01"),
+        ["values"] = new JsonArray("2027-01-01"),
     }) { Database = "postgres" });
     ```
 
@@ -937,7 +937,7 @@ An event the project has not made is an error : `WebSocket event not found`.
     ```go linenums="1"
     rows, err := g.Sys.System.ExecuteQuery(am.ExecuteQuery{
     	Instance: "supabase", Database: "postgres",
-    	Query: am.M{"text": "select done, count(*)::int as count from public.notes where created_at > $1 group by done", "values": []any{"2026-12-01"}},
+    	Query: am.M{"text": "select done, count(*)::int as count from public.notes where created_at > $1 group by done", "values": []any{"2027-01-01"}},
     })
     ```
 
@@ -947,7 +947,7 @@ An event the project has not made is an error : `WebSocket event not found`.
     let rows = g.sys.system.execute_query(
         ExecuteQuery::new("supabase", json!({
             "text": "select done, count(*)::int as count from public.notes where created_at > $1 group by done",
-            "values": ["2026-12-01"],
+            "values": ["2027-01-01"],
         }))
         .database("postgres"),
     )?;
@@ -958,7 +958,7 @@ An event the project has not made is an error : `WebSocket event not found`.
     ```java linenums="1"
     Object rows = g.sys.system.executeQuery(new ExecuteQuery("supabase", Map.of(
         "text", "select done, count(*)::int as count from public.notes where created_at > $1 group by done",
-        "values", List.of("2026-12-01"))).database("postgres"));
+        "values", List.of("2027-01-01"))).database("postgres"));
     ```
 
 === "Kotlin"
@@ -966,7 +966,7 @@ An event the project has not made is an error : `WebSocket event not found`.
     ```kotlin linenums="1"
     val rows = g.sys.system.executeQuery(ExecuteQuery("supabase", mapOf(
         "text" to "select done, count(*)::int as count from public.notes where created_at > $1 group by done",
-        "values" to listOf("2026-12-01"),
+        "values" to listOf("2027-01-01"),
     )).database("postgres"))
     ```
 

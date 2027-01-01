@@ -355,7 +355,7 @@ await g.sys.db.gen.queryByStreamGen({ ...notes, sort: 'id' }, async note => { /*
 // SQL of your own, the values kept apart
 await g.sys.system.executeQuery({
   instance: 'supabase', database: 'postgres',
-  query: { text: 'select done, count(*)::int as count from public.notes where created_at > $1 group by done', values: ['2026-12-01'] },
+  query: { text: 'select done, count(*)::int as count from public.notes where created_at > $1 group by done', values: ['2027-01-01'] },
 })
 
 // A job which runs once across your servers

@@ -158,9 +158,9 @@ async function main(g: T.IAMGlobal) {
 async function main(g: T.IAMGlobal) {
     // a file written earlier in the uploads folder of the sandbox
     return <T.IDownloadResponse>{
-        __am__downloadFilePath: 'reports/2026-09.pdf',
-        __am__downloadFolderFileName: 'September report.pdf',
-        __am__cleanupFileOrFolderPaths: 'reports/2026-09.pdf',
+        __am__downloadFilePath: 'reports/2027-01.pdf',
+        __am__downloadFolderFileName: 'January report.pdf',
+        __am__cleanupFileOrFolderPaths: 'reports/2027-01.pdf',
     };
 }
 ```

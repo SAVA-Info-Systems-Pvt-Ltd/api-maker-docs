@@ -247,7 +247,7 @@ module.exports = { schema };
 - **Limits** : settings have 10 seconds and 64 MB. Code which does not end is stopped, and the save says so : `The schema did not finish in 10 seconds…`
 - **Errors** : what settings throw is the error of the save, with the line of your TypeScript (`at fn (MainSandbox.ts:7:24)`).
 - **Functions inside settings** : the functions of a [schema](/v4/docs/schema/schema.html) (`validatorFun`, `conversionFun`, `defaultFun`) are kept as their text when the schema is saved. They run later, with the requests, [where the request is answered](/v4/docs/schema/schema.html#where-the-functions-run), and there they have the packages of that sandbox : call `require('dayjs')` inside the function, not at the top of the schema.
-- **Dates** are counted in the time zone of the server. Write a moment with its zone (`'2026-01-02T00:00:00+05:30'`) or with `Date.UTC(…)`.
+- **Dates** are counted in the time zone of the server. Write a moment with its zone (`'2027-01-02T00:00:00+05:30'`) or with `Date.UTC(…)`.
 
 ## The code editor in every language { #editor }
 

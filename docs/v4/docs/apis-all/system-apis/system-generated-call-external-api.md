@@ -169,7 +169,7 @@ A file is a value of a `multipart` body, or the whole `binary` body.
     "bodyType": "multipart",
     "body": {
         "title": "Contract",
-        "tags": ["signed", "2026"],
+        "tags": ["signed", "2027"],
         "document": { "file": "contracts/42.pdf" },
         "note": { "content": "Signed on site", "fileName": "note.txt" }
     }

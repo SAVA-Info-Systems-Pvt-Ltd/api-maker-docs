@@ -703,9 +703,9 @@ let customApi: T.ICustomApiSettingsTypes = {
     async function main(g: T.IAMGlobal) {
         // a file written earlier in the uploads folder of the sandbox
         return <T.IDownloadResponse>{
-            __am__downloadFilePath: 'reports/2026-09.pdf',
-            __am__downloadFolderFileName: 'September report.pdf',
-            __am__cleanupFileOrFolderPaths: 'reports/2026-09.pdf',
+            __am__downloadFilePath: 'reports/2027-01.pdf',
+            __am__downloadFolderFileName: 'January report.pdf',
+            __am__cleanupFileOrFolderPaths: 'reports/2027-01.pdf',
         };
     }
     module.exports = main;
@@ -720,9 +720,9 @@ let customApi: T.ICustomApiSettingsTypes = {
     async def main(g: G):
         # a file written earlier in the uploads folder of the sandbox
         return {
-            '__am__downloadFilePath': 'reports/2026-09.pdf',
-            '__am__downloadFolderFileName': 'September report.pdf',
-            '__am__cleanupFileOrFolderPaths': 'reports/2026-09.pdf',
+            '__am__downloadFilePath': 'reports/2027-01.pdf',
+            '__am__downloadFolderFileName': 'January report.pdf',
+            '__am__cleanupFileOrFolderPaths': 'reports/2027-01.pdf',
         }
     ```
 
@@ -734,9 +734,9 @@ let customApi: T.ICustomApiSettingsTypes = {
     {
         // a file written earlier in the uploads folder of the sandbox
         return [
-            '__am__downloadFilePath' => 'reports/2026-09.pdf',
-            '__am__downloadFolderFileName' => 'September report.pdf',
-            '__am__cleanupFileOrFolderPaths' => 'reports/2026-09.pdf',
+            '__am__downloadFilePath' => 'reports/2027-01.pdf',
+            '__am__downloadFolderFileName' => 'January report.pdf',
+            '__am__cleanupFileOrFolderPaths' => 'reports/2027-01.pdf',
         ];
     }
     ```
@@ -751,9 +751,9 @@ let customApi: T.ICustomApiSettingsTypes = {
             // a file written earlier in the uploads folder of the sandbox
             return new JsonObject
             {
-                ["__am__downloadFilePath"] = "reports/2026-09.pdf",
-                ["__am__downloadFolderFileName"] = "September report.pdf",
-                ["__am__cleanupFileOrFolderPaths"] = "reports/2026-09.pdf",
+                ["__am__downloadFilePath"] = "reports/2027-01.pdf",
+                ["__am__downloadFolderFileName"] = "January report.pdf",
+                ["__am__cleanupFileOrFolderPaths"] = "reports/2027-01.pdf",
             };
         }
     }
@@ -769,9 +769,9 @@ let customApi: T.ICustomApiSettingsTypes = {
     func Main(g *am.G) (any, error) {
     	// a file written earlier in the uploads folder of the sandbox
     	return am.M{
-    		"__am__downloadFilePath":         "reports/2026-09.pdf",
-    		"__am__downloadFolderFileName":   "September report.pdf",
-    		"__am__cleanupFileOrFolderPaths": "reports/2026-09.pdf",
+    		"__am__downloadFilePath":         "reports/2027-01.pdf",
+    		"__am__downloadFolderFileName":   "January report.pdf",
+    		"__am__cleanupFileOrFolderPaths": "reports/2027-01.pdf",
     	}, nil
     }
     ```
@@ -784,9 +784,9 @@ let customApi: T.ICustomApiSettingsTypes = {
     pub fn main(g: &mut G) -> Result<Value, Errors> {
         // a file written earlier in the uploads folder of the sandbox
         Ok(json!({
-            "__am__downloadFilePath": "reports/2026-09.pdf",
-            "__am__downloadFolderFileName": "September report.pdf",
-            "__am__cleanupFileOrFolderPaths": "reports/2026-09.pdf",
+            "__am__downloadFilePath": "reports/2027-01.pdf",
+            "__am__downloadFolderFileName": "January report.pdf",
+            "__am__cleanupFileOrFolderPaths": "reports/2027-01.pdf",
         }))
     }
     ```
@@ -801,9 +801,9 @@ let customApi: T.ICustomApiSettingsTypes = {
         static Object main(G g) {
             // a file written earlier in the uploads folder of the sandbox
             return Map.of(
-                "__am__downloadFilePath", "reports/2026-09.pdf",
-                "__am__downloadFolderFileName", "September report.pdf",
-                "__am__cleanupFileOrFolderPaths", "reports/2026-09.pdf");
+                "__am__downloadFilePath", "reports/2027-01.pdf",
+                "__am__downloadFolderFileName", "January report.pdf",
+                "__am__cleanupFileOrFolderPaths", "reports/2027-01.pdf");
         }
     }
     ```
@@ -816,9 +816,9 @@ let customApi: T.ICustomApiSettingsTypes = {
     fun main(g: G): Any? {
         // a file written earlier in the uploads folder of the sandbox
         return mapOf(
-            "__am__downloadFilePath" to "reports/2026-09.pdf",
-            "__am__downloadFolderFileName" to "September report.pdf",
-            "__am__cleanupFileOrFolderPaths" to "reports/2026-09.pdf",
+            "__am__downloadFilePath" to "reports/2027-01.pdf",
+            "__am__downloadFolderFileName" to "January report.pdf",
+            "__am__cleanupFileOrFolderPaths" to "reports/2027-01.pdf",
         )
     }
     ```

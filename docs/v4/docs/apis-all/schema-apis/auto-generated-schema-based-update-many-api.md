@@ -119,7 +119,7 @@ Every table also answers this operation under `/api/gen`, with or without a sche
 On MongoDB, `updateData` also takes every update operator and an update by a pipeline :
 
 ```json title="One order more for each gold customer, and a tag"
-{ "find": { "tier": "GOLD" }, "updateData": { "$inc": { "orders": 1 }, "$addToSet": { "tags": "2026" } } }
+{ "find": { "tier": "GOLD" }, "updateData": { "$inc": { "orders": 1 }, "$addToSet": { "tags": "2027" } } }
 ```
 
 ```json title="A column worked out from others"
