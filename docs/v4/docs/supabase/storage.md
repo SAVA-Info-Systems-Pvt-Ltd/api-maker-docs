@@ -202,7 +202,7 @@ secret_access_key = "env(STORAGE_S3_SECRET_ACCESS_KEY)"
 
 ## Image transformations
 
-With `[storage.image_transformation] enabled = true`, `getPublicUrl(path, { transform })`, `createSignedUrl(path, expires, { transform })` and `download(path, { transform })` give the image resized : `width`, `height`, `resize` (`cover`, `contain`, `fill`), `quality`, `format` (`origin` keeps the file's own). A transformed image is kept, so the next request is read, not made again. What nobody asked for in 30 days goes, and so does everything of a file you remove. The size limits are Supabase's.
+With `[storage.image_transformation] enabled = true`, `getPublicUrl(path, { transform })`, `createSignedUrl(path, expires, { transform })` and `download(path, { transform })` give the image resized : `width`, `height`, `resize` (`cover`, `contain`, `fill`), `quality`, `format` (`origin` keeps the file's own). A transformed image is kept, so the next request is read, not made again. What nobody asked for in 30 days goes, and so does everything of a file you remove. The size limits are Supabase's. In [API Maker Cloud](cloud.md) it is on without the setting, as at supabase.com. `enabled = false` turns it off.
 
 - `cover` keeps the middle. `&gravity=no` in the address keeps the top, `so`, `ea`, `we` the other sides, `nowe` and the like the corners.
 - It reads JPEG, PNG, WebP, GIF and SVG. A GIF or a WebP which moves goes on moving. An SVG stays an SVG, without its scripts.

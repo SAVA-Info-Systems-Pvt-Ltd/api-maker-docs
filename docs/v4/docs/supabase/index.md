@@ -22,6 +22,7 @@ keywords: supabase alternative, drop-in replacement for supabase, self-hosted su
 |---|---|
 | Runs on your computer with the Supabase CLI | [Move a project, and go back](migrate.md) : one command |
 | Is hosted on supabase.com | [Move a project of supabase.com](hosted.md) : its schema, its rows, its files |
+| Should be hosted, with its pages, and nobody wants to look after a server | [API Maker Cloud](cloud.md) : a repository in, every push deploys it, the data comes with a connection string |
 | Was made with Lovable, Bolt, v0 or Cursor | [Lovable, Bolt, v0 and Cursor apps](lovable.md) |
 | You want to see a real app moved first | [Zola](zola.md), an AI chat on Next.js, [Grida](grida.md), a design canvas with 92 tables, [Atomic CRM](atomic-crm.md), with 2 import lines changed, or [Midday](midday.md), with 1 line changed : their projects, settings and tests |
 | Must keep its code as it is | [Keep supabase-js](keep-supabase-js.md) : how it works, with a small example |
@@ -82,6 +83,7 @@ A project moved with `npx api-maker supabase import` (or Launchpad) goes back to
 - **The APIs** : [Database REST](rest.md), [Auth](auth.md), [Row Level Security](policies.md), [Storage](storage.md), [Realtime](realtime.md), [Edge Functions](functions.md), [GraphQL](graphql.md), [Queues](queues.md), [Mail and SMS](mail.md).
 - **At hand** : the [supabase-js cheat sheet](supabase-js-cheat-sheet.md), the [error codes](error-codes.md) and how to fix them, [recipes of `g` for your app](/v4/examples/app/g.html).
 - **Your project** : [the api_maker folder](project-mode.md), [the command line](cli.md), [the import report](import-report.md), [the client package](client.md), [`g` in your app](g.md), [other languages](languages.md), [the panel](panel.md).
+- **In API Maker Cloud** : [host a project](cloud.md), [bring its data and switch](cloud-data.md), [pages and programs](pages-and-programs.md), [the command line](cloud-cli.md).
 - **Before you decide** : [Compatibility](compatibility.md), [Questions](questions.md), and [API Maker and Supabase side by side](https://apimaker.dev/compare/supabase) on the website.
 
 An AI agent moves a project with the skill [`api-maker-moving-from-supabase`](/v4/docs/ai/skills.html#supabase), or with this whole section in one text file : [`llms-supabase.txt`]({{ am.docs }}/llms-supabase.txt).

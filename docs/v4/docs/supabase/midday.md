@@ -69,6 +69,9 @@ Midday reads five settings of Supabase. Each takes a value of `npx api-maker sup
 
 `DATABASE_PRIMARY_URL` and the other database URLs of Midday take `DB_URL`. Everything else stays as it is : its Redis, its mail provider, its banking providers.
 
+!!! note "New people see a waiting list"
+    Midday's own service takes nobody new since 20 April 2026, and its newest code knows that day : whoever signed up later reads « You're on the waitlist », on your server too. Set `NEW_USER_CUTOFF` in `apps/dashboard/src/utils/new-user-gate.ts` to a day far away. API Maker Cloud makes this change on the way into the build, lists it, and lets you switch it off.
+
 ## 4. The line which changed { #change }
 
 The dashboard sent resumable uploads to an address of supabase.co, so it could only reach hosted Supabase. It now takes the URL of its settings, which is the same address on Supabase :

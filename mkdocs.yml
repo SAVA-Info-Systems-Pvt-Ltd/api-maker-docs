@@ -81,6 +81,11 @@ nav:
                 - A real app, Midday: v4/docs/supabase/midday.md
                 - Compatibility: v4/docs/supabase/compatibility.md
                 - Questions: v4/docs/supabase/questions.md
+          - In API Maker Cloud:
+                - Host a project: v4/docs/supabase/cloud.md
+                - Bring the data, and switch: v4/docs/supabase/cloud-data.md
+                - Pages and programs: v4/docs/supabase/pages-and-programs.md
+                - The command line of the cloud: v4/docs/supabase/cloud-cli.md
           - The APIs:
                 - supabase-js cheat sheet: v4/docs/supabase/supabase-js-cheat-sheet.md
                 - Error codes: v4/docs/supabase/error-codes.md
@@ -561,6 +566,10 @@ extra:
         docs: https://docs.apimaker.dev
         download: https://apimaker.dev/download
         contact: contact@apimaker.dev
+        # API Maker Cloud, which hosts a project (the pages v4/docs/supabase/cloud*.md).
+        cloud: https://cloud.apimaker.dev
+        # The package whose command line knows `cloud` : npx fetches it.
+        cloud_cli: "@sava-info-systems/api-maker-engine"
         # The clients of API Maker (the pages of the move from Supabase name them) : one name for every language, as
         # clients/names.json of the backend gives them. The docs show the names of the open source API Maker.
         # client_version is the release, without its v (scripts/release/projects.py writes both). The Go module ends with

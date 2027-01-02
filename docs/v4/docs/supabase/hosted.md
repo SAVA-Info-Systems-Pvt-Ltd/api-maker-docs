@@ -15,6 +15,9 @@ A project hosted on supabase.com moves step by step : its schema and functions, 
     - `npx api-maker supabase storage pull` copies the files of Storage.
     - Do it once on your computer, then again on [your server](production.md).
 
+!!! tip "Or let API Maker Cloud do it"
+    [API Maker Cloud](cloud.md) takes the repository and a connection string, and does all of this page on a server of your own : [the data](cloud-data.md) is synced as often as you like, compared, and switched on a day you choose.
+
 ## What you need
 
 - The [Supabase CLI](https://supabase.com/docs/guides/local-development/cli/getting-started) 3.6 or newer (`supabase --version`), signed in (`supabase login`), and the password of your database.

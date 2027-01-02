@@ -6,7 +6,7 @@ keywords: self host supabase, supabase self hosted, supabase production, supabas
 
 # On your own server
 
-This page puts the backend of your Supabase app on a Linux server of your own, ready for real users. One program, API Maker, answers the APIs of Supabase there. PostgreSQL and Redis run beside it, and a web server in front gives it HTTPS.
+This page puts the backend of your Supabase app on a Linux server of your own, ready for real users. Would you rather not look after a server ? [API Maker Cloud](cloud.md) does all of this, and builds your pages too. One program, API Maker, answers the APIs of Supabase there. PostgreSQL and Redis run beside it, and a web server in front gives it HTTPS.
 
 !!! abstract "In short"
     - A Linux server with Docker and Node.js 22, your repository, `npm ci`.
@@ -72,6 +72,8 @@ Your repository brings two things : the folder `api_maker/`, which the [move](mi
 
 !!! danger "Never go online with the keys of your computer"
     Every project of the Supabase CLI has the same keys, and they are public : Supabase's CLI prints them on every computer. With them, anyone can read and write your whole database. Make your own keys before the server can be reached.
+
+    A project whose `external_url` is an address on the Internet does not start with one of these keys : the engine says which one, and how to make another.
 
 ```sh
 umask 077

@@ -96,6 +96,8 @@ Some answers are other ones than Supabase's, because they help or because apps o
 | `supabase migration up` | Stops at a migration which is older than the last one | Applies it, and says so |
 | The `Function not found` of an Edge Function | A sentence more, about Supabase's command line | The first sentence |
 
+**On the Internet and on your computer.** supabase.com answers some requests otherwise than the Supabase of a computer, for example for a function nobody wrote. A project with an `external_url` on the Internet answers like supabase.com, one on your computer like the Supabase CLI.
+
 The code of the comparison names all of them, each with its reason : `tools/supabase_compat/different.json`.
 
 ## How it is checked { #checked }
